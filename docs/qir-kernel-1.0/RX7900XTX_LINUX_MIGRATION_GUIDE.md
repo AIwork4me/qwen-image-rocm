@@ -102,12 +102,12 @@ workspace caps. Record the actual OOM; do not silently reduce resolution.
 
 ## 10. 24 GB profiles
 
-| Profile | Weights | Feasibility |
-|---|---|---|
-| XTX-Fast-24G (staged BF16 TE) | DiT 7 + VAE 0.6 + activations | feasible on paper; fresh prompt pays TE reload |
-| XTX-Fast-INT8TE-24G | 7 + 9.35 + 0.68 = 17.3 GB | only resident TE+DiT option; typography human gate mandatory |
-| XTX-HighRes-24G | INT8 TE + attention/VAE reductions | **NOT_ESTABLISHED**; 2048 scratch must shrink by ~20 GB |
-| XTX-Quality-24G | BF16 40-step 14.2 + 17.5 + 0.68 > 24 | **BLOCKED** without staging/offload |
+| Profile | Weights | Measured W7900 proxy | Feasibility |
+|---|---|---|---|
+| XTX-Fast-24G (BF16 TE + `--lowvram`/staged) | DiT 7 + VAE 0.6, TE offloaded | device peak **9.4–10.1 GB**, warm cached 8.41 s, fresh prompt +14–25 s | capacity feasible; fresh-prompt latency cost |
+| XTX-Fast-INT8TE-24G | 7 + 9.35 + 0.68 = 17.3 GB | device peak **18.5–20.8 GB**, warm 8.42–8.74 s | only all-resident option; typography human gate mandatory |
+| XTX-HighRes-24G | INT8 TE + reductions | device peak **35.7–35.9 GB** at 2048² | **NOT_ESTABLISHED**; still needs ~12–14 GB scratch reduction |
+| XTX-Quality-24G | BF16 40-step 14.2 + 17.5 + 0.68 > 24 | not run | **BLOCKED** without staging/offload |
 
 ## 11. OOM recovery and stability
 

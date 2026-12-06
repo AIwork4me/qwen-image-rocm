@@ -9,3 +9,5 @@ QIR-S1-CK-FUSED,fresh,int8,8,1024,8.535,8.308,2.66,7.400,7.212,2.57,Tier R (fixe
 REF-TURBO-INT8-CK-8,fresh,int8,8,1024,8.535,8.520,0.18,7.400,7.322,1.02,Tier R (fixed-cond),REJECTED numerics,k00-baseline-i8ck-r
 REF-TURBO-INT8-2048,fresh,int8,8,2048,45.763,45.763,0.0,41.324,41.324,0.0,PENDING_HUMAN_REVIEW,reference,k06-2048-baseline
 QIR-S1-FUSED-QKV-2048,fresh,int8,8,2048,45.763,45.704,0.13,41.324,41.507,-0.44,mixed/negative,NOT_ADMITTED (no DiT gain),k06-2048-fused
+QIR-S1-INT8TE-1024,fresh,int8,8,1024,8.446,8.421,-0.3,7.292,7.290,0.0,quality risk (INT8 TE),research-24GB candidate,k06-int8te-1024
+QIR-S1-INT8TE-2048,fresh,int8,8,2048,45.704,45.381,-0.7,41.507,41.091,+1.0,quality risk (INT8 TE),research-24GB candidate,k06-int8te-2048

@@ -24,7 +24,7 @@
     "notes": "Tier S fixed-cond; baseline TE nondeterminism documented; human PENDING"
   },
   "K06": {
-    "status": "IN_PROGRESS",
-    "notes": "1024/2048 benchmarks, memory study, delivery in progress"
+    "status": "PASS_RESEARCH",
+    "notes": "full 1024/2048 matrix, 30x1024+5x2048 soak, INT8 TE/lowvram 24GB study, guide complete; QIR-SAFE NONE_ADMITTED; delivery stage1 verified, stage2 pending"
   }
 }

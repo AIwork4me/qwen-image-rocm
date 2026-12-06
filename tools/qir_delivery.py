@@ -100,6 +100,8 @@ def main():
     ap.add_argument("--base", default="538aca6eaaa0a6b3b734ea93948fdf1e58c35203")
     ap.add_argument("--paths-file", required=True)
     ap.add_argument("--message", required=True)
+    ap.add_argument("--delete-paths-file", default=None,
+                    help="newline list of repository paths to delete in this commit")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
@@ -131,6 +133,13 @@ def main():
         entries.append({"path": rel, "mode": "100644", "type": "blob", "sha": sha})
         print(f"  {rel} {len(content)} B {sha[:10]}")
     print(f"total {total/1e6:.2f} MB")
+
+    if args.delete_paths_file:
+        for line in Path(args.delete_paths_file).read_text().splitlines():
+            line = line.strip()
+            if line:
+                entries.append({"path": line, "mode": "100644", "type": "blob", "sha": None})
+                print(f"  DELETE {line}")
 
     if args.dry_run:
         print("DRY RUN: blobs uploaded, no tree/commit/ref written")

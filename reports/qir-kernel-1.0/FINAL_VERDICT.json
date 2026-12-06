@@ -15,14 +15,14 @@
     "comfy_kitchen": "0.2.40"
   },
   "repository_base_sha": "538aca6eaaa0a6b3b734ea93948fdf1e58c35203",
-  "final_commit_sha": "PENDING",
+  "final_commit_sha": "88f104b334877ccc235eb2d7c0c0bf21531fbfa4",
   "K00_status": "PASS",
   "K01_status": "PASS",
   "K02_status": "PASS_TIER_S_ADMISSION_FAIL",
   "K03_status": "PARTIAL_NEGATIVE",
   "K04_status": "PARTIAL_NEGATIVE",
   "K05_status": "PASS_CONTROLLED_HUMAN_PENDING",
-  "K06_status": "IN_PROGRESS",
+  "K06_status": "PASS_RESEARCH",
   "baseline_reproduction": {
     "historical_best_s": 9.02,
     "fresh_int8_8step_precise_s": 8.535,
@@ -55,23 +55,34 @@
   "numerical_equivalence": true,
   "evaluator_identity": "LPIPS AlexNet + SSIM + PSNR + RapidOCR PP-OCR; see EVALUATOR_LOCK.json",
   "human_review_status": "PENDING_HUMAN_REVIEW",
-  "stability_status": "PENDING",
+  "stability_status": "PARTIAL_PASS_30x1024_5x2048_NO_FAILURE",
   "linux_7900xtx_portability_status": "GUIDE_COMPLETE",
   "linux_7900xtx_physical_status": "NOT_QUALIFIED",
   "open_blockers": [
     "human quality verdict",
+    "exact-head CI rerun",
     "validated hipBLASLt layout sweep",
     "2048\u00b2 24GB feasibility",
-    "TE cross-process determinism",
-    "exact-head CI"
+    "TE cross-process determinism"
   ],
-  "github_push_status": "PENDING",
-  "github_pr_url": "PENDING",
-  "exact_head_ci_status": "PENDING",
+  "github_push_status": "PUSH_VERIFIED_STAGE1",
+  "github_pr_url": "https://github.com/AIwork4me/qwen-image-rocm/pull/9",
+  "exact_head_ci_status": "CI_FAILED_STAGE1_FIX_PUSHED_PENDING_RERUN",
   "evidence_manifest": "campaign/qir-kernel-1.0/ARTIFACT_MANIFEST.json",
   "admission": {
     "QIR_SAFE": "NONE_ADMITTED",
-    "reason": "Tier-S fused QKV 1.46% DiT < 2% pre-registered gate; E2E CI includes zero; CK combo Tier R"
+    "reason": "Tier-S fused QKV below pre-registered 2% DiT gate; E2E CI includes zero; CK combo Tier R; no production default changed"
   },
-  "created_at": "2026-12-06T22:50:19Z"
+  "created_at": "2026-12-06T22:50:19Z",
+  "optimized_bf16_40_latency_s": 62.896,
+  "github_branch": "mission/qir-kernel-1.0-rdna3-dit-acceleration",
+  "extra_measured": {
+    "qir_s1_int8te_1024_device_peak_gb": 20.8,
+    "qir_s1_int8te_2048_device_peak_gb": 35.9,
+    "lowvram_1024_device_peak_gb": 10.1,
+    "lowvram_fresh_prompt_latency_s": "14-25",
+    "bf16_40_fused_dit_improvement_pct": 1.39,
+    "soak_1024": "30/30 PASS, median 8.748s, no VRAM growth",
+    "soak_2048": "5/5 PASS, median 46.224s"
+  }
 }

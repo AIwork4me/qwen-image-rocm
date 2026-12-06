@@ -70,11 +70,18 @@ Measured on the 48 GB W7900 (proxy only; not a physical 24 GB result):
 
 | Configuration | 1024² device peak | 2048² device peak | notes |
 |---|---:|---:|---|
-| INT8 TE + INT8 DiT + fused QKV | **18.5–20.8 GB** | (see run log) | 1024² fits under 24 GB with ~3–5 GB headroom; typography human gate mandatory |
+| INT8 TE + INT8 DiT + fused QKV | **18.5–20.8 GB** | **35.7–35.9 GB** | 1024² fits under 24 GB with ~3–5 GB headroom; 2048² still >24 GB; typography human gate mandatory |
 | BF16 TE + INT8 DiT + fused QKV | 27.6 GB | 43.8–44.2 GB | BF16 TE alone is 16.7 GB |
-| `--lowvram` proxy | (see run log) | NOT_RUN | allocator/offload proxy, not a 24 GB card |
+| BF16 TE + `--lowvram` + fused QKV | **9.4–10.1 GB** | NOT_RUN | fits easily, but fresh-prompt TE reload costs 14–25 s; warm cached prompt 8.41 s |
 
-The INT8 TE 1024² result is the only measured configuration that plausibly fits
-24 GB with all weights resident. The 2048² INT8-TE result and the `--lowvram`
-proxy are recorded from the actual runs; any logical cap is explicitly **not**
-equivalent to a physical 24 GB RX 7900 XTX.
+Measured outcomes:
+- **INT8 TE + fused QKV, 1024²:** 18.5–20.8 GB device peak, 8.42–8.74 s warm;
+  the only all-resident profile that fits 24 GB with headroom.
+- **INT8 TE, 2048²:** 35.7–35.9 GB device peak, 45.4–46.1 s warm; still
+  >24 GB. A 24 GB HighRes profile needs roughly another 12–14 GB of scratch
+  reduction (chunked attention/VAE tiling).
+- **BF16 TE + `--lowvram`, 1024²:** 9.4–10.1 GB device peak and 8.41 s warm
+  cached prompt, but a fresh prompt pays 14–25 s of TE reload. This is the
+  safest 24 GB capacity path, at a latency cost on prompt changes.
+- `--lowvram` is an allocator/offload proxy measured on 48 GB; it is **not**
+  equivalent to a physical 24 GB RX 7900 XTX.

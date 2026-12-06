@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T23:03:46Z",
+  "generated_at": "2026-12-06T23:18:26Z",
   "artifacts": [
     {
       "path": "docs/qir-kernel-1.0/K03_GEMM_RESEARCH_REPORT.md",
@@ -33,8 +33,8 @@
     },
     {
       "path": "docs/qir-kernel-1.0/RX7900XTX_24GB_MEMORY_BUDGET.md",
-      "bytes": 4837,
-      "sha256": "800bda63626b41e1ebbae70e04e90a8d9be5eea105ba39d8ffdc35b938dd3f6d"
+      "bytes": 5351,
+      "sha256": "3c00bbdd09fb60418705e0296bbb243f10eaece9fcd75c173e18c7b86001064f"
     },
     {
       "path": "docs/qir-kernel-1.0/K01_PROFILING_REPORT.md",
@@ -63,8 +63,8 @@
     },
     {
       "path": "docs/qir-kernel-1.0/RX7900XTX_LINUX_MIGRATION_GUIDE.md",
-      "bytes": 6098,
-      "sha256": "037f2d50771bc575e0774cb099f3ab0c9f72fc85d1974351ae4b0cab4147a8c2"
+      "bytes": 6310,
+      "sha256": "abf357751b3f93ce59589614f23c0bb5e190e8188bb3b099f1b54fe78ffded65"
     },
     {
       "path": "docs/qir-kernel-1.0/QIR_SAFE_DISPATCH.md",
@@ -102,9 +102,14 @@
       "sha256": "801b68f3350f8ff027772e4970a33ab17b2f53407182dd49a26043d2b2fec742"
     },
     {
+      "path": "reports/qir-kernel-1.0/STABILITY_SOAK_REPORT.md",
+      "bytes": 1717,
+      "sha256": "e24ae0389a4d20255c489e596ea78bbc0c15d0be5c616533673c0b93377a6b13"
+    },
+    {
       "path": "reports/qir-kernel-1.0/FINAL_VERDICT.json",
-      "bytes": 2522,
-      "sha256": "a6a45b554217057633cb27068c11790f8cad697ea2291a1b68a63b4004f8ce1c"
+      "bytes": 3185,
+      "sha256": "341ed6c3420e55f85f1d825081a51babc98b1f2441dbd0412f23bb066c064ffd"
     },
     {
       "path": "reports/qir-kernel-1.0/HUMAN_REVIEW_PACKAGE.md",
@@ -118,8 +123,8 @@
     },
     {
       "path": "reports/qir-kernel-1.0/FINAL_REPORT_ZH.md",
-      "bytes": 20658,
-      "sha256": "94b48f7660f20efd8bf6dabed2687d2e96ccf3b2b3007247555824a3c10d8d51"
+      "bytes": 21367,
+      "sha256": "4199ca36c7dd559c7e2507e3873d31e481cb29518be4a5bd0c2efe58ac24d77e"
     },
     {
       "path": "reports/qir-kernel-1.0/K04_GATE_VERDICT.json",
@@ -223,8 +228,8 @@
     },
     {
       "path": "bench/results/qir-kernel-1.0/FINAL_MEMORY_SCOREBOARD.csv",
-      "bytes": 383,
-      "sha256": "edab2717f2458baac1da4cb995416ec84b0af06e4ca0c24bbf14497ced1c7dcf"
+      "bytes": 651,
+      "sha256": "1d020b9f004d302ba57dd698fa5d868151b77444a1f37c8f04248418a7e909a2"
     },
     {
       "path": "bench/results/qir-kernel-1.0/QKV_NUMERICAL_MATRIX.csv",
@@ -258,8 +263,153 @@
     },
     {
       "path": "bench/results/qir-kernel-1.0/FINAL_PERFORMANCE_SCOREBOARD.csv",
-      "bytes": 1578,
-      "sha256": "f657040917c85465e10f870dd5a749fd07b8ede529b6279157e5474e7c9e3d50"
+      "bytes": 1838,
+      "sha256": "0c47175f1ebd6caf08a84703a54ec31bd7f380fbca79270e72349dd133a2032a"
+    },
+    {
+      "path": "bench/results/qir-kernel-1.0/soak-2048/SOAK_SUMMARY.json",
+      "bytes": 886,
+      "sha256": "1e5ea74de4ef6f1c904cab1fd1fbc6a5dfbfb4d6892500673330fc69c487b7da"
+    },
+    {
+      "path": "bench/results/qir-kernel-1.0/soak-2048/SOAK_RECORDS.jsonl",
+      "bytes": 2012,
+      "sha256": "9dc12f8653b72390d3d87e548dc2222f240579866314401320fde8ec2ea50445"
+    },
+    {
+      "path": "bench/results/qir-kernel-1.0/soak-1024/SOAK_SUMMARY.json",
+      "bytes": 952,
+      "sha256": "a391036298cb1fc31cb0327e09e613d2469d9a87d8d8008e9c48d17c3e2510d1"
+    },
+    {
+      "path": "bench/results/qir-kernel-1.0/soak-1024/SOAK_RECORDS.jsonl",
+      "bytes": 12110,
+      "sha256": "f412d94cf8901a4b55e1f0360f0f489bb8ca41102e10fd23ecadac5731a921af"
+    },
+    {
+      "path": "bench/results/qir-kernel-1.0/soak-1024/VRAM_SAMPLES_2s.txt",
+      "bytes": 6162,
+      "sha256": "03d17d7719f7cebb9254721c0762ef9e101c399a9a8b2ff9c9677cde2f54c541"
+    },
+    {
+      "path": "bench/results/qir-kernel-1.0/QKV_PERFORMANCE_SCOREBOARD.csv",
+      "bytes": 684,
+      "sha256": "0e9ffdc24ceb170006d110dccbcc0d8f62bb6ff8f400a693aff2d587d5aae34d"
+    },
+    {
+      "path": "bench/results/qir-kernel-1.0/ATTENTION_BACKEND_DISPATCH_MATRIX.csv",
+      "bytes": 773,
+      "sha256": "e48167f4e6142b6bc845a62d57eeb0f80ffa14654553dc999c44504cd51ba316"
+    },
+    {
+      "path": "bench/results/qir-kernel-1.0/IMAGE_QUALITY_SCOREBOARD.csv",
+      "bytes": 869,
+      "sha256": "6c97dd4b2696a78b43466517761aff0152164317a2b6f8abe48546b99392cb29"
+    },
+    {
+      "path": "bench/results/qir-kernel-1.0/DENOISING_TRAJECTORY_MATRIX.csv",
+      "bytes": 2556,
+      "sha256": "7646ff1d9b2f7e9e56aff58649c9d5823714c952ed1b54148f469f50d6b02acf"
+    },
+    {
+      "path": "bench/results/qir-kernel-1.0/BASELINE_SCOREBOARD.csv",
+      "bytes": 1763,
+      "sha256": "87b5db0fc49ac3740d3cbd011f81d4844eb959cda02da24e230a30d7227f770a"
+    },
+    {
+      "path": "bench/results/qir-kernel-1.0/GEMM_SHAPE_INVENTORY.csv",
+      "bytes": 1863,
+      "sha256": "ced5e336f94a5d75d3ec770da703e23e93932c3efdf5d850b3e147e78010678d"
+    },
+    {
+      "path": "bench/results/qir-kernel-1.0/MUTATION_TEST_RESULTS.json",
+      "bytes": 1606,
+      "sha256": "1a50cb16c35334b5ef31e55738ae288cfe618190c8c72cfa0d29b61c1225d220"
+    },
+    {
+      "path": "bench/results/qir-kernel-1.0/typography_ocr.json",
+      "bytes": 8721,
+      "sha256": "8320e706d209a224fd1831fbe2407a032a99f74644ce04488664348d5dc022e2"
+    },
+    {
+      "path": "bench/results/qir-kernel-1.0/FROZEN_EVAL_DATASET.json",
+      "bytes": 1305,
+      "sha256": "ec730eacbe2b40804a052486c3b818629ca7695d8a41c6cfb936c24d8a4fd7ad"
+    },
+    {
+      "path": "bench/results/qir-kernel-1.0/scoreboard_core.json",
+      "bytes": 10330,
+      "sha256": "65a51be9bd724f0095c7e77093dda91fafac56a02a47c350520854a04a200930"
+    },
+    {
+      "path": "bench/results/qir-kernel-1.0/ROOFLINE_ANALYSIS.json",
+      "bytes": 1991,
+      "sha256": "399b4467ab42eacfcdad99c3f195d73cd4c1be428ef11ac0575b74261dd7a8c6"
+    },
+    {
+      "path": "bench/results/qir-kernel-1.0/TYPOGRAPHY_OCR_SCOREBOARD.csv",
+      "bytes": 4047,
+      "sha256": "7950f70195d1d2edcd3c88669b93f1df0d242c60e7fd94559018309e1ef48b0f"
+    },
+    {
+      "path": "bench/results/qir-kernel-1.0/QKV_DISPATCH_COMPARISON.csv",
+      "bytes": 336,
+      "sha256": "37caf68577c3e8185017e43b4f11be282cb1f87df5d9557c9cdfac13ce324086"
+    },
+    {
+      "path": "bench/results/qir-kernel-1.0/RX7900XTX_LINUX_PORTABILITY_MATRIX.csv",
+      "bytes": 2169,
+      "sha256": "a9dd7ad29f5c3e3db56b642005f5c9518661f634cb2da391224ab8cea0cca997"
+    },
+    {
+      "path": "bench/results/qir-kernel-1.0/OPTIMIZATION_HYPOTHESIS_LEDGER.jsonl",
+      "bytes": 3591,
+      "sha256": "6e1c2eefcad8faa5c63acdc8817f92bec492df488aab9388c3d6f1b3722932ce"
+    },
+    {
+      "path": "bench/results/qir-kernel-1.0/EVALUATOR_LOCK.json",
+      "bytes": 790,
+      "sha256": "be6fde71729fd3ddf9511829897b420324971f28e3d47b78cc96e2178585b239"
+    },
+    {
+      "path": "bench/results/qir-kernel-1.0/FINAL_MEMORY_SCOREBOARD.csv",
+      "bytes": 651,
+      "sha256": "1d020b9f004d302ba57dd698fa5d868151b77444a1f37c8f04248418a7e909a2"
+    },
+    {
+      "path": "bench/results/qir-kernel-1.0/QKV_NUMERICAL_MATRIX.csv",
+      "bytes": 686,
+      "sha256": "ec59249dd6f148d7205d331723c08ed404fbd19df7340aa7458322f85e8d76ed"
+    },
+    {
+      "path": "bench/results/qir-kernel-1.0/DIT_BLOCK_FUSION_MATRIX.csv",
+      "bytes": 1057,
+      "sha256": "2db4b3919833b07a680f85c517e4f769313f78c027d04f8d8049d73b0baf0522"
+    },
+    {
+      "path": "bench/results/qir-kernel-1.0/KERNEL_BOTTLENECK_RANKING.csv",
+      "bytes": 1752,
+      "sha256": "593a2f830b748b7e3158a24724d325abf50e901ff258a6dcc4c09a2b7ad0d956"
+    },
+    {
+      "path": "bench/results/qir-kernel-1.0/ATTENTION_BACKEND_SCOREBOARD.csv",
+      "bytes": 918,
+      "sha256": "6197e78e102449357415fd90024990eb3904a756ba1a576a9308aaf0a573fbe7"
+    },
+    {
+      "path": "bench/results/qir-kernel-1.0/LAYER_DIVERGENCE_LEDGER.jsonl",
+      "bytes": 475,
+      "sha256": "f5bf23460873e862c5c9b49196d067b11925f8bbf877a8f562f958657717d16e"
+    },
+    {
+      "path": "bench/results/qir-kernel-1.0/paired_bootstrap.json",
+      "bytes": 2540,
+      "sha256": "e62743656def4385d2375ec7339bc08c025d3307ecc1e7d53ac738faea898ed8"
+    },
+    {
+      "path": "bench/results/qir-kernel-1.0/FINAL_PERFORMANCE_SCOREBOARD.csv",
+      "bytes": 1838,
+      "sha256": "0c47175f1ebd6caf08a84703a54ec31bd7f380fbca79270e72349dd133a2032a"
     },
     {
       "path": "campaign/qir-kernel-1.0/ENVIRONMENT_LOCK.json",
@@ -273,8 +423,8 @@
     },
     {
       "path": "campaign/qir-kernel-1.0/GPU_LEASE_LEDGER.jsonl",
-      "bytes": 241,
-      "sha256": "e027abb1f65c914fe358a9eb83aa2882abe2793d452d59c322e9b40604a9c25f"
+      "bytes": 340,
+      "sha256": "3bc1e4462ec60962e9579fb47f51fc3a4ab8087acbb1a361086370d0068dea3f"
     },
     {
       "path": "campaign/qir-kernel-1.0/HARDWARE_IDENTITY.json",
@@ -283,13 +433,13 @@
     },
     {
       "path": "campaign/qir-kernel-1.0/ARTIFACT_MANIFEST.json",
-      "bytes": 9051,
-      "sha256": "214d04cffcc190bcb131dc07e0b540982002e86a7627dc884a92b7066c77f62d"
+      "bytes": 15269,
+      "sha256": "fbf7a2ad9939c77955c4ce6a3d5297d9d25f502acae82b51ee1a1abae61cfd07"
     },
     {
       "path": "campaign/qir-kernel-1.0/EXECUTION_LEDGER.jsonl",
-      "bytes": 1386,
-      "sha256": "9960465b9c728268b39fc8d2a9d0c9f7015267d3396527f63a8849d405c6284d"
+      "bytes": 2018,
+      "sha256": "411f4d44d24c95095f6ad88784dc3121a62ee390e729541fd67d95073f99d883"
     },
     {
       "path": "campaign/qir-kernel-1.0/RECOVERY_RUNBOOK.md",
@@ -308,8 +458,8 @@
     },
     {
       "path": "campaign/qir-kernel-1.0/MISSION_STATE.json",
-      "bytes": 1124,
-      "sha256": "e979470ff22a9247c497b8e5f228dd5fe518d059e82197538efcf5fea6a04835"
+      "bytes": 530,
+      "sha256": "996febf39b887dbb0149d89502f7f8f4c76878ade26e6303816d1f50ff424a62"
     },
     {
       "path": "campaign/qir-kernel-1.0/FAILURE_RCA_LEDGER.jsonl",
@@ -318,8 +468,8 @@
     },
     {
       "path": "campaign/qir-kernel-1.0/GATE_LEDGER.json",
-      "bytes": 975,
-      "sha256": "a0bb86786310933ace3cf4f93fb799ff458b62eb1e49f8062dd504f87cddca4e"
+      "bytes": 1073,
+      "sha256": "e0394730e04476aa326c4e464e724038796b6cca0368cb0ea145403d7e50ce28"
     },
     {
       "path": "campaign/qir-kernel-1.0/MODEL_IDENTITY_MANIFEST.json",
@@ -358,13 +508,13 @@
     },
     {
       "path": "tests/qir_kernel/test_mutations.py",
-      "bytes": 4383,
-      "sha256": "18e20de3de3cc512152d31dbaa229a083839e263aa66ad368bdeefef8e94acc8"
+      "bytes": 4566,
+      "sha256": "55ea1e8fc528b56189f4db240ab6b0756fe648fe52fab56c6ef04cdccbb103ed"
     },
     {
       "path": "tools/qir_delivery.py",
-      "bytes": 7144,
-      "sha256": "f65f89b4f6ef4685d1a7aa6d06f1b9635d0be6fe55f49146e8aeb337737831b5"
+      "bytes": 7583,
+      "sha256": "e2a9110e2964d145973e6125442ffc41008b215a91f8b8bba288222eb89f3446"
     },
     {
       "path": "tools/download_parallel_v2.py",
@@ -412,5 +562,5 @@
       "sha256": "ae68a1bba18eb51e4debd1f2341fd1073b02b6401d67111b815ffd053ce2c629"
     }
   ],
-  "note": "raw traces/PNG/server logs on ephemeral overlay are indexed separately; selected JPEGs committed"
+  "raw_note": "raw PNG/server logs/traces on overlay are regenerable; selected JPEGs committed"
 }

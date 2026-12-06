@@ -264,16 +264,24 @@ total CI [−0.285,+0.048] 含 0。BF16 fused DiT CI [−0.195,−0.141] s；
   fused QKV 在 1024² 的 device peak 为 **18.5–20.8 GB**，是唯一有实测依据、
   可能装进 24 GB 的全常驻方案；但 INT8 TE 对 p1 中文场景 LPIPS 0.0354、
   SSIM 0.960（p3 OCR 仍 CER 0），人工排版评审必须独立完成。
-- 2048² 在 48 GB INT8 TE 下仍需实测（见 run log）；按 BF16 TE 的 44.2 GB
-  峰值推断，24 GB 还要削减约 20 GB scratch。
+- INT8 TE + fused 在 2048² 的 device peak 为 35.7–35.9 GB（vs BF16 TE 44.2 GB），
+  仍高于 24 GB，需再削减约 12–14 GB scratch。
+- BF16 TE + `--lowvram` 在 1024² 的 device peak 仅 9.4–10.1 GB、warm cached
+  prompt 8.41 s，但 fresh prompt 因 TE reload 需 14–25 s。这是 24 GB 最稳的
+  容量路径，代价是换 prompt 的延迟。
+- 以上均为 48 GB 上的代理/逻辑预算实验，不等价于真实 24 GB 卡。
 - 逻辑 allocator cap 或 `--lowvram` 不等价于真实 24 GB 卡，必须物理验证。
 
 ## 21. Extended Stability
 
-（本节由 soak 结果填充：100×1024、20×2048、交替分辨率、VRAM slope、失败恢复。）
-当前已完成的独立进程复验：INT8 baseline 两次（9.02 s 协议与 8.535 s 精确协议）、
-fused 两次（trace 与 full），均无 NaN/崩溃；2048 full 9 次稳定 45.6–45.8 s。
-Soak 计数与结果见 `STABILITY_SOAK_REPORT.md`；若未达到 100/20，将如实披露。
+实际执行的是 **30×1024² + 5×2048²**（目标 100/20 未达到，真实分母如实披露）：
+1024² 30/30 PASS，median 8.748 s，min 8.718（首请求 24.894 含加载），
+last-five 8.745–8.915，计时漂移 −0.104 s/run（收敛，不是退化）；2048² 5/5 PASS（median 46.224 s，min 46.169，首请求 60.42 含加载）。
+外部 2 s VRAM 采样：稳态 25.15 GiB、瞬态峰值 29.69 GiB，首尾稳态均为 25.15 GiB，
+无单调泄漏；soak 自身 `vram_peak_mb=0` 是 Windows 设备名 grep 的监视器限制，
+不是 0 VRAM。无 NaN/崩溃/非法 PNG；OOM recovery 未真实触发（NOT_RUN）。
+独立进程复验：INT8 baseline 两次（9.02 s 协议与 8.535 s 精确协议）、fused 两次，
+均无异常；2048 full 9 次稳定 45.6–45.8 s。
 
 ## 22. 失败实验与源码级 RCA
 

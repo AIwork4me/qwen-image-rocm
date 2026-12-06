@@ -8,7 +8,11 @@ import sys
 from pathlib import Path
 
 import pytest
-import torch
+
+torch = pytest.importorskip("torch")
+pytest.importorskip("comfy_kitchen")
+if not torch.cuda.is_available():
+    pytest.skip("QIR mutation tests require a ROCm/CUDA GPU", allow_module_level=True)
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO))

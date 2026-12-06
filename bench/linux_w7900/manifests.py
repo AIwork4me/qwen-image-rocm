@@ -24,6 +24,7 @@ from pathlib import Path
 from . import lab_env
 
 EXPERIMENTS_DIR = lab_env.LAB / "experiments"
+QIR_EXPERIMENTS_DIR = lab_env.REPO / "bench" / "qir_kernel" / "experiments"
 
 REQUIRED_FIELDS = (
     "id", "category", "description", "framework", "precision",
@@ -67,9 +68,14 @@ def validate_manifest(m: dict) -> None:
 def load_manifest(name: str) -> dict:
     path = EXPERIMENTS_DIR / f"{name}.json"
     if not path.is_file():
+        # QIR memory-study variants live in a separate dir so the frozen lab
+        # protocol test (BF16 TE) keeps applying to every lab manifest.
+        path = QIR_EXPERIMENTS_DIR / f"{name}.json"
+    if not path.is_file():
         available = sorted(p.stem for p in EXPERIMENTS_DIR.glob("*.json"))
         raise FileNotFoundError(
-            f"no manifest {name!r} under bench/linux_w7900/experiments/ (available: {available})")
+            f"no manifest {name!r} under bench/linux_w7900/experiments/ "
+            f"or bench/qir_kernel/experiments/ (available: {available})")
     m = json.loads(path.read_text(encoding="utf-8"))
     validate_manifest(m)
     merged = dict(m)
