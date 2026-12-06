@@ -15,7 +15,7 @@
     "comfy_kitchen": "0.2.40"
   },
   "repository_base_sha": "538aca6eaaa0a6b3b734ea93948fdf1e58c35203",
-  "final_commit_sha": "943a65282bcea43e09fbff4e5397ea8d54797e41",
+  "final_commit_sha": "96a6d0ac2169858f8a467f5e78176a6775a19e52",
   "K00_status": "PASS",
   "K01_status": "PASS",
   "K02_status": "PASS_TIER_S_ADMISSION_FAIL",
@@ -65,7 +65,7 @@
     "2048\u00b2 24GB feasibility",
     "TE cross-process determinism"
   ],
-  "github_push_status": "PUSH_VERIFIED_STAGE2",
+  "github_push_status": "PUSH_VERIFIED_STAGE3",
   "github_pr_url": "https://github.com/AIwork4me/qwen-image-rocm/pull/9",
   "exact_head_ci_status": "CI_FAILED_INHERITED_RED_BASE_538ACA6",
   "evidence_manifest": "campaign/qir-kernel-1.0/ARTIFACT_MANIFEST.json",
@@ -95,5 +95,5 @@
     "new_tests_without_gpu": "1 skipped (tests/qir_kernel)"
   },
   "evidence_commit_sha": "943a65282bcea43e09fbff4e5397ea8d54797e41",
-  "docs_head_note": "final docs commit is after the evidence commit; see GITHUB_DELIVERY_STATE.json"
+  "docs_head_note": "delivery state commit follows the verdict commit; see GITHUB_DELIVERY_STATE.json"
 }
