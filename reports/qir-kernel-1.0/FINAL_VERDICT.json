@@ -15,7 +15,7 @@
     "comfy_kitchen": "0.2.40"
   },
   "repository_base_sha": "538aca6eaaa0a6b3b734ea93948fdf1e58c35203",
-  "final_commit_sha": "88f104b334877ccc235eb2d7c0c0bf21531fbfa4",
+  "final_commit_sha": "943a65282bcea43e09fbff4e5397ea8d54797e41",
   "K00_status": "PASS",
   "K01_status": "PASS",
   "K02_status": "PASS_TIER_S_ADMISSION_FAIL",
@@ -65,9 +65,9 @@
     "2048\u00b2 24GB feasibility",
     "TE cross-process determinism"
   ],
-  "github_push_status": "PUSH_VERIFIED_STAGE1",
+  "github_push_status": "PUSH_VERIFIED_STAGE2",
   "github_pr_url": "https://github.com/AIwork4me/qwen-image-rocm/pull/9",
-  "exact_head_ci_status": "CI_FAILED_STAGE1_FIX_PUSHED_PENDING_RERUN",
+  "exact_head_ci_status": "CI_FAILED_INHERITED_RED_BASE_538ACA6",
   "evidence_manifest": "campaign/qir-kernel-1.0/ARTIFACT_MANIFEST.json",
   "admission": {
     "QIR_SAFE": "NONE_ADMITTED",
@@ -84,5 +84,16 @@
     "bf16_40_fused_dit_improvement_pct": 1.39,
     "soak_1024": "30/30 PASS, median 8.748s, no VRAM growth",
     "soak_2048": "5/5 PASS, median 46.224s"
-  }
+  },
+  "ci_evidence": {
+    "base_branch": "feat/linux-w7900-optimization-lab",
+    "base_head": "538aca6eaaa0a6b3b734ea93948fdf1e58c35203",
+    "base_ci": "failure (predates this branch, 2026-11-04)",
+    "our_stage1": "failure",
+    "our_stage2": "failure (same workflow, inherited base red)",
+    "local_cpu_gate": "96 passed, 3 skipped, 13 file-not-found failures only because this worktree lacks the historical result corpus; QIR GPU tests skip without torch",
+    "new_tests_without_gpu": "1 skipped (tests/qir_kernel)"
+  },
+  "evidence_commit_sha": "943a65282bcea43e09fbff4e5397ea8d54797e41",
+  "docs_head_note": "final docs commit is after the evidence commit; see GITHUB_DELIVERY_STATE.json"
 }
