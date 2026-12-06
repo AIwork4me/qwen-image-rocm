@@ -50,6 +50,14 @@ class ComfyServer:
         self.log_path.parent.mkdir(parents=True, exist_ok=True)
 
     def start(self, health_timeout_s: int = 600) -> "ComfyServer":
+        # Evidence integrity: never attach to an orphan server on this port.
+        probe = subprocess.run(
+            ["bash", "-lc", f"ss -tln | grep -c ':{self.port} ' || true"],
+            capture_output=True, text=True)
+        if probe.stdout.strip() not in ("0", ""):
+            raise RuntimeError(
+                f"port {self.port} is already bound before launch; refusing to "
+                "run against an orphan ComfyUI server")
         env = dict(os.environ)
         env.pop("QIR_SDP", None)  # normal Linux attention unless explicitly forced
         if self.sdp_mode in ("math", "math-hard"):
@@ -78,6 +86,17 @@ class ComfyServer:
                     f"ComfyUI died during boot (rc={self.proc.returncode}):\n{tail}")
             try:
                 lab_env.check_server_linux(self.base_url)
+                # The health endpoint may answer from a stale listener; require
+                # that the process we launched is alive and logged its boot.
+                time.sleep(0.2)
+                if self.proc.poll() is not None:
+                    raise RuntimeError(
+                        f"launched ComfyUI exited rc={self.proc.returncode}:\n{self._log_tail(40)}")
+                log_text = self.log_path.read_text(errors="replace") if self.log_path.exists() else ""
+                if "Starting server" not in log_text:
+                    raise RuntimeError(
+                        "health endpoint answered but this server process has not logged "
+                        f"'Starting server' (possible orphan):\n{self._log_tail(40)}")
                 self.boot_s = time.perf_counter() - t0
                 return self
             except Exception as exc:  # noqa: BLE001

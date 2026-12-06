@@ -1,0 +1,30 @@
+{
+  "K00": {
+    "status": "PASS",
+    "notes": "four baselines frozen and rerun; BF16 stack drift documented; historical records separate"
+  },
+  "K01": {
+    "status": "PASS",
+    "notes": "real traces, GEMM inventory, INT8 RCA, roofline, hypothesis ledger"
+  },
+  "K02": {
+    "status": "PASS_TIER_S_ADMISSION_FAIL",
+    "notes": "fused QKV Tier S; DiT +1.46% < 2% pre-registered gate; E2E CI includes zero"
+  },
+  "K03": {
+    "status": "PARTIAL_NEGATIVE",
+    "notes": "library ceiling reached; sweep inconclusive due to tool layout bug; no admitted GEMM optimization"
+  },
+  "K04": {
+    "status": "PARTIAL_NEGATIVE",
+    "notes": "forced CK +1.02% but Tier R; compile/graph rejected by 98.9% GPU busy"
+  },
+  "K05": {
+    "status": "PASS_WITH_PENDING_HUMAN",
+    "notes": "Tier S fixed-cond; baseline TE nondeterminism documented; human PENDING"
+  },
+  "K06": {
+    "status": "IN_PROGRESS",
+    "notes": "1024/2048 benchmarks, memory study, delivery in progress"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "captured_at": "2026-12-06T13:52:45Z",
+  "gpu": {
+    "marketing_name_reported": "Card Series: \t\tAMD Radeon Graphics",
+    "gfx_target": "gfx1100",
+    "unique_id": "0x20ce0bf9cd50a8c2",
+    "torch_uuid": "32306365-3062-6639-6364-353061386332",
+    "pci_bdf": "0000:23:00.0",
+    "pcie_link": "16.0 GT/s PCIe\n16",
+    "compute_units_rocminfo": 96,
+    "simds_per_cu": 2,
+    "wavefront_size": 32,
+    "max_clock_mhz": 1760,
+    "vram_bytes_rocm_smi": 51522830336,
+    "vram_mib_torch": 49136,
+    "l2_kib": 6144,
+    "l3_kib": 98304,
+    "driver_version": "7.1.3.31500000",
+    "rocm_userspace_runtime": "7.2.53211",
+    "torch": "2.10.0+rocm7.2.4.git3d3aa833",
+    "temperature_edge_c": "0\n30.0"
+  },
+  "host": {
+    "cpu": "AMD EPYC 9334 32-Core Processor",
+    "nproc_visible": 128,
+    "ram_total_mib": 515072,
+    "cgroup_memory_max_bytes": 59055800320,
+    "kernel": "6.8.0-79-generic",
+    "os": "Linux-6.8.0-79-generic-x86_64-with-glibc2.39"
+  },
+  "storage": {
+    "workspace_fstype": "nfs4",
+    "workspace_source": "nfs-ws-18.amd-oneclick-storage.svc.cluster.local:/disk0/pvc-a0063149-30fa-43ed-aca2-f6ddb6675c45",
+    "workspace_size_gib": 25,
+    "workspace_avail_gib_at_start": 2.8,
+    "workspace_avail_gib_now": 2.78,
+    "ephemeral_overlay_avail_gib": 174.3
+  }
+}

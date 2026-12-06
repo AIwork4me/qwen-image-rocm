@@ -1,0 +1,13 @@
+asset,classification,reason,action_on_7900xtx,validation_required
+Fused QKV custom node,SOURCE_PORTABLE,pure PyTorch + comfy-kitchen QuantizedTensor concat; gfx1100 target,reuse source; no recompile needed for the Python node,re-run numerical A/B + 3x3 timing
+INT8 QKV bitwise property,RECOMPILE_REQUIRED,contract depends on comfy-kitchen HIP int8 GEMM binary/dispatch,reuse the gfx1100 wheel if comfy-kitchen ships gfx1100 code object; else rebuild,bitwise test at every step vs 7900XTX baseline
+BF16 fused QKV,SOURCE_PORTABLE,Uses torch F.linear/hipBLASLt heuristic,algorithm may differ on 7900XTX (same arch, different clocks/CU count),re-tune/validate; expect no bitwise guarantee on a different hipBLASLt version
+Prefix KV cache,RECOMPILE_REQUIRED,comfy-kitchen/CK attention kernels,validate CK int8 attention workspace and numerics on 24GB,physical run at 1024/2048
+CK int8 attention,Tier R,rejected by numerics on W7900; not portable as a safe optimization,do not enable by default,independent quality verdict if used
+hipBLASLt algorithm cache,RETUNING_REQUIRED,GPU/ROCm/shape keyed; W7900 algo IDs are not transferable,rebuild sweep with a validated layout tool and cache per device,benchmark each cached algo on target
+INT8 GEMM kernel,MEMORY_BUDGET_REQUIRED,workspace and peak VRAM; 2048 peak 44GB on 48GB,cap workspace/chunk attention/VAE tile; 24GB profile only,physical OOM-recovery test
+BF16 40-step quality,NOT_APPLICABLE on 24GB without staging,weights 14.2+17.5GB > 24GB,staged/offloaded only; not recommended as default,physical feasibility + human quality
+VAE tiling,PLATFORM_VALIDATION_REQUIRED,changes conv boundaries; not bitwise,separate quality gate,physical 2048 decode
+Text encoder INT8,PLATFORM_VALIDATION_REQUIRED,historical Windows typography rejection,independent OCR+human gate on 7900XTX,physical 1024/2048 typography
+Staged TE load/free,SOURCE_PORTABLE,ComfyUI model management + explicit free,implement/measure peak VRAM and fresh-prompt latency,physical 24GB run
+2048 high-res profile,PLATFORM_VALIDATION_REQUIRED,44GB device peak on 48GB; needs >=20GB scratch reduction,attention chunking/VAE tiling/offload design,physical 24GB run

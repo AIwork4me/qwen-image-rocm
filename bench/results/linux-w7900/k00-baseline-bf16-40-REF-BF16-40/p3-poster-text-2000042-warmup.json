@@ -1,0 +1,132 @@
+{
+  "experiment": "REF-BF16-40",
+  "phase": 1,
+  "framework": "comfyui",
+  "precision": "bf16",
+  "width": 1024,
+  "height": 1024,
+  "steps": 40,
+  "seed": 2000042,
+  "prompt_id": "p3-poster-text",
+  "protocol_version": "linux-lab-v1 (protocol v1.3 timing semantics)",
+  "runs": [
+    {
+      "kind": "warm",
+      "total_s": 64.235,
+      "text_encode_s": 0.219,
+      "denoise_s": 63.86,
+      "vae_decode_s": 0.907,
+      "step_times_s": [
+        0.055,
+        1.585,
+        1.561,
+        1.563,
+        1.561,
+        1.558,
+        1.563,
+        1.558,
+        1.561,
+        1.561,
+        1.56,
+        1.565,
+        1.562,
+        1.562,
+        1.566,
+        1.558,
+        1.564,
+        1.561,
+        1.56,
+        1.565,
+        1.563,
+        1.56,
+        1.562,
+        1.566,
+        1.565,
+        1.562,
+        1.562,
+        1.565,
+        1.569,
+        1.562,
+        1.564,
+        1.566,
+        1.564,
+        1.567,
+        1.561,
+        1.562,
+        1.562,
+        1.56,
+        1.564,
+        1.561
+      ]
+    }
+  ],
+  "vram_peak_mb": 32852.2,
+  "env_ref": "snapshot-20261206-142423.json",
+  "created_at": "2026-12-06T14:35:38+00:00",
+  "run_kind": "warmup",
+  "attention_backend": "pytorch-sdpa-default",
+  "execution_time_s": 63.86,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "cfg": 1.0,
+  "ksampler_s": 62.559,
+  "node_timings_s": {
+    "CLIPTextEncode#pos_d9f1e8f8": 0.219,
+    "KSampler#ks_775dad0e": 62.559,
+    "VAEDecode#dec_6e3fa554": 0.907,
+    "SaveImage#save_0a0d2d71": 0.544
+  },
+  "cached_nodes": [
+    "UNETLoader#unet_ff35f741",
+    "CLIPLoader#clip_e496f235",
+    "VAELoader#vae_440efb97",
+    "CLIPTextEncode#neg_8b7acfe9",
+    "EmptyLatentImage#latent_8fc721a6"
+  ],
+  "vram_residency_mb": 31609.7,
+  "unet": "qwen_image_2.1_bf16.safetensors",
+  "clip": "qwen3vl_8b_bf16.safetensors",
+  "vae": "qwen_image_2.1_vae_bf16.safetensors",
+  "weight_dtype": "default",
+  "tiled_vae": false,
+  "session_id": "k00-baseline-bf16-40-REF-BF16-40",
+  "restart_idx": 0,
+  "lab": "linux-w7900",
+  "run_id": "k00-baseline-bf16-40-REF-BF16-40",
+  "category": "baseline",
+  "steady_step_median_s": 1.562,
+  "server_boot_s": null,
+  "attention_evidence": {
+    "Using pytorch attention": [
+      "\u001b[32m[INFO]\u001b[0m Using pytorch attention"
+    ],
+    "Using .* attention": [
+      "\u001b[32m[INFO]\u001b[0m Using pytorch attention",
+      "\u001b[32m[INFO]\u001b[0m Using split attention in VAE",
+      "\u001b[32m[INFO]\u001b[0m Using split attention in VAE"
+    ],
+    "attention": [
+      "\u001b[32m[INFO]\u001b[0m Using pytorch attention",
+      "\u001b[32m[INFO]\u001b[0m Using split attention in VAE",
+      "\u001b[32m[INFO]\u001b[0m Using split attention in VAE"
+    ],
+    "Set: torch\\.backends\\.cudnn": [
+      "\u001b[32m[INFO]\u001b[0m Set: torch.backends.cudnn.enabled = False for better AMD performance."
+    ],
+    "AMD arch": [
+      "\u001b[32m[INFO]\u001b[0m AMD arch: gfx1100"
+    ],
+    "ROCm version": [
+      "\u001b[32m[INFO]\u001b[0m ROCm version: (7, 2)"
+    ]
+  },
+  "vram_device_peak_mb": 37069.0,
+  "gpu_util_pct_p50": 100.0,
+  "gpu_util_pct_max": 100.0,
+  "host_mem": {
+    "host_mem_available_mib": 478.0,
+    "host_swap_used_mib": 0.0
+  },
+  "image_sha256": "e8c2260ff1479b2e0863eb205a1e0e3fa9bb4a2c3bbd43d527a82c12f279956e",
+  "image_path": "bench/results/linux-w7900/raw/k00-baseline-bf16-40-REF-BF16-40/p3-poster-text-2000042-warmup.png"
+}

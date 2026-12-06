@@ -1,0 +1,6 @@
+backend,dtype,resolution,segment,heads,dim_head,q_len,k_len,mask,calls_per_step,ms_per_step,tflops,numerical_status,notes
+pytorch-SDPA (AOTriton flash),bf16,1024,image over joint,32,128,4096,4148,none,1 per block,13.89 per block,20.2,Tier S relative to itself,block 0 of INT8 checkpoint; all 32 blocks in BF16 checkpoints
+pytorch-SDPA (AOTriton flash),bf16,1024,text causal,32,128,52,52,causal,1 per block,0.3 per block,8.7,Tier S,prefix rows; cached after step 1
+Comfy Kitchen int8,bf16->int8,1024,image over joint,32,128,4096,4148,none,31 per step,3.76 per block,74.0,Tier R when forced on block 0,checkpoint-selected for blocks 1-31
+Comfy Kitchen int8,bf16->int8,1024,text causal,32,128,52,52,causal,31 per step,0.33 per block,8.0,Tier R,CK int8 mask path
+Comfy Kitchen sol_attn,bf16,1024,image over joint,32,128,4096,4148,requires equal q/k len,0,error,-,NOT_RUN,not selected; q_len != k_len in prefix-cached path

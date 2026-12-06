@@ -1,0 +1,12 @@
+{
+  "mission_id": "QIR-KERNEL-1.0",
+  "hardware": "gfx1100 48GB W7900-class",
+  "environment_lock": "campaign/qir-kernel-1.0/ENVIRONMENT_LOCK.json",
+  "phase": "K06",
+  "status": "IN_PROGRESS",
+  "qir_safe": "NONE_ADMITTED",
+  "benchmarks": "1024 four profiles + fused; 2048 base+fused; BF16-40 fused",
+  "stability": "see STABILITY_SOAK_REPORT.md",
+  "portability": "GUIDE_COMPLETE_PHYSICAL_NOT_QUALIFIED",
+  "delivery": "pending"
+}

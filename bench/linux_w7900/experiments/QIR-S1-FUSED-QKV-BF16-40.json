@@ -1,0 +1,26 @@
+{
+  "framework": "comfyui",
+  "resolution": 1024,
+  "cfg": 1.0,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "weight_dtype": "default",
+  "tiled_vae": false,
+  "measured": 3,
+  "fresh_prompt_arm": true,
+  "sdp_mode": "none",
+  "server_flags": [],
+  "env_vars": {
+    "QIR_FUSE_QKV": "1"
+  },
+  "attention_log_patterns": null,
+  "id": "QIR-S1-FUSED-QKV-BF16-40",
+  "category": "combined",
+  "description": "BF16 Quality 40-step + QIR fused single-stream QKV. Tier S at model level with fixed conditioning.",
+  "precision": "bf16",
+  "steps": 40,
+  "attention_backend": "pytorch-sdpa-default",
+  "unet": "qwen_image_2.1_bf16.safetensors",
+  "clip": "qwen3vl_8b_bf16.safetensors",
+  "vae": "qwen_image_2.1_vae_bf16.safetensors"
+}

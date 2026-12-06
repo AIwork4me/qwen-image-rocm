@@ -1,0 +1,12 @@
+profile,round,precision,steps,resolution,attention,measured_runs,warm_total_median_s,warm_total_p95_s,dit_median_s,step_median_s,vae_median_s,device_peak_gb,quality_status,evidence_run
+B0,historical,bf16,40,1024,pytorch SDPA,9,55.21,,53.88,1.345,0.91,37.7,PENDING_HUMAN_REVIEW,historical PR8
+BEST,historical,int8-convrot,8,1024,checkpoint/default,9,9.02,,7.40,0.916,0.91,31.0,PENDING_HUMAN_REVIEW,historical PR8
+REF-BF16-40,fresh-2026-12-06,bf16,40,1024,pytorch SDPA,9,63.854,63.978,62.413,1.558,0.911,33.87,PENDING_HUMAN_REVIEW,k00-baseline-bf16-40
+REF-TURBO-BF16-8,fresh-2026-12-06,bf16,8,1024,pytorch SDPA,9,13.840,13.906,12.507,1.555,0.912,33.24,PENDING_HUMAN_REVIEW,k00-baseline-tbf16
+REF-TURBO-INT8-8,fresh-2026-12-06,int8-convrot,8,1024,checkpoint CK 31/32,9,8.535,8.739,7.400,0.917,0.911,27.21,PENDING_HUMAN_REVIEW,k06-baseline-i8-precise
+REF-TURBO-INT8-CK-8,fresh-2026-12-06,int8-convrot,8,1024,forced CK 32/32,9,8.520,8.869,7.322,0.908,0.910,27.20,Tier R (fixed-cond),k00-baseline-i8ck-r
+QIR-S1-FUSED-QKV-BF16-40,fresh-2026-12-06,bf16,40,1024,fused QKV,9,62.896,62.935,61.547,1.537,0.913,37.32,Tier S by 8-step+same kernel; 40-step trace not re-run,k06-bf16-40-fused
+REF-TURBO-INT8-2048,fresh-2026-12-06,int8-convrot,8,2048,checkpoint CK 31/32,9,45.763,45.797,41.324,5.156,3.417,44.19,PENDING_HUMAN_REVIEW,k06-2048-baseline
+QIR-S1-FUSED-QKV,fresh-2026-12-06,int8-convrot,8,1024,fused QKV,9,8.446,8.610,7.292,0.905,0.911,27.63,Tier S (fixed-cond),k06-fused-qkv-precise
+QIR-S1-CK-FUSED,fresh-2026-12-06,int8-convrot,8,1024,fused+forced CK,9,8.308,8.527,7.212,0.895,0.911,27.77,Tier R (fixed-cond),k06-fused-ck-precise
+QIR-S1-FUSED-QKV-BF16,fresh-2026-12-06,bf16,8,1024,fused QKV,9,13.829,14.018,12.358,1.536,0.910,33.86,Tier S (fixed-cond),k02-fused-bf16

@@ -1,0 +1,39 @@
+{
+  "captured_at": "2026-12-06T22:43:25Z",
+  "os": "Linux 6.8.0-79-generic x86_64 (Ubuntu 24.04 family)",
+  "python": "3.12.3",
+  "torch": "2.10.0+rocm7.2.4.git3d3aa833",
+  "hip": "7.2.53211",
+  "rocm_driver": "7.1.3.31500000",
+  "rocm_userspace": "7.2.4 (libs 1.2.70204/5.2.70204/MIOpen 1.0.70204)",
+  "gpu": "gfx1100 48GB UUID GPU-20ce0bf9cd50a8c2 BDF 0000:23:00.0",
+  "comfyui": {
+    "version": "0.43.0",
+    "commit": "b5a432157de6b8884f81104cd02926adf4d597e4",
+    "tree": "283f983d7be92cc3f396b9843dfe0ac0e596119e",
+    "source": "gitee mirror, tree SHA verified vs GitHub API"
+  },
+  "comfy_kitchen": "0.2.40",
+  "packages": {
+    "torch": "2.10.0+rocm7.2.4.lw.git3d3aa833",
+    "transformers": "5.24.0",
+    "safetensors": "0.8.0",
+    "comfy-kitchen": "0.2.40",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "pillow": "12.2.0",
+    "lpips": "0.1.4",
+    "rapidocr_onnxruntime": "1.4.4",
+    "triton": "3.6.0+rocm7.2.4.git4ed88892",
+    "accelerate": "1.16.0"
+  },
+  "profilers": {
+    "rocprofv3": "1.1.0",
+    "rocprof-compute": "present",
+    "torch_profiler": "present"
+  },
+  "notes": [
+    "base ROCm/PyTorch env was not modified; isolated venv bridged read-only to /opt/venv",
+    "historical lab used ROCm 7.2.1 / torch 2.9.1; this round uses the preinstalled 7.2.4 / 2.10.0 stack"
+  ]
+}

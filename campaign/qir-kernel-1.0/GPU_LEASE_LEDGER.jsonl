@@ -1,0 +1,1 @@
+{"lease": "QIR-KERNEL-1.0", "gpu": "GPU-20ce0bf9cd50a8c2 gfx1100 48GB", "bdf": "0000:23:00.0", "policy": "serial GPU benchmarks; no other GPU jobs", "started": "2026-12-06T13:24Z", "last_update": "2026-12-06T22:43:25Z", "status": "RUNNING"}

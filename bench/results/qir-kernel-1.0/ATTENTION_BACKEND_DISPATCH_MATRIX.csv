@@ -1,0 +1,6 @@
+profile,dispatch_evidence,blocks_ck_int8,blocks_pytorch,kernels,warm_dit_s,notes
+REF-TURBO-INT8-8,checkpoint comfy_attention.config blocks 1-31 = comfy_kitchen_int8; block 0 = global pytorch,31,1,int8_attn_kernel + attn_fwd,7.40,duplicate of historical LF2; checkpoint-driven
+REF-TURBO-INT8-CK-8,--use-ck-attention forces all 32 blocks,32,0,int8_attn_kernel,7.32,only block 0 changes; +1.1% DiT; Tier R numerics
+REF-TURBO-BF16-8,BF16 checkpoint has no attention config; global pytorch (AOTriton flash),0,32,attn_fwd,12.50,no CK int8 checkpoint config
+REF-BF16-40,same as turbo BF16,0,32,attn_fwd,62.4 (40 steps),attention 28.1% of step
+REF-TURBO-INT8-2048,checkpoint CK 31/32 at S=16384,31,1,int8_attn_kernel + attn_fwd,41.3,"attention scales O(S^2), VRAM 44GB peak"

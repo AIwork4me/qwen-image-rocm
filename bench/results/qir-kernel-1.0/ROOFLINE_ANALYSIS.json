@@ -1,0 +1,61 @@
+{
+  "environment": {
+    "gpu": "gfx1100 48GB (W7900 class)",
+    "unique_id": "0x20ce0bf9cd50a8c2",
+    "torch": "2.10.0+rocm7.2.4",
+    "hip": "7.2.53211",
+    "comfyui": "0.43.0 b5a4321",
+    "comfy_kitchen": "0.2.40"
+  },
+  "measured_ceilings": {
+    "copy_bandwidth_GBs": 701.8,
+    "bf16_gemm_TFLOPS_square_4096": 52.3,
+    "bf16_gemm_TFLOPS_gateup_24576x4096": 60.3,
+    "bf16_gemm_TFLOPS_down_4096x12288": 60.3,
+    "int8_gemm_TOPS_comfy_kitchen": 85.5,
+    "int8_gemm_TOPS_torch_int_mm": 85.8,
+    "int8_attention_TFLOPS_image_segment": 74.0,
+    "bf16_flash_attention_TFLOPS_image_segment": 20.2,
+    "copy_pct_of_spec_864GBs": 81.2
+  },
+  "vendor_peak_context": {
+    "note": "Vendor-quoted FP16/BF16/INT8 peaks are not achievable by the measured library paths on this stack; all optimization ceilings below use measured ceilings, not datasheet peaks.",
+    "vendor_fp32_TFLOPS": 61.3,
+    "vendor_fp16_bf16_TFLOPS": 122.6,
+    "vendor_int8_TOPS": 245.2
+  },
+  "step_model_int8_1024_cached": {
+    "wall_ms": 925.7,
+    "gpu_busy_pct": 98.9,
+    "gemm_ms": 673.58,
+    "gemm_pct": 72.9,
+    "attention_ms": 130.63,
+    "attention_pct": 14.1,
+    "quant_rotation_ms": 62.75,
+    "quant_pct": 6.8,
+    "adaln_ms": 18.06,
+    "adaln_pct": 2.0,
+    "elementwise_copy_ms": 20.18,
+    "pct": 1.0,
+    "rms_rope_ms": 9.39,
+    "gemm_flops_per_step_TFLOP": 57.2,
+    "gemm_achieved_TOPS": 85.0
+  },
+  "amdahl_step_ceilings": {
+    "gemm_share": 0.729,
+    "halve_gemm_speedup": 1.574,
+    "remove_all_attention_speedup": 1.164,
+    "remove_all_quant_rotation_speedup": 1.073,
+    "remove_cat_copy_speedup": 1.01,
+    "note": "Even a 2x GEMM kernel would improve the cached INT8 step by ~1.57x; end-to-end is further diluted by VAE (0.91s) and TE/overhead."
+  },
+  "e2e_1024_int8_baseline": {
+    "warm_total_s": 8.54,
+    "dit_ksampler_s": 7.4,
+    "dit_pct": 86.7,
+    "vae_s": 0.91,
+    "vae_pct": 10.7,
+    "overhead_s": 0.23,
+    "max_e2e_speedup_if_dit_zero": 7.491228070175438
+  }
+}

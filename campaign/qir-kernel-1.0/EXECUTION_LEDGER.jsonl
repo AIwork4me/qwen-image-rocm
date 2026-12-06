@@ -1,0 +1,11 @@
+{"ts": "2026-12-06T13:24Z", "phase": "K00", "event": "remote audit main=acc318f PR8=538aca6 open mergeable"}
+{"ts": "2026-12-06T13:50Z", "phase": "K00", "event": "ComfyUI b5a4321 checked out via Gitee mirror; tree SHA verified vs GitHub"}
+{"ts": "2026-12-06T13:52Z", "phase": "K00", "event": "VAE SHA256 verified; int8 DiT TE BF16 turbo/bf16 downloaded and pinned SHA verified"}
+{"ts": "2026-12-06T14:00Z", "phase": "K00", "event": "REF-TURBO-INT8-8 smoke PASS 9.02s; full baseline 3x3 PASS"}
+{"ts": "2026-12-06T14:10Z", "phase": "K01", "event": "torch profiler INT8/BF16 one-step traces: GPU busy 98.9%/99.5%"}
+{"ts": "2026-12-06T14:15Z", "phase": "K02", "event": "fused QKV INT8/BF16 installed; fixed-cond 8/8 bitwise, pixels exact"}
+{"ts": "2026-12-06T14:20Z", "phase": "K02", "event": "fused QKV full 3x3: DiT 7.400->7.292s (1.46%), E2E CI includes zero"}
+{"ts": "2026-12-06T14:22Z", "phase": "K04", "event": "forced CK all blocks 7.322s but Tier R (fixed-cond max|d|=1.09)"}
+{"ts": "2026-12-06T14:30Z", "phase": "K05", "event": "baseline vs baseline cross-process noise floor LPIPS median 0.0116 max 0.051 (TE nondeterminism)"}
+{"ts": "2026-12-06T15:32Z", "phase": "K06", "event": "2048 baseline full 3x3: 45.763s total, 44.19GB device peak"}
+{"ts": "2026-12-06T22:42Z", "phase": "K06", "event": "2048 fused QKV full: 45.704s total, 43.79GB device peak (no significant DiT gain)"}

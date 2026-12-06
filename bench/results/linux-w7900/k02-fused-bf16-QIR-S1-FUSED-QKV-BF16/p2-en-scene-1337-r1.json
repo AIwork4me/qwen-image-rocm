@@ -1,0 +1,100 @@
+{
+  "experiment": "QIR-S1-FUSED-QKV-BF16",
+  "phase": 6,
+  "framework": "comfyui",
+  "precision": "bf16",
+  "width": 1024,
+  "height": 1024,
+  "steps": 8,
+  "seed": 1337,
+  "prompt_id": "p2-en-scene",
+  "protocol_version": "linux-lab-v1 (protocol v1.3 timing semantics)",
+  "runs": [
+    {
+      "kind": "warm",
+      "total_s": 13.826,
+      "text_encode_s": 0,
+      "denoise_s": 13.429,
+      "vae_decode_s": 0.912,
+      "step_times_s": [
+        0.054,
+        1.565,
+        1.538,
+        1.533,
+        1.535,
+        1.535,
+        1.539,
+        1.538
+      ]
+    }
+  ],
+  "vram_peak_mb": 32202.7,
+  "env_ref": "snapshot-20261206-150818.json",
+  "created_at": "2026-12-06T15:10:40+00:00",
+  "run_kind": "measure",
+  "attention_backend": "pytorch-sdpa-default",
+  "execution_time_s": 13.429,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "cfg": 1.0,
+  "ksampler_s": 12.36,
+  "node_timings_s": {
+    "KSampler#ks_b659d354": 12.36,
+    "VAEDecode#dec_766ad27c": 0.912,
+    "SaveImage#save_b64b9404": 0.547
+  },
+  "cached_nodes": [
+    "UNETLoader#unet_4a35b0e8",
+    "CLIPLoader#clip_c1b5aa29",
+    "VAELoader#vae_a249576a",
+    "CLIPTextEncode#pos_da0e59b9",
+    "CLIPTextEncode#neg_b52eb04a",
+    "EmptyLatentImage#latent_3850780e"
+  ],
+  "vram_residency_mb": 31610.5,
+  "unet": "qwen_image_2.1_turbo_bf16.safetensors",
+  "clip": "qwen3vl_8b_bf16.safetensors",
+  "vae": "qwen_image_2.1_vae_bf16.safetensors",
+  "weight_dtype": "default",
+  "tiled_vae": false,
+  "session_id": "k02-fused-bf16-QIR-S1-FUSED-QKV-BF16",
+  "restart_idx": 0,
+  "lab": "linux-w7900",
+  "run_id": "k02-fused-bf16-QIR-S1-FUSED-QKV-BF16",
+  "category": "combined",
+  "steady_step_median_s": 1.538,
+  "server_boot_s": null,
+  "attention_evidence": {
+    "Using pytorch attention": [
+      "\u001b[32m[INFO]\u001b[0m Using pytorch attention"
+    ],
+    "Using .* attention": [
+      "\u001b[32m[INFO]\u001b[0m Using pytorch attention",
+      "\u001b[32m[INFO]\u001b[0m Using split attention in VAE",
+      "\u001b[32m[INFO]\u001b[0m Using split attention in VAE"
+    ],
+    "attention": [
+      "\u001b[32m[INFO]\u001b[0m Using pytorch attention",
+      "\u001b[32m[INFO]\u001b[0m Using split attention in VAE",
+      "\u001b[32m[INFO]\u001b[0m Using split attention in VAE"
+    ],
+    "Set: torch\\.backends\\.cudnn": [
+      "\u001b[32m[INFO]\u001b[0m Set: torch.backends.cudnn.enabled = False for better AMD performance."
+    ],
+    "AMD arch": [
+      "\u001b[32m[INFO]\u001b[0m AMD arch: gfx1100"
+    ],
+    "ROCm version": [
+      "\u001b[32m[INFO]\u001b[0m ROCm version: (7, 2)"
+    ]
+  },
+  "vram_device_peak_mb": 33856.9,
+  "gpu_util_pct_p50": 100.0,
+  "gpu_util_pct_max": 100.0,
+  "host_mem": {
+    "host_mem_available_mib": 478.0,
+    "host_swap_used_mib": 0.0
+  },
+  "image_sha256": "515b70f39460d248f6123d361452a5b96684e7bd4fee29fcce591e6d5a869676",
+  "image_path": "bench/results/linux-w7900/raw/k02-fused-bf16-QIR-S1-FUSED-QKV-BF16/p2-en-scene-1337-r1.png"
+}
