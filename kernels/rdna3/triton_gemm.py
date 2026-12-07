@@ -73,8 +73,12 @@ def timed(fn, warmup=10, iters=30):
     torch.cuda.synchronize()
     vals = []
     for _ in range(iters):
-        s = torch.cuda.Event(True); e = torch.cuda.Event(True)
-        s.record(); fn(); e.record(); torch.cuda.synchronize()
+        s = torch.cuda.Event(True)
+        e = torch.cuda.Event(True)
+        s.record()
+        fn()
+        e.record()
+        torch.cuda.synchronize()
         vals.append(s.elapsed_time(e))
     vals.sort()
     return statistics.median(vals), vals[int(0.95 * len(vals)) - 1]
@@ -131,7 +135,8 @@ def main():
         except Exception as exc:  # noqa: BLE001
             print(f"cfg {cfg} ERROR {repr(exc)[:180]}")
     if best:
-        print(f"BEST {best[0]} {best[1]:.3f} ms {best[2]:.1f} T(FL)OPS vs torch {baseline_ms:.3f} ms "
+        print(f"BEST {best[0]} {best[1]:.3f} ms {best[2]:.1f} T(FL)OPS "
+              f"vs torch {baseline_ms:.3f} ms "
               f"speedup={baseline_ms/best[1]:.2f}x")
 
 
