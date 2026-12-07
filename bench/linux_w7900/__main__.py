@@ -15,7 +15,7 @@ import argparse
 import json
 import sys
 
-from . import lab_env, manifests
+from . import manifests
 
 
 def cmd_doctor(args) -> int:
