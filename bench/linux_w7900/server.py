@@ -92,7 +92,9 @@ class ComfyServer:
                 if self.proc.poll() is not None:
                     raise RuntimeError(
                         f"launched ComfyUI exited rc={self.proc.returncode}:\n{self._log_tail(40)}")
-                log_text = self.log_path.read_text(errors="replace") if self.log_path.exists() else ""
+                log_text = (
+                    self.log_path.read_text(errors="replace") if self.log_path.exists() else ""
+                )
                 if "Starting server" not in log_text:
                     raise RuntimeError(
                         "health endpoint answered but this server process has not logged "
