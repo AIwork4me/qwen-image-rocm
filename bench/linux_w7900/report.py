@@ -10,7 +10,6 @@ from __future__ import annotations
 
 import json
 import statistics
-from pathlib import Path
 
 from . import lab_env
 
@@ -178,7 +177,8 @@ def _markdown(s: dict) -> str:
         "",
         f"Generated: {s['generated_at']}  ·  records: {s['n_records']}",
         "",
-        "| Exp | Category | warm med (s) | step med (s) | fresh (s) | TE (s) | cold (s) | VRAM peak (MB) | util% p50 | attn | n | quality |",
+        "| Exp | Category | warm med (s) | step med (s) | fresh (s) | TE (s) | "
+        "cold (s) | VRAM peak (MB) | util% p50 | attn | n | quality |",
         "|---|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     for e in s["per_experiment"]:
