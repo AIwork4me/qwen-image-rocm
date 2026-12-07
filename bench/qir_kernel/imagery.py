@@ -9,11 +9,9 @@ the caller.
 from __future__ import annotations
 
 import hashlib
-import json
 import platform
 import re
 import unicodedata
-from pathlib import Path
 
 import numpy as np
 from PIL import Image
@@ -52,7 +50,6 @@ def _filter(img, kernel):
 
 
 def ssim(a, b, size=11, sigma=1.5):
-    from scipy.ndimage import convolve1d
     # luminance (BT.601), as in the standard SSIM reference
     x = a @ np.array([0.299, 0.587, 0.114], dtype=np.float32)
     y = b @ np.array([0.299, 0.587, 0.114], dtype=np.float32)
@@ -76,8 +73,9 @@ _LPIPS = None
 def lpips_distance(a_path, b_path):
     global _LPIPS
     try:
-        import torch
         import lpips
+        import torch
+
         if _LPIPS is None:
             _LPIPS = lpips.LPIPS(net="alex", verbose=False).eval().to("cuda")
         def prep(p):
