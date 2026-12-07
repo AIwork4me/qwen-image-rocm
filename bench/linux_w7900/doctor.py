@@ -3,9 +3,8 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
 
-from . import lab_env, manifests
+from . import lab_env
 
 
 def run(quick: bool = False) -> int:
@@ -22,12 +21,15 @@ def run(quick: bool = False) -> int:
     add("torch_rocm", bool(snap.get("cuda_available")),
         f"torch {snap.get('torch')} hip {snap.get('hip')}")
     add("comfyui_pinned", snap.get("comfyui", {}).get("tree_marker_ok"),
-        f"v{snap.get('comfyui', {}).get('version')} @ {snap.get('comfyui', {}).get('pinned_commit', '')[:12]}")
+        f"v{snap.get('comfyui', {}).get('version')} @ "
+        f"{snap.get('comfyui', {}).get('pinned_commit', '')[:12]}")
     add("weights_integrity", _weights_ok(),
         "sha256 vs pinned digests (bench/quickstart_config.py)")
 
     try:
-        from . import server as server_mod
+        from importlib import import_module
+
+        import_module('.server', __package__)
 
         add("server_module", True, "importable")
     except Exception as exc:  # noqa: BLE001
@@ -40,7 +42,7 @@ def run(quick: bool = False) -> int:
             q = torch.randn((1, 8, 128, 64), dtype=torch.bfloat16, device="cuda")
             with torch.nn.attention.sdpa_kernel(
                     torch.nn.attention.SDPBackend.FLASH_ATTENTION):
-                o = torch.nn.functional.scaled_dot_product_attention(q, q, q)
+                _o = torch.nn.functional.scaled_dot_product_attention(q, q, q)
             torch.cuda.synchronize()
             add("flash_sdpa_probe", True, "flash attention launches + syncs on gfx1100")
         except Exception as exc:  # noqa: BLE001
