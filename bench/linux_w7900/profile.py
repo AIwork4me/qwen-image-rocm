@@ -20,13 +20,12 @@ import json
 import re
 import statistics
 import subprocess
-import sys
 import time
 from datetime import datetime
 from pathlib import Path
 
 from . import lab_env
-from .server import DEFAULT_ATTENTION_PATTERNS, VENV_PY
+from .server import VENV_PY
 
 
 def _client_driver(base_url: str, script: str, out_json: Path) -> dict:
@@ -63,10 +62,12 @@ def wait(prompt_id, timeout=1800):
 def gen(prompt, seed, steps=40, tag=""):
     wf = {
         "unet": {"class_type": "UNETLoader",
-                 "inputs": {"unet_name": "qwen_image_2.1_bf16.safetensors", "weight_dtype": "default"}},
+                 "inputs": {"unet_name": "qwen_image_2.1_bf16.safetensors",
+                            "weight_dtype": "default"}},
         "clip": {"class_type": "CLIPLoader",
                  "inputs": {"clip_name": "qwen3vl_8b_bf16.safetensors", "type": "qwen_image"}},
-        "vae": {"class_type": "VAELoader", "inputs": {"vae_name": "qwen_image_2.1_vae_bf16.safetensors"}},
+        "vae": {"class_type": "VAELoader",
+                "inputs": {"vae_name": "qwen_image_2.1_vae_bf16.safetensors"}},
         "pos": {"class_type": "CLIPTextEncode", "inputs": {"text": prompt, "clip": ["clip", 0]}},
         "neg": {"class_type": "CLIPTextEncode", "inputs": {"text": "", "clip": ["clip", 0]}},
         "latent": {"class_type": "EmptyLatentImage",
@@ -77,7 +78,8 @@ def gen(prompt, seed, steps=40, tag=""):
                           "model": ["unet", 0], "positive": ["pos", 0],
                           "negative": ["neg", 0], "latent_image": ["latent", 0]}},
         "dec": {"class_type": "VAEDecode", "inputs": {"samples": ["ks", 0], "vae": ["vae", 0]}},
-        "save": {"class_type": "SaveImage", "inputs": {"filename_prefix": "qir_prof", "images": ["dec", 0]}},
+        "save": {"class_type": "SaveImage",
+                 "inputs": {"filename_prefix": "qir_prof", "images": ["dec", 0]}},
     }
     t0 = time.perf_counter()
     pid = post("/prompt", {"prompt": wf})["prompt_id"]
@@ -88,7 +90,10 @@ def gen(prompt, seed, steps=40, tag=""):
                           "t_monotonic_start": t0, "t_monotonic_end": time.perf_counter()})
     print(f"{tag}: {dt:.2f}s", flush=True)
 
-P1 = "夕阳下的江南水乡小镇，石桥横跨河道，乌篷船缓缓驶过，白墙黛瓦的民居倒映在金色的河面上，远处炊烟袅袅，超高清摄影质感"
+P1 = (
+    "夕阳下的江南水乡小镇，石桥横跨河道，乌篷船缓缓驶过，"
+    "白墙黛瓦的民居倒映在金色的河面上，远处炊烟袅袅，超高清摄影质感"
+)
 
 # args: base out mode window_start boot_s
 mode = sys.argv[3]
