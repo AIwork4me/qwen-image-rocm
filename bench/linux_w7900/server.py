@@ -67,8 +67,6 @@ class ComfyServer:
                 env=env, start_new_session=True,
             )
         t0 = time.perf_counter()
-        import requests
-
         deadline = t0 + health_timeout_s
         last_err = None
         while time.perf_counter() < deadline:
