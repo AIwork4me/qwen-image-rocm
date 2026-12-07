@@ -82,7 +82,6 @@ def main():
            "seed": args.seed, "prompt": args.prompt, "env": {k: v for k, v in env_vars.items()
            if k.startswith("QIR_")}, "server_flags": args.server_flag,
            "started_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
-    t0 = time.perf_counter()
     server.start()
     rec["server_boot_s"] = round(server.boot_s or 0, 2)
     try:
@@ -114,7 +113,9 @@ def main():
         })
     except Exception as exc:  # noqa: BLE001
         import traceback
-        rec.update({"status": "FAIL", "error": repr(exc), "traceback": traceback.format_exc()[-4000:]})
+        rec.update({
+            "status": "FAIL", "error": repr(exc), "traceback": traceback.format_exc()[-4000:]
+        })
     finally:
         server.stop()
     Path(args.record).parent.mkdir(parents=True, exist_ok=True)
