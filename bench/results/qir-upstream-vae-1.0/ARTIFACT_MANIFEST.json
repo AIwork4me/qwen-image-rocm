@@ -1,0 +1,302 @@
+{
+ "mission": "QIR-UPSTREAM-VAE-1.0",
+ "generated_at": "2026-12-07T14:58:16.237723+00:00",
+ "policy": "GitHub-first; NFS retained best-effort; NFS is not a closure gate",
+ "github_evidence": [
+  {
+   "path": "reports/qir-upstream-vae-1.0/CLAIM_EVIDENCE_MATRIX.md",
+   "bytes": 1581,
+   "sha256": "12f079ae184d9ca9502dd9bf648b4b83de840b8cfb4eeca8f88462d1f1aad3d9",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "reports/qir-upstream-vae-1.0/CORRECTNESS_REPORT.md",
+   "bytes": 5189,
+   "sha256": "74851f624869f74876ca05c2028738a22e88a24c38b644f10a54797a7bece21e",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "reports/qir-upstream-vae-1.0/EXECUTIVE_SUMMARY_EN.md",
+   "bytes": 2786,
+   "sha256": "12b39485f7677a30bf16fcf6b9f1a07709c0d278d1664d4cd81ab090ef140dc4",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "reports/qir-upstream-vae-1.0/FINAL_REPORT_ZH.md",
+   "bytes": 3261,
+   "sha256": "0b3f2f703c06e22929af52098d2552a6b7cab3b3a4c5a9b8ba61a20a50bfc239",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "reports/qir-upstream-vae-1.0/FINAL_VERDICT.json",
+   "bytes": 953,
+   "sha256": "ed859d1d72fbd33451c4fe312944cd7f427b6d6a048fadbc52a7bde3bae6c4a6",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "reports/qir-upstream-vae-1.0/UPSTREAM_COMMENT_EN.md",
+   "bytes": 2840,
+   "sha256": "b849d0ca6362d1ff652e672a21a5e93fdb5a784d846ab61abc6e739069f1b79f",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "reports/qir-upstream-vae-1.0/UPSTREAM_RECONCILIATION.md",
+   "bytes": 5824,
+   "sha256": "21d63762efc97c8df5b03d836e4880c40d3283ad50cc05af5b2324536efed5be",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "reports/qir-upstream-vae-1.0/W7900_PHYSICAL_VALIDATION.md",
+   "bytes": 5920,
+   "sha256": "a5181d2e1ddeac589323c6f41eb48b6d4289782d45c2c689da73796fa9d92cd4",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "reports/qir-upstream-vae-1.0/W7900_PROFILE_SUMMARY.md",
+   "bytes": 1275,
+   "sha256": "9ff265b1d470da59d6d8d2ddec69349010958980e2be1e957de7f257d7d19fd6",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "bench/results/qir-upstream-vae-1.0/ENVIRONMENT.json",
+   "bytes": 4140,
+   "sha256": "fca17ad1643eb2b4e2fa7846e76495bd96bdfe3915fa50a0566102c620a686c6",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "bench/results/qir-upstream-vae-1.0/W7900_AB_C_SCOREBOARD.csv",
+   "bytes": 1900,
+   "sha256": "8c8b36511efbf5753e5b7eff0bf8c73d60e0781ecd685cd3903ed4ea5c99b253",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "bench/results/qir-upstream-vae-1.0/W7900_NUMERICAL_SCOREBOARD.csv",
+   "bytes": 1221,
+   "sha256": "3b5dbaf2c867fbf09d7c2147b458bcd6adeadfc1b5e7146785862d5ed2dee600",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "bench/results/qir-upstream-vae-1.0/W7900_OPERATOR_NUMERICS.csv",
+   "bytes": 720,
+   "sha256": "460d25d498de8fab34e8a00aca2760f50808c6215f61847977bee865aefaf6f8",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "bench/results/qir-upstream-vae-1.0/W7900_RAW_TIMINGS.jsonl",
+   "bytes": 22444,
+   "sha256": "812397f68c04bae5efceef05634c0670e40386172988dbd8b1108aeb109fe94b",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "bench/results/qir-upstream-vae-1.0/prof_A_2048.json",
+   "bytes": 1346,
+   "sha256": "e6f4c9a97caeb1968eb78e8d3b412d3f59d91c8257b93c8896a6a0a7cb8e9f67",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "bench/results/qir-upstream-vae-1.0/prof_B_2048.json",
+   "bytes": 824,
+   "sha256": "8c919463b2542e23da26cd68b48acad4856fe91418c3f17c938e4d5cd988aaf4",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "bench/results/qir-upstream-vae-1.0/prof_C_2048.json",
+   "bytes": 832,
+   "sha256": "ed9d4ea771510361f3ffac014794cfe1dee86ecf2569a22aeb32c5c6d518ee7a",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "bench/results/qir-upstream-vae-1.0/pytest_B.log",
+   "bytes": 3080,
+   "sha256": "ac17a15e5a0959168a2b5a8b7bf01d17322918626dfbf2dbc287dfade64d7dc1",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "bench/results/qir-upstream-vae-1.0/pytest_C.log",
+   "bytes": 1820,
+   "sha256": "14cca564f0c1b933139ce2983e297058491410ebb4f21f76e85b12c53367fe41",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "bench/results/qir-upstream-vae-1.0/trace_B_2048.json.gz",
+   "bytes": 1130520,
+   "sha256": "3ca499b31f2eeb97f0ab29896f7de9aece2d2969e1ceb58afcb8fc4b040b940a",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "bench/results/qir-upstream-vae-1.0/trace_C_2048.json.gz",
+   "bytes": 1131709,
+   "sha256": "276e05ed665845a5a870efe20197ec7e631112d17545471245961fbb722eecbd",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "bench/qir_upstream_vae/compare_outputs.py",
+   "bytes": 3002,
+   "sha256": "d0a78819829a0c2a36b266f905fd68825f083746c89ebcbb43afd859114544e9",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "bench/qir_upstream_vae/native_workflow.py",
+   "bytes": 2679,
+   "sha256": "ed6ffbc96dc97a00d9e0cba0dbccbf552a36f52143f60d5c347fc71004dc29d2",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "bench/qir_upstream_vae/real_weight_numerics.py",
+   "bytes": 2573,
+   "sha256": "513adafc1e79e960cb3895bc45c9cac3a353b41092efa0a8b6eb60788b6a03e0",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "bench/qir_upstream_vae/run_vae_arm.py",
+   "bytes": 6901,
+   "sha256": "af327e04510ac25e97d9d1d773b7611ce354b49659de8bdb49e209a230e30d7e",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "bench/qir_upstream_vae/tests/test_conv3d_singleton.py",
+   "bytes": 8996,
+   "sha256": "8b3b789dae9e0ee58332c09c38f09cf1c18859effe23642f3a1d27a78565839c",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "patches/upstream-vae-1.0/safe_single_frame_conv2d.patch",
+   "bytes": 2199,
+   "sha256": "4eea6c7fa09e951592dacc6b715b949575d55e7a5ffd20e98a28867f55e469d8",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "patches/upstream-vae-1.0/safe_single_frame_conv2d_standalone.patch",
+   "bytes": 1770,
+   "sha256": "3260ca76db80302d419986dbfbacbf3ffcd3e810cd63c7be1bfa43765ebda758",
+   "retention": "RETAINED_IN_GITHUB"
+  }
+ ],
+ "external_artifacts": [
+  {
+   "path": "NFS:/workspace/qir-upstream-vae-1.0/raw/out_A_1024.pt",
+   "bytes": 16778814,
+   "sha256": "e43837ba712a9055a4b299b021bbe583b3f25fa037136fa4e507244a47a7a3da",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "NFS:/workspace/qir-upstream-vae-1.0/raw/out_A_2048.pt",
+   "bytes": 67110462,
+   "sha256": "fb4b9ce0bbe44c8a90606d27e1043fda8bfc4b4e3f66bf0c1e734852442f5d67",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "NFS:/workspace/qir-upstream-vae-1.0/raw/out_B_1024.pt",
+   "bytes": 16778814,
+   "sha256": "21a2f896406cc62526576b848a9f88198c7385d328bc57aa0e36e71fa7bc4360",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "NFS:/workspace/qir-upstream-vae-1.0/raw/out_B_2048.pt",
+   "bytes": 67110462,
+   "sha256": "2c256a1caa4e1b00eb562683913d9d031f868bb038c0d456fa6a218232f5905f",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "NFS:/workspace/qir-upstream-vae-1.0/raw/out_C_1024.pt",
+   "bytes": 16778814,
+   "sha256": "7e013810a18d42ced888cfd5439006afc24808669ec37eb8b52e6e9d436a1b30",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "NFS:/workspace/qir-upstream-vae-1.0/raw/out_C_2048.pt",
+   "bytes": 67110462,
+   "sha256": "4a264759b8e5250617b826a9acab18ab2e6bf2d6b6c03e364ebc0226cb13a049",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "NFS:/workspace/qir-upstream-vae-1.0/raw/trace_A_2048.json.gz",
+   "bytes": 31524012,
+   "sha256": "7fe5beb95c1f9123e4b02fff75041d7238e413a8a53c6a4bc35e935086fb630d",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "NFS:/workspace/qir-upstream-vae-1.0/native/native_B_1024.json",
+   "bytes": 862,
+   "sha256": "fc049b6a4ab606fe5989d48c648976b5fefdb72b3fb60c94a9e5769c2c9facc6",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "NFS:/workspace/qir-upstream-vae-1.0/native/native_B_1024.png",
+   "bytes": 1907330,
+   "sha256": "c198a367ede14b2836fa28823e4e8e81265f0bf001078cfffba722fc364af926",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "NFS:/workspace/qir-upstream-vae-1.0/native/native_B_1024_00001_.png",
+   "bytes": 1907330,
+   "sha256": "c198a367ede14b2836fa28823e4e8e81265f0bf001078cfffba722fc364af926",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "NFS:/workspace/qir-upstream-vae-1.0/native/native_B_2048.json",
+   "bytes": 877,
+   "sha256": "47fb358523c04f3d936418f8d6d09b677567e7d0f827a47201c29b7dcfb2fd4a",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "NFS:/workspace/qir-upstream-vae-1.0/native/native_B_2048.png",
+   "bytes": 6608935,
+   "sha256": "76815bf791dc0b7dabc6c80a17ebcd5803a0e9bf24ab69a6c07bd1c9a4181bc1",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "NFS:/workspace/qir-upstream-vae-1.0/native/native_B_2048_00001_.png",
+   "bytes": 6608935,
+   "sha256": "76815bf791dc0b7dabc6c80a17ebcd5803a0e9bf24ab69a6c07bd1c9a4181bc1",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "NFS:/workspace/qir-upstream-vae-1.0/native/native_C_1024.json",
+   "bytes": 874,
+   "sha256": "f6cd93a4e125cbab8948c0cf8bbd16d56c95350b5520d80c0f585c0367b3a012",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "NFS:/workspace/qir-upstream-vae-1.0/native/native_C_1024.png",
+   "bytes": 1907330,
+   "sha256": "1973caa98b3d2035ee405b99b78f1b842e75d05f8821d97a8f163b4bab9b5aa3",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "NFS:/workspace/qir-upstream-vae-1.0/native/native_C_1024_00001_.png",
+   "bytes": 1907330,
+   "sha256": "1973caa98b3d2035ee405b99b78f1b842e75d05f8821d97a8f163b4bab9b5aa3",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "NFS:/workspace/qir-upstream-vae-1.0/native/native_C_2048.json",
+   "bytes": 891,
+   "sha256": "2bb915f8e44b93d4906fdd8ad12f3fd0dc5afc6e80e76643fd60ece21f03c214",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "NFS:/workspace/qir-upstream-vae-1.0/native/native_C_2048.png",
+   "bytes": 6608935,
+   "sha256": "c6dd9a2efc3578aaf8558b9769b50a50bced7e8742a50b9c6431403cec05aaab",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "NFS:/workspace/qir-upstream-vae-1.0/native/native_C_2048_00001_.png",
+   "bytes": 6608935,
+   "sha256": "c6dd9a2efc3578aaf8558b9769b50a50bced7e8742a50b9c6431403cec05aaab",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "LOCAL:/opt/work/qir_upstream/results/prof/trace_A_2048.json.gz",
+   "bytes": 31524012,
+   "sha256": "7fe5beb95c1f9123e4b02fff75041d7238e413a8a53c6a4bc35e935086fb630d",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE",
+   "note": "same bytes as NFS copy"
+  }
+ ],
+ "counts": {
+  "github_files": 28,
+  "external_files": 20
+ }
+}

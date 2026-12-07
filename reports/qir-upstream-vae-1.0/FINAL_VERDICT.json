@@ -1,0 +1,20 @@
+{
+  "mission": "QIR-UPSTREAM-VAE-1.0",
+  "hardware": "AMD Radeon PRO W7900 Dual Slot 48GB (Navi31 XTW-C, gfx1100, PCI 1002:744B/1002:0E0C, BDF 0000:23:00.0, UUID GPU-20ce0bf9cd50a8c2)",
+  "upstream_head": "427eebc836cebac17903dd5d35642e1b87de88b5",
+  "upstream_base": "237920dcce5b5c100e91789f9058c486ceeb60cc",
+  "mathematical_correctness": "PASS",
+  "engineering_correctness": "PASS_FOR_SAFE_CANDIDATE_C; UPSTREAM_B_HAS_CPU_FALLBACK_CONTRACT_GAP",
+  "physical_validation": "PASS",
+  "native_comfyui_workflow": "PASS",
+  "performance_qualification": "PASS",
+  "upstream_candidate_verdict": "QUALIFIED_WITH_DECLARED_GUARD_GAP",
+  "safe_candidate_verdict": "QUALIFIED",
+  "incremental_patch_required": "RECOMMENDED_NOT_BLOCKING",
+  "upstream_comment_posted": false,
+  "upstream_comment_url": null,
+  "upstream_merge_status": "NOT_REQUIRED_FOR_CLOSURE",
+  "research_evidence_persisted": false,
+  "gpu_released": false,
+  "mission_status": "IN_PROGRESS"
+}
