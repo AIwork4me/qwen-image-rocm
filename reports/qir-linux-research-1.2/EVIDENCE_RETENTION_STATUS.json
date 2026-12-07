@@ -1,0 +1,2212 @@
+{
+ "policy": "NFS_NOT_REQUIRED_FOR_RESEARCH_SEAL_BY_OWNER_DIRECTIVE",
+ "historical_manifest": "campaign/qir-kernel-1.2/ARTIFACT_MANIFEST.json",
+ "historical_items": [
+  {
+   "path": "bench/results/qir-kernel-1.2/ATTENTION_HYPOTHESIS_REGISTRY.jsonl",
+   "kind": "result",
+   "bytes": 2338,
+   "sha256_expected": "bae7f05538f649232bfc53e9a81f9a75321a1fc652bbfc48a48102e270aec9a9",
+   "sha256_observed": "bae7f05538f649232bfc53e9a81f9a75321a1fc652bbfc48a48102e270aec9a9",
+   "storage_expected": "repo",
+   "found_path": "/opt/work/closure/repo/bench/results/qir-kernel-1.2/ATTENTION_HYPOTHESIS_REGISTRY.jsonl",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "bench/results/qir-kernel-1.2/ATTENTION_KERNEL_HOTSPOT_RANKING.csv",
+   "kind": "result",
+   "bytes": 428,
+   "sha256_expected": "0cd19d483f8be99c32de5446172c39f5b6ca6995b862d0adfd01b072ee477197",
+   "sha256_observed": "0cd19d483f8be99c32de5446172c39f5b6ca6995b862d0adfd01b072ee477197",
+   "storage_expected": "repo",
+   "found_path": "/opt/work/closure/repo/bench/results/qir-kernel-1.2/ATTENTION_KERNEL_HOTSPOT_RANKING.csv",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "bench/results/qir-kernel-1.2/ATTENTION_ROOFLINE.json",
+   "kind": "result",
+   "bytes": 1248,
+   "sha256_expected": "df7d3f4a67ecb9d507907a068fc22125828e65b3e9fef183b4d1bffbd1e57d92",
+   "sha256_observed": "df7d3f4a67ecb9d507907a068fc22125828e65b3e9fef183b4d1bffbd1e57d92",
+   "storage_expected": "repo",
+   "found_path": "/opt/work/closure/repo/bench/results/qir-kernel-1.2/ATTENTION_ROOFLINE.json",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "bench/results/qir-kernel-1.2/ATTENTION_SHAPE_INVENTORY.csv",
+   "kind": "result",
+   "bytes": 1459,
+   "sha256_expected": "7e50cf684c0833754c2b99dc36b09466ef553b698180760200cf8486e20ae3eb",
+   "sha256_observed": "7e50cf684c0833754c2b99dc36b09466ef553b698180760200cf8486e20ae3eb",
+   "storage_expected": "repo",
+   "found_path": "/opt/work/closure/repo/bench/results/qir-kernel-1.2/ATTENTION_SHAPE_INVENTORY.csv",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "bench/results/qir-kernel-1.2/ATTENTION_STEP_TOTALS.csv",
+   "kind": "result",
+   "bytes": 3707,
+   "sha256_expected": "1139bb7055cdd48ccf39086196a47e75d2b0932e4a0118bc69eab2d634fd75af",
+   "sha256_observed": "1139bb7055cdd48ccf39086196a47e75d2b0932e4a0118bc69eab2d634fd75af",
+   "storage_expected": "repo",
+   "found_path": "/opt/work/closure/repo/bench/results/qir-kernel-1.2/ATTENTION_STEP_TOTALS.csv",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "bench/results/qir-kernel-1.2/ATTENTION_TILE_SCOREBOARD.csv",
+   "kind": "result",
+   "bytes": 875,
+   "sha256_expected": "c3a7381fa22d396b25b3bedc6ffa113f4f8b8f00a3629465f5db770a2ab36627",
+   "sha256_observed": "c3a7381fa22d396b25b3bedc6ffa113f4f8b8f00a3629465f5db770a2ab36627",
+   "storage_expected": "repo",
+   "found_path": "/opt/work/closure/repo/bench/results/qir-kernel-1.2/ATTENTION_TILE_SCOREBOARD.csv",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "bench/results/qir-kernel-1.2/FINAL_ABLATION_MATRIX.csv",
+   "kind": "result",
+   "bytes": 902,
+   "sha256_expected": "a138ba5c433edc110aaf47f1527dff60e10305dc5a7cfe8719a33d976af5aaee",
+   "sha256_observed": "a138ba5c433edc110aaf47f1527dff60e10305dc5a7cfe8719a33d976af5aaee",
+   "storage_expected": "repo",
+   "found_path": "/opt/work/closure/repo/bench/results/qir-kernel-1.2/FINAL_ABLATION_MATRIX.csv",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "bench/results/qir-kernel-1.2/FINAL_ATTENTION_SCOREBOARD.csv",
+   "kind": "result",
+   "bytes": 370,
+   "sha256_expected": "8a3652771ad4ecea8489db5caa929de8842cbf75f960c28ad4b2c94c7cfa7fe6",
+   "sha256_observed": "8a3652771ad4ecea8489db5caa929de8842cbf75f960c28ad4b2c94c7cfa7fe6",
+   "storage_expected": "repo",
+   "found_path": "/opt/work/closure/repo/bench/results/qir-kernel-1.2/FINAL_ATTENTION_SCOREBOARD.csv",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "bench/results/qir-kernel-1.2/FINAL_DIT_STEP_SCOREBOARD.csv",
+   "kind": "result",
+   "bytes": 483,
+   "sha256_expected": "8bb79639f5d6bb6e93efab47f3493d6ca462d9ccf84e553812ecbeba3c0f79f7",
+   "sha256_observed": "8bb79639f5d6bb6e93efab47f3493d6ca462d9ccf84e553812ecbeba3c0f79f7",
+   "storage_expected": "repo",
+   "found_path": "/opt/work/closure/repo/bench/results/qir-kernel-1.2/FINAL_DIT_STEP_SCOREBOARD.csv",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "bench/results/qir-kernel-1.2/FINAL_E2E_SCOREBOARD.csv",
+   "kind": "result",
+   "bytes": 262,
+   "sha256_expected": "5b845b730bf85e70a1e235b3a4212db3ea68f2d164cd1d910a1b888f76288566",
+   "sha256_observed": "5b845b730bf85e70a1e235b3a4212db3ea68f2d164cd1d910a1b888f76288566",
+   "storage_expected": "repo",
+   "found_path": "/opt/work/closure/repo/bench/results/qir-kernel-1.2/FINAL_E2E_SCOREBOARD.csv",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "bench/results/qir-kernel-1.2/FINAL_GPU_PIPELINE_SCOREBOARD.csv",
+   "kind": "result",
+   "bytes": 556,
+   "sha256_expected": "dbf5c6f4216d5f7eb2412b684703c8decaf85caf6cf7e83997e019733f07e91b",
+   "sha256_observed": "dbf5c6f4216d5f7eb2412b684703c8decaf85caf6cf7e83997e019733f07e91b",
+   "storage_expected": "repo",
+   "found_path": "/opt/work/closure/repo/bench/results/qir-kernel-1.2/FINAL_GPU_PIPELINE_SCOREBOARD.csv",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "bench/results/qir-kernel-1.2/FINAL_MEMORY_SCOREBOARD.csv",
+   "kind": "result",
+   "bytes": 627,
+   "sha256_expected": "ef7b77be9e8df2ce0f1d0112e984e3dfb7b8cdbbd17a510d471423291b5be0f0",
+   "sha256_observed": "ef7b77be9e8df2ce0f1d0112e984e3dfb7b8cdbbd17a510d471423291b5be0f0",
+   "storage_expected": "repo",
+   "found_path": "/opt/work/closure/repo/bench/results/qir-kernel-1.2/FINAL_MEMORY_SCOREBOARD.csv",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "bench/results/qir-kernel-1.2/FINAL_VAE_SCOREBOARD.csv",
+   "kind": "result",
+   "bytes": 277,
+   "sha256_expected": "eb3f0811739b686741e9da35909afac1b2f4e8032d3d3d5d878c4812f6be9803",
+   "sha256_observed": "eb3f0811739b686741e9da35909afac1b2f4e8032d3d3d5d878c4812f6be9803",
+   "storage_expected": "repo",
+   "found_path": "/opt/work/closure/repo/bench/results/qir-kernel-1.2/FINAL_VAE_SCOREBOARD.csv",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "bench/results/qir-kernel-1.2/FRESH_BASELINE_SCOREBOARD.csv",
+   "kind": "result",
+   "bytes": 385,
+   "sha256_expected": "b848c9b7ea58c9933320a8f5bb3194ace853db89d934207bea075d6ff572bbf7",
+   "sha256_observed": "b848c9b7ea58c9933320a8f5bb3194ace853db89d934207bea075d6ff572bbf7",
+   "storage_expected": "repo",
+   "found_path": "/opt/work/closure/repo/bench/results/qir-kernel-1.2/FRESH_BASELINE_SCOREBOARD.csv",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "bench/results/qir-kernel-1.2/REMAINING_EXPERIMENT_RECONCILIATION.csv",
+   "kind": "result",
+   "bytes": 7552,
+   "sha256_expected": "d720e3212e3294169f1029c51c458a834ff879c7ef6800556a009c2544f56a37",
+   "sha256_observed": "d720e3212e3294169f1029c51c458a834ff879c7ef6800556a009c2544f56a37",
+   "storage_expected": "repo",
+   "found_path": "/opt/work/closure/repo/bench/results/qir-kernel-1.2/REMAINING_EXPERIMENT_RECONCILIATION.csv",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "bench/results/qir-kernel-1.2/VAE_BASELINE_SCOREBOARD.csv",
+   "kind": "result",
+   "bytes": 1114,
+   "sha256_expected": "77b64a24a939d837ca62a6ff104b8755ee284c16a0d985901d9d09b6e6dbec86",
+   "sha256_observed": "77b64a24a939d837ca62a6ff104b8755ee284c16a0d985901d9d09b6e6dbec86",
+   "storage_expected": "repo",
+   "found_path": "/opt/work/closure/repo/bench/results/qir-kernel-1.2/VAE_BASELINE_SCOREBOARD.csv",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "bench/results/qir-kernel-1.2/VAE_CONV_SHAPE_INVENTORY.csv",
+   "kind": "result",
+   "bytes": 1194,
+   "sha256_expected": "5f9b506fb01aee886b89177e1d3b9c5ff06f280dd44fb628f6695db79380cd30",
+   "sha256_observed": "5f9b506fb01aee886b89177e1d3b9c5ff06f280dd44fb628f6695db79380cd30",
+   "storage_expected": "repo",
+   "found_path": "/opt/work/closure/repo/bench/results/qir-kernel-1.2/VAE_CONV_SHAPE_INVENTORY.csv",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "bench/results/qir-kernel-1.2/VAE_KERNEL_HOTSPOT_RANKING.csv",
+   "kind": "result",
+   "bytes": 3959,
+   "sha256_expected": "aaa29329fac73f39bb2954976c7746d0fcf6232d78ccf13eb7dd16745877ce08",
+   "sha256_observed": "aaa29329fac73f39bb2954976c7746d0fcf6232d78ccf13eb7dd16745877ce08",
+   "storage_expected": "repo",
+   "found_path": "/opt/work/closure/repo/bench/results/qir-kernel-1.2/VAE_KERNEL_HOTSPOT_RANKING.csv",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "bench/results/qir-kernel-1.2/VAE_MEMORY_PERFORMANCE_PARETO.csv",
+   "kind": "result",
+   "bytes": 661,
+   "sha256_expected": "0bac9003f27746f99b1181c0c19216a418110512f34898296d306390b5778718",
+   "sha256_observed": "0bac9003f27746f99b1181c0c19216a418110512f34898296d306390b5778718",
+   "storage_expected": "repo",
+   "found_path": "/opt/work/closure/repo/bench/results/qir-kernel-1.2/VAE_MEMORY_PERFORMANCE_PARETO.csv",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "bench/results/qir-kernel-1.2/VAE_MEMORY_TIMELINE.json",
+   "kind": "result",
+   "bytes": 3956,
+   "sha256_expected": "a6c044939c136188556c6ea5521cd643d71d4b2a36a6a0043afc35e83a35fb4b",
+   "sha256_observed": "a6c044939c136188556c6ea5521cd643d71d4b2a36a6a0043afc35e83a35fb4b",
+   "storage_expected": "repo",
+   "found_path": "/opt/work/closure/repo/bench/results/qir-kernel-1.2/VAE_MEMORY_TIMELINE.json",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "bench/results/qir-kernel-1.2/VAE_NUMERICAL_SCOREBOARD.csv",
+   "kind": "result",
+   "bytes": 436,
+   "sha256_expected": "00afa637156971909ff326c7138f456b271990fd284b4345fc62e0fbc72e462f",
+   "sha256_observed": "00afa637156971909ff326c7138f456b271990fd284b4345fc62e0fbc72e462f",
+   "storage_expected": "repo",
+   "found_path": "/opt/work/closure/repo/bench/results/qir-kernel-1.2/VAE_NUMERICAL_SCOREBOARD.csv",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "bench/results/qir-kernel-1.2/VAE_PEAK_MEMORY_BREAKDOWN.csv",
+   "kind": "result",
+   "bytes": 265,
+   "sha256_expected": "f90358bb3ef34724f9267c8d95f6a6554f440ecb4736e6e174c4f48b9c3ce09c",
+   "sha256_observed": "f90358bb3ef34724f9267c8d95f6a6554f440ecb4736e6e174c4f48b9c3ce09c",
+   "storage_expected": "repo",
+   "found_path": "/opt/work/closure/repo/bench/results/qir-kernel-1.2/VAE_PEAK_MEMORY_BREAKDOWN.csv",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "bench/results/qir-kernel-1.2/VAE_RESIDENCY_ABLATION.csv",
+   "kind": "result",
+   "bytes": 497,
+   "sha256_expected": "e640cd699feb75c11a7271470d6c180a1f780a5c91b5da7c1b56127dbe6654e7",
+   "sha256_observed": "e640cd699feb75c11a7271470d6c180a1f780a5c91b5da7c1b56127dbe6654e7",
+   "storage_expected": "repo",
+   "found_path": "/opt/work/closure/repo/bench/results/qir-kernel-1.2/VAE_RESIDENCY_ABLATION.csv",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "reports/qir-kernel-1.2/CLAIM_EVIDENCE_MATRIX.md",
+   "kind": "report",
+   "bytes": 3987,
+   "sha256_expected": "c0fe6576a3307344539b56435b995ee5cf0f356881e933fd10221a4dec0545cd",
+   "sha256_observed": "c0fe6576a3307344539b56435b995ee5cf0f356881e933fd10221a4dec0545cd",
+   "storage_expected": "repo",
+   "found_path": "/opt/work/closure/repo/reports/qir-kernel-1.2/CLAIM_EVIDENCE_MATRIX.md",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "reports/qir-kernel-1.2/EXECUTIVE_SUMMARY_EN.md",
+   "kind": "report",
+   "bytes": 4545,
+   "sha256_expected": "e715cc4ae9d92fe9c39094c0ffa3730a422e955cd1bea335aec0c8b9a0bed205",
+   "sha256_observed": "e715cc4ae9d92fe9c39094c0ffa3730a422e955cd1bea335aec0c8b9a0bed205",
+   "storage_expected": "repo",
+   "found_path": "/opt/work/closure/repo/reports/qir-kernel-1.2/EXECUTIVE_SUMMARY_EN.md",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "reports/qir-kernel-1.2/FINAL_REPORT_ZH.md",
+   "kind": "report",
+   "bytes": 16229,
+   "sha256_expected": "1e3cc83ef6ab450bed1999704765fdf8b8617473b0cedb65ccc109e1c0f374b3",
+   "sha256_observed": "1e3cc83ef6ab450bed1999704765fdf8b8617473b0cedb65ccc109e1c0f374b3",
+   "storage_expected": "repo",
+   "found_path": "/opt/work/closure/repo/reports/qir-kernel-1.2/FINAL_REPORT_ZH.md",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "reports/qir-kernel-1.2/H00_BASELINE_AND_EVIDENCE_REPORT.md",
+   "kind": "report",
+   "bytes": 2773,
+   "sha256_expected": "31afd219c7238ed11c7614672758ab9aea046bec311708838f23562d572d0610",
+   "sha256_observed": "31afd219c7238ed11c7614672758ab9aea046bec311708838f23562d572d0610",
+   "storage_expected": "repo",
+   "found_path": "/opt/work/closure/repo/reports/qir-kernel-1.2/H00_BASELINE_AND_EVIDENCE_REPORT.md",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "reports/qir-kernel-1.2/H01_ATTENTION_PROFILING_REPORT.md",
+   "kind": "report",
+   "bytes": 4067,
+   "sha256_expected": "1a7a3d98f9d74cb1dd52817a038e71d1a076b2b5b8584733243c00cba30434dc",
+   "sha256_observed": "1a7a3d98f9d74cb1dd52817a038e71d1a076b2b5b8584733243c00cba30434dc",
+   "storage_expected": "repo",
+   "found_path": "/opt/work/closure/repo/reports/qir-kernel-1.2/H01_ATTENTION_PROFILING_REPORT.md",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "reports/qir-kernel-1.2/H02_INT8_ATTENTION_REPORT.md",
+   "kind": "report",
+   "bytes": 3459,
+   "sha256_expected": "300210185ae5304ad9c7f038ab8b36ffd30c45542e33e1759bb38d4d623a0c7e",
+   "sha256_observed": "300210185ae5304ad9c7f038ab8b36ffd30c45542e33e1759bb38d4d623a0c7e",
+   "storage_expected": "repo",
+   "found_path": "/opt/work/closure/repo/reports/qir-kernel-1.2/H02_INT8_ATTENTION_REPORT.md",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "reports/qir-kernel-1.2/H03_ATTENTION_RESEARCH_REPORT.md",
+   "kind": "report",
+   "bytes": 4067,
+   "sha256_expected": "45d8f9dd0dda2dd77344dd91676f0199c8774c43b09907a50cf04a68002fb8fc",
+   "sha256_observed": "45d8f9dd0dda2dd77344dd91676f0199c8774c43b09907a50cf04a68002fb8fc",
+   "storage_expected": "repo",
+   "found_path": "/opt/work/closure/repo/reports/qir-kernel-1.2/H03_ATTENTION_RESEARCH_REPORT.md",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "reports/qir-kernel-1.2/H04_ATTENTION_BACKEND_REPORT.md",
+   "kind": "report",
+   "bytes": 3365,
+   "sha256_expected": "5e3ff389bfb60d56fb8ed57d9db54b95ccedf779f0eabda5da5e68f5f3c12e82",
+   "sha256_observed": "5e3ff389bfb60d56fb8ed57d9db54b95ccedf779f0eabda5da5e68f5f3c12e82",
+   "storage_expected": "repo",
+   "found_path": "/opt/work/closure/repo/reports/qir-kernel-1.2/H04_ATTENTION_BACKEND_REPORT.md",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "reports/qir-kernel-1.2/H05_VAE_ARCHITECTURE_AND_RCA.md",
+   "kind": "report",
+   "bytes": 5829,
+   "sha256_expected": "8c6c6c546bff244a17e7b24a2c0b4ac0619ff65003f01d9c0f96ca9fbb65502d",
+   "sha256_observed": "8c6c6c546bff244a17e7b24a2c0b4ac0619ff65003f01d9c0f96ca9fbb65502d",
+   "storage_expected": "repo",
+   "found_path": "/opt/work/closure/repo/reports/qir-kernel-1.2/H05_VAE_ARCHITECTURE_AND_RCA.md",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "reports/qir-kernel-1.2/H06_VAE_OPTIMIZATION_REPORT.md",
+   "kind": "report",
+   "bytes": 5499,
+   "sha256_expected": "ee6bda6ea60a49d91d0339c8dfc3c4fff18cdd952c4e328886f58d609efa4cd9",
+   "sha256_observed": "ee6bda6ea60a49d91d0339c8dfc3c4fff18cdd952c4e328886f58d609efa4cd9",
+   "storage_expected": "repo",
+   "found_path": "/opt/work/closure/repo/reports/qir-kernel-1.2/H06_VAE_OPTIMIZATION_REPORT.md",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "reports/qir-kernel-1.2/H07_SCIENTIFIC_RESEARCH_REPORT.md",
+   "kind": "report",
+   "bytes": 3382,
+   "sha256_expected": "20e6d4b83214d2642ee6fd3c67dc2ba90e8a6dc48b3f3629d3f05be29a5a3559",
+   "sha256_observed": "20e6d4b83214d2642ee6fd3c67dc2ba90e8a6dc48b3f3629d3f05be29a5a3559",
+   "storage_expected": "repo",
+   "found_path": "/opt/work/closure/repo/reports/qir-kernel-1.2/H07_SCIENTIFIC_RESEARCH_REPORT.md",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "reports/qir-kernel-1.2/H08_SCIENTIFIC_ASSURANCE_REPORT.md",
+   "kind": "report",
+   "bytes": 3758,
+   "sha256_expected": "67e9bb5a7801a0acfb2369361221997002238607fcb6adbdd7dab88c8baf0382",
+   "sha256_observed": "67e9bb5a7801a0acfb2369361221997002238607fcb6adbdd7dab88c8baf0382",
+   "storage_expected": "repo",
+   "found_path": "/opt/work/closure/repo/reports/qir-kernel-1.2/H08_SCIENTIFIC_ASSURANCE_REPORT.md",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "reports/qir-kernel-1.2/H09_FINAL_INTEGRATION_REPORT.md",
+   "kind": "report",
+   "bytes": 3965,
+   "sha256_expected": "5758e773b3a5ec4b53a5458caf8c65b883941eb6c82e71ec04114df9fde5d778",
+   "sha256_observed": "5758e773b3a5ec4b53a5458caf8c65b883941eb6c82e71ec04114df9fde5d778",
+   "storage_expected": "repo",
+   "found_path": "/opt/work/closure/repo/reports/qir-kernel-1.2/H09_FINAL_INTEGRATION_REPORT.md",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "reports/qir-kernel-1.2/INDEPENDENT_RECOMPUTE_REPORT.md",
+   "kind": "report",
+   "bytes": 4276,
+   "sha256_expected": "b5b74a3a4421b9a8e0e9a565470ef486f7422158b4640b6c1631cf830aafc504",
+   "sha256_observed": "b5b74a3a4421b9a8e0e9a565470ef486f7422158b4640b6c1631cf830aafc504",
+   "storage_expected": "repo",
+   "found_path": "/opt/work/closure/repo/reports/qir-kernel-1.2/INDEPENDENT_RECOMPUTE_REPORT.md",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "reports/qir-kernel-1.2/QIR11_EVIDENCE_RECONCILIATION.md",
+   "kind": "report",
+   "bytes": 7080,
+   "sha256_expected": "e1d890fd6d11803f0a57c8677995f42ddb4a084cafa07771cad17df93ac50974",
+   "sha256_observed": "e1d890fd6d11803f0a57c8677995f42ddb4a084cafa07771cad17df93ac50974",
+   "storage_expected": "repo",
+   "found_path": "/opt/work/closure/repo/reports/qir-kernel-1.2/QIR11_EVIDENCE_RECONCILIATION.md",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "reports/qir-kernel-1.2/RX7900XTX_LINUX_MIGRATION_GUIDE.md",
+   "kind": "report",
+   "bytes": 4573,
+   "sha256_expected": "75d22d6355066511555681cfbc598d666b367bd18654219b0296278f8af1c83b",
+   "sha256_observed": "75d22d6355066511555681cfbc598d666b367bd18654219b0296278f8af1c83b",
+   "storage_expected": "repo",
+   "found_path": "/opt/work/closure/repo/reports/qir-kernel-1.2/RX7900XTX_LINUX_MIGRATION_GUIDE.md",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "reports/qir-kernel-1.2/UPSTREAM_CONTRIBUTION_PACKAGE.md",
+   "kind": "report",
+   "bytes": 3126,
+   "sha256_expected": "6b29ed8044a05e8ecc213b4985f053c03ad7da0d419daa4e309d00b9357e9eed",
+   "sha256_observed": "6b29ed8044a05e8ecc213b4985f053c03ad7da0d419daa4e309d00b9357e9eed",
+   "storage_expected": "repo",
+   "found_path": "/opt/work/closure/repo/reports/qir-kernel-1.2/UPSTREAM_CONTRIBUTION_PACKAGE.md",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "campaign/qir-kernel-1.2/ATTENTION_AUTOTUNE_LEDGER.jsonl",
+   "kind": "campaign",
+   "bytes": 1858,
+   "sha256_expected": "851f9371d9d8f4a0ea790d0018262a194e137b3a3b9164781358b81b1c730be7",
+   "sha256_observed": "851f9371d9d8f4a0ea790d0018262a194e137b3a3b9164781358b81b1c730be7",
+   "storage_expected": "repo",
+   "found_path": "/opt/work/closure/repo/campaign/qir-kernel-1.2/ATTENTION_AUTOTUNE_LEDGER.jsonl",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "campaign/qir-kernel-1.2/BF16_NONINFERIORITY_PROTOCOL.json",
+   "kind": "campaign",
+   "bytes": 1646,
+   "sha256_expected": "4f9454cf30f026ded60236c18b0249e83ea84b30d1279b9852b9a667be663505",
+   "sha256_observed": "4f9454cf30f026ded60236c18b0249e83ea84b30d1279b9852b9a667be663505",
+   "storage_expected": "repo",
+   "found_path": "/opt/work/closure/repo/campaign/qir-kernel-1.2/BF16_NONINFERIORITY_PROTOCOL.json",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "campaign/qir-kernel-1.2/ENVIRONMENT_LOCK.json",
+   "kind": "campaign",
+   "bytes": 3482,
+   "sha256_expected": "9eec11501da5e8ad6ea2e8fe8cefe605caab2bac3bdfb1f90aeda3ed9d7a0cd2",
+   "sha256_observed": "9eec11501da5e8ad6ea2e8fe8cefe605caab2bac3bdfb1f90aeda3ed9d7a0cd2",
+   "storage_expected": "repo",
+   "found_path": "/opt/work/closure/repo/campaign/qir-kernel-1.2/ENVIRONMENT_LOCK.json",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "campaign/qir-kernel-1.2/EXPERIMENT_REGISTRY.jsonl",
+   "kind": "campaign",
+   "bytes": 2833,
+   "sha256_expected": "cd02da9a591adf8c8345d626b1f149be0b2d128453ef766862a56b2b1b1508b0",
+   "sha256_observed": "cd02da9a591adf8c8345d626b1f149be0b2d128453ef766862a56b2b1b1508b0",
+   "storage_expected": "repo",
+   "found_path": "/opt/work/closure/repo/campaign/qir-kernel-1.2/EXPERIMENT_REGISTRY.jsonl",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "campaign/qir-kernel-1.2/FROZEN_CONDITIONING_MANIFEST.json",
+   "kind": "campaign",
+   "bytes": 1030,
+   "sha256_expected": "29d9427b71e0454cd69a55b1288ede386596580d152e42b2608877e666ebb45b",
+   "sha256_observed": "29d9427b71e0454cd69a55b1288ede386596580d152e42b2608877e666ebb45b",
+   "storage_expected": "repo",
+   "found_path": "/opt/work/closure/repo/campaign/qir-kernel-1.2/FROZEN_CONDITIONING_MANIFEST.json",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "campaign/qir-kernel-1.2/FROZEN_LATENT_MANIFEST.json",
+   "kind": "campaign",
+   "bytes": 1486,
+   "sha256_expected": "1f705939ee82ac42dda98725fe29e2a73886df5981000585f7f6192b8f206b7b",
+   "sha256_observed": "1f705939ee82ac42dda98725fe29e2a73886df5981000585f7f6192b8f206b7b",
+   "storage_expected": "repo",
+   "found_path": "/opt/work/closure/repo/campaign/qir-kernel-1.2/FROZEN_LATENT_MANIFEST.json",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "campaign/qir-kernel-1.2/GPU_LEASE_LEDGER.jsonl",
+   "kind": "campaign",
+   "bytes": 1248,
+   "sha256_expected": "44f88eee458068b849beac0581305a3d7d5360a8271d3df1d551363f74c17686",
+   "sha256_observed": "44f88eee458068b849beac0581305a3d7d5360a8271d3df1d551363f74c17686",
+   "storage_expected": "repo",
+   "found_path": "/opt/work/closure/repo/campaign/qir-kernel-1.2/GPU_LEASE_LEDGER.jsonl",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "campaign/qir-kernel-1.2/H00_GATE_VERDICT.json",
+   "kind": "campaign",
+   "bytes": 1415,
+   "sha256_expected": "95f799173f30b2880adc56922041e76221a1529b3b379fbaae65b45958df876f",
+   "sha256_observed": "95f799173f30b2880adc56922041e76221a1529b3b379fbaae65b45958df876f",
+   "storage_expected": "repo",
+   "found_path": "/opt/work/closure/repo/campaign/qir-kernel-1.2/H00_GATE_VERDICT.json",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "campaign/qir-kernel-1.2/H01_GATE_VERDICT.json",
+   "kind": "campaign",
+   "bytes": 943,
+   "sha256_expected": "ed60730d84d736b9da98f04c5b9f2f49fa8feff3dc306e7068d354c4b875d6f2",
+   "sha256_observed": "ed60730d84d736b9da98f04c5b9f2f49fa8feff3dc306e7068d354c4b875d6f2",
+   "storage_expected": "repo",
+   "found_path": "/opt/work/closure/repo/campaign/qir-kernel-1.2/H01_GATE_VERDICT.json",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "campaign/qir-kernel-1.2/H02_GATE_VERDICT.json",
+   "kind": "campaign",
+   "bytes": 1738,
+   "sha256_expected": "3331aeb65faf1b46f46dbcd4c622fdaa9ef76bb37f5dc9e9f8ac29e745a7d2a1",
+   "sha256_observed": "3331aeb65faf1b46f46dbcd4c622fdaa9ef76bb37f5dc9e9f8ac29e745a7d2a1",
+   "storage_expected": "repo",
+   "found_path": "/opt/work/closure/repo/campaign/qir-kernel-1.2/H02_GATE_VERDICT.json",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "campaign/qir-kernel-1.2/H03_GATE_VERDICT.json",
+   "kind": "campaign",
+   "bytes": 709,
+   "sha256_expected": "5f3293a59dfc07ad35c92d197a9e7fe8c238720b043d743cc89d4785eb1128b4",
+   "sha256_observed": "5f3293a59dfc07ad35c92d197a9e7fe8c238720b043d743cc89d4785eb1128b4",
+   "storage_expected": "repo",
+   "found_path": "/opt/work/closure/repo/campaign/qir-kernel-1.2/H03_GATE_VERDICT.json",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "campaign/qir-kernel-1.2/H04_GATE_VERDICT.json",
+   "kind": "campaign",
+   "bytes": 733,
+   "sha256_expected": "9375bd40c110becee9a057c649764a23974e5bae6510fd3aaaf2ff8fe8a3b538",
+   "sha256_observed": "9375bd40c110becee9a057c649764a23974e5bae6510fd3aaaf2ff8fe8a3b538",
+   "storage_expected": "repo",
+   "found_path": "/opt/work/closure/repo/campaign/qir-kernel-1.2/H04_GATE_VERDICT.json",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "campaign/qir-kernel-1.2/H05_GATE_VERDICT.json",
+   "kind": "campaign",
+   "bytes": 740,
+   "sha256_expected": "2decfca0bbb59588ebf730386e679cd31f4ecb016ea6440f58d424e89aa7e228",
+   "sha256_observed": "2decfca0bbb59588ebf730386e679cd31f4ecb016ea6440f58d424e89aa7e228",
+   "storage_expected": "repo",
+   "found_path": "/opt/work/closure/repo/campaign/qir-kernel-1.2/H05_GATE_VERDICT.json",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "campaign/qir-kernel-1.2/H06_GATE_VERDICT.json",
+   "kind": "campaign",
+   "bytes": 1536,
+   "sha256_expected": "50330e4bc5e5fd5344a2bce6c3d550366a45c192364a0d9d5d98c93b3a400e9b",
+   "sha256_observed": "50330e4bc5e5fd5344a2bce6c3d550366a45c192364a0d9d5d98c93b3a400e9b",
+   "storage_expected": "repo",
+   "found_path": "/opt/work/closure/repo/campaign/qir-kernel-1.2/H06_GATE_VERDICT.json",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "campaign/qir-kernel-1.2/H07_GATE_VERDICT.json",
+   "kind": "campaign",
+   "bytes": 606,
+   "sha256_expected": "aa58c079b52926420131ba5cbb034a22f079b7f10cc309fcfd9f465a42fefacf",
+   "sha256_observed": "aa58c079b52926420131ba5cbb034a22f079b7f10cc309fcfd9f465a42fefacf",
+   "storage_expected": "repo",
+   "found_path": "/opt/work/closure/repo/campaign/qir-kernel-1.2/H07_GATE_VERDICT.json",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "campaign/qir-kernel-1.2/H08_GATE_VERDICT.json",
+   "kind": "campaign",
+   "bytes": 387,
+   "sha256_expected": "8513bdf607a4968ab55df140077a5217bc602b2d0ac0627801c350e610873ec1",
+   "sha256_observed": "8513bdf607a4968ab55df140077a5217bc602b2d0ac0627801c350e610873ec1",
+   "storage_expected": "repo",
+   "found_path": "/opt/work/closure/repo/campaign/qir-kernel-1.2/H08_GATE_VERDICT.json",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "campaign/qir-kernel-1.2/H09_GATE_VERDICT.json",
+   "kind": "campaign",
+   "bytes": 945,
+   "sha256_expected": "449c51b976975880da40572ea7bb5a23dae9a0fdd758c8304f53530a0e91f68e",
+   "sha256_observed": "449c51b976975880da40572ea7bb5a23dae9a0fdd758c8304f53530a0e91f68e",
+   "storage_expected": "repo",
+   "found_path": "/opt/work/closure/repo/campaign/qir-kernel-1.2/H09_GATE_VERDICT.json",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "campaign/qir-kernel-1.2/MISSION_STATE.json",
+   "kind": "campaign",
+   "bytes": 1796,
+   "sha256_expected": "f8c0472646e7eb40abb5bee0752b47630b7d20284682dcb06913e3f6ff1d5893",
+   "sha256_observed": "f8c0472646e7eb40abb5bee0752b47630b7d20284682dcb06913e3f6ff1d5893",
+   "storage_expected": "repo",
+   "found_path": "/opt/work/closure/repo/campaign/qir-kernel-1.2/MISSION_STATE.json",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "campaign/qir-kernel-1.2/QUALITY_CONTRACT_V2.json",
+   "kind": "campaign",
+   "bytes": 4216,
+   "sha256_expected": "1805a2c31694096b8dd4b0f41a88ac03c420fd5e29172a067cae267f071179b2",
+   "sha256_observed": "1805a2c31694096b8dd4b0f41a88ac03c420fd5e29172a067cae267f071179b2",
+   "storage_expected": "repo",
+   "found_path": "/opt/work/closure/repo/campaign/qir-kernel-1.2/QUALITY_CONTRACT_V2.json",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "campaign/qir-kernel-1.2/RECOVERY_RUNBOOK.md",
+   "kind": "campaign",
+   "bytes": 2713,
+   "sha256_expected": "ead0cde62e26a12b090b5b7b18ff9abc4545dd1d0cfd1dee07b3b3a4e6c2722b",
+   "sha256_observed": "ead0cde62e26a12b090b5b7b18ff9abc4545dd1d0cfd1dee07b3b3a4e6c2722b",
+   "storage_expected": "repo",
+   "found_path": "/opt/work/closure/repo/campaign/qir-kernel-1.2/RECOVERY_RUNBOOK.md",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "campaign/qir-kernel-1.2/VAE_AUTOTUNE_LEDGER.jsonl",
+   "kind": "campaign",
+   "bytes": 1435,
+   "sha256_expected": "ca9fd5fcda60bfa2b31bf98d8fc51c99b307155e1f46f68c15be418c0322e107",
+   "sha256_observed": "ca9fd5fcda60bfa2b31bf98d8fc51c99b307155e1f46f68c15be418c0322e107",
+   "storage_expected": "repo",
+   "found_path": "/opt/work/closure/repo/campaign/qir-kernel-1.2/VAE_AUTOTUNE_LEDGER.jsonl",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "patches/qir-kernel-1.2/attention_ctaq64.patch",
+   "kind": "patch",
+   "bytes": 447,
+   "sha256_expected": "b17aace0de7ebfc40056a35308fffdeeba398964d6f65aebf02bd94c19c5f367",
+   "sha256_observed": "b17aace0de7ebfc40056a35308fffdeeba398964d6f65aebf02bd94c19c5f367",
+   "storage_expected": "repo",
+   "found_path": "/opt/work/closure/repo/patches/qir-kernel-1.2/attention_ctaq64.patch",
+   "retention": "RETAINED_IN_GITHUB"
+  },
+  {
+   "path": "/opt/work/qir12/libs/libqir_attn_ck64.so",
+   "kind": "binary",
+   "bytes": 13810632,
+   "sha256_expected": "2af95e0c1578a3cb41607c5f83992afee0741f8282a55b76446454e69eb2fa81",
+   "sha256_observed": "2af95e0c1578a3cb41607c5f83992afee0741f8282a55b76446454e69eb2fa81",
+   "storage_expected": "local",
+   "found_path": "/opt/work/qir12/libs/libqir_attn_ck64.so",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE",
+   "nfs_path": "/workspace/qir-linux-research-1.2/historical/__opt__work__qir12__libs__libqir_attn_ck64.so",
+   "nfs_sha256": "2af95e0c1578a3cb41607c5f83992afee0741f8282a55b76446454e69eb2fa81"
+  },
+  {
+   "path": "/opt/work/qir12/traces/attn_2048_safe/attn_dump_s1_b10.pt",
+   "kind": "raw_dump",
+   "bytes": 537725431,
+   "sha256_expected": "11f09c391082e14f3e0c945ec3eb7446fa6bd96b276e50d41c23dfa84769bccc",
+   "sha256_observed": "11f09c391082e14f3e0c945ec3eb7446fa6bd96b276e50d41c23dfa84769bccc",
+   "storage_expected": "local",
+   "found_path": "/opt/work/qir12/traces/attn_2048_safe/attn_dump_s1_b10.pt",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE",
+   "nfs_path": "/workspace/qir-linux-research-1.2/historical/__opt__work__qir12__traces__attn_2048_safe__attn_dump_s1_b10.pt",
+   "nfs_sha256": "11f09c391082e14f3e0c945ec3eb7446fa6bd96b276e50d41c23dfa84769bccc"
+  },
+  {
+   "path": "/opt/work/qir12/traces/attn_2048_safe/attention.jsonl",
+   "kind": "raw_trace",
+   "bytes": 129161,
+   "sha256_expected": "6deea400846e6c18aa4bd06f21c771f7a06453d4240d2c297d35b8de99261161",
+   "sha256_observed": "6deea400846e6c18aa4bd06f21c771f7a06453d4240d2c297d35b8de99261161",
+   "storage_expected": "local",
+   "found_path": "/opt/work/qir12/traces/attn_2048_safe/attention.jsonl",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE",
+   "nfs_path": "/workspace/qir-linux-research-1.2/historical/__opt__work__qir12__traces__attn_2048_safe__attention.jsonl",
+   "nfs_sha256": "6deea400846e6c18aa4bd06f21c771f7a06453d4240d2c297d35b8de99261161"
+  },
+  {
+   "path": "/opt/work/qir12/traces/prof2048_cached/key_averages.json",
+   "kind": "raw_profile",
+   "bytes": 92150,
+   "sha256_expected": "913373ea01c427e6f8935806c6c4518ad1cb10271358ff2ca43e5e9b2bb98a14",
+   "sha256_observed": "913373ea01c427e6f8935806c6c4518ad1cb10271358ff2ca43e5e9b2bb98a14",
+   "storage_expected": "local",
+   "found_path": "/opt/work/qir12/traces/prof2048_cached/key_averages.json",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE",
+   "nfs_path": "/workspace/qir-linux-research-1.2/historical/__opt__work__qir12__traces__prof2048_cached__key_averages.json",
+   "nfs_sha256": "913373ea01c427e6f8935806c6c4518ad1cb10271358ff2ca43e5e9b2bb98a14"
+  },
+  {
+   "path": "/opt/work/qir12/traces/trajA/t0007_s0.221679.pt",
+   "kind": "raw_tensor",
+   "bytes": 4622569,
+   "sha256_expected": "532e964d746d6a795094d23ebd707fb379343691568f5198bae4afd3c14ec478",
+   "sha256_observed": "532e964d746d6a795094d23ebd707fb379343691568f5198bae4afd3c14ec478",
+   "storage_expected": "local",
+   "found_path": "/opt/work/qir12/traces/trajA/t0007_s0.221679.pt",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE",
+   "nfs_path": "/workspace/qir-linux-research-1.2/historical/__opt__work__qir12__traces__trajA__t0007_s0.221679.pt",
+   "nfs_sha256": "532e964d746d6a795094d23ebd707fb379343691568f5198bae4afd3c14ec478"
+  },
+  {
+   "path": "/opt/work/qir12/traces/trajB/t0007_s0.221679.pt",
+   "kind": "raw_tensor",
+   "bytes": 4622569,
+   "sha256_expected": "532e964d746d6a795094d23ebd707fb379343691568f5198bae4afd3c14ec478",
+   "sha256_observed": "532e964d746d6a795094d23ebd707fb379343691568f5198bae4afd3c14ec478",
+   "storage_expected": "local",
+   "found_path": "/opt/work/qir12/traces/trajB/t0007_s0.221679.pt",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE",
+   "nfs_path": "/workspace/qir-linux-research-1.2/historical/__opt__work__qir12__traces__trajB__t0007_s0.221679.pt",
+   "nfs_sha256": "532e964d746d6a795094d23ebd707fb379343691568f5198bae4afd3c14ec478"
+  },
+  {
+   "path": "/opt/work/qir12/artifacts/h09_soak/soak.json",
+   "kind": "raw_soak",
+   "bytes": 15209,
+   "sha256_expected": "51b0149554809ad6423a8e595498833089e4491fb3e3d9b5de0e78632a4d7127",
+   "sha256_observed": "51b0149554809ad6423a8e595498833089e4491fb3e3d9b5de0e78632a4d7127",
+   "storage_expected": "local",
+   "found_path": "/opt/work/qir12/artifacts/h09_soak/soak.json",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE",
+   "nfs_path": "/workspace/qir-linux-research-1.2/historical/__opt__work__qir12__artifacts__h09_soak__soak.json",
+   "nfs_sha256": "51b0149554809ad6423a8e595498833089e4491fb3e3d9b5de0e78632a4d7127"
+  },
+  {
+   "path": "/opt/work/qir12/artifacts/h09_matrix/matrix.json",
+   "kind": "raw_matrix",
+   "bytes": 4423,
+   "sha256_expected": "ce88724688ba0338b1f04709168b9a8d2de11bc7959fae8ea3ecb44932c8fbf5",
+   "sha256_observed": "ce88724688ba0338b1f04709168b9a8d2de11bc7959fae8ea3ecb44932c8fbf5",
+   "storage_expected": "local",
+   "found_path": "/opt/work/qir12/artifacts/h09_matrix/matrix.json",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE",
+   "nfs_path": "/workspace/qir-linux-research-1.2/historical/__opt__work__qir12__artifacts__h09_matrix__matrix.json",
+   "nfs_sha256": "ce88724688ba0338b1f04709168b9a8d2de11bc7959fae8ea3ecb44932c8fbf5"
+  },
+  {
+   "path": "/opt/work/qir12/artifacts/h08/ATTENTION_MUTATION_RESULTS.json",
+   "kind": "mutation",
+   "bytes": 524,
+   "sha256_expected": "41016a691daa1d2d1f57e2930f1cdc769294173f83c1a65d91e7530d92a6298e",
+   "sha256_observed": "41016a691daa1d2d1f57e2930f1cdc769294173f83c1a65d91e7530d92a6298e",
+   "storage_expected": "local",
+   "found_path": "/opt/work/qir12/artifacts/h08/ATTENTION_MUTATION_RESULTS.json",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE",
+   "nfs_path": "/workspace/qir-linux-research-1.2/historical/__opt__work__qir12__artifacts__h08__ATTENTION_MUTATION_RESULTS.json",
+   "nfs_sha256": "41016a691daa1d2d1f57e2930f1cdc769294173f83c1a65d91e7530d92a6298e"
+  },
+  {
+   "path": "/opt/work/qir12/artifacts/h08/VAE_MUTATION_RESULTS.json",
+   "kind": "mutation",
+   "bytes": 793,
+   "sha256_expected": "f5d03f08a64bee3f0a0136f7d1f01eae932468c02f34c5b95d2cecc2ffb41530",
+   "sha256_observed": "f5d03f08a64bee3f0a0136f7d1f01eae932468c02f34c5b95d2cecc2ffb41530",
+   "storage_expected": "local",
+   "found_path": "/opt/work/qir12/artifacts/h08/VAE_MUTATION_RESULTS.json",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE",
+   "nfs_path": "/workspace/qir-linux-research-1.2/historical/__opt__work__qir12__artifacts__h08__VAE_MUTATION_RESULTS.json",
+   "nfs_sha256": "f5d03f08a64bee3f0a0136f7d1f01eae932468c02f34c5b95d2cecc2ffb41530"
+  },
+  {
+   "path": "/opt/work/qir12/artifacts/h08/triton_rca.json",
+   "kind": "rca",
+   "bytes": 684,
+   "sha256_expected": "da2e66b33ccde5afe4671589fef4fbc249edbedab37575a1e5d87843f8e84549",
+   "sha256_observed": "da2e66b33ccde5afe4671589fef4fbc249edbedab37575a1e5d87843f8e84549",
+   "storage_expected": "local",
+   "found_path": "/opt/work/qir12/artifacts/h08/triton_rca.json",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE",
+   "nfs_path": "/workspace/qir-linux-research-1.2/historical/__opt__work__qir12__artifacts__h08__triton_rca.json",
+   "nfs_sha256": "da2e66b33ccde5afe4671589fef4fbc249edbedab37575a1e5d87843f8e84549"
+  },
+  {
+   "path": "/opt/work/qir12/artifacts/h03h04/h03_probe.json",
+   "kind": "probe",
+   "bytes": 750,
+   "sha256_expected": "d8444d21a24b3f6b1cfec49cb631f2b5baa69b4904a456ca543aa5a8fd6b296f",
+   "sha256_observed": "d8444d21a24b3f6b1cfec49cb631f2b5baa69b4904a456ca543aa5a8fd6b296f",
+   "storage_expected": "local",
+   "found_path": "/opt/work/qir12/artifacts/h03h04/h03_probe.json",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE",
+   "nfs_path": "/workspace/qir-linux-research-1.2/historical/__opt__work__qir12__artifacts__h03h04__h03_probe.json",
+   "nfs_sha256": "d8444d21a24b3f6b1cfec49cb631f2b5baa69b4904a456ca543aa5a8fd6b296f"
+  },
+  {
+   "path": "/opt/work/qir12/artifacts/h03h04/bf16_40/record.json",
+   "kind": "result",
+   "bytes": 2880,
+   "sha256_expected": "5822dd8264a56a405882d4ed4c911f2e2c25ec94a1835f6716dda1dc86647484",
+   "sha256_observed": "5822dd8264a56a405882d4ed4c911f2e2c25ec94a1835f6716dda1dc86647484",
+   "storage_expected": "local",
+   "found_path": "/opt/work/qir12/artifacts/h03h04/bf16_40/record.json",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE",
+   "nfs_path": "/workspace/qir-linux-research-1.2/historical/__opt__work__qir12__artifacts__h03h04__bf16_40__record.json",
+   "nfs_sha256": "5822dd8264a56a405882d4ed4c911f2e2c25ec94a1835f6716dda1dc86647484"
+  },
+  {
+   "path": "/opt/work/qir12/artifacts/h06/quality_tiled_2048.json",
+   "kind": "quality",
+   "bytes": 1485,
+   "sha256_expected": "64e16eeae239118fa38ab213f0b95cf326147e6128598d78c1480e570f32e12a",
+   "sha256_observed": "64e16eeae239118fa38ab213f0b95cf326147e6128598d78c1480e570f32e12a",
+   "storage_expected": "local",
+   "found_path": "/opt/work/qir12/artifacts/h06/quality_tiled_2048.json",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE",
+   "nfs_path": "/workspace/qir-linux-research-1.2/historical/__opt__work__qir12__artifacts__h06__quality_tiled_2048.json",
+   "nfs_sha256": "64e16eeae239118fa38ab213f0b95cf326147e6128598d78c1480e570f32e12a"
+  }
+ ],
+ "counts": {
+  "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE": 14,
+  "RETAINED_IN_GITHUB": 62
+ },
+ "closure_artifacts": [
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_1024_base/t0000_s1.000000.pt",
+   "bytes": 1476841,
+   "sha256": "32eb66e215d9df7c212089c488446ef03a504140353db1db9db131def7bf6fc7",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_1024_base/t0001_s0.933137.pt",
+   "bytes": 1476841,
+   "sha256": "1d109e1924562983165a730067c9577e0ac8053355b52b480b540b139d5ed88c",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_1024_base/t0002_s0.856757.pt",
+   "bytes": 1476841,
+   "sha256": "ad644a3b3ba1a0545200bf13dba8bb00e064be45b988346e475f0c9ef0e69493",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_1024_base/t0003_s0.768672.pt",
+   "bytes": 1476841,
+   "sha256": "57e7b4d651577d9c7f0e62a3ba09b257d09f5ff4560a0e435631eafed527e164",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_1024_base/t0004_s0.665967.pt",
+   "bytes": 1476841,
+   "sha256": "7a7948d84c4adf6302929af7a118cc5f7e2cd8538583394be42b02c37edde708",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_1024_base/t0005_s0.544674.pt",
+   "bytes": 1476841,
+   "sha256": "5d7f8478bf5e5b1e63b43790d525d5d20bf5e5933e2c7c73a0b2c79412620f1d",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_1024_base/t0006_s0.399245.pt",
+   "bytes": 1476841,
+   "sha256": "c1a187b21048dc13415ac186fc36b2ec802e4885e22f473f5449eac870e1b075",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_1024_base/t0007_s0.221679.pt",
+   "bytes": 1476841,
+   "sha256": "1bb5b0e864a202d12d982c59ae148893406f285f345ab375bc4028e97743bb93",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_1024_base/t0008_s1.000000.pt",
+   "bytes": 1476841,
+   "sha256": "870ed96dcebdb908f4a0d1a287c44a908903fe4e986361d167f725b23dcf6b0d",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_1024_base/t0009_s0.933137.pt",
+   "bytes": 1476841,
+   "sha256": "213a71cfd39e091164d4fe1358543acc6ab4e8d9bb978c0006902d61e35818bb",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_1024_base/t0010_s0.856757.pt",
+   "bytes": 1476841,
+   "sha256": "c486e4239688b1fd29592126472c7619eb732cecbb0b1fbaa942cc9ee92afac1",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_1024_base/t0011_s0.768672.pt",
+   "bytes": 1476841,
+   "sha256": "61a13c43f76bf09cda26c24ad1ae43eccb59138e74604d2aa1041ab9aa320b6c",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_1024_base/t0012_s0.665967.pt",
+   "bytes": 1476841,
+   "sha256": "dbcccaad264a82a9456faa4b30d22dad1bc5124f051587437bd7e69a1cfd60b3",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_1024_base/t0013_s0.544674.pt",
+   "bytes": 1476841,
+   "sha256": "9888a182a366ad3ae3abd81833099e763a96c28f5897f3afc2821495178c1148",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_1024_base/t0014_s0.399245.pt",
+   "bytes": 1476841,
+   "sha256": "9b173ea50329a4f957991e6bd8b2d63cbd1fefd70d6f8bda09c6bccb416bb897",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_1024_base/t0015_s0.221679.pt",
+   "bytes": 1476841,
+   "sha256": "68ab08baeaeda0b06b6a53eec47007d1b01cd90d8d740847afa62a741aac6164",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_1024_base/t0016_s1.000000.pt",
+   "bytes": 1476841,
+   "sha256": "02d93bb378ff101bde3f078025eeceb481fb3fab7b2862fc2e26aa295ee67b12",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_1024_base/t0017_s0.933137.pt",
+   "bytes": 1476841,
+   "sha256": "e82bd8b4aca5945686265412e651e0dd622f8b2c4fe949e49b8e9f3fc5ede921",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_1024_base/t0018_s0.856757.pt",
+   "bytes": 1476841,
+   "sha256": "2911ea8eefcc0872b166957e3f869260a66d51d1561d29b0bdb5ba86fc480982",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_1024_base/t0019_s0.768672.pt",
+   "bytes": 1476841,
+   "sha256": "b668bf49a165c33cb1b04e896c24737ba722a7198daef52918fb4c983472e58b",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_1024_base/t0020_s0.665967.pt",
+   "bytes": 1476841,
+   "sha256": "f253d1aeae5de0581d9c1f32dfb3077011941146907756f8d8fb075347748af8",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_1024_base/t0021_s0.544674.pt",
+   "bytes": 1476841,
+   "sha256": "3c970f6cd3232de67dc26880d2b4dbd8a1382d433e0010b4c6ab0e5073938667",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_1024_base/t0022_s0.399245.pt",
+   "bytes": 1476841,
+   "sha256": "842ad582903f5a5f4f92d72505dedb44c721b3d4aacb9b6385acefc3b5f62ce3",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_1024_base/t0023_s0.221679.pt",
+   "bytes": 1476841,
+   "sha256": "3e5cab30f2c739871aecdc47f1af0b5a180db06ee0c2b9e5c598bee93cf819a1",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_1024_base/t0024_s1.000000.pt",
+   "bytes": 1476841,
+   "sha256": "aadaf6bc1b64a2a0d3212a598b802cc24a2187fe1f99697396798b557fb73981",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_1024_base/t0025_s0.933137.pt",
+   "bytes": 1476841,
+   "sha256": "a473fccda3e16e7fad8b9ed2b3a64b9a29caf90988ca99ac68b568a65405b9e3",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_1024_base/t0026_s0.856757.pt",
+   "bytes": 1476841,
+   "sha256": "4d6e5c81b2d7f45737e6a5833171714c97536d3222ebac6cf8627045820d0571",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_1024_base/t0027_s0.768672.pt",
+   "bytes": 1476841,
+   "sha256": "b7d1e844240f13515a9057580bd826208d6b65595bf6769eb5449a95fd53cdc6",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_1024_base/t0028_s0.665967.pt",
+   "bytes": 1476841,
+   "sha256": "3e4d1e3f3b7bb5599f9cbe1044f9753e4f5e77eb9ce807bca0971bca4854a78d",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_1024_base/t0029_s0.544674.pt",
+   "bytes": 1476841,
+   "sha256": "13bbb5ea12cdbfbbc4e5da4acb4617f6046a530ed867793e154781a8d1d9bdfb",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_1024_base/t0030_s0.399245.pt",
+   "bytes": 1476841,
+   "sha256": "cdad968f2155152cd1d81551e115abcdd441003c944eba328dd7d9967d3e1291",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_1024_base/t0031_s0.221679.pt",
+   "bytes": 1476841,
+   "sha256": "7e9af9b8b53c6a1722611ab283b4732fe676dbeef96b8075d73d8a76901e0b58",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_1024_safe/t0000_s1.000000.pt",
+   "bytes": 1476841,
+   "sha256": "32eb66e215d9df7c212089c488446ef03a504140353db1db9db131def7bf6fc7",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_1024_safe/t0001_s0.933137.pt",
+   "bytes": 1476841,
+   "sha256": "1d109e1924562983165a730067c9577e0ac8053355b52b480b540b139d5ed88c",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_1024_safe/t0002_s0.856757.pt",
+   "bytes": 1476841,
+   "sha256": "ad644a3b3ba1a0545200bf13dba8bb00e064be45b988346e475f0c9ef0e69493",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_1024_safe/t0003_s0.768672.pt",
+   "bytes": 1476841,
+   "sha256": "57e7b4d651577d9c7f0e62a3ba09b257d09f5ff4560a0e435631eafed527e164",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_1024_safe/t0004_s0.665967.pt",
+   "bytes": 1476841,
+   "sha256": "7a7948d84c4adf6302929af7a118cc5f7e2cd8538583394be42b02c37edde708",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_1024_safe/t0005_s0.544674.pt",
+   "bytes": 1476841,
+   "sha256": "5d7f8478bf5e5b1e63b43790d525d5d20bf5e5933e2c7c73a0b2c79412620f1d",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_1024_safe/t0006_s0.399245.pt",
+   "bytes": 1476841,
+   "sha256": "c1a187b21048dc13415ac186fc36b2ec802e4885e22f473f5449eac870e1b075",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_1024_safe/t0007_s0.221679.pt",
+   "bytes": 1476841,
+   "sha256": "1bb5b0e864a202d12d982c59ae148893406f285f345ab375bc4028e97743bb93",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_1024_safe/t0008_s1.000000.pt",
+   "bytes": 1476841,
+   "sha256": "870ed96dcebdb908f4a0d1a287c44a908903fe4e986361d167f725b23dcf6b0d",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_1024_safe/t0009_s0.933137.pt",
+   "bytes": 1476841,
+   "sha256": "213a71cfd39e091164d4fe1358543acc6ab4e8d9bb978c0006902d61e35818bb",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_1024_safe/t0010_s0.856757.pt",
+   "bytes": 1476841,
+   "sha256": "c486e4239688b1fd29592126472c7619eb732cecbb0b1fbaa942cc9ee92afac1",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_1024_safe/t0011_s0.768672.pt",
+   "bytes": 1476841,
+   "sha256": "61a13c43f76bf09cda26c24ad1ae43eccb59138e74604d2aa1041ab9aa320b6c",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_1024_safe/t0012_s0.665967.pt",
+   "bytes": 1476841,
+   "sha256": "dbcccaad264a82a9456faa4b30d22dad1bc5124f051587437bd7e69a1cfd60b3",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_1024_safe/t0013_s0.544674.pt",
+   "bytes": 1476841,
+   "sha256": "9888a182a366ad3ae3abd81833099e763a96c28f5897f3afc2821495178c1148",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_1024_safe/t0014_s0.399245.pt",
+   "bytes": 1476841,
+   "sha256": "9b173ea50329a4f957991e6bd8b2d63cbd1fefd70d6f8bda09c6bccb416bb897",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_1024_safe/t0015_s0.221679.pt",
+   "bytes": 1476841,
+   "sha256": "68ab08baeaeda0b06b6a53eec47007d1b01cd90d8d740847afa62a741aac6164",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_1024_safe/t0016_s1.000000.pt",
+   "bytes": 1476841,
+   "sha256": "02d93bb378ff101bde3f078025eeceb481fb3fab7b2862fc2e26aa295ee67b12",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_1024_safe/t0017_s0.933137.pt",
+   "bytes": 1476841,
+   "sha256": "e82bd8b4aca5945686265412e651e0dd622f8b2c4fe949e49b8e9f3fc5ede921",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_1024_safe/t0018_s0.856757.pt",
+   "bytes": 1476841,
+   "sha256": "2911ea8eefcc0872b166957e3f869260a66d51d1561d29b0bdb5ba86fc480982",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_1024_safe/t0019_s0.768672.pt",
+   "bytes": 1476841,
+   "sha256": "b668bf49a165c33cb1b04e896c24737ba722a7198daef52918fb4c983472e58b",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_1024_safe/t0020_s0.665967.pt",
+   "bytes": 1476841,
+   "sha256": "f253d1aeae5de0581d9c1f32dfb3077011941146907756f8d8fb075347748af8",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_1024_safe/t0021_s0.544674.pt",
+   "bytes": 1476841,
+   "sha256": "3c970f6cd3232de67dc26880d2b4dbd8a1382d433e0010b4c6ab0e5073938667",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_1024_safe/t0022_s0.399245.pt",
+   "bytes": 1476841,
+   "sha256": "842ad582903f5a5f4f92d72505dedb44c721b3d4aacb9b6385acefc3b5f62ce3",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_1024_safe/t0023_s0.221679.pt",
+   "bytes": 1476841,
+   "sha256": "3e5cab30f2c739871aecdc47f1af0b5a180db06ee0c2b9e5c598bee93cf819a1",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_1024_safe/t0024_s1.000000.pt",
+   "bytes": 1476841,
+   "sha256": "aadaf6bc1b64a2a0d3212a598b802cc24a2187fe1f99697396798b557fb73981",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_1024_safe/t0025_s0.933137.pt",
+   "bytes": 1476841,
+   "sha256": "a473fccda3e16e7fad8b9ed2b3a64b9a29caf90988ca99ac68b568a65405b9e3",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_1024_safe/t0026_s0.856757.pt",
+   "bytes": 1476841,
+   "sha256": "4d6e5c81b2d7f45737e6a5833171714c97536d3222ebac6cf8627045820d0571",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_1024_safe/t0027_s0.768672.pt",
+   "bytes": 1476841,
+   "sha256": "b7d1e844240f13515a9057580bd826208d6b65595bf6769eb5449a95fd53cdc6",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_1024_safe/t0028_s0.665967.pt",
+   "bytes": 1476841,
+   "sha256": "3e4d1e3f3b7bb5599f9cbe1044f9753e4f5e77eb9ce807bca0971bca4854a78d",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_1024_safe/t0029_s0.544674.pt",
+   "bytes": 1476841,
+   "sha256": "13bbb5ea12cdbfbbc4e5da4acb4617f6046a530ed867793e154781a8d1d9bdfb",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_1024_safe/t0030_s0.399245.pt",
+   "bytes": 1476841,
+   "sha256": "cdad968f2155152cd1d81551e115abcdd441003c944eba328dd7d9967d3e1291",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_1024_safe/t0031_s0.221679.pt",
+   "bytes": 1476841,
+   "sha256": "7e9af9b8b53c6a1722611ab283b4732fe676dbeef96b8075d73d8a76901e0b58",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_2048_base/t0000_s1.000000.pt",
+   "bytes": 4622569,
+   "sha256": "15811706f853d349fb4daf0868d8ef8bb6b6a7dda99d52e0b62f55064beeae64",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_2048_base/t0001_s0.933137.pt",
+   "bytes": 4622569,
+   "sha256": "55820e9a38611b688c7e0ac33ccaeb6643ae879403bd0d83350388f951ba1e66",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_2048_base/t0002_s0.856757.pt",
+   "bytes": 4622569,
+   "sha256": "2dc3387d577c4e475a828871eb26d63dac5f16d2648c5cec3043512a90d38e47",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_2048_base/t0003_s0.768672.pt",
+   "bytes": 4622569,
+   "sha256": "486e3fbe6e5bd4cd08d82fd6721264a9f16e2db8ed4724ee860ad10e6222065f",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_2048_base/t0004_s0.665967.pt",
+   "bytes": 4622569,
+   "sha256": "a5abaf8dd0b70a4489743bd744326d48bd871dc88ce09550a84a297b1cc313d5",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_2048_base/t0005_s0.544674.pt",
+   "bytes": 4622569,
+   "sha256": "550089ae33c17858e6e0b149879ab2c4a14061970df09cd7b85991662b753ad0",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_2048_base/t0006_s0.399245.pt",
+   "bytes": 4622569,
+   "sha256": "4c3f8fd072b33a502fc11b1fdf78f1d3fb3ce8134f1a65a81e277a9cbd40c058",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_2048_base/t0007_s0.221679.pt",
+   "bytes": 4622569,
+   "sha256": "532e964d746d6a795094d23ebd707fb379343691568f5198bae4afd3c14ec478",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_2048_base/t0008_s1.000000.pt",
+   "bytes": 4622569,
+   "sha256": "d2e16df630f68179d9cc1b9361e8659e74234712219a4262d640ce7f25ca4be2",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_2048_base/t0009_s0.933137.pt",
+   "bytes": 4622569,
+   "sha256": "7ffa0b5c464e5b365fbff0f4413e90cc636373958e69a0e6ae8048e09d5b1257",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_2048_base/t0010_s0.856757.pt",
+   "bytes": 4622569,
+   "sha256": "57d29d1148681dc9e6662e803ebd17a5b5eab8c58774ef294a57526782f36135",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_2048_base/t0011_s0.768672.pt",
+   "bytes": 4622569,
+   "sha256": "dabd169e06c034f9efa2233770b1c6ba8dcfce88202d531d736748a19a5d5e3d",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_2048_base/t0012_s0.665967.pt",
+   "bytes": 4622569,
+   "sha256": "3ff2afb886d923154133f7ec38f8bbca10ff3f8ca48728c5b9f7cacdf34e458f",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_2048_base/t0013_s0.544674.pt",
+   "bytes": 4622569,
+   "sha256": "3e39b59ba9916367ab5c4bc10f2b4e1149fa8893ea8c461c6f75b539ef66e06d",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_2048_base/t0014_s0.399245.pt",
+   "bytes": 4622569,
+   "sha256": "b086d60b540130a3c492961fe5273f6f2eeefe94cbbb877dfe5225ff854d0f57",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_2048_base/t0015_s0.221679.pt",
+   "bytes": 4622569,
+   "sha256": "90621b514db4debd86cf61a3c55564ad9b9e623b5b0e0ac49635c2cbcba45ed0",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_2048_base/t0016_s1.000000.pt",
+   "bytes": 4622569,
+   "sha256": "f2480a441f1fddd0a1351ab08c1029b670d26630332cebbac04046028a4fb155",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_2048_base/t0017_s0.933137.pt",
+   "bytes": 4622569,
+   "sha256": "1cbdceac61f3845e7cc02b201384713d5b055aba0bbfa14f7ef3c5af95f9c8c2",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_2048_base/t0018_s0.856757.pt",
+   "bytes": 4622569,
+   "sha256": "76779179850a767a555f7e9cc6d0e8470cbdc0fdc4c106508aeb974f77da35eb",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_2048_base/t0019_s0.768672.pt",
+   "bytes": 4622569,
+   "sha256": "d1d3792b81a12da54d42ded791405928f1cadf76f2649b99f8e9aa3d9def53e1",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_2048_base/t0020_s0.665967.pt",
+   "bytes": 4622569,
+   "sha256": "83f554d486da0a3df0e2a84506dcb042daa7485ab7a77d4d7c0bdb2ee6f18f50",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_2048_base/t0021_s0.544674.pt",
+   "bytes": 4622569,
+   "sha256": "41c4183b94e6b92cbd930db14dad18f7484b8d07caba42def10c309e806bd5dd",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_2048_base/t0022_s0.399245.pt",
+   "bytes": 4622569,
+   "sha256": "31433ca350295df8d38924a2a5859d548e93fb7b3848222219612b82e58871ce",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_2048_base/t0023_s0.221679.pt",
+   "bytes": 4622569,
+   "sha256": "a98997368506f86629e0c3b8805de565bc94f9bd22cd6fee29110f2a79693e62",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_2048_base/t0024_s1.000000.pt",
+   "bytes": 4622569,
+   "sha256": "f483b3e8f97c196dd68ffb470c06fc9938969a68e63bdaac7d6aad54bc9576d8",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_2048_base/t0025_s0.933137.pt",
+   "bytes": 4622569,
+   "sha256": "02cce27c4a32dfe53abf55571becf4cf20182c5dbbba4f6f85011a65229f270f",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_2048_base/t0026_s0.856757.pt",
+   "bytes": 4622569,
+   "sha256": "8f0c27848a13c69337569c1c2c83345a6e42fa33b4df2aa91731c5f9f9435d27",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_2048_base/t0027_s0.768672.pt",
+   "bytes": 4622569,
+   "sha256": "8f990109ec80b1e49075b1eadbc0d3a8091a44ff7466816b9bc5cc75e2e47d68",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_2048_base/t0028_s0.665967.pt",
+   "bytes": 4622569,
+   "sha256": "88b6ebfbe9e696e9fbdf4a37ba6dec4620bfdc7357befafeaabe316b454b3648",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_2048_base/t0029_s0.544674.pt",
+   "bytes": 4622569,
+   "sha256": "e271eca0861866baff6fa9892ca44720f44ebd54203d918100919f2f0317056b",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_2048_base/t0030_s0.399245.pt",
+   "bytes": 4622569,
+   "sha256": "a14e336227e247582a1104ddc81e6069e866643211cc327596c1b2a74af45114",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_2048_base/t0031_s0.221679.pt",
+   "bytes": 4622569,
+   "sha256": "bdb40981e217c2c6198387a54b1516e17102f46e05be2ec2994c21103dce980c",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_2048_safe/t0000_s1.000000.pt",
+   "bytes": 4622569,
+   "sha256": "15811706f853d349fb4daf0868d8ef8bb6b6a7dda99d52e0b62f55064beeae64",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_2048_safe/t0001_s0.933137.pt",
+   "bytes": 4622569,
+   "sha256": "55820e9a38611b688c7e0ac33ccaeb6643ae879403bd0d83350388f951ba1e66",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_2048_safe/t0002_s0.856757.pt",
+   "bytes": 4622569,
+   "sha256": "2dc3387d577c4e475a828871eb26d63dac5f16d2648c5cec3043512a90d38e47",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_2048_safe/t0003_s0.768672.pt",
+   "bytes": 4622569,
+   "sha256": "486e3fbe6e5bd4cd08d82fd6721264a9f16e2db8ed4724ee860ad10e6222065f",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_2048_safe/t0004_s0.665967.pt",
+   "bytes": 4622569,
+   "sha256": "a5abaf8dd0b70a4489743bd744326d48bd871dc88ce09550a84a297b1cc313d5",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_2048_safe/t0005_s0.544674.pt",
+   "bytes": 4622569,
+   "sha256": "550089ae33c17858e6e0b149879ab2c4a14061970df09cd7b85991662b753ad0",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_2048_safe/t0006_s0.399245.pt",
+   "bytes": 4622569,
+   "sha256": "4c3f8fd072b33a502fc11b1fdf78f1d3fb3ce8134f1a65a81e277a9cbd40c058",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_2048_safe/t0007_s0.221679.pt",
+   "bytes": 4622569,
+   "sha256": "532e964d746d6a795094d23ebd707fb379343691568f5198bae4afd3c14ec478",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_2048_safe/t0008_s1.000000.pt",
+   "bytes": 4622569,
+   "sha256": "d2e16df630f68179d9cc1b9361e8659e74234712219a4262d640ce7f25ca4be2",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_2048_safe/t0009_s0.933137.pt",
+   "bytes": 4622569,
+   "sha256": "7ffa0b5c464e5b365fbff0f4413e90cc636373958e69a0e6ae8048e09d5b1257",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_2048_safe/t0010_s0.856757.pt",
+   "bytes": 4622569,
+   "sha256": "57d29d1148681dc9e6662e803ebd17a5b5eab8c58774ef294a57526782f36135",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_2048_safe/t0011_s0.768672.pt",
+   "bytes": 4622569,
+   "sha256": "dabd169e06c034f9efa2233770b1c6ba8dcfce88202d531d736748a19a5d5e3d",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_2048_safe/t0012_s0.665967.pt",
+   "bytes": 4622569,
+   "sha256": "3ff2afb886d923154133f7ec38f8bbca10ff3f8ca48728c5b9f7cacdf34e458f",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_2048_safe/t0013_s0.544674.pt",
+   "bytes": 4622569,
+   "sha256": "3e39b59ba9916367ab5c4bc10f2b4e1149fa8893ea8c461c6f75b539ef66e06d",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_2048_safe/t0014_s0.399245.pt",
+   "bytes": 4622569,
+   "sha256": "b086d60b540130a3c492961fe5273f6f2eeefe94cbbb877dfe5225ff854d0f57",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_2048_safe/t0015_s0.221679.pt",
+   "bytes": 4622569,
+   "sha256": "90621b514db4debd86cf61a3c55564ad9b9e623b5b0e0ac49635c2cbcba45ed0",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_2048_safe/t0016_s1.000000.pt",
+   "bytes": 4622569,
+   "sha256": "f2480a441f1fddd0a1351ab08c1029b670d26630332cebbac04046028a4fb155",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_2048_safe/t0017_s0.933137.pt",
+   "bytes": 4622569,
+   "sha256": "1cbdceac61f3845e7cc02b201384713d5b055aba0bbfa14f7ef3c5af95f9c8c2",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_2048_safe/t0018_s0.856757.pt",
+   "bytes": 4622569,
+   "sha256": "76779179850a767a555f7e9cc6d0e8470cbdc0fdc4c106508aeb974f77da35eb",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_2048_safe/t0019_s0.768672.pt",
+   "bytes": 4622569,
+   "sha256": "d1d3792b81a12da54d42ded791405928f1cadf76f2649b99f8e9aa3d9def53e1",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_2048_safe/t0020_s0.665967.pt",
+   "bytes": 4622569,
+   "sha256": "83f554d486da0a3df0e2a84506dcb042daa7485ab7a77d4d7c0bdb2ee6f18f50",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_2048_safe/t0021_s0.544674.pt",
+   "bytes": 4622569,
+   "sha256": "41c4183b94e6b92cbd930db14dad18f7484b8d07caba42def10c309e806bd5dd",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_2048_safe/t0022_s0.399245.pt",
+   "bytes": 4622569,
+   "sha256": "31433ca350295df8d38924a2a5859d548e93fb7b3848222219612b82e58871ce",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_2048_safe/t0023_s0.221679.pt",
+   "bytes": 4622569,
+   "sha256": "a98997368506f86629e0c3b8805de565bc94f9bd22cd6fee29110f2a79693e62",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_2048_safe/t0024_s1.000000.pt",
+   "bytes": 4622569,
+   "sha256": "f483b3e8f97c196dd68ffb470c06fc9938969a68e63bdaac7d6aad54bc9576d8",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_2048_safe/t0025_s0.933137.pt",
+   "bytes": 4622569,
+   "sha256": "02cce27c4a32dfe53abf55571becf4cf20182c5dbbba4f6f85011a65229f270f",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_2048_safe/t0026_s0.856757.pt",
+   "bytes": 4622569,
+   "sha256": "8f0c27848a13c69337569c1c2c83345a6e42fa33b4df2aa91731c5f9f9435d27",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_2048_safe/t0027_s0.768672.pt",
+   "bytes": 4622569,
+   "sha256": "8f990109ec80b1e49075b1eadbc0d3a8091a44ff7466816b9bc5cc75e2e47d68",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_2048_safe/t0028_s0.665967.pt",
+   "bytes": 4622569,
+   "sha256": "88b6ebfbe9e696e9fbdf4a37ba6dec4620bfdc7357befafeaabe316b454b3648",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_2048_safe/t0029_s0.544674.pt",
+   "bytes": 4622569,
+   "sha256": "e271eca0861866baff6fa9892ca44720f44ebd54203d918100919f2f0317056b",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_2048_safe/t0030_s0.399245.pt",
+   "bytes": 4622569,
+   "sha256": "a14e336227e247582a1104ddc81e6069e866643211cc327596c1b2a74af45114",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f04_traces/f04_2048_safe/t0031_s0.221679.pt",
+   "bytes": 4622569,
+   "sha256": "bdb40981e217c2c6198387a54b1516e17102f46e05be2ec2994c21103dce980c",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/soak22g/lab/vae_soak0_r{round}_1796658904.json",
+   "bytes": 2869,
+   "sha256": "01ad86ab5b82eafdda3b0c2d08ae85f45e0fa426d0713ec10ffcfb754ddc04ed",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/soak22g/lab/vae_soak10_r{round}_1796659020.json",
+   "bytes": 2327,
+   "sha256": "1abff47049dcc088ea2c659b2baa9fa2014b2dedaf48635f574f506bfb36c84b",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/soak22g/lab/vae_soak11_r{round}_1796659032.json",
+   "bytes": 2328,
+   "sha256": "ed4d3137af7adfe8e22a2c510b2e438c866a584a9a1298cea3bb55d44656062e",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/soak22g/lab/vae_soak12_r{round}_1796659044.json",
+   "bytes": 2326,
+   "sha256": "b181a9d0d98420282c0bc1ce260b8a78c8af022ccd8b07b9a8f6d932fb847fd2",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/soak22g/lab/vae_soak13_r{round}_1796659055.json",
+   "bytes": 2325,
+   "sha256": "0b9ef4d22293c08e32ea194cc95adb7f37b69acaebc647ef40efb44620d1eb68",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/soak22g/lab/vae_soak14_r{round}_1796659067.json",
+   "bytes": 2326,
+   "sha256": "15495ae560ddd92a2b485ad52c0e06f357ec6e7cd43c380b5d07d3b3355b41c6",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/soak22g/lab/vae_soak15_r{round}_1796659078.json",
+   "bytes": 2325,
+   "sha256": "1ab5dcc3f05dc241525f3e8473dbe6ab36b767385973cef24e8852431075551a",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/soak22g/lab/vae_soak16_r{round}_1796659090.json",
+   "bytes": 2328,
+   "sha256": "0c9e3bac40b8c5696f3c14e694a162470793197a1492b808780d0e1027cd402c",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/soak22g/lab/vae_soak17_r{round}_1796659102.json",
+   "bytes": 2327,
+   "sha256": "97d1a52e625229e036bcba846e5fe07dbdcd675c516961ca97d33ddf3c8cbe1f",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/soak22g/lab/vae_soak18_r{round}_1796659113.json",
+   "bytes": 2328,
+   "sha256": "93a0e0caaef679cfae243eb2ed3dcff3fab8d173380b4b6d56cbdd11e344bc55",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/soak22g/lab/vae_soak19_r{round}_1796659125.json",
+   "bytes": 2326,
+   "sha256": "c4aaac88e0521aaecfdbeba39c193052b3b9514ce5b115556a8081a6859fab87",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/soak22g/lab/vae_soak1_r{round}_1796658915.json",
+   "bytes": 2325,
+   "sha256": "754f18204a689d200a4558f43a37ce41b1262c5c2f866220081adce1c80a25c1",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/soak22g/lab/vae_soak20_r{round}_1796659171.json",
+   "bytes": 4132,
+   "sha256": "89a7e42fa03b924352161df41d3515b7b50c5a9b8f82d1473d7002e50f7c5020",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/soak22g/lab/vae_soak21_r{round}_1796659219.json",
+   "bytes": 4134,
+   "sha256": "49553c150bb5812a64c385ac0ee4fc7d48edd3a46f8095f5ed455090f9b59974",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/soak22g/lab/vae_soak22_r{round}_1796659266.json",
+   "bytes": 4135,
+   "sha256": "378cdd1c3132b348372a80cf4a707a77e3224042aa9ba4afa1cd788a00c80260",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/soak22g/lab/vae_soak23_r{round}_1796659313.json",
+   "bytes": 4131,
+   "sha256": "bdafd2bfc1d39988a7ffe1327d86e3d3c11327cb19a0ce844dd7b013dbea1110",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/soak22g/lab/vae_soak24_r{round}_1796659360.json",
+   "bytes": 4130,
+   "sha256": "0189092f236f99c8e289f796b23920fa460fbb25e78a6b35ebbb6dca0d96bcd2",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/soak22g/lab/vae_soak25_r{round}_1796659368.json",
+   "bytes": 1917,
+   "sha256": "252650d7aa94653ddac44d3f10f673118b156e21d936b2e1639641a0de375eb4",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/soak22g/lab/vae_soak26_r{round}_1796659377.json",
+   "bytes": 2155,
+   "sha256": "08f056583b1af16bcbda08024853a9363eb19e5a91475b6532a8a3d13054b370",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/soak22g/lab/vae_soak27_r{round}_1796659401.json",
+   "bytes": 3011,
+   "sha256": "15629f7f44495ae4418038167b73744a27224aa37e5c56cf2da2bca779b04fe6",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/soak22g/lab/vae_soak28_r{round}_1796659413.json",
+   "bytes": 2324,
+   "sha256": "2d3d721818f18b8046a7a6d9a36fb21c82e208e816d61c18f2365efbff641125",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/soak22g/lab/vae_soak29_r{round}_1796659445.json",
+   "bytes": 3282,
+   "sha256": "0b710de977314830d6bfed51c4063481d444c23dcd263552b8d88ae3677edaf2",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/soak22g/lab/vae_soak2_r{round}_1796658927.json",
+   "bytes": 2357,
+   "sha256": "5454fdac68d8dc5fd2d9e5a2b921ca8a0c8ec0ef5be497506fa80a02cef2055c",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/soak22g/lab/vae_soak3_r{round}_1796658939.json",
+   "bytes": 2325,
+   "sha256": "f631d3103d65bd5269e2e7164e0f07f44c3c4b9aab49048f9455f13dc4927ae0",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/soak22g/lab/vae_soak4_r{round}_1796658950.json",
+   "bytes": 2325,
+   "sha256": "de1717f03cac83b855c6c4e23a2ca05254115fea30686d606f65cfcc7f2f4f85",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/soak22g/lab/vae_soak5_r{round}_1796658962.json",
+   "bytes": 2324,
+   "sha256": "e9e9fdc2c17ea4225308a75feaa1a474153ed588af6ba778c9094f2be684c484",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/soak22g/lab/vae_soak6_r{round}_1796658974.json",
+   "bytes": 2327,
+   "sha256": "b06da263500bd6483db294afa1daf9bef7690047ac33d9718ff3e443d990d44c",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/soak22g/lab/vae_soak7_r{round}_1796658985.json",
+   "bytes": 2327,
+   "sha256": "4e8a5891c2137457e5b52d337c7c936418ccc49de01a5d66dcf035e422630229",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/soak22g/lab/vae_soak8_r{round}_1796658997.json",
+   "bytes": 2326,
+   "sha256": "ca3f8182c18c1c5f13ba018f60318c11005de29e028e25b193b98512350b147a",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/soak22g/lab/vae_soak9_r{round}_1796659009.json",
+   "bytes": 2325,
+   "sha256": "c608045f4f3573650c3ebdb3117f339bbed8abf83c3d04e07cc7ef505f6d4844",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/soak22g/server.log",
+   "bytes": 107949,
+   "sha256": "ffa4caa271559247af3aa7e682b9a3b3645c491a2426b8e8f54993a7556f9320",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/soak22g/soak.json",
+   "bytes": 15228,
+   "sha256": "487ca02d4ff957b0f5aa71cfe9e7d2c7adbb92f8148f019c49ce0c76f3c81f4a",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/soak22g/soak.log",
+   "bytes": 12129,
+   "sha256": "68e8043eef8c8a54214eee9d027e63adeaf426340a3b039673cdd101254b0b88",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/soak22g/soak_000.png",
+   "bytes": 1876590,
+   "sha256": "9cac598cd4b7800dac288e2925bae143fc0b7706233de936f42903be58a9867f",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/soak22g/soak_001.png",
+   "bytes": 1467155,
+   "sha256": "e932086cce81077dc2ab29515a9b93b0f112c54183b6b7a11bdb5011cc780e7a",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/soak22g/soak_002.png",
+   "bytes": 1474726,
+   "sha256": "36c68b4a969e0de95c3889fbe02ebad60a6eda13f8d41e7930e8ef15118efe67",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/soak22g/soak_003.png",
+   "bytes": 1834774,
+   "sha256": "fe29c7be66857ef44b401135f2fcedf3ebabee294d4f9d53039330df2d738849",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/soak22g/soak_004.png",
+   "bytes": 1399800,
+   "sha256": "4279913600ec2a5c0051f45bfab05725c227c85ba332c99486209197410f3f7c",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/soak22g/soak_005.png",
+   "bytes": 1559471,
+   "sha256": "8ed54b2b1071dc70986549126f9d4a35b218ac0010cb2442ea330682e0a756f0",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/soak22g/soak_006.png",
+   "bytes": 1837423,
+   "sha256": "b9ed3a5ce5c58a63f89c0d156f472d6991c1dac88e51a5e0759b8238a3e8c89f",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/soak22g/soak_007.png",
+   "bytes": 1504819,
+   "sha256": "2b07dc2eb69488fa916b1d20d8b93a97f7ea7df1deba327e133e55e883863def",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/soak22g/soak_008.png",
+   "bytes": 1558454,
+   "sha256": "9c3ef5101daf5285183c88b9653eb18d1cd8fcd06ddde127fb19aced9c18ea0f",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/soak22g/soak_009.png",
+   "bytes": 1967012,
+   "sha256": "279ea18cea5f49b1534eb7ed378125557605b3afeef1d9a89963e7e2d5935086",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/soak22g/soak_010.png",
+   "bytes": 1484995,
+   "sha256": "a46280649435aae9c1350b846950f909a04cc978d1df893be9132bd5d908bcf3",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/soak22g/soak_011.png",
+   "bytes": 1540337,
+   "sha256": "17d697607e98bbfd89983a30dee8776833667e9c11f08d3d052b87826e4acea6",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/soak22g/soak_012.png",
+   "bytes": 1939602,
+   "sha256": "0f53619a10d1ad59474ea3667bf85365fad097efce331ab8373376271530f293",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/soak22g/soak_013.png",
+   "bytes": 1427533,
+   "sha256": "8ce64b1c7a3310c8a8b5706a1e0d111973b7e172ae4e16598662d95cf718bc3f",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/soak22g/soak_014.png",
+   "bytes": 1472378,
+   "sha256": "ebd311f729d254aa6636480b92dbeef55992327a86f67eb213ddc2706b1757dc",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/soak22g/soak_015.png",
+   "bytes": 1939862,
+   "sha256": "f1e05e942bf4c6df752647ebafda0e93862f91c4c65534d0c7a6a8f550eca5ca",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/soak22g/soak_016.png",
+   "bytes": 1479695,
+   "sha256": "1e88cbf887491d730fa6b820e4b0d746236bdb153a52b743f889ea9439d89654",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/soak22g/soak_017.png",
+   "bytes": 1458648,
+   "sha256": "459976ff91a2d40ef62c76163db6d701d3b1322f294bb02d967e4c283efd70e0",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/soak22g/soak_018.png",
+   "bytes": 1938858,
+   "sha256": "91888d47261ebe565d55a05af590c8a9159370bccc4fa6692ec4fd8686f71153",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/soak22g/soak_019.png",
+   "bytes": 1616382,
+   "sha256": "a3adb0dccb0297f03925abdc2a26d003e709413e1e50a43743ad10453f143122",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/soak22g/soak_020.png",
+   "bytes": 7341226,
+   "sha256": "3015ad29b14c505baf183d01d9890b7de8bcabe7ee84356ad82944e219bdf75e",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/soak22g/soak_021.png",
+   "bytes": 5577171,
+   "sha256": "729685909a177caea290b2c930f6303fb43eb0be42d8f931e340cb287b0d923c",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/soak22g/soak_022.png",
+   "bytes": 5792595,
+   "sha256": "dc5a8f472f0aaa4fe646ad56582700c66a55159c68693b710cb4e1fc344bf822",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/soak22g/soak_023.png",
+   "bytes": 7372984,
+   "sha256": "e73245c2127bd3506a45f07a3fc608f4f7f2d41318b82e0ea875a747e1aeba18",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/soak22g/soak_024.png",
+   "bytes": 5959633,
+   "sha256": "37ec07915e6ca25dbde5f51d434162142be47caa81f993fb35550e6c404500b8",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/soak22g/soak_025.png",
+   "bytes": 1132833,
+   "sha256": "8b4ba69001a0d59751173566b0ef251d76bdec58a5b5766b3cb55383f0816e85",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/soak22g/soak_026.png",
+   "bytes": 1132575,
+   "sha256": "b18ca8dcae13f1f0cb1f2191dbaffdccc1f74d87df8c9140d4225cbac440e4d0",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/soak22g/soak_027.png",
+   "bytes": 3478876,
+   "sha256": "97f855209412f305dfa23ea0a6925516bbaf80714dd2a7a26afeb7fc783a27ec",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/soak22g/soak_028.png",
+   "bytes": 1480592,
+   "sha256": "33640ba1c3616f51b456ddb749caf5d98041e8cbe49559bc34d5124e447fc5fd",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/soak22g/soak_029.png",
+   "bytes": 5734531,
+   "sha256": "f134d934fe4ab47b03602fa7ba1a09306a81e10dde4827c567310021c5f83fbb",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f03/M00/M00/M00_r0.png",
+   "bytes": 7340170,
+   "sha256": "e654a82f0e7605d9787ccac26767b1cc5073a4024e02f4c784238ebe632f91c5",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f03/M00/M00/record.json",
+   "bytes": 1391,
+   "sha256": "719daa80a84ad8673b090ab5c7280d5751e5bbd25e8f40a02a334c0fc4a398dc",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f03/M00/M00/server.log",
+   "bytes": 12656,
+   "sha256": "476bacb9baa4240217fe8eef1235a26098dffc829b47f52968a9663c0c3d0dbf",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f03/M00/run.log",
+   "bytes": 458,
+   "sha256": "3c043f9197a62cd183d2657bddf2408698b01bb62e3890de4cac644eefddb479",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f03/M00/summary.json",
+   "bytes": 901,
+   "sha256": "f9d2368eae2ab4dd34ff7919a4f4254e0cbbc3d5bdd3123aed3dafa1a1fb6f17",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f03/M01/M01/M01_r0.png",
+   "bytes": 7340170,
+   "sha256": "dd7b7c9e5b6a5df7384fb925bdc50b68e874e3929ce6d12ef37d173515adf81a",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f03/M01/M01/record.json",
+   "bytes": 1392,
+   "sha256": "009c9efdfbb28317fd3c96e06e6227779d28d0e7013280f1149392dbe180e570",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f03/M01/M01/server.log",
+   "bytes": 15330,
+   "sha256": "4bac1ba8962ad1244b25e205a369416c26c2cbb4f25cbcd7e8798c8cf86264bb",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f03/M01/run.log",
+   "bytes": 461,
+   "sha256": "83ebcb53fffa5d2cc45a8be624f4bef202b896d467e896b11d8b322fab915ea8",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f03/M01/summary.json",
+   "bytes": 953,
+   "sha256": "23383f88c7dd0406062bf2d2fefe17ecb4cab08d5b39a2eaeb1fda0ea5735c65",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f03/M02/M02/M02_r0.png",
+   "bytes": 7340287,
+   "sha256": "b204b4a2e91ef23cc89a87430b10d4e7db72f8f78fab2515cda1858e29fe1be6",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f03/M02/M02/record.json",
+   "bytes": 1387,
+   "sha256": "9054cca514bf4822b9cf5b7a456e509303810d287711f5a9b57e5b02769d6dac",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f03/M02/M02/server.log",
+   "bytes": 15496,
+   "sha256": "7d355d8bc4fe596cc3a6a645e26317c1a843864ffd39fa71b246b649ec52f48d",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f03/M02/lab/vae_M02_r0_1796657963.json",
+   "bytes": 7593,
+   "sha256": "584cad83a25ded5aac7d5e5b0a034bf882454b96e521cdaf1f4e2767cbd62060",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f03/M02/run.log",
+   "bytes": 456,
+   "sha256": "3248d6e486e6636d8a00d7aea05316e6a91d2657b7931642b06219fcf4404d08",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f03/M02/summary.json",
+   "bytes": 10116,
+   "sha256": "502cc3d88bd4ad025d25b5dd5062aae582e73bcd40d526af1a03c5762dd5732f",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f03/M03/M03/M03_r0.png",
+   "bytes": 7340287,
+   "sha256": "7c51388379130fabf06b4925c195a536e4dd35d63722379ce19d828714f952e7",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f03/M03/M03/record.json",
+   "bytes": 1387,
+   "sha256": "60d0f730624334615a91f8eb98192ddd28d1b3ee404ece0ab89671adf48223e1",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f03/M03/M03/server.log",
+   "bytes": 15496,
+   "sha256": "efa133bd4941f4847b4bc19a099de07167b0bbe183d59f8ccfb5d67d378d0a57",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f03/M03/lab/vae_M03_r0_1796658025.json",
+   "bytes": 7379,
+   "sha256": "d5934320e4edaeccb6e89fecea90a70bf44d77375bfdc63724ef2513bd583551",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f03/M03/run.log",
+   "bytes": 456,
+   "sha256": "9992a045bd73662e091db8ba86a1bf3f6fe197c066082139a9474a6d98d1137e",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f03/M03/summary.json",
+   "bytes": 9871,
+   "sha256": "9778e291b20f32f7bff37c2b2bcdefd79aec9fbe2a9542480b984f82a72cfa39",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f03/M04/M04/M04_r0.png",
+   "bytes": 7340287,
+   "sha256": "6eb844a624cb7cacfee410780ead0f3b9acee6e727a70e402bcec8b6ccd528d3",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f03/M04/M04/record.json",
+   "bytes": 1388,
+   "sha256": "4c0c6495a9d2b8c27737d7efd67fd51aac7f72e10744c1fc10f5697f6adb1e44",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f03/M04/M04/server.log",
+   "bytes": 15555,
+   "sha256": "ddbc8ae3fdbec748e6441904c82aab6c7a0d84b6196e4c66453591419720e16e",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f03/M04/lab/vae_M04_r0_1796658087.json",
+   "bytes": 5588,
+   "sha256": "fc908f291183c21df5429d2adecbca6044bba280753dad32335696ef0fc87703",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f03/M04/run.log",
+   "bytes": 457,
+   "sha256": "a478a664a3e235f1b4665fac762ad2b94bedc737dc5df57788cbac363afcb9bb",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f03/M04/summary.json",
+   "bytes": 7686,
+   "sha256": "2f60f8d7b685350513f925446483a9cf9a13fcc8a9d17f3d9a8b92dd9f387f67",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f03/M05/M05/M05_r0.png",
+   "bytes": 7340287,
+   "sha256": "e309a16c60a3699c0ba063315e7d4f93361a23ae148fcdc405632dd78ce954a2",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f03/M05/M05/M05_r1.png",
+   "bytes": 6609733,
+   "sha256": "a8430a4f10185c1e1686f61a81de8204112ce2af63eac40661aa2cdef9071d10",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f03/M05/M05/record.json",
+   "bytes": 1814,
+   "sha256": "4fd3cb46bf369fb1439ccee22ab412a68e6e8d3b55dfd7f3d29e64ade9c637af",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f03/M05/M05/server.log",
+   "bytes": 18733,
+   "sha256": "9972ce7598461d2d25fa09761a4cd1057b4bdbb52d1d83203e0482a56df23f05",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f03/M05/lab/vae_M05_r0_1796658148.json",
+   "bytes": 4294,
+   "sha256": "a89d39f2975abd4f4cb7522bdfa892d4f05a891594d811255f4d4addcbf465e4",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f03/M05/lab/vae_M05_r0_1796658278.json",
+   "bytes": 4327,
+   "sha256": "df79fc20f695a30ae3b7cb9efc9b0b99f1acdf686d348826fac1af61f402fb20",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f03/M05/lab/vae_M05_r1_1796658325.json",
+   "bytes": 4158,
+   "sha256": "4c87be5dd21a46554fe5b5b49c6812098eef041cf633593b243afa966fc2ac4a",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f03/M05/run.log",
+   "bytes": 823,
+   "sha256": "a79ff25a9992b16e30d8964b2873452ef156bd750c5936e1c62131b55338c3c1",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f03/M05/summary.json",
+   "bytes": 16543,
+   "sha256": "b9339fbea02006528dac47646c4a1d7f5c406157333ec3422a5f1277c69e127c",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f03/M06/M06/M06_r0.png",
+   "bytes": 7340287,
+   "sha256": "9d8bf96f2d11e141dee4a7d4b0ae7b4427b9f9e6b8b90a86ddcf5ea22a81c400",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f03/M06/M06/record.json",
+   "bytes": 1387,
+   "sha256": "4a74df2f68cc7fe5f0c0349690918ce8867936ccf718f0c2e352005e8da76ac0",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f03/M06/M06/server.log",
+   "bytes": 13043,
+   "sha256": "f6fe5f53d5295143fbf60cd0d51db8eef572861132b00ffd4b10ecc15c00b180",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f03/M06/lab/vae_M06_r0_1796658210.json",
+   "bytes": 4150,
+   "sha256": "1ea92eb7f5001352bc94af687df136aedbedd5f505a444925f192fb690bdd63e",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f03/M06/run.log",
+   "bytes": 456,
+   "sha256": "0fcd838a84b267cb5133752b6373c360fe2e668c3108f1e262e4ac94cc3522fe",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  },
+  {
+   "path": "/workspace/qir-linux-research-1.2/closure/f03/M06/summary.json",
+   "bytes": 5945,
+   "sha256": "68527e359dc28b2a729729c8ccdeaa2d83748850d1272b2222b955f216e87821",
+   "retention": "RETAINED_IN_VERIFIED_EXTERNAL_STORAGE"
+  }
+ ],
+ "closure_artifact_count": 234,
+ "closure_artifact_bytes": 526560557,
+ "upstream_mission_evidence": {
+  "github_pr": "https://github.com/AIwork4me/qwen-image-rocm/pull/12",
+  "nfs": "/workspace/qir-upstream-vae-1.0",
+  "status": "RETAINED_IN_GITHUB_AND_NFS"
+ },
+ "note": "Historical 14 local artifacts were copied to /workspace/qir-linux-research-1.2/historical and hash-verified. Raw F04 traces, F03 artifacts and the 30-image soak are retained on NFS. Large VAE tensors remain local/GitHub-hash only; no raw artifact is claimed recoverable unless listed."
+}

@@ -1,0 +1,8 @@
+id,candidate,label,attend_median_ms,p95_ms,cv_pct,effective_tops,bitwise_vs_stock,max_abs_vs_stock,repeat_stable,verdict
+AT01,original control (comfy-kitchen 0.2.40 wheel),stock_02040,57.3967,57.4892,0.115,76.869,,,True,PASS_NUMERIC_FASTER
+AT00,upstream source 0.2.42 stock (parity control),stock_02042,57.4291,57.6166,0.176,76.825,True,0.0,True,PASS_NUMERIC_SLOWER
+AT02,CTA_Q=256 no-mask,v1_ctaq256,64.523,64.6453,0.301,68.379,True,0.0,True,PASS_NUMERIC_SLOWER
+AT16a,CTA_Q=64 no-mask,v2_ctaq64,56.7877,56.9019,0.118,77.693,True,0.0,True,PASS_NUMERIC_FASTER
+AT16b,CTA_Q=32 no-mask,v3_ctaq32,83.6381,98.3586,6.997,52.751,True,0.0,True,PASS_NUMERIC_SLOWER
+AT06,LDS pad 8 (gfx11),v4_ctaq64_pad8,154.0567,154.1951,0.1,28.639,True,0.0,True,PASS_NUMERIC_SLOWER
+AT03,CTA_K=128 with CTA_Q=64,v5b_ctaq64_k128,69.3294,69.5854,2.005,63.638,False,0.0625,True,NUMERIC_DIFF_SLOWER

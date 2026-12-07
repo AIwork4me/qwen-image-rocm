@@ -1,0 +1,70 @@
+{
+ "mission_id": "QIR-KERNEL-1.2",
+ "started_at": "2026-12-07T04:55:00Z",
+ "updated_at": "2026-12-07T05:19:49Z",
+ "branch": "mission/qir-kernel-1.2-attention-vae-scientific-closure",
+ "base_commit": "34172c8cef00b5b6b9f0d301d988fe8818341893",
+ "base_pr": "https://github.com/AIwork4me/qwen-image-rocm/pull/10",
+ "stacked_on": "mission/qir-kernel-1.1-full-stack-dit-compute (PR #10 head, OPEN)",
+ "hardware": "gfx1100 W7900-class 48GiB (51,522,830,336 B), card2 0000:23:00.0, ROCm 7.2.4/7.1.3",
+ "work_packages": {
+  "H00": {
+   "status": "IN_PROGRESS",
+   "done": [
+    "env lock",
+    "evidence reconciliation",
+    "fresh baseline 1024/2048 base+safe 3 seeds pixel-exact",
+    "quality contract v2",
+    "kernel lab v2 design"
+   ],
+   "remaining": [
+    "frozen latent manifest",
+    "gate verdict"
+   ]
+  },
+  "H01": {
+   "status": "IN_PROGRESS",
+   "done": [
+    "attention trace instrumentation",
+    "real 2048 cached/first step dump + traces"
+   ],
+   "remaining": [
+    "roofline json",
+    "hypothesis registry",
+    "gate verdict"
+   ]
+  },
+  "H02": {
+   "status": "PENDING"
+  },
+  "H03": {
+   "status": "PENDING"
+  },
+  "H04": {
+   "status": "PENDING"
+  },
+  "H05": {
+   "status": "PENDING"
+  },
+  "H06": {
+   "status": "PENDING"
+  },
+  "H07": {
+   "status": "PENDING"
+  },
+  "H08": {
+   "status": "PENDING"
+  },
+  "H09": {
+   "status": "PENDING"
+  }
+ },
+ "gpu_lease": "serialized; see campaign/qir-kernel-1.2/GPU_LEASE_LEDGER.jsonl",
+ "contract_c": "NOT_ESTABLISHED (no OpenVINO runtime)",
+ "evidence_roots": {
+  "canonical": "/workspace/qir-kernel-1.2",
+  "local_raw": "/opt/work/qir12",
+  "repo_results": "bench/results/qir-kernel-1.2"
+ },
+ "notes": "H00 fresh baseline reproduced QIR-SAFE 1.1 within 1 ms at both resolutions; pixel-byte identical across 3 seeds per resolution."
+}

@@ -1,0 +1,14 @@
+decoder_stage,spatial,in_channels,out_channels,kernel,stride,padding,groups,dtype,T,calls_per_decode,notes
+conv1 (input),128x128,64,1152,1x3x3,1x1x1,0x1x1,1,bf16,1,1,CausalConv3d kt=1
+middle.residual0/2,128x128,1152,1152,1x3x3,1x1x1,0x1x1,1,bf16,1,4,2 resblocks x 2 conv
+middle.attention,128x128,1152,1152,1x1,1,0,1,bf16,1,4,to_qkv/proj 1x1 + SDPA (16384 tokens)
+up0.resblocks,128->256,1152,1152,1x3x3,1x1x1,0x1x1,1,bf16,1,6,3 resblocks x 2 conv
+up0.resample,128->256,1152,1152,3x3,1x1,1x1,1,bf16,1,1,nearest-exact x2 + 2D conv
+up1.resblocks,256->512,1152,1152,1x3x3,1x1x1,0x1x1,1,bf16,1,6,3 resblocks x 2 conv
+up1.resample,256->512,1152,1152,3x3,1x1,1x1,1,bf16,1,1,nearest-exact x2 + 2D conv
+up2.resblocks,512->1024,1152,576,1x3x3,1x1x1,0x1x1,1,bf16,1,6,3 resblocks x 2 conv
+up2.resample,512->1024,1152,576,3x3,1x1,1x1,1,bf16,1,1,nearest-exact x2 + 2D conv
+up3.resblocks,1024->2048,576,288,1x3x3,1x1x1,0x1x1,1,bf16,1,6,3 resblocks x 2 conv
+up3.resample,1024->2048,576,288,3x3,1x1,1x1,1,bf16,1,1,nearest-exact x2 + 2D conv
+up4.resblocks,2048,288,144,1x3x3,1x1x1,0x1x1,1,bf16,1,6,3 resblocks x 2 conv
+head,2048x2048,144,4,1x3x3,1x1x1,0x1x1,1,bf16,1,1,RMS norm + SiLU + conv (RGBA)

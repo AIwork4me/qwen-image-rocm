@@ -1,0 +1,7 @@
+comparison,pixel_equal,mae,psnr_db,ssim,lpips,tier
+conv2d_T1 2048 vs untiled reference,1,0.0,,1.0,0.0,S
+conv2d_T1 1024 vs untiled reference,1,0.0,,1.0,0.0,S
+fp16 VAE 2048 vs bf16 untiled,0,0.000937,53.79,0.99846,0.000268,N
+tiled 1536 vs untiled,0,0.001617,47.41,0.99786,0.000923,R_under_gate
+tiled 1024 vs untiled,0,0.002125,46.33,0.99698,0.001795,R_under_gate
+tiled 512 vs untiled,0,0.004211,40.81,0.99276,0.006533,R_under_gate

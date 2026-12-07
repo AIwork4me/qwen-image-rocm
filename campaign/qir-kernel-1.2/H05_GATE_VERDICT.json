@@ -1,0 +1,27 @@
+{
+ "wp": "H05",
+ "status": "PASS",
+ "criteria": {
+  "architecture_identified": true,
+  "conv_inventory": true,
+  "kernel_hotspot": true,
+  "peak_timeline": true,
+  "nine_rca_questions_answered": true,
+  "tiling_not_used_to_claim_rca": true
+ },
+ "peak_breakdown": {
+  "live_torch_gib": 13.46,
+  "torch_frag_gib": 2.27,
+  "non_torch_miopem_ws_gib": 2.79,
+  "total_gib": 18.51
+ },
+ "key_finding": "VAE convs are decomposed 3D im2col paths; T=1 specialization is bitwise and 35% faster (H06)",
+ "deliverables": [
+  "VAE_CONV_SHAPE_INVENTORY.csv",
+  "VAE_KERNEL_HOTSPOT_RANKING.csv",
+  "VAE_MEMORY_TIMELINE.json",
+  "VAE_PEAK_MEMORY_BREAKDOWN.csv",
+  "VAE_BASELINE_SCOREBOARD.csv",
+  "reports/qir-kernel-1.2/H05_VAE_ARCHITECTURE_AND_RCA.md"
+ ]
+}

@@ -1,0 +1,11 @@
+{"time": "2026-12-07T06:52:14Z", "wp": "H00", "run": "gen 1024/2048 base+safe, 3 seeds", "cmd": "run_ab.py", "result": "PASS", "key": "874.0ms/7.054s; 5008.0ms/40.193s; pixel-exact"}
+{"time": "2026-12-07T06:52:14Z", "wp": "H01", "run": "attention traces 768-2048 + profiles first/cached", "cmd": "run12.py + torch.profiler", "result": "PASS", "key": "int8 1782.4ms, flash 279.2ms, share 41.2%"}
+{"time": "2026-12-07T06:52:14Z", "wp": "H02", "run": "7 attention schedule variants on real 2048 dump", "cmd": "attn12_bench.py", "result": "PASS", "key": "CTA_Q=64 bitwise -1.07%; 5 negatives"}
+{"time": "2026-12-07T06:52:14Z", "wp": "H02", "run": "ctypes lib injection full-step AB/BA", "cmd": "run_ab.py + QIR12_ATTN_LIB", "result": "PARTIAL", "key": "kernel -0.93%, step wall NOT_ESTABLISHED"}
+{"time": "2026-12-07T06:52:14Z", "wp": "H03", "run": "query chunking, split-KV negative control, KV growth", "cmd": "h03_probe.py", "result": "PASS", "key": "chunk 2/4 slower, naive split-KV wrong"}
+{"time": "2026-12-07T06:52:14Z", "wp": "H04", "run": "forced block0 INT8 2048 + Triton RCA", "cmd": "run12 + triton_rca.py", "result": "NEGATIVE", "key": "-3.4% step, Tier R; hip libdevice no rint"}
+{"time": "2026-12-07T06:52:14Z", "wp": "H05", "run": "VAE untiled/tiled matrix + ops profile", "cmd": "vae12_matrix.py + ops_profile", "result": "PASS", "key": "3D conv decomposition RCA"}
+{"time": "2026-12-07T06:52:14Z", "wp": "H06", "run": "residency/stage-empty/conv2d/16G", "cmd": "run12.py", "result": "PASS", "key": "VAE 2.21s; peaks 18.96/16.25GB; bitwise"}
+{"time": "2026-12-07T06:52:14Z", "wp": "H07", "run": "BF16 40-step pair", "cmd": "run_ab.py bf16", "result": "NEGATIVE", "key": "65.326->55.305s, Tier R"}
+{"time": "2026-12-07T06:52:14Z", "wp": "H08", "run": "trajectory A/B, mutations, cross-process repro", "cmd": "run12/mutations12", "result": "PASS", "key": "8/8 bitwise; 6/6 + 5/5 mutations"}
+{"time": "2026-12-07T06:52:14Z", "wp": "H09", "run": "final matrix + 30-image soak", "cmd": "final_matrix12/soak12", "result": "PASS", "key": "0 failures, peak 17.80GB"}

@@ -1,0 +1,9 @@
+budget,profile,peak_gb,vae_s,pixel_exact,quality,verdict
+48GB unconstrained,untiled 3D + keep,27.19,3.42,1,Tier S,reference
+24GiB,untiled 3D + exclusive,20.72,3.43,1,Tier S,PASS
+24GiB,untiled conv2d + exclusive + stage-empty,18.96,2.21,1,Tier S,PASS
+22GiB,untiled conv2d + exclusive + stage-empty,18.96,2.21,1,Tier S,PASS
+16GiB,untiled conv2d + exclusive + stage-empty + no-fusion,16.25,2.21,1,Tier S,PASS
+12GiB,tiled 1536 3D (exclusive),10.15,11.33,0,"Tier R (seam 0.118, SSIM 0.9979)",memory-only
+8GiB,tiled 1024 3D (exclusive),5.45,13.42,0,Tier R (SSIM 0.9970),memory-only
+4GiB,tiled 512 3D (exclusive),2.84,26.02,0,Tier R (SSIM 0.9928),memory-only

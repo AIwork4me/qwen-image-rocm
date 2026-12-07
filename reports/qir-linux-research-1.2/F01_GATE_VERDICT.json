@@ -1,0 +1,16 @@
+{
+  "gate": "F01",
+  "status": "PASS",
+  "disposition": "FLOAT_BITWISE_EXACT",
+  "tested_source_commit": "dfdb37d1513c3e2d6a61e1d7b1ff8dec4674677f",
+  "resolutions": [1024, 1536, 2048],
+  "actual_fast_path_calls": {"1024": 378, "1536": 804, "2048": 1360},
+  "actual_fallbacks_in_model": 0,
+  "stage_hashes_equal": {"1024": true, "1536": true, "2048": true},
+  "raw_float_bitwise": {"1024": true, "1536": true, "2048": true},
+  "pixel_exact": {"1024": true, "1536": true, "2048": true},
+  "alpha_exact": {"1024": true, "1536": true, "2048": true},
+  "fallback_tests_passed": "15/15",
+  "admission": "RESEARCH_ONLY",
+  "limitations": ["W7900 gfx1100 only", "WanVAE BF16 single-frame only", "no multi-frame video path"]
+}

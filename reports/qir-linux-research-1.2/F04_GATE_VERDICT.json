@@ -1,0 +1,31 @@
+{
+ "gate": "F04",
+ "status": "PASS",
+ "tested_source_commit": "dfdb37d1513c3e2d6a61e1d7b1ff8dec4674677f",
+ "trajectory_bitwise": {
+  "1024": true,
+  "2048": true
+ },
+ "trajectory_trace_files": {
+  "1024": 32,
+  "2048": 32
+ },
+ "final_pixel_exact": {
+  "1024": true,
+  "2048": true
+ },
+ "seed_count": {
+  "1024": 3,
+  "2048": 3
+ },
+ "qir11_safe_regression": "NONE_OBSERVED",
+ "per_step_gain_pct": {
+  "1024": 4.56,
+  "2048": 2.57
+ },
+ "limitations": [
+  "INT8 convrot model only",
+  "no 72-pair quality expansion",
+  "traces represented by SHA-256 + retained raw locally"
+ ]
+}

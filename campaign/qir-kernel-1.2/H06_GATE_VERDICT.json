@@ -1,0 +1,70 @@
+{
+ "wp": "H06",
+ "status": "PASS_WITH_DECLARED_LIMITS",
+ "criteria": {
+  "residency_first": true,
+  "mioopen_studied": "BLOCKED_TIMEBOX",
+  "conv_specialization": true,
+  "pareto_built": true,
+  "quality_qualified": true,
+  "honest_cost": true
+ },
+ "admissions": {
+  "QIR12-VAE-SAFE": {
+   "change": "T=1 CausalConv3d -> conv2d",
+   "vae_2048_s": 2.21,
+   "baseline_s": 3.42,
+   "delta_pct": -35.4,
+   "vae_1024_s": 0.548,
+   "baseline_1024_s": 0.901,
+   "pixel_exact": true,
+   "tier": "S"
+  },
+  "QIR12-MEMORY-22G": {
+   "peak_gb": 18.96,
+   "peak_gib": 17.66,
+   "vae_s": 2.21,
+   "pixel_exact": true,
+   "tier": "S",
+   "cost": "DiT reload ~+1.0 s on every image after the first"
+  },
+  "QIR12-MEMORY-16G": {
+   "peak_gb": 16.25,
+   "peak_gib": 15.13,
+   "vae_s": 2.21,
+   "pixel_exact": true,
+   "tier": "S",
+   "cost": "no fused QKV (+~1% DiT at 2048), DiT reload ~+1.0 s/image"
+  }
+ },
+ "rejected": {
+  "tiled_1536": {
+   "ssim": 0.99786,
+   "psnr": 47.41,
+   "lpips": 0.000923,
+   "seam_max": 0.118,
+   "reason": "fails preregistered SSIM>=0.999 and seam<=2/255"
+  },
+  "tiled_1024": {
+   "ssim": 0.99698,
+   "psnr": 46.33,
+   "seam_max": 0.114
+  },
+  "tiled_512": {
+   "ssim": 0.99276,
+   "psnr": 40.81,
+   "seam_max": 0.224
+  },
+  "fp16_vae": {
+   "ssim": 0.99846,
+   "psnr": 53.79,
+   "reason": "numerically different and not faster than conv2d"
+  }
+ },
+ "open": [
+  "MIOpen find-db/solver sweep",
+  "eviction-capable fused QKV",
+  "halo-aware exact tiling below 16 GiB",
+  "human review of tiled quality (not admitted)"
+ ]
+}

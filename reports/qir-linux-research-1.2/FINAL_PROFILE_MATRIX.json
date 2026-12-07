@@ -1,0 +1,132 @@
+[
+ {
+  "profile": "QIR11-SAFE",
+  "resolution": 1024,
+  "dit": "7.462 s (3 seeds)",
+  "vae": "0.902 s",
+  "gpu_wall_s": "8.36 s",
+  "vram_gib_sampled": "13.3 GB (F04 sampler)",
+  "quality": "pixel exact",
+  "note": "DiT+VAE component sum"
+ },
+ {
+  "profile": "QIR11-SAFE",
+  "resolution": 2048,
+  "dit": "41.718 s (3 seeds)",
+  "vae": "3.662 s",
+  "gpu_wall_s": "45.38 s",
+  "vram_gib_sampled": "27.2 GB (F04 sampler)",
+  "quality": "pixel exact",
+  "note": "DiT+VAE component sum"
+ },
+ {
+  "profile": "QIR12-VAE-RESEARCH",
+  "resolution": 1024,
+  "dit": "7.462 s (3 seeds)",
+  "vae": "0.503 s",
+  "gpu_wall_s": "7.97 s",
+  "vram_gib_sampled": "n/a",
+  "quality": "bitwise exact",
+  "note": "VAE specialization only"
+ },
+ {
+  "profile": "QIR12-VAE-RESEARCH",
+  "resolution": 2048,
+  "dit": "41.718 s (3 seeds)",
+  "vae": "2.413 s",
+  "gpu_wall_s": "44.13 s",
+  "vram_gib_sampled": "n/a",
+  "quality": "bitwise exact",
+  "note": "VAE specialization only"
+ },
+ {
+  "profile": "QIR12-MEMORY-22G",
+  "resolution": 1024,
+  "dit": "soak step p50 ~0.874 s",
+  "vae": "soak vae p50 546.73 ms",
+  "gpu_wall_s": "soak wall p50 10.676 s",
+  "vram_gib_sampled": "9.26 GiB max (sampled)",
+  "quality": "pixel exact",
+  "note": "warm server soak"
+ },
+ {
+  "profile": "QIR12-MEMORY-22G",
+  "resolution": 2048,
+  "dit": "soak step ~5.08 s",
+  "vae": "soak vae ~2.24 s",
+  "gpu_wall_s": "soak wall p50 45.997 s",
+  "vram_gib_sampled": "18.01 GiB max (sampled)",
+  "quality": "pixel exact",
+  "note": "warm server soak"
+ },
+ {
+  "profile": "QIR12-MEMORY-16G",
+  "resolution": 2048,
+  "dit": "40.649 s",
+  "vae": "2.483 s",
+  "gpu_wall_s": "60.71 s full process",
+  "vram_gib_sampled": "15.86 GiB (M06 sampled)",
+  "quality": "bitwise exact",
+  "note": "no fused QKV; full run includes boot/model load"
+ },
+ {
+  "profile": "QIR-KERNEL-1.2",
+  "resolution": 1536,
+  "dit": "18.50 s (8 step)",
+  "vae": "1.187 s",
+  "gpu_wall_s": "19.69 s component sum",
+  "vram_gib_sampled": "n/a",
+  "quality": "bitwise exact",
+  "note": "latent generated on the same code"
+ },
+ {
+  "profile": "QIR12-MEMORY-22G",
+  "resolution": "768x768",
+  "dit": "soak",
+  "vae": "331.754 ms",
+  "gpu_wall_s": "6.891 s",
+  "vram_gib_sampled": "8.32 GiB",
+  "quality": "not compared",
+  "note": "mixed soak"
+ },
+ {
+  "profile": "QIR12-MEMORY-22G",
+  "resolution": "1024x768",
+  "dit": "soak",
+  "vae": "423.307 ms",
+  "gpu_wall_s": "8.521 s",
+  "vram_gib_sampled": "8.41 GiB",
+  "quality": "not compared",
+  "note": "mixed soak"
+ },
+ {
+  "profile": "QIR12-MEMORY-22G",
+  "resolution": "1536x1536",
+  "dit": "soak",
+  "vae": "1217.371 ms",
+  "gpu_wall_s": "22.907 s",
+  "vram_gib_sampled": "10.96 GiB",
+  "quality": "not compared",
+  "note": "mixed soak"
+ },
+ {
+  "profile": "QIR12-MEMORY-22G",
+  "resolution": "1024x1024",
+  "dit": "soak",
+  "vae": "548.28 ms",
+  "gpu_wall_s": "10.679 s",
+  "vram_gib_sampled": "8.54 GiB",
+  "quality": "not compared",
+  "note": "mixed soak"
+ },
+ {
+  "profile": "QIR12-MEMORY-22G",
+  "resolution": "2048x1536",
+  "dit": "soak",
+  "vae": "1632.682 ms",
+  "gpu_wall_s": "32.072 s",
+  "vram_gib_sampled": "14.55 GiB",
+  "quality": "not compared",
+  "note": "mixed soak"
+ }
+]

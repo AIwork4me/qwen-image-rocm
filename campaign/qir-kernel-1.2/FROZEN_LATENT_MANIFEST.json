@@ -1,0 +1,63 @@
+{
+ "mission_id": "QIR-KERNEL-1.2",
+ "created_at": "2026-12-07T06:27:18Z",
+ "producer": "bench/qir_kernel_lab/run12.py gen --save-latent, QIR-SAFE 1.1 profile, seed 42, frozen conditioning p1-zh-scene",
+ "latents": {
+  "qsafe11_s42_1024.pt": {
+   "sha256": "e24ec07ff7e89f78196ab028b40fd06834805b3201d3252b4c4c2ef5ce9992d1",
+   "bytes": 1050280,
+   "shape": [
+    1,
+    64,
+    64,
+    64
+   ],
+   "dtype": "torch.float32",
+   "use": "frozen real DiT sampler output for Contract V; identical pixel reference to H00 safe baseline"
+  },
+  "qsafe11_s42_2048.pt": {
+   "sha256": "8e087bf91efa91bb4695d8160d4a6bb96d8a511d53e49042e7a92ef5c1bad492",
+   "bytes": 4196008,
+   "shape": [
+    1,
+    64,
+    128,
+    128
+   ],
+   "dtype": "torch.float32",
+   "use": "frozen real DiT sampler output for Contract V; identical pixel reference to H00 safe baseline"
+  }
+ },
+ "conditioning": {
+  "p1-zh-scene.pt": {
+   "sha256": "8f2131a0f05435ba4c13e577a3de437cc9febd5513e7e700a9cada66643195a3",
+   "bytes": 853637,
+   "shape": [
+    1,
+    52,
+    4096
+   ],
+   "dtype": "torch.float32"
+  },
+  "p2-en-scene.pt": {
+   "sha256": "7118ddcce7ec3ef04ab988fe90a952ead42f50dd47f2f46d9ef2d6e29e458ec8",
+   "bytes": 304773,
+   "shape": [
+    1,
+    37,
+    4096
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  "p3-poster-text.pt": {
+   "sha256": "4176a05e688a59e11c4b992d3e1af617f458531184a51ee7deb595dde1e58d64",
+   "bytes": 525978,
+   "shape": [
+    1,
+    64,
+    4096
+   ],
+   "dtype": "torch.bfloat16"
+  }
+ }
+}

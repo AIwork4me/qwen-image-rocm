@@ -1,0 +1,40 @@
+{
+ "mission_id": "QIR-KERNEL-1.2",
+ "updated_at": "2026-12-07T07:02:58Z",
+ "repository": "https://github.com/AIwork4me/qwen-image-rocm",
+ "branch": "mission/qir-kernel-1.2-attention-vae-scientific-closure",
+ "draft_pr": "https://github.com/AIwork4me/qwen-image-rocm/pull/11",
+ "pr_number": 11,
+ "pr_state": "open",
+ "draft": true,
+ "base_branch": "mission/qir-kernel-1.1-full-stack-dit-compute (PR #10 head; PR #10 open, not merged)",
+ "local_head": "f4e2d1759b7716f3dcd8e28b7d6250fabc0523e3",
+ "remote_head": "f4e2d1759b7716f3dcd8e28b7d6250fabc0523e3",
+ "pr_head": "f4e2d1759b7716f3dcd8e28b7d6250fabc0523e3",
+ "evidence_commit": "f4e2d1759b7716f3dcd8e28b7d6250fabc0523e3",
+ "ci_expected": "inherited red base; QIR-1.2 files ruff-clean; pytest 126 passed / 1 inherited failure",
+ "raw_assets": "local /opt/work/qir12 + NFS /workspace/qir-kernel-1.2/raw; sha256 in ARTIFACT_MANIFEST.json",
+ "notes": "PR is stacked and draft; no merge/release/default changes.",
+ "head_verification": {
+  "verified_at": "2026-12-07T07:01:13Z",
+  "local_head": "f4e2d1759b7716f3dcd8e28b7d6250fabc0523e3",
+  "remote_head": "f4e2d1759b7716f3dcd8e28b7d6250fabc0523e3",
+  "pr_head": "f4e2d1759b7716f3dcd8e28b7d6250fabc0523e3",
+  "match": true,
+  "note": "These hashes are the evidence commit. The final delivery commit is its child and only adds this state file plus the final verdict fields; git HEAD / the PR head is authoritative after the push."
+ },
+ "ci_observed": {
+  "head": "b9ef8787d86194d1526b01e717bd1a27fc35ecd2",
+  "check": "CPU test gate (lint + unit + schema, no GPU claims)",
+  "conclusion": "failure",
+  "job_url": "https://github.com/AIwork4me/qwen-image-rocm/actions/runs/47768480467/job/146459033640",
+  "local_reproduction_on_clean_worktree": {
+   "pytest": "126 passed, 1 failed (test_quickstart.py::test_stamp_cache_cannot_mask_corruption)",
+   "ruff_errors": 99,
+   "ruff_new_qir12_files": "0 (clean)"
+  },
+  "inherited_proof": "the same test fails on base commit 34172c8 in a clean worktree; the 99 Ruff errors are in older files (tools/bench/tests), not in QIR-1.2 files",
+  "honest_status": "CI_FAIL_INHERITED_BASE; not hidden, no ignores added, no tests deleted, no standards lowered"
+ },
+ "note": "This delivery-state commit only records the observed CI failure and delivery verification; the measured evidence commit is f4e2d17."
+}

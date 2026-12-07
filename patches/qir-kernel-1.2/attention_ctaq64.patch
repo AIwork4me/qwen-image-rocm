@@ -1,0 +1,11 @@
+--- b/comfy_kitchen/backends/hip/sage_attention/int8_attn.hip	2026-12-07 05:27:17.135393094 +0000
++++ a/comfy_kitchen/backends/hip/sage_attention/int8_attn.hip	2026-12-07 05:42:07.755649787 +0000
+@@ -38,7 +38,7 @@
+ 
+ namespace {
+ 
+-constexpr int kCtaQ = 128;
++constexpr int kCtaQ = 64;
+ constexpr int kDecodeSplits = 8;
+ constexpr int kMaxDirectKeyLength = 2048;
+ // gfx11 reads a whole 16-byte K-step per lane, so a 16-byte row keeps that to one

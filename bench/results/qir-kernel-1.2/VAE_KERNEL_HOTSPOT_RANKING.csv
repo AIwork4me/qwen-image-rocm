@@ -1,0 +1,31 @@
+kernel,category,calls,self_cuda_ms
+aten::slow_conv_dilated3d,conv3d(slow_conv_dilated3d),680,1314.566
+aten::copy_,copy/elementwise-copy,215370,1003.0493
+"void at::native::elementwise_kernel_manual_unroll<128, 8, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lamb",copy/elementwise-copy,215262,911.3581
+"void at::native::vol2col_kernel<c10::BFloat16>(long, c10::BFloat16 const*, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, ",col2im/vol2col,680,469.7614
+aten::_slow_conv2d_forward,conv2d(slow_conv2d),129,422.7343
+Cijk_Ailk_Bljk_BBS_BH_MT128x128x16_MI16x16x16x1_SN_1LDSB1_APM1_ABV0_ACED0_AF0EM1_AF1EM1_AMAS3_ASE_ASGT_ASLT_ASM_ASAE01_ASCE01_ASEM1_AAC0_BL1_BS1_CLR0_DTLA0_DTLB,gemm(Tensile/Cijk),177,264.7831
+Cijk_Ailk_Bljk_BBS_BH_MT128x128x16_MI16x16x16x1_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM1_AF1EM1_AMAS0_ASE_ASGT_ASLT_ASM_ASAE01_ASCE01_ASEM1_AAC0_BL1_BS1_CLR0_DTLA0_DTLB,gemm(Tensile/Cijk),72,253.099
+Cijk_Ailk_Bljk_BBS_BH_MT128x128x16_MI16x16x16x1_SN_1LDSB1_APM1_ABV0_ACED0_AF0EM1_AF1EM1_AMAS3_ASE_ASGT_ASLT_ASM_ASAE01_ASCE01_ASEM1_AAC0_BL1_BS1_CLR0_DTLA0_DTLB,gemm(Tensile/Cijk),89,224.7517
+Cijk_Ailk_Bljk_BBS_BH_MT64x64x32_MI16x16x16x1_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM1_AF1EM1_AMAS3_ASE_ASGT_ASLT_ASM_ASAE01_ASCE01_ASEM1_AAC0_BL1_BS1_CLR0_DTLA0_DTLB0_,gemm(Tensile/Cijk),215,198.0238
+"void at::native::im2col_kernel<c10::BFloat16>(long, c10::BFloat16 const*, long, long, long, long, long, long, long, long, long, long, long, long, c10::BFloat16*",col2im/vol2col,127,93.7758
+Cijk_Ailk_Bljk_BBS_BH_MT64x64x32_MI16x16x16x1_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM1_AF1EM1_AMAS3_ASE_ASGT_ASLT_ASM_ASAE01_ASCE01_ASEM1_AAC0_BL1_BS1_CLR0_DTLA0_DTLB0_,gemm(Tensile/Cijk),71,80.294
+Memcpy HtoD (Host -> Device),memcpy,239,80.2929
+aten::mul,other,1109,69.6304
+Cijk_Ailk_Bljk_BBS_BH_MT128x128x16_MI16x16x16x1_SN_1LDSB1_APM1_ABV0_ACED0_AF0EM1_AF1EM1_AMAS3_ASE_ASGT_ASLT_ASM_ASAE01_ASCE01_ASEM1_AAC0_BL1_BS1_CLR0_DTLA0_DTLB,gemm(Tensile/Cijk),36,59.8672
+Cijk_Ailk_Bljk_BBS_BH_MT128x128x16_MI16x16x16x1_SN_1LDSB1_APM1_ABV0_ACED0_AF0EM1_AF1EM1_AMAS0_ASE_ASGT_ASLT_ASM_ASAE01_ASCE01_ASEM1_AAC0_BL1_BS1_CLR0_DTLA0_DTLB,gemm(Tensile/Cijk),36,58.4787
+aten::div,other,554,53.5476
+"void at::native::elementwise_kernel_manual_unroll<128, 8, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat",other,625,53.5476
+"void at::native::elementwise_kernel_manual_unroll<128, 8, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat",other,554,45.6386
+aten::add_,other,492,40.0525
+"void at::native::elementwise_kernel_manual_unroll<128, 8, at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<c10::BFloat16> >(at::TensorIteratorBase",other,494,33.8998
+aten::linalg_vector_norm,norm/activation,554,32.4913
+"void at::native::reduce_kernel<128, 4, at::native::ReduceOp<c10::BFloat16, at::native::NormTwoOps<c10::BFloat16, float, c10::BFloat16>, unsigned int, c10::BFloa",other,625,32.4913
+aten::silu,norm/activation,553,27.8507
+"void at::native::vectorized_elementwise_kernel<8, at::native::(anonymous namespace)::silu_kernel(at::TensorIteratorBase&)::{lambda()#1}::operator()() const::{la",norm/activation,553,27.8507
+"void at::native::vectorized_elementwise_kernel<8, at::native::AUnaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor",other,555,23.9917
+aten::add,other,555,22.6141
+"void at::native::vectorized_elementwise_kernel<8, at::native::CUDAFunctorOnSelf_add<c10::BFloat16>, std::array<char*, 2ul> >(int, at::native::CUDAFunctorOnSelf_",other,554,22.5134
+aten::bmm,other,2,16.599
+Cijk_Ailk_Bljk_BBS_BH_MT64x64x32_MI16x16x16x1_SN_1LDSB1_APM1_ABV0_ACED0_AF0EM1_AF1EM1_AMAS0_ASE_ASGT_ASLT_ASM_ASAE01_ASCE01_ASEM1_AAC0_BL1_BS1_CLR0_DTLA0_DTLB0_,gemm(Tensile/Cijk),1,14.6485
+Memcpy DtoH (Device -> Host),memcpy,1,11.3134

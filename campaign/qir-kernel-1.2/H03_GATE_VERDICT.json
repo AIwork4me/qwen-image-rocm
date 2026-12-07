@@ -1,0 +1,23 @@
+{
+ "wp": "H03",
+ "status": "PASS_WITH_DECLARED_LIMITS",
+ "measured": {
+  "query_chunk_2": {
+   "ms": 63.364,
+   "bitwise": true
+  },
+  "query_chunk_4": {
+   "ms": 69.815,
+   "bitwise": true
+  },
+  "full_call_ms": 60.949,
+  "naive_splitkv_average_max_abs": 13.664,
+  "kv_plus_512_ms": 61.444
+ },
+ "splitkv": "NOT_RUN as kernel: public API exposes no LSE; grid already saturated; no FLOP reduction. Negative-control averaging is measurably wrong.",
+ "prefix": "52-token prefix = 0.32% of KV; cat+copy 50.7ms/step; prefix requant fraction ~0.16ms/step; long-prompt opportunity recorded.",
+ "deliverables": [
+  "h03_probe.json in artifacts/h03h04",
+  "reports/qir-kernel-1.2/H03_ATTENTION_RESEARCH_REPORT.md"
+ ]
+}

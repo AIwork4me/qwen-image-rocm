@@ -1,0 +1,12 @@
+arm,key,count,self_cuda_ms
+Conv3D baseline,aten::slow_conv_dilated3d,680,1315.469
+Conv3D baseline,"void at::native::vol2col_kernel<c10::BFloat16>(long, c10::BFloat16 const*, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, c10::BFloat16*)",680,469.983
+Conv3D baseline,aten::_slow_conv2d_forward,129,416.243
+Conv3D baseline,"void at::native::im2col_kernel<c10::BFloat16>(long, c10::BFloat16 const*, long, long, long, long, long, long, long, long, long, long, long, long, c10::BFloat16*)",127,93.101
+Conv3D baseline,aten::conv3d,680,0.0
+Conv3D baseline,aten::conv2d,129,0.0
+Conv3D baseline,aten::thnn_conv2d,129,0.0
+QIR12 Conv2D research,aten::_slow_conv2d_forward,809,1617.334
+QIR12 Conv2D research,"void at::native::im2col_kernel<c10::BFloat16>(long, c10::BFloat16 const*, long, long, long, long, long, long, long, long, long, long, long, long, c10::BFloat16*)",681,442.099
+QIR12 Conv2D research,aten::conv2d,809,0.0
+QIR12 Conv2D research,aten::thnn_conv2d,809,0.0

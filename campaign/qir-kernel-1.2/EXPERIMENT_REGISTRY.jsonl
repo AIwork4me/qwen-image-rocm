@@ -1,0 +1,17 @@
+{"id": "H00-BASE-1024", "wp": "H00", "status": "PASS", "desc": "original INT8 vs QIR-SAFE 1.1, 1024^2, 3 seeds", "evidence": "artifacts/h00_baseline/i8_1024/record.json"}
+{"id": "H00-BASE-2048", "wp": "H00", "status": "PASS", "desc": "original INT8 vs QIR-SAFE 1.1, 2048^2, 3 seeds", "evidence": "artifacts/h00_baseline/i8_2048/record.json"}
+{"id": "H01-TRACE", "wp": "H01", "status": "PASS", "desc": "attention shapes/times 512-2048 first+cached", "evidence": "traces/attn_*; bench/results/qir-kernel-1.2/ATTENTION_*.csv"}
+{"id": "H01-PROFILE-2048", "wp": "H01", "status": "PASS", "desc": "torch profiler cached and first step", "evidence": "traces/prof2048_cached; traces/prof2048_first"}
+{"id": "H02-AT01..AT16", "wp": "H02", "status": "PASS", "desc": "7 attention schedule variants, real 2048 dump", "evidence": "artifacts/h02/*.json; ATTENTION_TILE_SCOREBOARD.csv"}
+{"id": "H02-INTEGRATION", "wp": "H02", "status": "PASS_WITH_LIMITS", "desc": "ctypes lib injection, bitwise; full-step wall effect not established", "evidence": "artifacts/h02_ab2; traces/prof2048_ck64"}
+{"id": "H03-PROBE", "wp": "H03", "status": "PARTIAL", "desc": "query chunking + split-KV negative control + KV growth", "evidence": "artifacts/h03h04/h03_probe.json"}
+{"id": "H04-FORCEDCK", "wp": "H04", "status": "NEGATIVE_RESULT", "desc": "forced INT8 block0 2048, Tier R (historical LPIPS 0.0255), fresh step ~4839ms", "evidence": "artifacts/h03h04/forcedck2048"}
+{"id": "H05-VAE-PROFILE", "wp": "H05", "status": "PASS", "desc": "VAE architecture/kernels/peak RCA", "evidence": "bench/results/qir-kernel-1.2/VAE_*"}
+{"id": "H06-RESIDENCY", "wp": "H06", "status": "PASS", "desc": "exclusive residency, stage empty_cache, fused residual", "evidence": "artifacts/h06/excl*"}
+{"id": "H06-CONV2D", "wp": "H06", "status": "PASS", "desc": "T=1 conv2d bitwise -35% VAE", "evidence": "artifacts/h06/conv2d_fast; quality_conv2d.json"}
+{"id": "H06-PARETO", "wp": "H06", "status": "PASS", "desc": "22G and 16G Tier-S profiles", "evidence": "artifacts/h06/pareto; mem16_final"}
+{"id": "H07-BF16", "wp": "H07", "status": "PARTIAL", "desc": "BF16 40-step fresh pair; inherited Tier R unchanged; new protocol pre-registered", "evidence": "artifacts/h03h04/bf16_40"}
+{"id": "H08-TRAJECTORY", "wp": "H08", "status": "PASS", "desc": "8-step DiT trajectory bitwise + final image bitwise", "evidence": "artifacts/h08/trajectory_compare.json"}
+{"id": "H08-MUTATION", "wp": "H08", "status": "PASS", "desc": "attention + VAE mutations detected", "evidence": "artifacts/h08/*MUTATION_RESULTS.json"}
+{"id": "H09-SOAK", "wp": "H09", "status": "PASS", "desc": "30 images mixed, 0 failures, peak 17.8GB", "evidence": "artifacts/h09_soak/soak.json"}
+{"id": "H09-MATRIX", "wp": "H09", "status": "IN_PROGRESS", "desc": "7 resolutions + 3 memory rows", "evidence": "artifacts/h09_matrix"}

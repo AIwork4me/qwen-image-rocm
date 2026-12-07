@@ -1,0 +1,12 @@
+Evidence,Upstream Result,QIR-CLOSURE-1.1 Requirement,Compatible,Reuse Verdict
+VAE architecture / Conv3D shape inventory,WanVAE temporal_kernel=1 T=1 decoded via frozen latent,F01 source-level semantics,yes,REUSED_AS_CONTEXT
+Conv3D-to-Conv2D mathematical derivation,T=1 kt=1 zero temporal padding is a 2-D convolution,F01 mathematical equivalence,yes,REUSED_AS_CONTEXT
+Frozen latent 1024,sha256 e24ec07f...,F01/F02/F04 1024 input,yes,REUSED_EXACT_INPUT
+Frozen latent 2048,sha256 8e087bf9...,F01/F02/F04 2048 input,yes,REUSED_EXACT_INPUT
+Frozen latent 1536,not present upstream,new real DiT latent generated at seed 42,n/a,NEW_MEASUREMENT
+GPU / OS / ROCm / PyTorch identity,W7900 Dual Slot 48GB gfx1100 ROCm 7.2.4 torch 2.10.0,F00 environment,yes,REUSED_AND_REFROZEN
+ComfyUI #17906 A/B/C performance,37.2-44.5% VAE reduction on upstream ops.py branch,F02 final QIR guard path,no (different source implementation),NOT_REUSED; REVALIDATED
+Upstream raw-bitwise VAE output,bitwise identical at 1024/2048 on PR head,F01 final PR #11 guard path,no (different kernel entry point),REVALIDATED_BITWISE
+Profiler slow_conv_dilated3d/vol2col removal,680 -> 0 on PR head,F02 profiler,yes in mechanism,REVALIDATED_ON_FINAL_CODE
+Native VAEDecode workflow,PR head native workflow pixel exact,F03/F05 ComfyUI execution,partial (upstream native vs QIRVAEDecode node),REVALIDATED_VIA_QIR_NODE_WORKFLOWS
+FP64 CPU Conv3D reference,real-weight operator checks,F01 numerical reference,yes,REUSED_AND_REEXTENDED

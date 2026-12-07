@@ -1,0 +1,24 @@
+{
+ "wp": "H04",
+ "status": "PASS_WITH_DECLARED_LIMITS",
+ "block0": {
+  "stock": "AOTriton flash 219-279 ms, Tier S control",
+  "forced_int8": {
+   "step_ms": 4839,
+   "delta_pct": -3.4,
+   "fresh_quality": {
+    "ssim": 0.399,
+    "lpips": 0.431,
+    "psnr_db": 13.24
+   },
+   "tier": "R"
+  }
+ },
+ "triton_rca": {
+  "libdevice_generic_has_rint": true,
+  "hip_libdevice_has_rint": false,
+  "compile_error": "module 'triton.language.extra.hip.libdevice' has no attribute 'rint'",
+  "status": "BLOCKED_TOOLCHAIN_CONFIRMED_VARIANT"
+ },
+ "verdict": "Block 0 stays BF16; no bitwise replacement exists in the window. Forced block-0 INT8 is Tier R and can be catastrophically different at some seeds (SSIM 0.399), not merely slightly off."
+}

@@ -1,0 +1,26 @@
+{
+ "test": "DiT -> VAE(exclusive) -> next DiT -> next VAE in one ComfyUI server",
+ "rounds": [
+  {
+   "tag": "M05_r1",
+   "seed": 42,
+   "image_sha256": "6a1d0ac964f0190f30cb0b54b71556fa1698ef8a8dd21fc030a3f02bac4d5804",
+   "vae_ms": 2240.923,
+   "peak_mb": 18956.7,
+   "fused_weights_dropped": 0,
+   "status": "success"
+  },
+  {
+   "tag": "M05_r0",
+   "seed": 1000045,
+   "image_sha256": "d173b66c2f9a1eaa92b1b23ebbdab570f24a10f51f4499bbeddbe05661f36062",
+   "vae_ms": 2492.893,
+   "peak_mb": 18954.1,
+   "fused_weights_dropped": 0,
+   "status": "success"
+  }
+ ],
+ "second_image_matches_seed42_reference": true,
+ "weight_identity": "fused weights retained (QIR12_DROP_FUSED disabled); next DiT request reloaded and produced the expected seed-42 image",
+ "status": "PASS"
+}
