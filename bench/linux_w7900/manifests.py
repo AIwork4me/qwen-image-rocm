@@ -44,10 +44,33 @@ OPTIONAL_DEFAULTS = {
 
 _ID_RE = re.compile(r"[A-Z]\d*[a-z0-9-]*")  # B0, L1, F1, LF1, LF3, H1, H2, BEST, ...
 
-KNOWN_IDS = ("B0", "L1", "L1O", "F1", "F2", "LF1", "LF2", "LF3", "H1", "H2", "BEST",
-              "REF-BF16-40", "REF-TURBO-BF16-8", "REF-TURBO-INT8-8", "REF-TURBO-INT8-CK-8",
-              "QIR-S1-FUSED-QKV", "QIR-S1-CK-FUSED", "QIR-S1-FUSED-QKV-BF16", "REF-TURBO-INT8-2048", "QIR-S1-FUSED-QKV-2048", "QIR-S1-FUSED-QKV-BF16-40",
-              "QIR-S1-INT8TE-1024", "QIR-S1-INT8TE-2048", "QIR-MEM-LOWVRAM-1024", "QIR-MEM-LOWVRAM-2048")
+KNOWN_IDS = (
+    "B0",
+    "L1",
+    "L1O",
+    "F1",
+    "F2",
+    "LF1",
+    "LF2",
+    "LF3",
+    "H1",
+    "H2",
+    "BEST",
+    "REF-BF16-40",
+    "REF-TURBO-BF16-8",
+    "REF-TURBO-INT8-8",
+    "REF-TURBO-INT8-CK-8",
+    "QIR-S1-FUSED-QKV",
+    "QIR-S1-CK-FUSED",
+    "QIR-S1-FUSED-QKV-BF16",
+    "REF-TURBO-INT8-2048",
+    "QIR-S1-FUSED-QKV-2048",
+    "QIR-S1-FUSED-QKV-BF16-40",
+    "QIR-S1-INT8TE-1024",
+    "QIR-S1-INT8TE-2048",
+    "QIR-MEM-LOWVRAM-1024",
+    "QIR-MEM-LOWVRAM-2048",
+)
 
 
 def validate_manifest(m: dict) -> None:
