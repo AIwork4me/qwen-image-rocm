@@ -3,7 +3,6 @@
 These tests prove the evaluator notices the errors the mission enumerates.
 They are CPU/GPU-synthetic and do not need the production weights.
 """
-import json
 import sys
 from pathlib import Path
 
@@ -17,13 +16,14 @@ if not torch.cuda.is_available():
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO))
 
-from bench.qir_kernel.numerics import compare_tensors, tensor_digest  # noqa: E402
 from bench.qir_kernel.imagery import image_pair  # noqa: E402
+from bench.qir_kernel.numerics import compare_tensors  # noqa: E402
 
 
 def test_stale_tensor_detected():
     a = torch.arange(16, dtype=torch.bfloat16)
-    b = a.clone(); b[3] += 1
+    b = a.clone()
+    b[3] += 1
     r = compare_tensors(a, b, "stale")
     assert not r["bitwise_equal"] and r["max_abs"] > 0 and r["ulp_p99"] >= 0
 
@@ -49,7 +49,8 @@ def test_wrong_qkv_order_detected():
     x = torch.randn(256, 512, device="cuda", dtype=torch.bfloat16) * .1
     ws = [torch.randn(256, 512, device="cuda", dtype=torch.bfloat16) for _ in range(3)]
     qts = [QuantizedTensor.from_float(w, "TensorWiseINT8Layout", is_weight=True,
-                                      per_channel=True, convrot=True, convrot_groupsize=256) for w in ws]
+                                      per_channel=True, convrot=True, convrot_groupsize=256)
+           for w in ws]
     ref = [torch.nn.functional.linear(x, q) for q in qts]
     wf = torch.cat(ws, 0)
     qf = QuantizedTensor.from_float(wf, "TensorWiseINT8Layout", is_weight=True,
@@ -78,12 +79,16 @@ def test_wrong_quant_scale_detected():
 
 
 def test_duplicate_and_different_image_detected(tmp_path):
-    from PIL import Image
     import numpy as np
+    from PIL import Image
+
     a = (np.random.rand(32, 32, 3) * 255).astype(np.uint8)
-    b = a.copy(); b[0, 0, 0] ^= 1
+    b = a.copy()
+    b[0, 0, 0] ^= 1
     pa, pb, pc = tmp_path / "a.png", tmp_path / "b.png", tmp_path / "c.png"
-    Image.fromarray(a).save(pa); Image.fromarray(a).save(pb); Image.fromarray(b).save(pc)
+    Image.fromarray(a).save(pa)
+    Image.fromarray(a).save(pb)
+    Image.fromarray(b).save(pc)
     same = image_pair(pa, pb, with_lpips=False)
     diff = image_pair(pa, pc, with_lpips=False)
     assert same["pixel_exact"] and same["mae"] == 0.0
