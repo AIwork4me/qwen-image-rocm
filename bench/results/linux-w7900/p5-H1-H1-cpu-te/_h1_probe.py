@@ -1,8 +1,12 @@
 
-import sys, json, time
+import json
+import sys
+import time
+from importlib import import_module
+
 sys.path.insert(0, "/workspace/qwen-image-rocm/phase2-comfyui/ComfyUI")
-import torch
-import comfy.sd
+torch = import_module('torch')
+comfy_sd = import_module('comfy.sd')
 
 PROMPTS = json.load(open("/workspace/qwen-image-rocm/bench/prompts.json"))
 texts = {p["id"]: p["prompt"] for p in PROMPTS["prompts"]}
@@ -15,9 +19,9 @@ for device in ("cuda", "cpu"):
     tag = "gpu" if device == "cuda" else "cpu"
     try:
         t0 = time.perf_counter()
-        clip = comfy.sd.load_clip(
+        clip = comfy_sd.load_clip(
             ckpt_paths=[TE], embedding_directory=EMB,
-            clip_type=comfy.sd.CLIPType.QWEN_IMAGE,
+            clip_type=comfy_sd.CLIPType.QWEN_IMAGE,
             model_options={"load_device": torch.device(device),
                            "offload_device": torch.device(device)})
         load_s = time.perf_counter() - t0
