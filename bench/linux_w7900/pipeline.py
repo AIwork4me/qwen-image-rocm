@@ -24,7 +24,9 @@ from pathlib import Path
 from . import lab_env
 
 VENV_PY = lab_env.REPO / ".venv-linux-lab" / "bin" / "python"
-TE_PATH = lab_env.REPO / "weights" / "comfyui-split" / "text_encoders" / "qwen3vl_8b_bf16.safetensors"
+TE_PATH = (
+    lab_env.REPO / "weights" / "comfyui-split" / "text_encoders" / "qwen3vl_8b_bf16.safetensors"
+)
 PROMPTS = {p["id"]: p["prompt"] for p in json.loads(
     (lab_env.REPO / "bench" / "prompts.json").read_text(encoding="utf-8"))["prompts"]}
 
@@ -247,7 +249,8 @@ H2_PROMPTS = [
     ("req1", PROMPTS["p1-zh-scene"]),
     ("req2", PROMPTS["p2-en-scene"]),
     ("req3", PROMPTS["p3-poster-text"]),
-    ("req4", "清晨的竹林小径，薄雾弥漫，阳光透过竹叶洒下斑驳光影，一条小溪蜿蜒流过，超高清摄影质感"),
+    ("req4", "清晨的竹林小径，薄雾弥漫，阳光透过竹叶洒下斑驳光影，"
+     "一条小溪蜿蜒流过，超高清摄影质感"),
 ]
 
 
