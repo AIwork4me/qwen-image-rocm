@@ -43,10 +43,12 @@ def main():
     ap.add_argument("--env", action="append", default=[])
     ap.add_argument("--server-flag", action="append", default=[])
     args = ap.parse_args()
-    out = Path(args.out); out.mkdir(parents=True, exist_ok=True)
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
     env_vars = dict(__import__("os").environ)
     for kv in args.env:
-        k, _, v = kv.partition("="); env_vars[k] = v
+        k, _, v = kv.partition("=")
+        env_vars[k] = v
     resolutions = [int(x) for x in args.resolutions.split(",")]
     server = ComfyServer(port=args.port, log_path=out / "server.log",
                          server_flags=args.server_flag, env_vars=env_vars)
@@ -84,7 +86,8 @@ def main():
                             "image_bytes": len(png),
                             "image_sha256": hashlib.sha256(png).hexdigest()})
                 if len(png) < 10000 or not png.startswith(b"\x89PNG"):
-                    rec["status"] = "FAIL"; rec["error"] = "invalid PNG"
+                    rec["status"] = "FAIL"
+                    rec["error"] = "invalid PNG"
             except Exception as exc:  # noqa: BLE001
                 rec.update({"status": "FAIL", "error": repr(exc)[:500]})
             finally:
@@ -98,7 +101,8 @@ def main():
             if rec["status"] != "PASS":
                 # controlled recovery: ask ComfyUI to unload and continue
                 try:
-                    server.free_memory(); time.sleep(5)
+                    server.free_memory()
+                    time.sleep(5)
                 except Exception:  # noqa: BLE001
                     pass
     finally:
