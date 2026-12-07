@@ -557,7 +557,9 @@ def _install_attn_lib(path):
 
 if _ATTN_LIB:
     if not _ALLOW_UNQUALIFIED:
-        raise RuntimeError("QIR12 external attention library requires research-only acknowledgement")
+        raise RuntimeError(
+            "QIR12 external attention library requires research-only acknowledgement"
+        )
     _install_attn_lib(_ATTN_LIB)
 
 
