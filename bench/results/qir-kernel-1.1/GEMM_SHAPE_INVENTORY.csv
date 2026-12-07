@@ -1,0 +1,9 @@
+profile,op,M,N,K,calls,ms,tops,evidence
+int8-1024-cached,QKV to_q/k/v,4096,4096,4096,3,174.9,85.8,profiles/int8_base
+int8-1024-cached,attn out,4096,4096,4096,1,58.1,85.8,profiles/int8_base
+int8-1024-cached,MLP gate_up,4096,24576,4096,1,310.5,86.0,profiles/int8_base
+int8-1024-cached,MLP down (SwiGLU),4096,4096,12288,1,129.8,84.9,profiles/int8_base
+int8-2048-cached,all GEMM,16384,4096/24576,4096/12288,192,2641.5,51.1,profiles/int8_2048_base
+bf16-1024-cached,BF16 QKV+out,4096,4096,4096,4,336.7,52.3,profiles/bf16_base (TFLOPS)
+bf16-1024-cached,BF16 gate_up,4096,24576,4096,1,435.7,59.5,profiles/bf16_base (TFLOPS)
+bf16-1024-cached,BF16 down,4096,4096,12288,1,272.3,50.7,profiles/bf16_base (TFLOPS)

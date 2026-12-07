@@ -1,0 +1,52 @@
+{
+ "label": "base",
+ "env": {
+  "QIR_GEMM11": null,
+  "QIR_GEMM11_CFG": null,
+  "QIR_FUSE_QKV": null
+ },
+ "rounds": [
+  {
+   "round": 0,
+   "wall_s": 107.5631,
+   "vram_peak_mb": 27900.8,
+   "image": "/opt/work/qir11/results/ab/bf16_2048_tun/base_r0.png",
+   "image_sha256": "be5f9f6b7ccc26b72d298db5e0a82983a925555ec87c7fe75f69f501caf2be4d",
+   "ksampler_s": 90.454,
+   "text_encode_s": 0,
+   "vae_decode_s": 12.169,
+   "step_times_s": [
+    3.174,
+    12.548,
+    10.662,
+    10.676,
+    10.686,
+    10.686,
+    10.68,
+    10.677,
+    1.613,
+    1.247,
+    1.245,
+    1.328,
+    1.326,
+    1.333,
+    1.945,
+    0.839,
+    0.865,
+    0.398
+   ]
+  },
+  {
+   "round": 1,
+   "wall_s": 0.1071,
+   "vram_peak_mb": 15044.8,
+   "image": "/opt/work/qir11/results/ab/bf16_2048_tun/base_r1.png",
+   "image_sha256": "be5f9f6b7ccc26b72d298db5e0a82983a925555ec87c7fe75f69f501caf2be4d",
+   "ksampler_s": 0,
+   "text_encode_s": 0,
+   "vae_decode_s": 0,
+   "step_times_s": []
+  }
+ ],
+ "server_boot_s": 6.21
+}

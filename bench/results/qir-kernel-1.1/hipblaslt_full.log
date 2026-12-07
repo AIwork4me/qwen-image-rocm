@@ -1,0 +1,74 @@
+=== hipBLASLt 4096 4096 4096 ===
+dtype=bf16 shape M=4096 N=4096 K=4096 algorithms=32
+algo  0 ws=       0  median=  33.930 ms      4.1 TFLOPS
+algo  1 ws=       0  median=   9.179 ms     15.0 TFLOPS
+algo  2 ws=       0  median=  17.212 ms      8.0 TFLOPS
+algo  3 ws=       0  median=  27.920 ms      4.9 TFLOPS
+algo  4 ws=       0  median=  26.290 ms      5.2 TFLOPS
+algo  5 ws=       0  median=  66.772 ms      2.1 TFLOPS
+algo  6 ws=       0  median=   3.450 ms     39.8 TFLOPS
+algo  7 ws=       0  median=   2.644 ms     52.0 TFLOPS
+algo  8 ws=       0  median=  14.909 ms      9.2 TFLOPS
+algo  9 ws=136323072  median=  13.753 ms     10.0 TFLOPS
+algo 10 ws=       0  median=  10.722 ms     12.8 TFLOPS
+algo 11 ws=       0  median=  10.098 ms     13.6 TFLOPS
+algo 12 ws=       0  median=   5.579 ms     24.6 TFLOPS
+algo 13 ws=       0  median=  15.345 ms      9.0 TFLOPS
+algo 14 ws=136314880  median=   8.503 ms     16.2 TFLOPS
+algo 15 ws=       0  median=  14.754 ms      9.3 TFLOPS
+algo 16 ws=       0  median=  20.373 ms      6.7 TFLOPS
+algo 17 ws=       0  median=  16.683 ms      8.2 TFLOPS
+algo 18 ws=       0  median=  18.083 ms      7.6 TFLOPS
+algo 19 ws=       0  median=  18.044 ms      7.6 TFLOPS
+algo 20 ws=       0  median=   6.465 ms     21.3 TFLOPS
+algo 21 ws=       0  median=  13.975 ms      9.8 TFLOPS
+algo 22 ws=       0  median=   9.444 ms     14.6 TFLOPS
+algo 23 ws=       0  median=   7.497 ms     18.3 TFLOPS
+algo 24 ws=       0  median=   9.249 ms     14.9 TFLOPS
+algo 25 ws=       0  median=  35.204 ms      3.9 TFLOPS
+algo 26 ws=       0  median=   8.499 ms     16.2 TFLOPS
+algo 27 ws=       0  median=  11.159 ms     12.3 TFLOPS
+algo 28 ws=       0  median=  12.509 ms     11.0 TFLOPS
+algo 29 ws=       0  median=  11.925 ms     11.5 TFLOPS
+algo 30 ws=       0  median=  22.543 ms      6.1 TFLOPS
+algo 31 ws=       0  median=  32.204 ms      4.3 TFLOPS
+BEST algo=7 median=2.644 ms 52.0 TFLOPS
+LAYOUT_CHECK max_abs_err=0.000000 transpose_control=2.984375 (7x5x3 BF16)
+LAYOUT_CHECK PASS
+=== hipBLASLt 4096 24576 4096 ===
+dtype=bf16 shape M=4096 N=24576 K=4096 algorithms=32
+algo  0 ws=       0  median=  44.557 ms     18.5 TFLOPS
+algo  1 ws=       0  median=  22.160 ms     37.2 TFLOPS
+algo  2 ws=       0  median=  24.181 ms     34.1 TFLOPS
+algo  3 ws=       0  median=  24.057 ms     34.3 TFLOPS
+algo  4 ws=       0  median=  24.424 ms     33.8 TFLOPS
+algo  5 ws=       0  median=  23.703 ms     34.8 TFLOPS
+algo  6 ws=       0  median=  23.838 ms     34.6 TFLOPS
+algo  7 ws=       0  median= 152.084 ms      5.4 TFLOPS
+algo  8 ws=       0  median= 138.140 ms      6.0 TFLOPS
+algo  9 ws=       0  median= 303.633 ms      2.7 TFLOPS
+algo 10 ws=       0  median= 175.466 ms      4.7 TFLOPS
+algo 11 ws=       0  median=  32.006 ms     25.8 TFLOPS
+algo 12 ws=       0  median= 141.324 ms      5.8 TFLOPS
+algo 13 ws=       0  median= 100.653 ms      8.2 TFLOPS
+algo 14 ws=       0  median=  55.266 ms     14.9 TFLOPS
+algo 15 ws=       0  median= 241.699 ms      3.4 TFLOPS
+algo 16 ws=       0  median= 245.207 ms      3.4 TFLOPS
+algo 17 ws=       0  median=  62.091 ms     13.3 TFLOPS
+algo 18 ws=       0  median=  37.345 ms     22.1 TFLOPS
+algo 19 ws=       0  median= 109.764 ms      7.5 TFLOPS
+algo 20 ws=       0  median=  52.288 ms     15.8 TFLOPS
+algo 21 ws=       0  median=  51.578 ms     16.0 TFLOPS
+algo 22 ws=       0  median=  72.239 ms     11.4 TFLOPS
+algo 23 ws=       0  median= 303.036 ms      2.7 TFLOPS
+algo 24 ws=       0  median=  48.762 ms     16.9 TFLOPS
+algo 25 ws=       0  median=  97.705 ms      8.4 TFLOPS
+algo 26 ws=       0  median=  69.350 ms     11.9 TFLOPS
+algo 27 ws=       0  median= 137.931 ms      6.0 TFLOPS
+algo 28 ws=       0  median= 348.471 ms      2.4 TFLOPS
+algo 29 ws=       0  median= 170.949 ms      4.8 TFLOPS
+algo 30 ws=       0  median=  55.608 ms     14.8 TFLOPS
+algo 31 ws=       0  median=  37.109 ms     22.2 TFLOPS
+BEST algo=1 median=22.160 ms 37.2 TFLOPS
+LAYOUT_CHECK max_abs_err=0.000000 transpose_control=2.984375 (7x5x3 BF16)
+LAYOUT_CHECK PASS

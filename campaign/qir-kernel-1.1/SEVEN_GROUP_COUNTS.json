@@ -1,0 +1,18 @@
+{
+ "counts": {
+  "REFERENCE": 3,
+  "NEGATIVE": 7,
+  "NO_GAIN": 3,
+  "PASS": 14,
+  "NOT_RUN": 36,
+  "128 BEST": 1,
+  "FIXED": 2,
+  "PASS_PERF_TIER_R": 1,
+  "NOT_RUN / pending": 1,
+  "PASS_EXISTING": 13,
+  "PASS_MEMORY": 1,
+  "CAPABILITY_ONLY": 2,
+  "PILOT_PENDING": 1
+ },
+ "total": 85
+}

@@ -1,0 +1,25 @@
+{
+ "device": "gfx1100 48GB W7900-class",
+ "sclk_mhz_under_load": [
+  2174,
+  2179
+ ],
+ "int8_pure_mma_tops": 100.1,
+ "int8_lds_fed_tops": 94.2,
+ "bf16_pure_mma_tflops": 100.08,
+ "baseline_gemm_tops": 86.0,
+ "optimized_gemm_tops": 90.3,
+ "baseline_pct_of_pure": 86.0,
+ "optimized_pct_of_pure": 90.2,
+ "optimized_pct_of_lds": 95.9,
+ "targets": {
+  "stage_100_tops": "at pure issue ceiling",
+  "stretch_115_120_tops": "UNREACHABLE on gfx1100"
+ },
+ "roofline": "WMMA issue-limited, not DRAM-limited; XOR reduces LDS instructions and raises occupancy 1->2",
+ "evidence": [
+  "mma_peak2.json",
+  "mma_peak.json",
+  "bf16_peak.json"
+ ]
+}

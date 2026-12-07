@@ -34,6 +34,8 @@ def build_workflow(
     cfg: float = 1.0,
     weight_dtype: str = "default",
     tiled_vae: bool = False,
+    vae_tile_size: int = 512,
+    vae_overlap: int = 64,
     unet_loader: str = "UNETLoader",
     clip_loader: str = "CLIPLoader",
 ) -> dict:
@@ -92,7 +94,7 @@ def build_workflow(
                 "class_type": "VAEDecodeTiled",
                 "inputs": {
                     "samples": [ks_id, 0], "vae": [vae_id, 0],
-                    "tile_size": 512, "overlap": 64,
+                    "tile_size": vae_tile_size, "overlap": vae_overlap,
                     "temporal_size": 64, "temporal_overlap": 8,
                 },
             }

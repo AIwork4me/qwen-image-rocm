@@ -1,0 +1,82 @@
+{
+ "label": "cand",
+ "env": {
+  "QIR_GEMM11": "1",
+  "QIR_GEMM11_CFG": null,
+  "QIR_FUSE_QKV": null
+ },
+ "rounds": [
+  {
+   "round": 0,
+   "wall_s": 14.096,
+   "vram_peak_mb": 13308.8,
+   "image": "/opt/work/qir11/results/ab/i8_1024_p1_v2/cand_r0.png",
+   "image_sha256": "1bb37ccadfad54e7f85f9921c106143dd7f930888ec4e98da8c92730799e0707",
+   "ksampler_s": 11.562,
+   "text_encode_s": 0,
+   "vae_decode_s": 1.248,
+   "step_times_s": [
+    4.449,
+    0.893,
+    0.894,
+    0.894,
+    0.892,
+    0.892,
+    0.895,
+    0.89
+   ]
+  },
+  {
+   "round": 1,
+   "wall_s": 0.1084,
+   "vram_peak_mb": 8180.8,
+   "image": "/opt/work/qir11/results/ab/i8_1024_p1_v2/cand_r1.png",
+   "image_sha256": "1bb37ccadfad54e7f85f9921c106143dd7f930888ec4e98da8c92730799e0707",
+   "ksampler_s": 0,
+   "text_encode_s": 0,
+   "vae_decode_s": 0,
+   "step_times_s": []
+  },
+  {
+   "round": 2,
+   "wall_s": 8.53,
+   "vram_peak_mb": 13594.1,
+   "image": "/opt/work/qir11/results/ab/i8_1024_p1_v2/cand_r2.png",
+   "image_sha256": "c65fb395d54e92f3b7829ed93eed9a2ad9da4f42a673dc5039b71658399f2efd",
+   "ksampler_s": 7.211,
+   "text_encode_s": 0,
+   "vae_decode_s": 0.911,
+   "step_times_s": [
+    0.082,
+    0.903,
+    0.893,
+    0.894,
+    0.893,
+    0.893,
+    0.892,
+    0.893
+   ]
+  },
+  {
+   "round": 3,
+   "wall_s": 8.3359,
+   "vram_peak_mb": 13594.1,
+   "image": "/opt/work/qir11/results/ab/i8_1024_p1_v2/cand_r3.png",
+   "image_sha256": "c57063bd489ca0da92bb9c5ccdcdae1bb714a3f207a56d5c7a92d5c413fc3456",
+   "ksampler_s": 7.212,
+   "text_encode_s": 0,
+   "vae_decode_s": 0.911,
+   "step_times_s": [
+    0.082,
+    0.903,
+    0.894,
+    0.893,
+    0.893,
+    0.893,
+    0.893,
+    0.893
+   ]
+  }
+ ],
+ "server_boot_s": 6.28
+}

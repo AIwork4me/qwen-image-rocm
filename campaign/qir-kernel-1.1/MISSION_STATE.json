@@ -1,0 +1,19 @@
+{
+ "mission_id": "QIR-KERNEL-1.1",
+ "started_at": "2026-12-07T03:27:13Z",
+ "status": "RUNNING",
+ "gpu00": "IN_PROGRESS",
+ "gpu01": "IN_PROGRESS",
+ "gpu02": "IN_PROGRESS",
+ "gpu03": "IN_PROGRESS",
+ "gpu04": "IN_PROGRESS",
+ "gpu05": "IN_PROGRESS",
+ "gpu06": "IN_PROGRESS",
+ "gpu07": "IN_PROGRESS",
+ "gpu08": "IN_PROGRESS",
+ "gpu09": "IN_PROGRESS",
+ "notes": [
+  "Frozen conditioning (Contract A/B); CPU OpenVINO TE not established, Contract C NOT_ESTABLISHED.",
+  "NFS free 2.3GiB at start; raw traces stay on overlay and are indexed by SHA256."
+ ]
+}

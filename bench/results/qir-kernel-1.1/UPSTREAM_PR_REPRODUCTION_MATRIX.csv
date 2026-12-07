@@ -1,0 +1,10 @@
+source,commit,hardware,mechanism,local,verdict,evidence
+comfy-kitchen PR #338,faeeaf9a,gfx1151,Dual-M + XOR LDS + coalesced,XOR +4.9% bitwise; Dual-M 87.4 no gain; coalesced −1.5%,XOR PASS / rest NEGATIVE,GEMM_TILE_SCOREBOARD.csv
+comfy-kitchen PR #340,676faff9,gfx1100 MiniMax,256-row + grouped,87.7–88.4 TOPS no gain,NEGATIVE,GEMM_TILE_SCOREBOARD.csv
+comfy-kitchen PR #69,a7899090,RDNA,Triton shallow/autotune,not competitive on Qwen shapes,NOT_COMPETITIVE,GPU02
+comfy-kitchen PR #380,f70a5fe8,gfx1201,staging race,kernel absent on 0.2.40; mutation gate added,NOT_APPLICABLE,KERNEL_RACE_QUALIFICATION.json
+rocBLAS/Tensile,5.2.70204,gfx1100,solution index,56.4/69.8/74.4 TFLOPS,APPLIED_TIER_R,rocblas_full.log
+hipBLASLt,1.2.70204,gfx1100,heuristic,52.0/37.2 TFLOPS,UNDERPERFORMS_ROcBLAS,hipblaslt_full.log
+PyTorch TunableOp,2.10.0,gfx1100,solution tuning,68.8/71.6/72.8; 40-step 53.68 s,PERF_PASS_TIER_R,BF16_RECOVERY_SCOREBOARD.csv
+AOTriton,runtime,gfx1100,flash attention,block0 13.9/222.6 ms,DEFAULT_PATH,profiles
+flash-attention-rdna3,GitHub,RDNA3,Triton flash,not integrated; no Qwen2.1 exact path,NOT_APPLICABLE,GPU02

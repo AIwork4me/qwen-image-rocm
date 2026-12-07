@@ -1,0 +1,16 @@
+tag,resolution,model,arm,candidate,n,cached_step_median_ms,dit_median_s,vae_median_s,pipeline_median_s,vram_peak_mb
+i8_512_p1,512x512,int8,base,XOR GEMM,1,224.0,1.842,0.333,2.175,10274.7
+i8_512_p1,512x512,int8,cand,XOR GEMM,1,215.0,1.784,0.333,2.117,10274.8
+i8_1024_p1_v3,1024x1024,int8,base,XOR GEMM,2,918.0,7.401,0.911,8.312,13593.4
+i8_1024_p1_v3,1024x1024,int8,cand,XOR GEMM,2,889.0,7.1645,0.9105,8.075,13593.6
+i8_1024_p1_qkvablation,1024x1024,int8,base,fused QKV + XOR GEMM,2,917.5,7.4,0.911,8.311,13593.3
+i8_1024_p1_qkvablation,1024x1024,int8,fusedqkv,fused QKV + XOR GEMM,2,905.0,7.2935,0.8975,8.191,13541.3
+i8_1024_p1_qkvablation,1024x1024,int8,fusedqkv_gemm,fused QKV + XOR GEMM,2,873.5,7.05,0.9105,7.9605,13539.3
+i8_2048_p1,2048x2048,int8,base,XOR GEMM,1,5157.0,41.393,3.416,44.809,27191.1
+i8_2048_p1,2048x2048,int8,cand,XOR GEMM,1,5062.0,40.634,3.417,44.051,27191.9
+i8_2048_p1_fusedgemm,2048x2048,int8,base,fused QKV + XOR GEMM,1,5205.0,41.76,3.415,45.175,27191.2
+i8_2048_p1_fusedgemm,2048x2048,int8,fusedqkv_gemm,fused QKV + XOR GEMM,1,5009.0,40.195,3.417,43.612,26681.3
+bf16_1024_p1_v2,1024x1024,bf16,base,TunableOp,2,1554.0,12.524,0.911,13.435,20258.0
+bf16_1024_p1_v2,1024x1024,bf16,cand,TunableOp,2,1305.5,10.4905,0.854,11.3445,20213.7
+bf16_40_p1,1024x1024 40-step,bf16,base,TunableOp,1,1559.0,62.341,0.912,63.253,17666.0
+bf16_40_p1,1024x1024 40-step,bf16,cand,TunableOp,1,1309.0,52.385,0.869,53.254,20214.0

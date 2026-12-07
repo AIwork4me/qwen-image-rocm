@@ -1,0 +1,5 @@
+resolution,vae_mode,vae_tile,vram_peak_mb,meets_22gb,vae_s,dit_s,wall_s,performance_cost_vs_untiled_s
+2048x2048,untiled,0,26507.3,False,3.726,46.064,51.5147,0.0
+2048x2048,tiled512,512,9807.0,True,25.572,45.512,72.7994,21.285
+2048x2048,tiled1024,1024,13262.2,True,14.925,45.677,62.4081,10.893
+2048x2048,tiled1536,1536,21703.5,True,12.306,45.533,59.5954,8.081

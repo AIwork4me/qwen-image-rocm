@@ -1,0 +1,6 @@
+profile,backend,calls,ms,shape,evidence
+int8-1024-cached,CK int8 (31 blocks),31,116.8,4096 rows,profiles/int8_base
+int8-1024-cached,AOTriton flash (block0),1,13.9,4096 rows,profiles/int8_base
+bf16-1024-cached,AOTriton flash (32 blocks),32,439.5,4096 rows,profiles/bf16_base
+int8-2048-cached,CK int8 (31 blocks),31,1782.3,16384 rows,profiles/int8_2048_base
+int8-2048-cached,AOTriton flash (block0),1,222.6,16384 rows,profiles/int8_2048_base
