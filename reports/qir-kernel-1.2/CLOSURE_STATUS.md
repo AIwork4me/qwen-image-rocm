@@ -27,3 +27,16 @@ Before merge, verify the real mount with findmnt -T /workspace/qir-kernel-1.2, t
 4. Review exact main diff; do not activate production defaults or release.
 
 Current disposition: HOLD for unresolved evidence and physical validation. No tag or release is authorized by this note.
+
+
+---
+
+## Superseded by QIR-CLOSURE-1.1 (2026-12-07)
+
+The physical validation and evidence hold in this historical note were
+superseded by QIR-CLOSURE-1.1. PR #11 was merged at
+`858308cf8548d06d774e5df315e7ac147f049a44` after W7900 validation, and the
+research milestone tag `qir-linux-research-1.2` was created. The owner waived
+the NFS full-persistence gate; GitHub-first evidence and verified NFS copies are
+documented in `reports/qir-linux-research-1.2/`. Historical experimental
+results above are unchanged.

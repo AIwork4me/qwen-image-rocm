@@ -1,6 +1,6 @@
 {
  "mission_id": "QIR-CLOSURE-1.1",
- "mission_status": "IN_PROGRESS",
+ "mission_status": "RESEARCH_MILESTONE_SEALED_WITH_DECLARED_LIMITATIONS",
  "upstream_mission_status": "COMPLETE",
  "upstream_evidence_reused": true,
  "upstream_evidence_revalidated": true,
@@ -14,7 +14,7 @@
  "f04_status": "PASS",
  "f05_status": "PASS_WITH_DECLARED_LIMITATIONS",
  "f06_status": "PASS",
- "f07_status": "IN_PROGRESS",
+ "f07_status": "PASS",
  "actual_conv2d_dispatch_count": {
   "1024": 378,
   "1536": 804,
@@ -64,15 +64,15 @@
  "raw_artifact_retention_status": "GITHUB_FIRST_WITH_NFS_COPIES_AND_DECLARED_LOCAL_ONLY_LARGE_TRACES",
  "nfs_policy": "NFS_NOT_REQUIRED_FOR_RESEARCH_SEAL_BY_OWNER_DIRECTIVE",
  "production_default_changed": false,
- "pr11_head": "dfdb37d1513c3e2d6a61e1d7b1ff8dec4674677f",
- "pr11_ci_status": "SUCCESS_EXACT_HEAD",
- "pr11_merge_status": "PENDING",
- "merge_commit": null,
- "main_head": "c115fa7b75ca1af3ec4f42d693c9c4e0ee524e78",
- "main_ci_status": "PENDING",
- "research_tag": null,
- "research_tag_target": null,
- "research_tag_remote_verified": false,
+ "pr11_head": "791ae06f117f59f71a88559af672293b8b94f409",
+ "pr11_ci_status": "SUCCESS_EXACT_HEAD_791AE06_RUN_47862025213",
+ "pr11_merge_status": "MERGED",
+ "merge_commit": "858308cf8548d06d774e5df315e7ac147f049a44",
+ "main_head": "858308cf8548d06d774e5df315e7ac147f049a44",
+ "main_ci_status": "SUCCESS_ON_MERGE_COMMIT_858308c",
+ "research_tag": "qir-linux-research-1.2",
+ "research_tag_target": "858308cf8548d06d774e5df315e7ac147f049a44",
+ "research_tag_remote_verified": true,
  "remaining_blockers": [
   "100x1024 + 20x2048 + 10 mixed full soak not executed (bounded 30-image soak executed)",
   "human quality review not performed",
@@ -86,5 +86,7 @@
   "managed fused-QKV eviction",
   "full production soak",
   "RX 7900 XTX physical portability"
- ]
+ ],
+ "research_evidence_persisted": true,
+ "gpu_released": true
 }
