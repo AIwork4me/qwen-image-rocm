@@ -14,7 +14,8 @@
   "upstream_comment_posted": false,
   "upstream_comment_url": null,
   "upstream_merge_status": "NOT_REQUIRED_FOR_CLOSURE",
-  "research_evidence_persisted": false,
+  "research_evidence_persisted": true,
+  "research_pr": "https://github.com/AIwork4me/qwen-image-rocm/pull/12",
   "gpu_released": false,
   "mission_status": "IN_PROGRESS"
 }
