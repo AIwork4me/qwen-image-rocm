@@ -21,3 +21,12 @@ tiled VAE 1024/overlap128. One server per resolution; varied prompts and seeds.
 Historical 1.0 30/5 soak is not reused. OOM/crash injection: NOT_RUN (not
 fabricated). Recovery: fresh server per arm was exercised repeatedly; port
 refusal prevents orphan attachment.
+
+## Real interruption / recovery exercise
+
+The first soak attempt (`/opt/work/qir11/results/soak11`) was terminated by the
+harness after 4 records (parent shell timeout); its ComfyUI process was orphaned.
+On restart the launcher detected the bound port and refused to attach, the orphan
+was stopped, and a fresh soak (`soak11b`) completed 100×1024² + 20×2048² with 0
+failures. The interrupted records were retained, not deleted. This is a real
+interruption/recovery event, not a simulated one.
