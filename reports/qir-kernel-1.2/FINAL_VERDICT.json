@@ -102,6 +102,7 @@
  ],
  "github_push_status": "PUSHED",
  "github_pr_url": "https://github.com/AIwork4me/qwen-image-rocm/pull/11",
- "exact_head_ci_status": "INHERITED_RED_BASE; new QIR-1.2 files ruff-clean; pytest 126 passed, 1 failed (inherited)",
- "artifact_manifest": "campaign/qir-kernel-1.2/ARTIFACT_MANIFEST.json"
+ "exact_head_ci_status": "FAIL (inherited base: 99 ruff errors in older files + inherited test_quickstart failure; QIR-1.2 files clean, pytest 126 passed/1 inherited failed; job 146459033640)",
+ "artifact_manifest": "campaign/qir-kernel-1.2/ARTIFACT_MANIFEST.json",
+ "ci_job_url": "https://github.com/AIwork4me/qwen-image-rocm/actions/runs/47768480467/job/146459033640"
 }
