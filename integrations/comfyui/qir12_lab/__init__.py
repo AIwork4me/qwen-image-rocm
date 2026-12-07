@@ -2,8 +2,8 @@
 
 Environment gates (all optional):
   QIR12_LAB_DIR    directory for JSON records (default /tmp/qir12_lab)
-  QIR12_VRAM_SYS   sysfs path for instantaneous device VRAM
-                   (default /sys/class/drm/card1/device/mem_info_vram_used)
+  QIR12_VRAM_SYS   optional sysfs override, accepted only for the verified HIP PCI BDF
+  QIR12_ALLOW_UNQUALIFIED=1 explicitly allows research-only Conv2D/attention paths
   QIR12_ATTN_DIR   when set, records every attention call (shape/dtype/path,
                    CUDA-event GPU time) per DiT forward into attention.jsonl
 
@@ -18,52 +18,40 @@ This custom node changes nothing unless one of its nodes is placed in a
 workflow or QIR12_ATTN_DIR is set. It is research code, not a production path.
 """
 
+import ctypes
 import gc
 import hashlib
 import json
 import os
-import subprocess
 import threading
 import time
 
 import torch
 
+from .guards import allow_fused_eviction, singleton_conv2d_eligible, vram_counter_path
+
 LAB_DIR = os.environ.get("QIR12_LAB_DIR", "/tmp/qir12_lab")
 ATTN_DIR = os.environ.get("QIR12_ATTN_DIR", "")
 
 
-def _resolve_vram_sys():
-    """sysfs VRAM counter for the ROCm device (not sysfs card index 0/1).
-
-    rocm-smi's cardN numbering is the KFD order and does not match
-    /sys/class/drm/cardN; resolve through the PCI BDF it reports.
-    """
-    override = os.environ.get("QIR12_VRAM_SYS", "")
-    if override:
-        return override
+def _resolve_vram_sys(device):
+    """Query the PCI identity of the actual HIP ordinal; never guess a DRM card."""
+    if device.type != "cuda" or torch.version.hip is None:
+        return None, None
     try:
-        out = subprocess.check_output(
-            ["rocm-smi", "--showbus", "--csv", "--loglevel", "error"],
-            text=True,
-            timeout=10,
-        )
-        for line in out.splitlines():
-            parts = line.strip().split(",")
-            if len(parts) >= 2 and parts[1].count(":") == 2:
-                bdf = parts[1].strip()
-                path = f"/sys/bus/pci/devices/{bdf}/mem_info_vram_used"
-                if os.path.exists(path):
-                    return path
-    except Exception:  # noqa: BLE001
-        pass
-    for card in ("card2", "card1", "card0"):
-        path = f"/sys/class/drm/{card}/device/mem_info_vram_used"
-        if os.path.exists(path):
-            return path
-    return "/sys/class/drm/card0/device/mem_info_vram_used"
-
-
-VRAM_SYS = _resolve_vram_sys()
+        index = device.index if device.index is not None else torch.cuda.current_device()
+        lib = ctypes.CDLL("libamdhip64.so")
+        query = lib.hipDeviceGetPCIBusId
+        query.argtypes = [ctypes.c_char_p, ctypes.c_int, ctypes.c_int]
+        query.restype = ctypes.c_int
+        buf = ctypes.create_string_buffer(64)
+        if query(buf, len(buf), index) != 0:
+            return None, None
+        bdf = buf.value.decode("ascii").lower()
+        counter = vram_counter_path(bdf, os.environ.get("QIR12_VRAM_SYS", ""))
+        return bdf, counter
+    except (OSError, AttributeError, ValueError, RuntimeError):
+        return None, None
 
 
 def _log(msg):
@@ -75,10 +63,13 @@ def _ensure_dir(path):
     return path
 
 
-def _read_vram():
+def _read_vram(counter):
+    if counter is None:
+        return None
     try:
-        with open(VRAM_SYS) as f:
-            return int(f.read().strip())
+        with open(counter) as f:
+            value = int(f.read().strip())
+            return value if value >= 0 else None
     except Exception:  # noqa: BLE001
         return None
 
@@ -86,21 +77,22 @@ def _read_vram():
 class VramSampler(threading.Thread):
     """Samples instantaneous device VRAM from sysfs at a fixed interval."""
 
-    def __init__(self, interval=0.02):
+    def __init__(self, counter, interval=0.02):
         super().__init__(daemon=True)
+        self.counter = counter
         self.interval = interval
         self.stop_evt = threading.Event()
-        self.peak = 0
+        self.peak = None
         self.samples = []
         self.t0 = None
 
     def run(self):
         self.t0 = time.perf_counter()
         while not self.stop_evt.is_set():
-            v = _read_vram()
+            v = _read_vram(self.counter)
             if v is not None:
                 self.samples.append((round(time.perf_counter() - self.t0, 4), v))
-                if v > self.peak:
+                if self.peak is None or v > self.peak:
                     self.peak = v
             self.stop_evt.wait(self.interval)
 
@@ -166,14 +158,14 @@ class QIRLatentLoad:
     CATEGORY = "qir_kernel"
 
     def load(self, path):
-        blob = torch.load(path, map_location="cpu", weights_only=False)
+        blob = torch.load(path, map_location="cpu", weights_only=True)
         latent = blob["samples"]
         _log(f"loaded latent {tuple(latent.shape)} {latent.dtype} <- {path}")
         return ({"samples": latent},)
 
 
 class QIRVAEDecode:
-    """Production VAEDecode with residency / tiling / memory instrumentation."""
+    """Research VAEDecode with residency / tiling / memory instrumentation."""
 
     @classmethod
     def INPUT_TYPES(cls):
@@ -226,7 +218,11 @@ class QIRVAEDecode:
             latent = latent.unbind()[0]
 
         dev = mm.get_torch_device()
+        bdf, vram_counter = _resolve_vram_sys(dev)
         rec = {
+            "vram_pci_bdf": bdf,
+            "vram_counter": vram_counter,
+            "vram_sampling_interval_s": 0.02,
             "tag": tag,
             "residency": residency,
             "tiled": bool(tiled),
@@ -240,20 +236,11 @@ class QIRVAEDecode:
         if residency == "exclusive":
             torch.cuda.synchronize()
             before_alloc = torch.cuda.memory_allocated()
-            before_vram = _read_vram()
+            before_vram = _read_vram(vram_counter)
+            allow_fused_eviction(
+                os.environ.get("QIR12_DROP_FUSED", "0").lower() not in ("", "0", "false", "no")
+            )
             dropped = 0
-            if os.environ.get("QIR12_DROP_FUSED", "0").lower() not in ("", "0", "false", "no"):
-                # The QIR fused-QKV node caches one fused weight per block on the
-                # Attention module; model detach does not see it. Drop the copies
-                # before releasing the model so the VAE gets the VRAM (VR05).
-                for lm in list(mm.current_loaded_models):
-                    root = getattr(lm.model, "model", None)
-                    if root is None:
-                        continue
-                    for mod in root.modules():
-                        if getattr(mod, "_qir_fused_weight", None) is not None:
-                            mod._qir_fused_weight = None
-                            dropped += 1
             mm.free_memory(1e32, dev)
             gc.collect()
             mm.soft_empty_cache()
@@ -262,7 +249,7 @@ class QIRVAEDecode:
             rec["residency_before_alloc_bytes"] = int(before_alloc)
             rec["residency_before_vram_bytes"] = before_vram
             rec["residency_after_alloc_bytes"] = int(torch.cuda.memory_allocated())
-            rec["residency_after_vram_bytes"] = _read_vram()
+            rec["residency_after_vram_bytes"] = _read_vram(vram_counter)
 
         hooks = []
         if os.environ.get("QIR12_VAE_STAGE_EMPTY", "0").lower() not in ("", "0", "false", "no"):
@@ -299,7 +286,7 @@ class QIRVAEDecode:
             }
 
         torch.cuda.reset_peak_memory_stats()
-        mon = VramSampler()
+        mon = VramSampler(vram_counter)
         mon.start()
         t0 = time.perf_counter()
         prof = None
@@ -327,13 +314,19 @@ class QIRVAEDecode:
 
         rec["decode_gpu_ms"] = round(ms, 3)
         rec["decode_wall_s"] = round(wall, 4)
-        rec["peak_device_vram_bytes"] = int(mon.peak)
-        rec["peak_vram_mb"] = round(mon.peak / 2**20, 1)
+        rec["peak_device_vram_bytes"] = mon.peak
+        rec["peak_vram_mb"] = round(mon.peak / 2**20, 1) if mon.peak is not None else None
+        rec["vram_measurement_status"] = (
+            "SAMPLED_LOWER_BOUND_NOT_EXACT_PEAK" if mon.peak is not None else "NOT_ESTABLISHED"
+        )
         rec["torch_peak_alloc_bytes"] = int(torch.cuda.max_memory_allocated())
         rec["torch_peak_reserved_bytes"] = int(torch.cuda.max_memory_reserved())
         rec["torch_allocated_after_bytes"] = int(torch.cuda.memory_allocated())
         rec["image_shape"] = list(images.shape)
         rec["image_sha256"] = _sha_tensor(_to_uint8_image(images))
+        rec["image_float_dtype"] = str(images.dtype)
+        raw = images.detach().contiguous().view(torch.uint8).cpu().numpy()
+        rec["image_float_sha256"] = hashlib.sha256(raw.tobytes()).hexdigest()
 
         # sample trace (downsampled) for the memory timeline
         step = max(1, len(mon.samples) // 400)
@@ -431,14 +424,7 @@ def _install_vae_conv2d():
     orig = wv.CausalConv3d.forward
 
     def forward(self, x, cache_x=None, cache_list=None, cache_idx=None):
-        if (
-            cache_list is None
-            and x.ndim == 5
-            and x.shape[2] == 1
-            and self.weight is not None
-            and self.weight.shape[2] == 1
-            and getattr(self, "_padding", 0) == 0
-        ):
+        if singleton_conv2d_eligible(self, x, cache_x, cache_list, cache_idx, torch):
             w = self.weight[:, :, 0]
             b = self.bias
             out = F.conv2d(
@@ -458,7 +444,11 @@ def _install_vae_conv2d():
     _log("QIR12 VAE T=1 CausalConv3d -> conv2d installed")
 
 
+_ALLOW_UNQUALIFIED = os.environ.get("QIR12_ALLOW_UNQUALIFIED", "0") == "1"
+
 if os.environ.get("QIR12_VAE_CONV2D", "0").lower() not in ("", "0", "false", "no"):
+    if not _ALLOW_UNQUALIFIED:
+        raise RuntimeError("QIR12 Conv2D requires explicit research-only acknowledgement")
     _install_vae_conv2d()
 
 
@@ -566,6 +556,8 @@ def _install_attn_lib(path):
 
 
 if _ATTN_LIB:
+    if not _ALLOW_UNQUALIFIED:
+        raise RuntimeError("QIR12 external attention library requires research-only acknowledgement")
     _install_attn_lib(_ATTN_LIB)
 
 
