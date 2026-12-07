@@ -65,7 +65,7 @@ def bench_bandwidth(shape_mb=1024):
     a = torch.empty(n, dtype=torch.bfloat16, device="cuda")
     b = torch.empty_like(a)
     a.normal_()
-    r = timed(lambda: b.copy_(a), warmup=5, iters=20)
+    r = timed(lambda a=a, b=b: b.copy_(a), warmup=5, iters=20)
     r["logical_gbps"] = round(2 * a.numel() * 2 / (r["median_ms"] / 1e3) / 1e9, 1)
     del a, b
     torch.cuda.empty_cache()
@@ -144,7 +144,7 @@ def attention_suite(outdir, warmup=10, iters=30):
             q = torch.randn(1, heads, qlen, d, device="cuda", dtype=torch.bfloat16) * 0.2
             k = torch.randn(1, heads, klen, d, device="cuda", dtype=torch.bfloat16) * 0.2
             v = torch.randn(1, heads, klen, d, device="cuda", dtype=torch.bfloat16) * 0.2
-            t = timed(lambda: torch.nn.functional.scaled_dot_product_attention(
+            t = timed(lambda q=q, k=k, v=v: torch.nn.functional.scaled_dot_product_attention(
                 q, k, v, is_causal=causal), warmup=warmup, iters=iters)
             flops = 2 * 2 * heads * qlen * klen * d
             t["tflops"] = round(flops / (t["median_ms"] / 1e3) / 1e12, 2)
