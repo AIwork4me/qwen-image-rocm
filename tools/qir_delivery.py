@@ -20,7 +20,6 @@ import hashlib
 import json
 import re
 import subprocess
-import sys
 import time
 import urllib.error
 import urllib.request
@@ -69,8 +68,12 @@ def api(method, path, payload=None, retries=8):
 
 
 def git_ident():
-    name = subprocess.run(["git", "config", "user.name"], capture_output=True, text=True).stdout.strip()
-    email = subprocess.run(["git", "config", "user.email"], capture_output=True, text=True).stdout.strip()
+    name = subprocess.run(
+        ["git", "config", "user.name"], capture_output=True, text=True
+    ).stdout.strip()
+    email = subprocess.run(
+        ["git", "config", "user.email"], capture_output=True, text=True
+    ).stdout.strip()
     return (name or "AIwork4me"), (email or "AIwork4me@users.noreply.github.com")
 
 
@@ -150,8 +153,14 @@ def main():
     name, email = git_ident()
     commit = api("POST", f"/repos/{args.repo}/git/commits", {
         "message": args.message, "tree": tree["sha"], "parents": [parent],
-        "author": {"name": name, "email": email, "date": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())},
-        "committer": {"name": name, "email": email, "date": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())},
+        "author": {
+            "name": name, "email": email,
+            "date": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        },
+        "committer": {
+            "name": name, "email": email,
+            "date": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        },
     })
     print(f"commit {commit['sha']} tree {tree['sha']} parent {parent}")
     if parent == args.base:
