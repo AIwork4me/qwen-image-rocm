@@ -7,7 +7,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
 
 from bench.qir_kernel import imagery
 
@@ -62,14 +62,19 @@ def main():
     ap.add_argument("--label", default="candidate")
     ap.add_argument("--outdir", required=True)
     args = ap.parse_args()
-    out = Path(args.outdir); out.mkdir(parents=True, exist_ok=True)
+    out = Path(args.outdir)
+    out.mkdir(parents=True, exist_ok=True)
     made = []
     for seed in (42, 1337, 20261030):
-        name = f"p3-poster-text-{seed}-" + ("r0" if seed == 42 else ("r1" if seed == 1337 else "r2")) + ".png"
-        a = Path(args.base) / name; b = Path(args.cand) / name
+        suffix = "r0" if seed == 42 else ("r1" if seed == 1337 else "r2")
+        name = f"p3-poster-text-{seed}-{suffix}.png"
+        a = Path(args.base) / name
+        b = Path(args.cand) / name
         if not a.exists() or not b.exists():
             continue
-        made.append(grid([str(a), str(b)], ["baseline", args.label], out / f"grid_p3_{seed}.png", "p3"))
+        made.append(
+            grid([str(a), str(b)], ["baseline", args.label], out / f"grid_p3_{seed}.png", "p3")
+        )
         made.append(grid([str(crop_text(a)), str(crop_text(b))], ["baseline", args.label],
                          out / f"crop_p3_{seed}.png", "p3 text crop"))
     manifest = [{"file": str(p), "sha256": sha(p), "bytes": p.stat().st_size} for p in made]
