@@ -1,0 +1,21 @@
+{
+ "status": "NOT_RUN_BOUNDED_REJECTION",
+ "reason": "GPU busy 98.9% in 1.0 and 73% GEMM + 14% attention in 1.1; launch overhead 29 ms of a 918 ms step. Upper bound <2%. Stale-input/shape hazards require a full safety matrix.",
+ "required_tests": [
+  "stale input mutation",
+  "stale conditioning mutation",
+  "stale latent mutation",
+  "wrong seed",
+  "changed prompt",
+  "changed resolution",
+  "changed shape",
+  "buffer lifetime",
+  "replay correctness",
+  "error recovery"
+ ],
+ "evidence": [
+  "GPU08_OPERATOR_RUNTIME_REPORT.md",
+  "profiles/int8_base/key_averages.json"
+ ],
+ "decision": "do not claim Graph/compile benefit"
+}

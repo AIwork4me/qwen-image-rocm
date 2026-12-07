@@ -1,0 +1,29 @@
+[
+ {
+  "shape": "square",
+  "m": 4096,
+  "n": 4096,
+  "k": 4096,
+  "hip_ms": 1.8516,
+  "hip_tops": 74.23,
+  "triton_error": "CompilationError('def _quantize_rowwise_kernel(\\n    x_ptr,      # Input pointer (FP16/BF16)\\n    y_ptr,      # Output pointer (INT8)\\n    s_ptr,      # Scale pointer (FP32)\\n    n_elements, # Number of columns\\n    block_size: tl.constexpr,\\n    input_dtype_code: tl.constexpr,\\n):\\n    # Row index we are processing\\n    row_idx = tl.program_id(0)\\n\\n    # Pointers to the start of the row\\n    x_row_ptr = x_ptr + row_idx * n_elements\\n    y_row_ptr = y_ptr + row_idx * n_elements\\n\\n    # 1. Compute Max Abs Value for the row\\n    offsets = tl.arange(0, block_size)\\n    mask = offsets < n_elements\\n\\n    # Load data\\n    x = tl.load(x_row_ptr + offsets, mask=mask, other=0.0)\\n\\n    # Absolute value\\n    abs_x = tl.abs(x)\\n\\n    # Reduction to find max\\n    max_val = tl.max(abs_x, axis=0)\\n\\n    # 2. Compute Scale\\n    scale = tl.maximum(max_val / 127.0, 1e-30)\\n\\n    # 3. Quantize\\n    if input_dtype_code == 1:\\n        q_f = (x / scale.to(tl.float16)).to(tl.float16)\\n    elif input_dtype_code == 2:\\n        q_f = (x / scale.to(tl.bfloat16)).to(tl.bfloat16)\\n    else:\\n        q_f = x / scale\\n\\n    # Round and Clamp\\n    q_i = tl.clamp(libdevice.rint(q_f.to(tl.float32)), -128.0, 127.0).to(tl.int32)\\n\\n    # 4. Store\\n    tl.store(y_row_ptr + offsets, q_i.to(tl.int8), mask=mask)\\n    tl.store(s_ptr + row_idx, scale.to(tl.float32))\\n', <ast.Attribute object at 0x774790efc790>, 'AttributeError(\"module \\'triton.language.extra.hip.libdevice\\' has no attribute \\'rint\\'\")')"
+ },
+ {
+  "shape": "gate_up",
+  "m": 4096,
+  "n": 24576,
+  "k": 4096,
+  "hip_ms": 10.0004,
+  "hip_tops": 82.46,
+  "triton_error": "CompilationError('def _quantize_rowwise_kernel(\\n    x_ptr,      # Input pointer (FP16/BF16)\\n    y_ptr,      # Output pointer (INT8)\\n    s_ptr,      # Scale pointer (FP32)\\n    n_elements, # Number of columns\\n    block_size: tl.constexpr,\\n    input_dtype_code: tl.constexpr,\\n):\\n    # Row index we are processing\\n    row_idx = tl.program_id(0)\\n\\n    # Pointers to the start of the row\\n    x_row_ptr = x_ptr + row_idx * n_elements\\n    y_row_ptr = y_ptr + row_idx * n_elements\\n\\n    # 1. Compute Max Abs Value for the row\\n    offsets = tl.arange(0, block_size)\\n    mask = offsets < n_elements\\n\\n    # Load data\\n    x = tl.load(x_row_ptr + offsets, mask=mask, other=0.0)\\n\\n    # Absolute value\\n    abs_x = tl.abs(x)\\n\\n    # Reduction to find max\\n    max_val = tl.max(abs_x, axis=0)\\n\\n    # 2. Compute Scale\\n    scale = tl.maximum(max_val / 127.0, 1e-30)\\n\\n    # 3. Quantize\\n    if input_dtype_code == 1:\\n        q_f = (x / scale.to(tl.float16)).to(tl.float16)\\n    elif input_dtype_code == 2:\\n        q_f = (x / scale.to(tl.bfloat16)).to(tl.bfloat16)\\n    else:\\n        q_f = x / scale\\n\\n    # Round and Clamp\\n    q_i = tl.clamp(libdevice.rint(q_f.to(tl.float32)), -128.0, 127.0).to(tl.int32)\\n\\n    # 4. Store\\n    tl.store(y_row_ptr + offsets, q_i.to(tl.int8), mask=mask)\\n    tl.store(s_ptr + row_idx, scale.to(tl.float32))\\n', <ast.Attribute object at 0x774790efcf50>, 'AttributeError(\"module \\'triton.language.extra.hip.libdevice\\' has no attribute \\'rint\\'\")')"
+ },
+ {
+  "shape": "down",
+  "m": 4096,
+  "n": 4096,
+  "k": 12288,
+  "hip_ms": 5.2887,
+  "hip_tops": 77.96,
+  "triton_error": "CompilationError('def _quantize_rowwise_kernel(\\n    x_ptr,      # Input pointer (FP16/BF16)\\n    y_ptr,      # Output pointer (INT8)\\n    s_ptr,      # Scale pointer (FP32)\\n    n_elements, # Number of columns\\n    block_size: tl.constexpr,\\n    input_dtype_code: tl.constexpr,\\n):\\n    # Row index we are processing\\n    row_idx = tl.program_id(0)\\n\\n    # Pointers to the start of the row\\n    x_row_ptr = x_ptr + row_idx * n_elements\\n    y_row_ptr = y_ptr + row_idx * n_elements\\n\\n    # 1. Compute Max Abs Value for the row\\n    offsets = tl.arange(0, block_size)\\n    mask = offsets < n_elements\\n\\n    # Load data\\n    x = tl.load(x_row_ptr + offsets, mask=mask, other=0.0)\\n\\n    # Absolute value\\n    abs_x = tl.abs(x)\\n\\n    # Reduction to find max\\n    max_val = tl.max(abs_x, axis=0)\\n\\n    # 2. Compute Scale\\n    scale = tl.maximum(max_val / 127.0, 1e-30)\\n\\n    # 3. Quantize\\n    if input_dtype_code == 1:\\n        q_f = (x / scale.to(tl.float16)).to(tl.float16)\\n    elif input_dtype_code == 2:\\n        q_f = (x / scale.to(tl.bfloat16)).to(tl.bfloat16)\\n    else:\\n        q_f = x / scale\\n\\n    # Round and Clamp\\n    q_i = tl.clamp(libdevice.rint(q_f.to(tl.float32)), -128.0, 127.0).to(tl.int32)\\n\\n    # 4. Store\\n    tl.store(y_row_ptr + offsets, q_i.to(tl.int8), mask=mask)\\n    tl.store(s_ptr + row_idx, scale.to(tl.float32))\\n', <ast.Attribute object at 0x774790c27610>, 'AttributeError(\"module \\'triton.language.extra.hip.libdevice\\' has no attribute \\'rint\\'\")')"
+ }
+]

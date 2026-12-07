@@ -10,14 +10,18 @@ identical to the comfy_kitchen INT8 WMMA path (verified per shape).
 QIR_GEMM11_LIB overrides the shared-library path.
 QIR_GEMM11_CFG overrides the tile config id (default: per-shape dispatch).
 """
+
 from __future__ import annotations
 
 import ctypes
 import os
+
 import torch
 
 ENABLED = os.environ.get("QIR_GEMM11", "0").lower() not in ("", "0", "false", "no")
-LIB_PATH = os.environ.get("QIR_GEMM11_LIB", os.path.join(os.path.dirname(__file__), "libqirgemm.so"))
+LIB_PATH = os.environ.get(
+    "QIR_GEMM11_LIB", os.path.join(os.path.dirname(__file__), "libqirgemm.so")
+)
 CFG_OVERRIDE = os.environ.get("QIR_GEMM11_CFG", "")
 LOG = os.environ.get("QIR_GEMM11_LOG", "")
 
@@ -79,8 +83,11 @@ def _run(x2d, weight, input_act=None, orig_shape=None):
 
     m, k_in = x2d.shape
     k = k_in // 2 if input_act == "swiglu" else k_in
-    q, sa = hip._rotate_quant_int8(
-        x2d, 256, input_act, None, 0.0) if input_act else hip._rotate_quant_int8(x2d, 256)
+    q, sa = (
+        hip._rotate_quant_int8(x2d, 256, input_act, None, 0.0)
+        if input_act
+        else hip._rotate_quant_int8(x2d, 256)
+    )
     wq = weight._qdata.contiguous()
     sb = weight._params.scale.reshape(-1).contiguous()
     n = wq.shape[0]
@@ -90,8 +97,18 @@ def _run(x2d, weight, input_act=None, orig_shape=None):
     cfg = _pick_cfg(m, n, k)
     stream = torch.cuda.current_stream().cuda_stream
     rc = _lib.qir_gemm_launch(
-        q.data_ptr(), wq.data_ptr(), out.data_ptr(), sa.data_ptr(), sb.data_ptr(),
-        m, n, k, n, cfg, ctypes.c_void_p(stream))
+        q.data_ptr(),
+        wq.data_ptr(),
+        out.data_ptr(),
+        sa.data_ptr(),
+        sb.data_ptr(),
+        m,
+        n,
+        k,
+        n,
+        cfg,
+        ctypes.c_void_p(stream),
+    )
     err = _lib.qir_last_error() if rc == 0 else -1000 - rc
     if rc != 0 or err != 0:
         raise RuntimeError(f"qir_gemm11 launch failed cfg={cfg} rc={rc} hip={err}")
@@ -117,7 +134,7 @@ def _install():
         w = args[1]
         bias = args[2] if len(args) > 2 else None
         out_dtype = kwargs.get("out_dtype", None)
-        if (not isinstance(x, QuantizedTensor) and _eligible(w, x, bias, out_dtype)):
+        if not isinstance(x, QuantizedTensor) and _eligible(w, x, bias, out_dtype):
             try:
                 x2d = x.reshape(-1, x.shape[-1]).contiguous()
                 return _run(x2d, w, orig_shape=x.shape)
@@ -131,20 +148,42 @@ def _install():
 
     orig_lia = layout_cls.linear_input_act.__func__
 
-    def qir_linear_input_act(cls, weight, x, bias=None, input_act=None,
-                             input_act_weight=None, input_act_eps=0.0,
-                             residual=None, residual_scale=None):
-        if (input_act == "swiglu" and residual is None and input_act_weight is None
-                and _eligible(weight, x.reshape(-1, x.shape[-1]), bias, input_act="swiglu")):
+    def qir_linear_input_act(
+        cls,
+        weight,
+        x,
+        bias=None,
+        input_act=None,
+        input_act_weight=None,
+        input_act_eps=0.0,
+        residual=None,
+        residual_scale=None,
+    ):
+        if (
+            input_act == "swiglu"
+            and residual is None
+            and input_act_weight is None
+            and _eligible(weight, x.reshape(-1, x.shape[-1]), bias, input_act="swiglu")
+        ):
             try:
-                return _run(x.reshape(-1, x.shape[-1]).contiguous(), weight, "swiglu",
-                            orig_shape=x.shape)
+                return _run(
+                    x.reshape(-1, x.shape[-1]).contiguous(), weight, "swiglu", orig_shape=x.shape
+                )
             except Exception as exc:  # noqa: BLE001
                 _state["errors"] += 1
                 _log(f"swiglu fallback: {exc!r}")
         _state["fallbacks"] += 1
-        return orig_lia(cls, weight, x, bias, input_act, input_act_weight,
-                        input_act_eps, residual, residual_scale)
+        return orig_lia(
+            cls,
+            weight,
+            x,
+            bias,
+            input_act,
+            input_act_weight,
+            input_act_eps,
+            residual,
+            residual_scale,
+        )
 
     layout_cls.linear_input_act = classmethod(qir_linear_input_act)
     _log("QIR GEMM 1.1 handler installed (plain + swiglu ConvRot INT8 paths)")
@@ -161,6 +200,7 @@ class QIRGemm11State:
 
     def state(self):
         import json
+
         return (json.dumps(_state),)
 
 

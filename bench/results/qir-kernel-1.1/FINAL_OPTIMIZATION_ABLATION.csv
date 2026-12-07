@@ -2,5 +2,6 @@ arm,dit_s,delta_pct,cached_ms,pixel_exact,tier
 baseline,7.4,0,918,True,ref
 XOR GEMM,7.164,-3.19,889,True,S
 Fused QKV,7.2935,-1.44,905,True,S
-Fused QKV + XOR,7.05,-4.73,873.5,True,S
+Fused QKV + XOR 1024,7.054,-4.68,874.0,True,S
+Fused QKV + XOR 2048,40.198,-2.88,5009.0,True,S
 BF16 TunableOp 8step,10.4905,-16.24,1305,False,R

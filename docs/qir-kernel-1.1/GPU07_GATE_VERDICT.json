@@ -1,0 +1,9 @@
+{
+ "work_package": "GPU07",
+ "status": "PASS",
+ "caveats": [
+  "custom attention NOT_RUN",
+  "forced CK Tier R",
+  "XTX physical not qualified"
+ ]
+}

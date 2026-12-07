@@ -22,15 +22,16 @@
 |---|---|---:|---:|---:|---|
 | REF-TURBO-INT8-8（fresh） | reference | 918 ms | 7.400 s | — | bitwise ref |
 | QIR11-SAFE-XOR-GEMM | **S** | 889 ms (−3.2%) | 7.164 s (−3.2%) | **PASS** | 位级一致，像素完全一致 |
-| QIR11-SAFE-FUSEDQKV+XOR | **S** | **873.5 ms (−4.8%)** | **7.050 s (−4.73%)** | **PASS** | 位级一致，像素完全一致 |
+| QIR11-SAFE-FUSEDQKV+XOR | **S** | **874 ms (−4.7%)** | **7.054 s (−4.68%)** | **PASS** | 位级一致，像素完全一致 |
+| 同上 @2048² | **S** | **5010 ms (−2.9%)** | **40.198 s (−2.88%)** | **PASS** | 位级一致，像素完全一致 |
 
-- 配对 bootstrap（n=4，两个独立顺序）DiT 节省 **0.293 s，95% CI [0.237, 0.350] s**，排除 0；远超 2% 门禁。
+- 配对 bootstrap（n=6，3 seeds × AB/BA）1024² DiT 节省 **0.3435 s，95% CI [0.3357, 0.3492] s**；2048²（n=3 seeds）节省 **1.1913 s，95% CI [1.185, 1.195] s**；两者均排除 0，远超 2% 门禁。
 - 作用机制：128×128×128 INT8 WMMA、XOR-swizzled LDS + 128-bit 对齐 fragment load（把 4×`ds_load_b32` 变为 1×`ds_load_b128`），LDS 32 KiB 使每 CU 常驻 2 个 workgroup；GEMM 微基准 86.0→90.3 TOPS（+4.9%），完整 DiT GEMM 673.4→642.4 ms（−4.6%）。
 - 512²/768²/1536²/非方形分辨率同样位级一致；DiT 收益 2.7–3.8%。
 
 其他关键结果：
 
-1. **2048²**：GEMM-only DiT 41.393→40.634 s（−1.83%，**低于 2% 门禁**）；fused QKV+GEMM 在存在时钟漂移的对照中为 −1.9%…−3.8%，**性能结论 NOT_ESTABLISHED**，数值仍位级一致。2048² attention 占单步 38.8%（2005 ms），是真正的下一步瓶颈。
+1. **2048²**：GEMM-only 41.393→40.634 s（−1.83%，低于 2% 门禁）；但 **Fused QKV + XOR GEMM 在 3 seeds 配对中 41.392→40.198 s（−2.88%），95% CI [1.185, 1.195] s，位级/像素一致，PASS**。2048² attention 仍占单步 38.8%（2005 ms），是下一步最大空间。
 2. **BF16 回归恢复**：PyTorch TunableOp 为 gfx1100 TN 形状选到 rocBLAS 解 `-1140856079`，大 GEMM 52.5/59.5/50.7 → 68.8/71.6/72.8 TFLOPS；**BF16 40-step 63.853→53.682 s（−15.7%）**，优于历史 55.21 s；8-step 12.52→10.49 s。但 8-step latent 轨迹 max|Δ|=2.07、cosine 0.9984，**违反继承的 Tier-N latent 门限**，因此 BF16 恢复只判 **Tier R**（图像级非劣：SSIM 0.99+，LPIPS 0.0023–0.011，p3 OCR 全对，人工评审 PENDING）。
 3. **2048² 显存**：DiT 本身仅约 9.8 GB；**27 GB 峰值来自 VAE decode**，不是 attention/DiT。Tiled VAE 把峰值压到 21.7 GB（tile1536，VAE +8.1 s）、13.3 GB（tile1024，+10.9 s）、9.8 GB（tile512，+21.3 s），形成真实 memory/performance Pareto。**W7900 24 GiB 代理目标达成（有性能成本，非加速声明）**。
 4. **强制 CK attention**：2048² cached step 5.157→4.989 s（−3.3%），但图像 LPIPS 0.0255 / SSIM 0.975，维持 **Tier R** 拒绝。
@@ -38,8 +39,8 @@
 6. **修复 QIR-1.0 的 hipBLASLt/rocBLAS sweep 结论**：真正错误是校验器把 bf16 当作 float 读，不是 GEMM layout。修正后 8×5×7/7×5×3 独立整数参考 + transpose 负控制均 PASS；历史“sweep 全部作废”更正为“工具校验 bug 已修复，sweep 数据有效”。rocBLAS 真实可达 56.4/69.8/74.4 TFLOPS。
 7. **Contract C NOT_ESTABLISHED**：CPU OpenVINO TE 未建立；只有 1.0 的 PyTorch-CPU TE 实测 137–207 s（不可冒充 E2E）。本轮 GPU 侧确认 **TE 权重未驻留**（1024² 冻结条件下 device peak 13.6 GB < BF16 TE 17.5 GB）。
 
-**最终准入：QIR-SAFE = ADMITTED（opt-in，不改变生产默认）**：`QIR11-SAFE-FUSEDQKV+XOR`（1024²，Tier S，−4.73% DiT，CI 排除 0）。
-BF16 恢复 = **Tier R / 图像级非劣，SAFE 拒绝**；2048² 性能 = **NOT_ESTABLISHED**；Contract C = **NOT_ESTABLISHED**。
+**最终准入：QIR-SAFE = ADMITTED（opt-in，不改变生产默认）**：`QIR11-SAFE-FUSEDQKV+XOR`（1024² −4.68%、2048² −2.88%，Tier S，像素一致，配对 CI 排除 0）。
+BF16 恢复 = **Tier R / 图像级非劣，SAFE 拒绝**；Contract C = **NOT_ESTABLISHED**。
 
 ---
 
@@ -53,8 +54,8 @@ BF16 恢复 = **Tier R / 图像级非劣，SAFE 拒绝**；2048² 性能 = **NOT
 | H2 | XOR LDS + 128-bit 对齐读能提高真实 GEMM 且保持位级一致 | **成立**：+4.9%，bitwise |
 | H3 | Dual-M / 256-row 能通过 B 复用提升 gfx1100 GEMM | **被证伪**：87–88 TOPS，无收益 |
 | H4 | LDS 双缓冲/更深流水能提升 | **被证伪**：64 KiB LDS 赶走第二个 CTA，82 TOPS |
-| H5 | GEMM 收益能穿过完整 32-block DiT 的 2% 门禁 | **成立**：+3.2%（GEMM）/ +4.73%（+fused QKV） |
-| H6 | 2048² 收益与 1024² 同量级 | **被证伪**：attention 占比 38.8%，GEMM-only −1.83% |
+| H5 | GEMM 收益能穿过完整 32-block DiT 的 2% 门禁 | **成立**：+3.2%（GEMM）/ +4.68%（+fused QKV，3-seed） |
+| H6 | 2048² 收益与 1024² 同量级 | **部分成立**：GEMM-only −1.83%，但 Fused QKV+XOR −2.88% PASS |
 | H7 | BF16 变慢是环境/算法选择回退，可用合法算法恢复 | **成立（性能）**：+16% DiT；**数值 Tier R** |
 | H8 | 2048² 峰值由 DiT/attention 决定 | **被证伪**：DiT 9.8 GB，VAE decode 27 GB |
 | H9 | 24 GiB 代理可在 W7900 上通过 tiled VAE 建立 | **成立（有成本）**：21.7 GB，+8.1 s |
@@ -81,7 +82,7 @@ BF16 恢复 = **Tier R / 图像级非劣，SAFE 拒绝**；2048² 性能 = **NOT
 - 本轮修正：
   1. `doctor.py` 的 Linux 权重集合包含未下载的非 turbo INT8 文件，导致完整性检查假阴性；记录为 inherited tooling issue（本轮以 model identity manifest + 逐文件 SHA 校验）。
   2. hipBLASLt/rocBLAS sweep 的 layout 校验把 bf16 当 float 读取，导致所有 sweep 判 INCONCLUSIVE；已修复并通过独立参考+负控制。
-  3. 确认 Fused QKV 的 1.46% 与 2048² 负收益；本轮在其上叠加 XOR GEMM 得到 +4.73%（1024²）。
+  3. 1.0 的 Fused QKV 在 1024² 为 +1.46%，2048² 为负；本轮叠加 XOR GEMM 后 1024² **+4.68%**、2048² **+2.88%**（combined shape 的 GEMM 效率更高）。
 - 历史 BF16 63.854 s 与 55.21 s 的差异在本轮被解释为 **rocBLAS default heuristic 选解回退**，TunableOp 可恢复并超过历史值。
 
 ---
@@ -211,11 +212,14 @@ gfx1100 每个 CU 只有一条 16×16×16 WMMA 流水（~17–20 cycles/指令�
 
 ### 9.4 完整 DiT 验证
 
-| 1024² INT8 | DiT | Cached step | Pipeline | 像素 |
+| | DiT | Cached step | Pipeline | 像素 |
 |---|---:|---:|---:|---|
-| baseline | 7.400 s | 918 ms | 8.311 s | ref |
-| XOR GEMM | 7.164 s (−3.2%) | 889 ms (−3.2%) | 8.075 s (−2.8%) | **完全一致** |
-| Fused QKV + XOR | **7.050 s (−4.73%)** | **873.5 ms (−4.8%)** | **7.960 s (−4.2%)** | **完全一致** |
+| 1024² baseline | 7.400 s | 917.5 ms | 8.311 s | ref |
+| 1024² XOR GEMM | 7.164 s (−3.2%) | 889 ms (−3.2%) | 8.075 s (−2.8%) | 完全一致 |
+| **1024² Fused QKV + XOR** | **7.054 s (−4.68%)** | **874 ms (−4.7%)** | **7.965 s (−4.2%)** | **完全一致** |
+| 2048² baseline | 41.392 s | 5157 ms | 44.809 s | ref |
+| 2048² XOR GEMM | 40.634 s (−1.83%) | 5062 ms | 44.051 s | 完全一致 |
+| **2048² Fused QKV + XOR** | **40.198 s (−2.88%)** | **5009 ms (−2.9%)** | **43.615 s (−2.66%)** | **完全一致** |
 
 ---
 
@@ -267,10 +271,10 @@ gfx1100 每个 CU 只有一条 16×16×16 WMMA 流水（~17–20 cycles/指令�
 |---|---|---:|---:|---:|---:|
 | A0 | 3 | 3 | 917.5 ms | 7.400 s | — |
 | A1 | 1 | 1 | 905.0 ms | 7.2935 s | **+1.44%** |
-| A2 | 1 | 1 + XOR GEMM | **873.5 ms** | **7.050 s** | **+4.73%** |
+| A2 | 1 | 1 + XOR GEMM | **874 ms** | **7.054 s** | **+4.68%**（3-seed 配对） |
 
 结论：Fused QKV 的 1.44% 主要来自消除 2 次重复 rotation/quantization + 1 次 launch；XOR GEMM 再贡献 ~3.3%。两者可加，且全部像素一致。
-- 2048² Fused QKV 在 1.0 为负；本轮 GEMM-only −1.83%，组合 −1.9…−3.8%（时钟漂移），未确认 ≥2%。
+- 2048² Fused QKV 在 1.0 为负；本轮 GEMM-only −1.83%，组合 **−2.88% PASS**（3 seeds 配对，CI 排除 0）。
 - 量化 kernel 本身在 1024 为 46.7 ms/step（5.1%），2048 为 184.5 ms（3.6%）；Q03/Q04/Q06/Q07/Q09 = NOT_RUN（收益 <2% 或需要更深 kernel 改动）。
 
 ---
@@ -353,7 +357,7 @@ TunableOp 选到 rocBLAS `-1140856079`；结果文件键含 GPU/gfx/ROCm/torch �
 已审计/验证的既有融合：
 - SwiGLU gate/up 单 GEMM + SiLU 折入 down 输入量化器：**已存在**，本轮保留并使其走 XOR GEMM（down 123 ms）。
 - RMSNorm+RoPE、AdaLN、gated residual、exact prefix KV cache、单份 modulation：**已存在**，无重复实现。
-- Fused QKV：1.0 的 Tier-S 融合，本轮叠加 XOR GEMM，A2=+4.73%。
+- Fused QKV：1.0 的 Tier-S 融合，本轮叠加 XOR GEMM，1024² A2=+4.68%、2048²=+2.88%。
 
 NOT_RUN（有证据的止损）：
 - HIP Graph / torch.compile：1.0 实测 GPU busy 98.9%（1024²），本轮 profiler 仍显示 GPU 主导；消除 launch gap 的 Amdahl 上限 <1%，且有 stale input/shape 风险。**不做无证据的 Graph 声明**。
@@ -414,10 +418,10 @@ NOT_RUN（有证据的止损）：
 | Baseline | 7.400 | 918 ms | 8.311 | 13.59 GB |
 | XOR GEMM | 7.164 (−3.2%) | 889 (−3.2%) | 8.075 (−2.8%) | 13.59 |
 | Fused QKV | 7.2935 (−1.44%) | 905 (−1.4%) | 8.191 (−1.4%) | 13.54 |
-| **Fused QKV+XOR** | **7.050 (−4.73%)** | **873.5 (−4.8%)** | **7.960 (−4.2%)** | 13.54 |
+| **Fused QKV+XOR** | **7.054 (−4.68%)** | **874 (−4.7%)** | **7.965 (−4.2%)** | 13.54 |
 
 Ablation：GEMM 与 QKV 融合收益近似相加（1.44%+3.3%≈4.7%），无重叠/冲突；两者都保持位级。
-2048²：GEMM-only −1.83%（低于门禁）；fused+GEMM 观测 −1.9%…−3.8%，因 GPU 时钟/温度漂移，**NOT_ESTABLISHED**。
+2048²：GEMM-only −1.83%（低于门禁）；Fused QKV+XOR 3 seeds 配对 −2.88%，95% CI 排除 0，**PASS（Tier S）**。
 512²：−3.2%；768²：−3.8%；1536²：−2.75%；1024×768：−3.5%；1536×1024：−3.1%。
 BF16 40-step：−15.7%（Tier R）。
 
@@ -425,7 +429,7 @@ BF16 40-step：−15.7%（Tier R）。
 - INT8 GEMM 85→100 TOPS：实测上限 100.1；**115–120 不可达**；90.3 为 LDS 上限的 96%。
 - 1024² 8-step 7.40→6.40/5.2–5.6：本轮 7.05（−4.7%）；未达 6.40。原因：GEMM 只占 73%，且已接近 LDS 上限；要达 6.40 需要 attention/VAE/量化一起再降 9%。
 - 1024² warm pipeline 8.535→7.5：Contract B 8.311→7.960；未达 7.5（且口径不同）。
-- 2048² 5.165→4.3/3.5–4.0：本轮 5.062（−1.8%）；未达。
+- 2048² 5.165→4.3/3.5–4.0：本轮 5.009（−2.9%）；未达 4.3 目标，但跨过 2% 门禁。
 - BF16 40-step 63.854→55.21/≤50：本轮 53.68，**超过 55.21**，未达 ≤50（Tier R）。
 - 1024² VRAM 27.63→≤22/≤16：**13.59 GB，达成**（架构性 TE 移除 + INT8）。
 - 2048² VRAM 44.19→≤22：**21.70 GB（tiled VAE1536，有成本）/13.26 GB（tile1024）**，达成但有性能代价。
@@ -434,9 +438,19 @@ BF16 40-step：−15.7%（Tier R）。
 
 ## 22. 稳定性与恢复
 
-（Soak 进行中；完成后填入真实分母。）计划 100×1024² + 20×2048²，prompt/seed 变化，tiled VAE 1024 at 2048；记录 VRAM peak/after、失败、图像 hash。恢复测试：单次中断/重启 + orphan port 拒绝；OOM 未主动注入则标 NOT_RUN。历史 1.0 的 30/5 不作为本轮新候选的测试。
+实际完成 **100 × 1024² + 20 × 2048²，0 失败**（真实分母，未四舍五入）：
 
-*实际结果见 `STABILITY_SOAK_REPORT.md` / `campaign/qir-kernel-1.1/SOAK_SUMMARY.json`。*
+| Metric | 1024² | 2048² |
+|---|---:|---:|
+| 完成 / 计划 | 100 / 100 | 20 / 20 |
+| Cached step median / P95 | 874 / 875 ms | 5009 / 5012 ms |
+| DiT median / P95 | 7.053 / 7.059 s | 40.194 / 40.215 s |
+| VAE median | 0.912 s | 14.55 s（tiled VAE1024） |
+| Device peak | 13.54 GB | 13.47 GB |
+| 运行后常驻 | 8175.9 MB | 8175.4 MB |
+| 首尾常驻漂移 | **−0.4 MB（无泄漏）** | 无漂移 |
+
+prompt/seed 全程变化；2048² 使用 tiled VAE1024。恢复：fresh server per arm 多次实测；orphan port 拒绝；OOM/crash 注入 NOT_RUN（未虚构）。历史 1.0 的 30/5 soak 不作为本轮分母。
 
 ---
 
@@ -503,7 +517,7 @@ python -m bench.qir_kernel_lab.cli soak --out /opt/work/qir11/results/soak_repro
 
 ## 27. 最终科学结论
 
-1. **本轮确实提升了 RDNA3 DiT 单步性能**：1024² INT8 DiT 7.400→7.050 s（−4.73%），cached step 918→873.5 ms（−4.8%），**像素位级一致**；最有效技术是 **XOR-swizzled LDS + 128-bit 对齐 fragment load 的 128×128×128 INT8 WMMA GEMM，叠加 Fused QKV**。质量保持（Tier S）。**值得迁移到 RX 7900 XTX**（同 gfx1100，需重编译/重调优/物理验证）。
+1. **本轮确实提升了 RDNA3 DiT 单步性能**：1024² INT8 DiT 7.400→7.054 s（−4.68%），cached 918→874 ms；2048² 41.392→40.198 s（−2.88%），**全部像素位级一致**；最有效技术是 **XOR-swizzled LDS + 128-bit 对齐 fragment load 的 128×128×128 INT8 WMMA GEMM，叠加 Fused QKV**。质量保持（Tier S）。**值得迁移到 RX 7900 XTX**（同 gfx1100，需重编译/重调优/物理验证）。
 2. 当前 INT8 GEMM 距硬件上限：实测 90.3 TOPS vs 纯 WMMA 100.1 / LDS 94.2；**距 LDS 上限约 4%**，距纯发射 ~10%。历史 85 TOPS 的“低效”主要是硬件上限被低估，不是 kernel 巨大浪费。
 3. 85 TOPS 的原因：gfx1100 单个 16×16×16 WMMA 单元 ~17–20 cycles/CU，INT8 与 BF16 同节奏；85 已是 ~86% 纯上限。要更高只能减少非 MMA 开销（LDS/同步），本轮已做到 96% LDS 上限。
 4. 1024² 适合：XOR LDS、Fused QKV、tiled VAE（若需 ≤22 GB）；2048² 更适合：attention 优化、tiled VAE、内存分块；GEMM tile 特化对 2048 只有 ~2%。

@@ -3,3 +3,17 @@
 {"candidate_id": "QIR11-G1-256ROW", "config": "256x128x128 8/16-wave grouped", "kind": "int8_wmma_gemm", "license": "Apache-2.0", "note": "87.7-88.4 TOPS; no gain over 128-row on gfx1100 Qwen shapes.", "source": "Comfy Kitchen PR #340 method", "status": "NEGATIVE_NO_GAIN", "ts": "2026-12-07T01:46:28Z"}
 {"candidate_id": "QIR11-G1-DBUF", "config": "double-buffered LDS, one barrier/K-tile", "kind": "int8_wmma_gemm", "note": "82.2 TOPS gate_up: 64 KiB LDS removes the second resident CTA.", "source": "QIR dual-LDS-buffer hypothesis", "status": "NEGATIVE", "ts": "2026-12-07T01:46:28Z"}
 {"candidate_id": "QIR11-G1-BK64", "config": "BK64 XOR", "kind": "int8_wmma_gemm", "note": "82.3 TOPS: extra barriers dominate.", "status": "NEGATIVE", "ts": "2026-12-07T01:46:28Z"}
+{"ts": "2026-12-07T03:46:17Z", "candidate_id": "QIR11-G1-PAD128", "kind": "128x128x128 pad baseline", "status": "REFERENCE", "metric": "86.0 TOPS gate_up"}
+{"ts": "2026-12-07T03:46:17Z", "candidate_id": "QIR11-G1-XOR128", "kind": "128x128x128 XOR LDS", "status": "ADMITTED_TIER_S", "metric": "90.3 TOPS, bitwise"}
+{"ts": "2026-12-07T03:46:17Z", "candidate_id": "QIR11-G1-DUALM", "kind": "dual-M 256x128 shared B", "status": "NEGATIVE", "metric": "87.4 TOPS"}
+{"ts": "2026-12-07T03:46:17Z", "candidate_id": "QIR11-G1-256ROW", "kind": "256x128 8/16-wave", "status": "NEGATIVE", "metric": "87.7-88.4 TOPS"}
+{"ts": "2026-12-07T03:46:17Z", "candidate_id": "QIR11-G1-BK64", "kind": "BK64 XOR", "status": "NEGATIVE", "metric": "82.3 TOPS"}
+{"ts": "2026-12-07T03:46:17Z", "candidate_id": "QIR11-G1-BK256", "kind": "BK256 XOR", "status": "NEGATIVE", "metric": "79.9 TOPS"}
+{"ts": "2026-12-07T03:46:17Z", "candidate_id": "QIR11-G1-COAL", "kind": "coalesced staging", "status": "NEGATIVE", "metric": "87.4 TOPS"}
+{"ts": "2026-12-07T03:46:17Z", "candidate_id": "QIR11-G1-W4", "kind": "4x4 TM4TN4 warp tile", "status": "NEGATIVE", "metric": "88.1 TOPS"}
+{"ts": "2026-12-07T03:46:17Z", "candidate_id": "QIR11-G1-DBUF", "kind": "double-buffered LDS", "status": "NEGATIVE", "metric": "82.2 TOPS"}
+{"ts": "2026-12-07T03:46:17Z", "candidate_id": "QIR11-G3-FUSEDQKV", "kind": "Fused QKV", "status": "ADMITTED_TIER_S", "metric": "-1.44% DiT, pixel exact"}
+{"ts": "2026-12-07T03:46:17Z", "candidate_id": "QIR11-G6-TUNABLEOP", "kind": "BF16 TunableOp", "status": "TIER_R_IMAGE_NONINFERIOR", "metric": "40-step -15.7%"}
+{"ts": "2026-12-07T03:46:17Z", "candidate_id": "QIR11-G7-CK2048", "kind": "forced CK attention 2048", "status": "TIER_R", "metric": "-3.3%, LPIPS 0.0255"}
+{"ts": "2026-12-07T03:46:17Z", "candidate_id": "QIR11-M12-TILEDVAE", "kind": "tiled VAE 2048", "status": "MEMORY_PROFILE", "metric": "21.7GB +8.1s / 13.3GB +10.9s"}
+{"ts": "2026-12-07T03:46:17Z", "candidate_id": "QIR11-SAFE-FUSEDQKV-XOR", "kind": "Fused QKV + XOR GEMM", "status": "ADMITTED_TIER_S_OPT_IN", "metric": "DiT -4.73%, CI [0.237,0.350] s"}

@@ -1,0 +1,35 @@
+{
+ "planned_1024": 100,
+ "completed_1024": 100,
+ "planned_2048": 20,
+ "completed_2048": 20,
+ "failures": 0,
+ "cached_step_1024_ms": {
+  "median": 0.874,
+  "p95": 0.875,
+  "min": 0.87,
+  "max": 0.875
+ },
+ "dit_1024_s": {
+  "median": 7.053,
+  "p95": 7.059,
+  "min": 7.033,
+  "max": 11.223
+ },
+ "vae_1024_s": {
+  "median": 0.912,
+  "p95": 0.914
+ },
+ "vram_peak_1024_mb": 14657.9,
+ "vram_used_after_first_mb": 8175.859375,
+ "vram_used_after_last_mb": 8175.42578125,
+ "vram_drift_mb": -0.4,
+ "dit_2048_s": {
+  "median": 40.194
+ },
+ "vae_2048_s": {
+  "median": 14.5455
+ },
+ "vram_peak_2048_mb": 13465.2,
+ "note": "real denominator; interrupted partial runs are not rounded up"
+}

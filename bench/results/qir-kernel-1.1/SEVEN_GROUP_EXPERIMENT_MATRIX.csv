@@ -26,7 +26,7 @@ B02,G2,rocBLAS sweep repair,ROCm/comfy-kitchen,bf16 decode + int reference,gfx11
 B03,G2,PyTorch TunableOp,ROCm/comfy-kitchen,offline results file,gfx1100,Tier R,68.8/71.6/72.8,BF16 40-step 63.66→53.68 (Tier R),Contract B,20.2 GB,PASS_PERF_TIER_R,bf16_40_p1
 B04,G2,hipBLASLt offline tuning,ROCm/comfy-kitchen,not run,gfx1100,—,—,BF16 40-step 63.66→53.68 (Tier R),Contract B,20.2 GB,NOT_RUN,—
 B05,G2,TensileLite tuning,ROCm/comfy-kitchen,not run,gfx1100,—,—,BF16 40-step 63.66→53.68 (Tier R),Contract B,20.2 GB,NOT_RUN,—
-B06,G2,Triton RDNA-aware GEMM,ROCm/comfy-kitchen,CK Triton backend,gfx1100,—,—,BF16 40-step 63.66→53.68 (Tier R),Contract B,20.2 GB,NOT_RUN / pending,GPU02
+B06,G2,Triton RDNA-aware GEMM,ROCm/comfy-kitchen,comfy-kitchen Triton backend attempted,gfx1100,not produced,Triton compile blocked: libdevice.rint missing on ROCm 7.2.4/triton,BF16 40-step 63.66→53.68 (Tier R),Contract B,20.2 GB,BLOCKED_TOOLCHAIN,bench/results/qir-kernel-1.1/triton_compare.json
 B07,G2,Custom HIP INT8 GEMM,ROCm/comfy-kitchen,qir_gemm.hip,gfx1100,bitwise,90.3 TOPS,BF16 40-step 63.66→53.68 (Tier R),Contract B,20.2 GB,PASS,GEMM_TILE_SCOREBOARD.csv
 B08,G2,ROCm stack A/B,ROCm/comfy-kitchen,single stack only,gfx1100,—,historical data,BF16 40-step 63.66→53.68 (Tier R),Contract B,20.2 GB,NOT_RUN,—
 B09,G2,CK version/commit bisect,ROCm/comfy-kitchen,not run,gfx1100,—,—,BF16 40-step 63.66→53.68 (Tier R),Contract B,20.2 GB,NOT_RUN,—
@@ -83,4 +83,4 @@ X06,G7,DeepCache,community literature,NOT_RUN,gfx1100,exploratory,—,separate n
 X07,G7,First Block Cache,community literature,NOT_RUN,gfx1100,exploratory,—,separate namespace,—,—,NOT_RUN,GPU08
 X08,G7,Sparse Attention,community literature,NOT_RUN,gfx1100,exploratory,—,separate namespace,—,—,NOT_RUN,GPU08
 X09,G7,Token Merging,community literature,NOT_RUN,gfx1100,exploratory,—,separate namespace,—,—,NOT_RUN,GPU08
-X10,G7,Distillation / reduced steps,community literature,PILOT_PENDING,gfx1100,exploratory,—,separate namespace,—,—,PILOT_PENDING,GPU08
+X10,G7,Distillation / reduced steps,community literature,4/6/8-step same cond/seed pilot,gfx1100,4-step SSIM .694 LPIPS .263; 6-step SSIM .887 LPIPS .102; 8-step ref,—,4-step 3.613 s; 6-step 5.388 s; 8-step 7.161 s,—,—,EXPLORATORY_PILOT,bench/results/qir-kernel-1.1/EXPLORATORY_REDUCED_STEPS.json

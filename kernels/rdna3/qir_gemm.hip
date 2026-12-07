@@ -106,8 +106,11 @@ struct Epi {
 };
 
 // BM = WM*TM*16, BN = WN*TN*16, BK = BKB bytes.
+// MUT is a deliberate defect selector for autotuner mutation tests. 0 is the
+// production kernel. 1 omits the weight scale, 2 omits the last K step,
+// 3 skips a partial M tile, 4 removes the store/read barrier.
 template <int BM, int BN, int BKB, int WM, int WN, int TM, int TN,
-          bool SWZ, bool COAL, int GROUP_M>
+          bool SWZ, bool COAL, int GROUP_M, int MUT = 0>
 __global__ __launch_bounds__(WM* WN* kWave) void gemm_kernel(
     const uint8_t* __restrict__ A, const uint8_t* __restrict__ B, __bf16* __restrict__ C,
     int M, int N, int kbytes, int ldc, Epi epi) {
@@ -136,6 +139,7 @@ __global__ __launch_bounds__(WM* WN* kWave) void gemm_kernel(
     const int bm = group * GROUP_M + idx % group_rows;
     const int bn = idx / group_rows;
     const int m0 = bm * BM, n0 = bn * BN;
+    if constexpr (MUT == 3) { if (m0 + BM > M) return; }
 
     v8i acc[TM][TN];
     #pragma unroll
@@ -152,9 +156,10 @@ __global__ __launch_bounds__(WM* WN* kWave) void gemm_kernel(
     sb.store(Bs);
     __syncthreads();
 
-    for (int kb = 0; kb < kbytes; kb += BKB) {
+    const int kend = (MUT == 2) ? (kbytes >= BKB ? kbytes - BKB : 0) : kbytes;
+    for (int kb = 0; kb < kend; kb += BKB) {
         const int next = kb + BKB;
-        const bool has_next = next < kbytes;
+        const bool has_next = next < kend;
         if (has_next) {
             sa.load(A, m0, M, next, kbytes);
             sb.load(B, n0, N, next, kbytes);
@@ -186,7 +191,7 @@ __global__ __launch_bounds__(WM* WN* kWave) void gemm_kernel(
             __syncthreads();
             sa.store(As);
             sb.store(Bs);
-            __syncthreads();
+            if constexpr (MUT != 4) __syncthreads();
         }
     }
 
@@ -202,7 +207,13 @@ __global__ __launch_bounds__(WM* WN* kWave) void gemm_kernel(
             for (int j = 0; j < TN; ++j) {
                 const int col = n0 + wn*(TN*16) + j*16 + col_lane;
                 if (col >= N) continue;
-                crow[col] = __float2bfloat16(epi(r, col, acc[i][j][e]));
+                float v;
+                if constexpr (MUT == 1) {
+                    v = static_cast<float>(acc[i][j][e]) * epi.sa[r];
+                } else {
+                    v = epi(r, col, acc[i][j][e]);
+                }
+                crow[col] = __float2bfloat16(v);
             }
         }
     }
@@ -449,6 +460,10 @@ static const CfgMeta kCfgs[] = {
 {29,"256x256x128_w16_4x4_xor_g8",256,256,128,512,8,true,false,false},
 {30,"db_128x128x128_w8_xor_g8",128,128,128,256,8,true,false,false},
 {31,"db_128x128x128_w8_xor_g16",128,128,128,256,16,true,false,false},
+{40,"mut_wrong_scale",128,128,128,256,16,true,false,false},
+{41,"mut_missing_kstep",128,128,128,256,16,true,false,false},
+{42,"mut_skip_partial_tile",128,128,128,256,16,true,false,false},
+{43,"mut_missing_barrier",128,128,128,256,16,true,false,false},
 };
 
 extern "C" int qir_num_cfgs(void) { return (int)(sizeof(kCfgs)/sizeof(kCfgs[0])); }
@@ -503,6 +518,10 @@ extern "C" int qir_gemm(const int8_t* A, const int8_t* B, __bf16* C,
         case 29: { dim3 grid((N + 256 - 1) / 256, (M + 256 - 1) / 256); gemm_kernel<256,256,128,4,4,4,4,true,false,8><<<grid, 512, 0, stream>>>(Au, Bu, C, M, N, K, ldc, epi); return 0; }
         case 30: { dim3 grid((N + 128 - 1) / 128, (M + 128 - 1) / 128); gemm_db_kernel<128,128,128,4,2,2,4,8><<<grid, 256, 0, stream>>>(Au, Bu, C, M, N, K, ldc, epi); return 0; }
         case 31: { dim3 grid((N + 128 - 1) / 128, (M + 128 - 1) / 128); gemm_db_kernel<128,128,128,4,2,2,4,16><<<grid, 256, 0, stream>>>(Au, Bu, C, M, N, K, ldc, epi); return 0; }
+        case 40: { dim3 grid((N + 127) / 128, (M + 127) / 128); gemm_kernel<128,128,128,4,2,2,4,true,false,16,1><<<grid, 256, 0, stream>>>(Au, Bu, C, M, N, K, ldc, epi); return 0; }
+        case 41: { dim3 grid((N + 127) / 128, (M + 127) / 128); gemm_kernel<128,128,128,4,2,2,4,true,false,16,2><<<grid, 256, 0, stream>>>(Au, Bu, C, M, N, K, ldc, epi); return 0; }
+        case 42: { dim3 grid((N + 127) / 128, (M + 127) / 128); gemm_kernel<128,128,128,4,2,2,4,true,false,16,3><<<grid, 256, 0, stream>>>(Au, Bu, C, M, N, K, ldc, epi); return 0; }
+        case 43: { dim3 grid((N + 127) / 128, (M + 127) / 128); gemm_kernel<128,128,128,4,2,2,4,true,false,16,4><<<grid, 256, 0, stream>>>(Au, Bu, C, M, N, K, ldc, epi); return 0; }
         default: return -1;
     }
 }
@@ -541,6 +560,10 @@ extern "C" int qir_cfg_occupancy(int cfg, int* blocks, int* vgpr, int* lds) {
         case 29: { hipFuncAttributes a{}; if (hipFuncGetAttributes(&a, reinterpret_cast<const void*>(gemm_kernel<256,256,128,4,4,4,4,true,false,8>)) != hipSuccess) return -1; int b = 0; if (hipOccupancyMaxActiveBlocksPerMultiprocessor(&b, reinterpret_cast<const void*>(gemm_kernel<256,256,128,4,4,4,4,true,false,8>), 512, 0) != hipSuccess) b = -1; *blocks=b; *vgpr=a.numRegs; *lds=(int)a.sharedSizeBytes; return 0; }
         case 30: { hipFuncAttributes a{}; if (hipFuncGetAttributes(&a, reinterpret_cast<const void*>(gemm_db_kernel<128,128,128,4,2,2,4,8>)) != hipSuccess) return -1; int b = 0; if (hipOccupancyMaxActiveBlocksPerMultiprocessor(&b, reinterpret_cast<const void*>(gemm_db_kernel<128,128,128,4,2,2,4,8>), 256, 0) != hipSuccess) b = -1; *blocks=b; *vgpr=a.numRegs; *lds=(int)a.sharedSizeBytes; return 0; }
         case 31: { hipFuncAttributes a{}; if (hipFuncGetAttributes(&a, reinterpret_cast<const void*>(gemm_db_kernel<128,128,128,4,2,2,4,16>)) != hipSuccess) return -1; int b = 0; if (hipOccupancyMaxActiveBlocksPerMultiprocessor(&b, reinterpret_cast<const void*>(gemm_db_kernel<128,128,128,4,2,2,4,16>), 256, 0) != hipSuccess) b = -1; *blocks=b; *vgpr=a.numRegs; *lds=(int)a.sharedSizeBytes; return 0; }
+        case 40: { hipFuncAttributes a{}; if (hipFuncGetAttributes(&a, reinterpret_cast<const void*>(gemm_kernel<128,128,128,4,2,2,4,true,false,16,1>)) != hipSuccess) return -1; int b = 0; if (hipOccupancyMaxActiveBlocksPerMultiprocessor(&b, reinterpret_cast<const void*>(gemm_kernel<128,128,128,4,2,2,4,true,false,16,1>), 256, 0) != hipSuccess) b = -1; *blocks=b; *vgpr=a.numRegs; *lds=(int)a.sharedSizeBytes; return 0; }
+        case 41: { hipFuncAttributes a{}; if (hipFuncGetAttributes(&a, reinterpret_cast<const void*>(gemm_kernel<128,128,128,4,2,2,4,true,false,16,2>)) != hipSuccess) return -1; int b = 0; if (hipOccupancyMaxActiveBlocksPerMultiprocessor(&b, reinterpret_cast<const void*>(gemm_kernel<128,128,128,4,2,2,4,true,false,16,2>), 256, 0) != hipSuccess) b = -1; *blocks=b; *vgpr=a.numRegs; *lds=(int)a.sharedSizeBytes; return 0; }
+        case 42: { hipFuncAttributes a{}; if (hipFuncGetAttributes(&a, reinterpret_cast<const void*>(gemm_kernel<128,128,128,4,2,2,4,true,false,16,3>)) != hipSuccess) return -1; int b = 0; if (hipOccupancyMaxActiveBlocksPerMultiprocessor(&b, reinterpret_cast<const void*>(gemm_kernel<128,128,128,4,2,2,4,true,false,16,3>), 256, 0) != hipSuccess) b = -1; *blocks=b; *vgpr=a.numRegs; *lds=(int)a.sharedSizeBytes; return 0; }
+        case 43: { hipFuncAttributes a{}; if (hipFuncGetAttributes(&a, reinterpret_cast<const void*>(gemm_kernel<128,128,128,4,2,2,4,true,false,16,4>)) != hipSuccess) return -1; int b = 0; if (hipOccupancyMaxActiveBlocksPerMultiprocessor(&b, reinterpret_cast<const void*>(gemm_kernel<128,128,128,4,2,2,4,true,false,16,4>), 256, 0) != hipSuccess) b = -1; *blocks=b; *vgpr=a.numRegs; *lds=(int)a.sharedSizeBytes; return 0; }
         default: return -1;
     }
 }

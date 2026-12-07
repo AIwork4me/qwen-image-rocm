@@ -1,0 +1,10 @@
+profile,contract,dit_s,vae_s,pipeline_s,vram_gb,quality
+1024 INT8 baseline,B,7.4,0.911,8.311,13.59,ref
+1024 INT8 Fused QKV + XOR,B,7.054,0.911,7.965,13.54,Tier S pixel exact
+1024 BF16 baseline,B,12.524,0.911,13.435,20.26,ref
+1024 BF16 TunableOp,B,10.4905,0.854,11.3445,20.21,Tier R image non-inferior
+2048 INT8 baseline,B,41.393,3.416,44.809,27.19,ref
+2048 INT8 XOR,B,40.634,3.417,44.051,27.19,Tier S pixel exact
+2048 INT8 tiled VAE1536,B,45.533,12.306,59.595,21.7,Memory/N SSIM .9991
+Full heterogeneous E2E,C,,,,,NOT_ESTABLISHED (no OpenVINO TE)
+2048 INT8 Fused QKV + XOR,B,40.198,3.417,43.615,27.19,Tier S pixel exact

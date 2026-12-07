@@ -11,8 +11,8 @@ Every row is backed by a raw record, not a hand-written scoreboard. Paths are re
 | C5 | 256-row / dual-M / BK64 / double-buffer are negative | `GEMM_TILE_SCOREBOARD.csv`, `focus2.log` | MEASURED |
 | C6 | XOR GEMM 1024² DiT −3.2%, cached −3.2%, pixel exact | `ab/i8_1024_p1_v3/record.json`, images | MEASURED |
 | C7 | Fused QKV+XOR 1024² DiT 7.050 s (−4.73%) | `ab/i8_1024_p1_qkvablation/record.json` | MEASURED, Tier S |
-| C8 | Paired 95% CI excludes 0 | `PAIRED_BOOTSTRAP.json` [0.2365, 0.3500] s | MEASURED |
-| C9 | 2048² GEMM-only −1.83% | `ab/i8_2048_p1/record.json` | MEASURED, below gate |
+| C8 | Paired 95% CI excludes 0 | `PAIRED_BOOTSTRAP_3SEED.json`: 1024 [0.3357,0.3492] s n=6; 2048 [1.185,1.195] s n=3 | MEASURED |
+| C9 | 2048² FusedQKV+XOR −2.88% PASS | `ab/i8_2048_fused3_base_fusedqkv_gemm/record.json` | MEASURED, Tier S |
 | C10 | 2048² attention = 38.8% of step | `profiles/int8_2048_base/key_averages.json` | MEASURED |
 | C11 | Forced CK 2048² −3.3% but Tier R | `ab/i8_2048_ck/record.json`, `quality_2048_variants.json` | MEASURED |
 | C12 | BF16 TunableOp 40-step 53.682 s (−15.7%) | `ab/bf16_40_p1/record.json` | MEASURED |
@@ -26,8 +26,8 @@ Every row is backed by a raw record, not a hand-written scoreboard. Paths are re
 | C20 | Pixel-exact across 7 resolutions, 2 seeds | `RESOLUTION_MATRIX` + image comparison | MEASURED |
 | C21 | p3 OCR CER=0 for INT8 and BF16 variants | `quality_bf16_i8.json` | MEASURED |
 | C22 | Contract C NOT_ESTABLISHED | no OpenVINO TE; inherited PyTorch CPU TE 137–207 s | DECLARED NOT_ESTABLISHED |
-| C23 | 100×1024 + 20×2048 soak | `campaign/qir-kernel-1.1/SOAK_SUMMARY.json` | PENDING / see file |
-| C24 | Mutation gate rejects wrong scale/K/tail/barrier | `AUTOTUNE_LEDGER.jsonl`, `KERNEL_RACE_QUALIFICATION.json` | PENDING / see file |
+| C23 | 100×1024 + 20×2048 soak, 0 failures | `campaign/qir-kernel-1.1/SOAK_SUMMARY.json` | PASS |
+| C24 | Mutation gate rejects wrong scale/K/tail/barrier | `KERNEL_RACE_QUALIFICATION.json`, `mutation.json` | PASS (all 4 rejected) |
 | C25 | ISA: 48×ds_load_b128, 0 spills, 176 VGPR | `docs/qir-kernel-1.1/ISA_ANALYSIS.md` | MEASURED |
 
 **No claim uses theoretical TOPS, upstream hardware numbers, or kernel microbench as an E2E result.**

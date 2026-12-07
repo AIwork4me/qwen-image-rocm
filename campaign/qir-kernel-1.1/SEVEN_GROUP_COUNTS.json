@@ -8,11 +8,18 @@
   "128 BEST": 1,
   "FIXED": 2,
   "PASS_PERF_TIER_R": 1,
-  "NOT_RUN / pending": 1,
+  "BLOCKED_TOOLCHAIN": 1,
   "PASS_EXISTING": 13,
   "PASS_MEMORY": 1,
   "CAPABILITY_ONLY": 2,
-  "PILOT_PENDING": 1
+  "EXPLORATORY_PILOT": 1
  },
- "total": 85
+ "total": 85,
+ "executed": 46,
+ "passed": 32,
+ "failed": 10,
+ "blocked": 1,
+ "not_run": 36,
+ "not_applicable": 2,
+ "negative": 7
 }
