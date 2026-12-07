@@ -1,0 +1,691 @@
+{
+ "mission_id": "QIR-KERNEL-1.2",
+ "created_at": "2026-12-07T06:52:03Z",
+ "note": "Large raw assets are stored locally with sha256; the repo keeps manifests, reports and small frozen inputs. Retrieval: /opt/work/qir12/<path>.",
+ "items": [
+  {
+   "path": "bench/results/qir-kernel-1.2/ATTENTION_HYPOTHESIS_REGISTRY.jsonl",
+   "kind": "result",
+   "bytes": 2338,
+   "sha256": "bae7f05538f649232bfc53e9a81f9a75321a1fc652bbfc48a48102e270aec9a9",
+   "provenance": "QIR-1.2 measured output",
+   "storage": "repo",
+   "large_asset": false
+  },
+  {
+   "path": "bench/results/qir-kernel-1.2/ATTENTION_KERNEL_HOTSPOT_RANKING.csv",
+   "kind": "result",
+   "bytes": 428,
+   "sha256": "0cd19d483f8be99c32de5446172c39f5b6ca6995b862d0adfd01b072ee477197",
+   "provenance": "QIR-1.2 measured output",
+   "storage": "repo",
+   "large_asset": false
+  },
+  {
+   "path": "bench/results/qir-kernel-1.2/ATTENTION_ROOFLINE.json",
+   "kind": "result",
+   "bytes": 1248,
+   "sha256": "df7d3f4a67ecb9d507907a068fc22125828e65b3e9fef183b4d1bffbd1e57d92",
+   "provenance": "QIR-1.2 measured output",
+   "storage": "repo",
+   "large_asset": false
+  },
+  {
+   "path": "bench/results/qir-kernel-1.2/ATTENTION_SHAPE_INVENTORY.csv",
+   "kind": "result",
+   "bytes": 1459,
+   "sha256": "7e50cf684c0833754c2b99dc36b09466ef553b698180760200cf8486e20ae3eb",
+   "provenance": "QIR-1.2 measured output",
+   "storage": "repo",
+   "large_asset": false
+  },
+  {
+   "path": "bench/results/qir-kernel-1.2/ATTENTION_STEP_TOTALS.csv",
+   "kind": "result",
+   "bytes": 3707,
+   "sha256": "1139bb7055cdd48ccf39086196a47e75d2b0932e4a0118bc69eab2d634fd75af",
+   "provenance": "QIR-1.2 measured output",
+   "storage": "repo",
+   "large_asset": false
+  },
+  {
+   "path": "bench/results/qir-kernel-1.2/ATTENTION_TILE_SCOREBOARD.csv",
+   "kind": "result",
+   "bytes": 875,
+   "sha256": "c3a7381fa22d396b25b3bedc6ffa113f4f8b8f00a3629465f5db770a2ab36627",
+   "provenance": "QIR-1.2 measured output",
+   "storage": "repo",
+   "large_asset": false
+  },
+  {
+   "path": "bench/results/qir-kernel-1.2/FINAL_ABLATION_MATRIX.csv",
+   "kind": "result",
+   "bytes": 902,
+   "sha256": "a138ba5c433edc110aaf47f1527dff60e10305dc5a7cfe8719a33d976af5aaee",
+   "provenance": "QIR-1.2 measured output",
+   "storage": "repo",
+   "large_asset": false
+  },
+  {
+   "path": "bench/results/qir-kernel-1.2/FINAL_ATTENTION_SCOREBOARD.csv",
+   "kind": "result",
+   "bytes": 370,
+   "sha256": "8a3652771ad4ecea8489db5caa929de8842cbf75f960c28ad4b2c94c7cfa7fe6",
+   "provenance": "QIR-1.2 measured output",
+   "storage": "repo",
+   "large_asset": false
+  },
+  {
+   "path": "bench/results/qir-kernel-1.2/FINAL_DIT_STEP_SCOREBOARD.csv",
+   "kind": "result",
+   "bytes": 483,
+   "sha256": "8bb79639f5d6bb6e93efab47f3493d6ca462d9ccf84e553812ecbeba3c0f79f7",
+   "provenance": "QIR-1.2 measured output",
+   "storage": "repo",
+   "large_asset": false
+  },
+  {
+   "path": "bench/results/qir-kernel-1.2/FINAL_E2E_SCOREBOARD.csv",
+   "kind": "result",
+   "bytes": 262,
+   "sha256": "5b845b730bf85e70a1e235b3a4212db3ea68f2d164cd1d910a1b888f76288566",
+   "provenance": "QIR-1.2 measured output",
+   "storage": "repo",
+   "large_asset": false
+  },
+  {
+   "path": "bench/results/qir-kernel-1.2/FINAL_GPU_PIPELINE_SCOREBOARD.csv",
+   "kind": "result",
+   "bytes": 556,
+   "sha256": "dbf5c6f4216d5f7eb2412b684703c8decaf85caf6cf7e83997e019733f07e91b",
+   "provenance": "QIR-1.2 measured output",
+   "storage": "repo",
+   "large_asset": false
+  },
+  {
+   "path": "bench/results/qir-kernel-1.2/FINAL_MEMORY_SCOREBOARD.csv",
+   "kind": "result",
+   "bytes": 627,
+   "sha256": "ef7b77be9e8df2ce0f1d0112e984e3dfb7b8cdbbd17a510d471423291b5be0f0",
+   "provenance": "QIR-1.2 measured output",
+   "storage": "repo",
+   "large_asset": false
+  },
+  {
+   "path": "bench/results/qir-kernel-1.2/FINAL_VAE_SCOREBOARD.csv",
+   "kind": "result",
+   "bytes": 277,
+   "sha256": "eb3f0811739b686741e9da35909afac1b2f4e8032d3d3d5d878c4812f6be9803",
+   "provenance": "QIR-1.2 measured output",
+   "storage": "repo",
+   "large_asset": false
+  },
+  {
+   "path": "bench/results/qir-kernel-1.2/FRESH_BASELINE_SCOREBOARD.csv",
+   "kind": "result",
+   "bytes": 385,
+   "sha256": "b848c9b7ea58c9933320a8f5bb3194ace853db89d934207bea075d6ff572bbf7",
+   "provenance": "QIR-1.2 measured output",
+   "storage": "repo",
+   "large_asset": false
+  },
+  {
+   "path": "bench/results/qir-kernel-1.2/REMAINING_EXPERIMENT_RECONCILIATION.csv",
+   "kind": "result",
+   "bytes": 7552,
+   "sha256": "d720e3212e3294169f1029c51c458a834ff879c7ef6800556a009c2544f56a37",
+   "provenance": "QIR-1.2 measured output",
+   "storage": "repo",
+   "large_asset": false
+  },
+  {
+   "path": "bench/results/qir-kernel-1.2/VAE_BASELINE_SCOREBOARD.csv",
+   "kind": "result",
+   "bytes": 1114,
+   "sha256": "77b64a24a939d837ca62a6ff104b8755ee284c16a0d985901d9d09b6e6dbec86",
+   "provenance": "QIR-1.2 measured output",
+   "storage": "repo",
+   "large_asset": false
+  },
+  {
+   "path": "bench/results/qir-kernel-1.2/VAE_CONV_SHAPE_INVENTORY.csv",
+   "kind": "result",
+   "bytes": 1194,
+   "sha256": "5f9b506fb01aee886b89177e1d3b9c5ff06f280dd44fb628f6695db79380cd30",
+   "provenance": "QIR-1.2 measured output",
+   "storage": "repo",
+   "large_asset": false
+  },
+  {
+   "path": "bench/results/qir-kernel-1.2/VAE_KERNEL_HOTSPOT_RANKING.csv",
+   "kind": "result",
+   "bytes": 3959,
+   "sha256": "aaa29329fac73f39bb2954976c7746d0fcf6232d78ccf13eb7dd16745877ce08",
+   "provenance": "QIR-1.2 measured output",
+   "storage": "repo",
+   "large_asset": false
+  },
+  {
+   "path": "bench/results/qir-kernel-1.2/VAE_MEMORY_PERFORMANCE_PARETO.csv",
+   "kind": "result",
+   "bytes": 661,
+   "sha256": "0bac9003f27746f99b1181c0c19216a418110512f34898296d306390b5778718",
+   "provenance": "QIR-1.2 measured output",
+   "storage": "repo",
+   "large_asset": false
+  },
+  {
+   "path": "bench/results/qir-kernel-1.2/VAE_MEMORY_TIMELINE.json",
+   "kind": "result",
+   "bytes": 3956,
+   "sha256": "a6c044939c136188556c6ea5521cd643d71d4b2a36a6a0043afc35e83a35fb4b",
+   "provenance": "QIR-1.2 measured output",
+   "storage": "repo",
+   "large_asset": false
+  },
+  {
+   "path": "bench/results/qir-kernel-1.2/VAE_NUMERICAL_SCOREBOARD.csv",
+   "kind": "result",
+   "bytes": 436,
+   "sha256": "00afa637156971909ff326c7138f456b271990fd284b4345fc62e0fbc72e462f",
+   "provenance": "QIR-1.2 measured output",
+   "storage": "repo",
+   "large_asset": false
+  },
+  {
+   "path": "bench/results/qir-kernel-1.2/VAE_PEAK_MEMORY_BREAKDOWN.csv",
+   "kind": "result",
+   "bytes": 265,
+   "sha256": "f90358bb3ef34724f9267c8d95f6a6554f440ecb4736e6e174c4f48b9c3ce09c",
+   "provenance": "QIR-1.2 measured output",
+   "storage": "repo",
+   "large_asset": false
+  },
+  {
+   "path": "bench/results/qir-kernel-1.2/VAE_RESIDENCY_ABLATION.csv",
+   "kind": "result",
+   "bytes": 497,
+   "sha256": "e640cd699feb75c11a7271470d6c180a1f780a5c91b5da7c1b56127dbe6654e7",
+   "provenance": "QIR-1.2 measured output",
+   "storage": "repo",
+   "large_asset": false
+  },
+  {
+   "path": "reports/qir-kernel-1.2/CLAIM_EVIDENCE_MATRIX.md",
+   "kind": "report",
+   "bytes": 3987,
+   "sha256": "c0fe6576a3307344539b56435b995ee5cf0f356881e933fd10221a4dec0545cd",
+   "provenance": "QIR-1.2 final report",
+   "storage": "repo",
+   "large_asset": false
+  },
+  {
+   "path": "reports/qir-kernel-1.2/EXECUTIVE_SUMMARY_EN.md",
+   "kind": "report",
+   "bytes": 4545,
+   "sha256": "e715cc4ae9d92fe9c39094c0ffa3730a422e955cd1bea335aec0c8b9a0bed205",
+   "provenance": "QIR-1.2 final report",
+   "storage": "repo",
+   "large_asset": false
+  },
+  {
+   "path": "reports/qir-kernel-1.2/FINAL_REPORT_ZH.md",
+   "kind": "report",
+   "bytes": 16229,
+   "sha256": "1e3cc83ef6ab450bed1999704765fdf8b8617473b0cedb65ccc109e1c0f374b3",
+   "provenance": "QIR-1.2 final report",
+   "storage": "repo",
+   "large_asset": false
+  },
+  {
+   "path": "reports/qir-kernel-1.2/H00_BASELINE_AND_EVIDENCE_REPORT.md",
+   "kind": "report",
+   "bytes": 2773,
+   "sha256": "31afd219c7238ed11c7614672758ab9aea046bec311708838f23562d572d0610",
+   "provenance": "QIR-1.2 final report",
+   "storage": "repo",
+   "large_asset": false
+  },
+  {
+   "path": "reports/qir-kernel-1.2/H01_ATTENTION_PROFILING_REPORT.md",
+   "kind": "report",
+   "bytes": 4067,
+   "sha256": "1a7a3d98f9d74cb1dd52817a038e71d1a076b2b5b8584733243c00cba30434dc",
+   "provenance": "QIR-1.2 final report",
+   "storage": "repo",
+   "large_asset": false
+  },
+  {
+   "path": "reports/qir-kernel-1.2/H02_INT8_ATTENTION_REPORT.md",
+   "kind": "report",
+   "bytes": 3459,
+   "sha256": "300210185ae5304ad9c7f038ab8b36ffd30c45542e33e1759bb38d4d623a0c7e",
+   "provenance": "QIR-1.2 final report",
+   "storage": "repo",
+   "large_asset": false
+  },
+  {
+   "path": "reports/qir-kernel-1.2/H03_ATTENTION_RESEARCH_REPORT.md",
+   "kind": "report",
+   "bytes": 4067,
+   "sha256": "45d8f9dd0dda2dd77344dd91676f0199c8774c43b09907a50cf04a68002fb8fc",
+   "provenance": "QIR-1.2 final report",
+   "storage": "repo",
+   "large_asset": false
+  },
+  {
+   "path": "reports/qir-kernel-1.2/H04_ATTENTION_BACKEND_REPORT.md",
+   "kind": "report",
+   "bytes": 3365,
+   "sha256": "5e3ff389bfb60d56fb8ed57d9db54b95ccedf779f0eabda5da5e68f5f3c12e82",
+   "provenance": "QIR-1.2 final report",
+   "storage": "repo",
+   "large_asset": false
+  },
+  {
+   "path": "reports/qir-kernel-1.2/H05_VAE_ARCHITECTURE_AND_RCA.md",
+   "kind": "report",
+   "bytes": 5829,
+   "sha256": "8c6c6c546bff244a17e7b24a2c0b4ac0619ff65003f01d9c0f96ca9fbb65502d",
+   "provenance": "QIR-1.2 final report",
+   "storage": "repo",
+   "large_asset": false
+  },
+  {
+   "path": "reports/qir-kernel-1.2/H06_VAE_OPTIMIZATION_REPORT.md",
+   "kind": "report",
+   "bytes": 5499,
+   "sha256": "ee6bda6ea60a49d91d0339c8dfc3c4fff18cdd952c4e328886f58d609efa4cd9",
+   "provenance": "QIR-1.2 final report",
+   "storage": "repo",
+   "large_asset": false
+  },
+  {
+   "path": "reports/qir-kernel-1.2/H07_SCIENTIFIC_RESEARCH_REPORT.md",
+   "kind": "report",
+   "bytes": 3382,
+   "sha256": "20e6d4b83214d2642ee6fd3c67dc2ba90e8a6dc48b3f3629d3f05be29a5a3559",
+   "provenance": "QIR-1.2 final report",
+   "storage": "repo",
+   "large_asset": false
+  },
+  {
+   "path": "reports/qir-kernel-1.2/H08_SCIENTIFIC_ASSURANCE_REPORT.md",
+   "kind": "report",
+   "bytes": 3758,
+   "sha256": "67e9bb5a7801a0acfb2369361221997002238607fcb6adbdd7dab88c8baf0382",
+   "provenance": "QIR-1.2 final report",
+   "storage": "repo",
+   "large_asset": false
+  },
+  {
+   "path": "reports/qir-kernel-1.2/H09_FINAL_INTEGRATION_REPORT.md",
+   "kind": "report",
+   "bytes": 3965,
+   "sha256": "5758e773b3a5ec4b53a5458caf8c65b883941eb6c82e71ec04114df9fde5d778",
+   "provenance": "QIR-1.2 final report",
+   "storage": "repo",
+   "large_asset": false
+  },
+  {
+   "path": "reports/qir-kernel-1.2/INDEPENDENT_RECOMPUTE_REPORT.md",
+   "kind": "report",
+   "bytes": 4276,
+   "sha256": "b5b74a3a4421b9a8e0e9a565470ef486f7422158b4640b6c1631cf830aafc504",
+   "provenance": "QIR-1.2 final report",
+   "storage": "repo",
+   "large_asset": false
+  },
+  {
+   "path": "reports/qir-kernel-1.2/QIR11_EVIDENCE_RECONCILIATION.md",
+   "kind": "report",
+   "bytes": 7080,
+   "sha256": "e1d890fd6d11803f0a57c8677995f42ddb4a084cafa07771cad17df93ac50974",
+   "provenance": "QIR-1.2 final report",
+   "storage": "repo",
+   "large_asset": false
+  },
+  {
+   "path": "reports/qir-kernel-1.2/RX7900XTX_LINUX_MIGRATION_GUIDE.md",
+   "kind": "report",
+   "bytes": 4573,
+   "sha256": "75d22d6355066511555681cfbc598d666b367bd18654219b0296278f8af1c83b",
+   "provenance": "QIR-1.2 final report",
+   "storage": "repo",
+   "large_asset": false
+  },
+  {
+   "path": "reports/qir-kernel-1.2/UPSTREAM_CONTRIBUTION_PACKAGE.md",
+   "kind": "report",
+   "bytes": 3126,
+   "sha256": "6b29ed8044a05e8ecc213b4985f053c03ad7da0d419daa4e309d00b9357e9eed",
+   "provenance": "QIR-1.2 final report",
+   "storage": "repo",
+   "large_asset": false
+  },
+  {
+   "path": "campaign/qir-kernel-1.2/ATTENTION_AUTOTUNE_LEDGER.jsonl",
+   "kind": "campaign",
+   "bytes": 1858,
+   "sha256": "851f9371d9d8f4a0ea790d0018262a194e137b3a3b9164781358b81b1c730be7",
+   "provenance": "mission ledger/manifest",
+   "storage": "repo",
+   "large_asset": false
+  },
+  {
+   "path": "campaign/qir-kernel-1.2/BF16_NONINFERIORITY_PROTOCOL.json",
+   "kind": "campaign",
+   "bytes": 1646,
+   "sha256": "4f9454cf30f026ded60236c18b0249e83ea84b30d1279b9852b9a667be663505",
+   "provenance": "mission ledger/manifest",
+   "storage": "repo",
+   "large_asset": false
+  },
+  {
+   "path": "campaign/qir-kernel-1.2/ENVIRONMENT_LOCK.json",
+   "kind": "campaign",
+   "bytes": 3482,
+   "sha256": "9eec11501da5e8ad6ea2e8fe8cefe605caab2bac3bdfb1f90aeda3ed9d7a0cd2",
+   "provenance": "mission ledger/manifest",
+   "storage": "repo",
+   "large_asset": false
+  },
+  {
+   "path": "campaign/qir-kernel-1.2/EXPERIMENT_REGISTRY.jsonl",
+   "kind": "campaign",
+   "bytes": 2833,
+   "sha256": "cd02da9a591adf8c8345d626b1f149be0b2d128453ef766862a56b2b1b1508b0",
+   "provenance": "mission ledger/manifest",
+   "storage": "repo",
+   "large_asset": false
+  },
+  {
+   "path": "campaign/qir-kernel-1.2/FROZEN_CONDITIONING_MANIFEST.json",
+   "kind": "campaign",
+   "bytes": 1030,
+   "sha256": "29d9427b71e0454cd69a55b1288ede386596580d152e42b2608877e666ebb45b",
+   "provenance": "mission ledger/manifest",
+   "storage": "repo",
+   "large_asset": false
+  },
+  {
+   "path": "campaign/qir-kernel-1.2/FROZEN_LATENT_MANIFEST.json",
+   "kind": "campaign",
+   "bytes": 1486,
+   "sha256": "1f705939ee82ac42dda98725fe29e2a73886df5981000585f7f6192b8f206b7b",
+   "provenance": "mission ledger/manifest",
+   "storage": "repo",
+   "large_asset": false
+  },
+  {
+   "path": "campaign/qir-kernel-1.2/GPU_LEASE_LEDGER.jsonl",
+   "kind": "campaign",
+   "bytes": 1248,
+   "sha256": "44f88eee458068b849beac0581305a3d7d5360a8271d3df1d551363f74c17686",
+   "provenance": "mission ledger/manifest",
+   "storage": "repo",
+   "large_asset": false
+  },
+  {
+   "path": "campaign/qir-kernel-1.2/H00_GATE_VERDICT.json",
+   "kind": "campaign",
+   "bytes": 1415,
+   "sha256": "95f799173f30b2880adc56922041e76221a1529b3b379fbaae65b45958df876f",
+   "provenance": "mission ledger/manifest",
+   "storage": "repo",
+   "large_asset": false
+  },
+  {
+   "path": "campaign/qir-kernel-1.2/H01_GATE_VERDICT.json",
+   "kind": "campaign",
+   "bytes": 943,
+   "sha256": "ed60730d84d736b9da98f04c5b9f2f49fa8feff3dc306e7068d354c4b875d6f2",
+   "provenance": "mission ledger/manifest",
+   "storage": "repo",
+   "large_asset": false
+  },
+  {
+   "path": "campaign/qir-kernel-1.2/H02_GATE_VERDICT.json",
+   "kind": "campaign",
+   "bytes": 1738,
+   "sha256": "3331aeb65faf1b46f46dbcd4c622fdaa9ef76bb37f5dc9e9f8ac29e745a7d2a1",
+   "provenance": "mission ledger/manifest",
+   "storage": "repo",
+   "large_asset": false
+  },
+  {
+   "path": "campaign/qir-kernel-1.2/H03_GATE_VERDICT.json",
+   "kind": "campaign",
+   "bytes": 709,
+   "sha256": "5f3293a59dfc07ad35c92d197a9e7fe8c238720b043d743cc89d4785eb1128b4",
+   "provenance": "mission ledger/manifest",
+   "storage": "repo",
+   "large_asset": false
+  },
+  {
+   "path": "campaign/qir-kernel-1.2/H04_GATE_VERDICT.json",
+   "kind": "campaign",
+   "bytes": 733,
+   "sha256": "9375bd40c110becee9a057c649764a23974e5bae6510fd3aaaf2ff8fe8a3b538",
+   "provenance": "mission ledger/manifest",
+   "storage": "repo",
+   "large_asset": false
+  },
+  {
+   "path": "campaign/qir-kernel-1.2/H05_GATE_VERDICT.json",
+   "kind": "campaign",
+   "bytes": 740,
+   "sha256": "2decfca0bbb59588ebf730386e679cd31f4ecb016ea6440f58d424e89aa7e228",
+   "provenance": "mission ledger/manifest",
+   "storage": "repo",
+   "large_asset": false
+  },
+  {
+   "path": "campaign/qir-kernel-1.2/H06_GATE_VERDICT.json",
+   "kind": "campaign",
+   "bytes": 1536,
+   "sha256": "50330e4bc5e5fd5344a2bce6c3d550366a45c192364a0d9d5d98c93b3a400e9b",
+   "provenance": "mission ledger/manifest",
+   "storage": "repo",
+   "large_asset": false
+  },
+  {
+   "path": "campaign/qir-kernel-1.2/H07_GATE_VERDICT.json",
+   "kind": "campaign",
+   "bytes": 606,
+   "sha256": "aa58c079b52926420131ba5cbb034a22f079b7f10cc309fcfd9f465a42fefacf",
+   "provenance": "mission ledger/manifest",
+   "storage": "repo",
+   "large_asset": false
+  },
+  {
+   "path": "campaign/qir-kernel-1.2/H08_GATE_VERDICT.json",
+   "kind": "campaign",
+   "bytes": 387,
+   "sha256": "8513bdf607a4968ab55df140077a5217bc602b2d0ac0627801c350e610873ec1",
+   "provenance": "mission ledger/manifest",
+   "storage": "repo",
+   "large_asset": false
+  },
+  {
+   "path": "campaign/qir-kernel-1.2/H09_GATE_VERDICT.json",
+   "kind": "campaign",
+   "bytes": 945,
+   "sha256": "449c51b976975880da40572ea7bb5a23dae9a0fdd758c8304f53530a0e91f68e",
+   "provenance": "mission ledger/manifest",
+   "storage": "repo",
+   "large_asset": false
+  },
+  {
+   "path": "campaign/qir-kernel-1.2/MISSION_STATE.json",
+   "kind": "campaign",
+   "bytes": 1796,
+   "sha256": "f8c0472646e7eb40abb5bee0752b47630b7d20284682dcb06913e3f6ff1d5893",
+   "provenance": "mission ledger/manifest",
+   "storage": "repo",
+   "large_asset": false
+  },
+  {
+   "path": "campaign/qir-kernel-1.2/QUALITY_CONTRACT_V2.json",
+   "kind": "campaign",
+   "bytes": 4216,
+   "sha256": "1805a2c31694096b8dd4b0f41a88ac03c420fd5e29172a067cae267f071179b2",
+   "provenance": "mission ledger/manifest",
+   "storage": "repo",
+   "large_asset": false
+  },
+  {
+   "path": "campaign/qir-kernel-1.2/RECOVERY_RUNBOOK.md",
+   "kind": "campaign",
+   "bytes": 2713,
+   "sha256": "ead0cde62e26a12b090b5b7b18ff9abc4545dd1d0cfd1dee07b3b3a4e6c2722b",
+   "provenance": "mission ledger/manifest",
+   "storage": "repo",
+   "large_asset": false
+  },
+  {
+   "path": "campaign/qir-kernel-1.2/VAE_AUTOTUNE_LEDGER.jsonl",
+   "kind": "campaign",
+   "bytes": 1435,
+   "sha256": "ca9fd5fcda60bfa2b31bf98d8fc51c99b307155e1f46f68c15be418c0322e107",
+   "provenance": "mission ledger/manifest",
+   "storage": "repo",
+   "large_asset": false
+  },
+  {
+   "path": "patches/qir-kernel-1.2/attention_ctaq64.patch",
+   "kind": "patch",
+   "bytes": 447,
+   "sha256": "b17aace0de7ebfc40056a35308fffdeeba398964d6f65aebf02bd94c19c5f367",
+   "provenance": "upstream-ready patch",
+   "storage": "repo",
+   "large_asset": false
+  },
+  {
+   "path": "/opt/work/qir12/libs/libqir_attn_ck64.so",
+   "kind": "binary",
+   "bytes": 13810632,
+   "sha256": "2af95e0c1578a3cb41607c5f83992afee0741f8282a55b76446454e69eb2fa81",
+   "provenance": "comfy-kitchen 0.2.42 source + CTA_Q=64, gfx1100",
+   "storage": "local",
+   "large_asset": true
+  },
+  {
+   "path": "/opt/work/qir12/traces/attn_2048_safe/attn_dump_s1_b10.pt",
+   "kind": "raw_dump",
+   "bytes": 537725431,
+   "sha256": "11f09c391082e14f3e0c945ec3eb7446fa6bd96b276e50d41c23dfa84769bccc",
+   "provenance": "real 2048 cached-step Q/K/V/out block 10",
+   "storage": "local",
+   "large_asset": true
+  },
+  {
+   "path": "/opt/work/qir12/traces/attn_2048_safe/attention.jsonl",
+   "kind": "raw_trace",
+   "bytes": 129161,
+   "sha256": "6deea400846e6c18aa4bd06f21c771f7a06453d4240d2c297d35b8de99261161",
+   "provenance": "per-call attention shapes/times",
+   "storage": "local",
+   "large_asset": true
+  },
+  {
+   "path": "/opt/work/qir12/traces/prof2048_cached/key_averages.json",
+   "kind": "raw_profile",
+   "bytes": 92150,
+   "sha256": "913373ea01c427e6f8935806c6c4518ad1cb10271358ff2ca43e5e9b2bb98a14",
+   "provenance": "cached step kernel table",
+   "storage": "local",
+   "large_asset": false
+  },
+  {
+   "path": "/opt/work/qir12/traces/trajA/t0007_s0.221679.pt",
+   "kind": "raw_tensor",
+   "bytes": 4622569,
+   "sha256": "532e964d746d6a795094d23ebd707fb379343691568f5198bae4afd3c14ec478",
+   "provenance": "reference final latent (safe)",
+   "storage": "local",
+   "large_asset": false
+  },
+  {
+   "path": "/opt/work/qir12/traces/trajB/t0007_s0.221679.pt",
+   "kind": "raw_tensor",
+   "bytes": 4622569,
+   "sha256": "532e964d746d6a795094d23ebd707fb379343691568f5198bae4afd3c14ec478",
+   "provenance": "candidate final latent",
+   "storage": "local",
+   "large_asset": false
+  },
+  {
+   "path": "/opt/work/qir12/artifacts/h09_soak/soak.json",
+   "kind": "raw_soak",
+   "bytes": 15209,
+   "sha256": "51b0149554809ad6423a8e595498833089e4491fb3e3d9b5de0e78632a4d7127",
+   "provenance": "30-image new-profile soak",
+   "storage": "local",
+   "large_asset": false
+  },
+  {
+   "path": "/opt/work/qir12/artifacts/h09_matrix/matrix.json",
+   "kind": "raw_matrix",
+   "bytes": 4423,
+   "sha256": "ce88724688ba0338b1f04709168b9a8d2de11bc7959fae8ea3ecb44932c8fbf5",
+   "provenance": "final resolution matrix",
+   "storage": "local",
+   "large_asset": false
+  },
+  {
+   "path": "/opt/work/qir12/artifacts/h08/ATTENTION_MUTATION_RESULTS.json",
+   "kind": "mutation",
+   "bytes": 524,
+   "sha256": "41016a691daa1d2d1f57e2930f1cdc769294173f83c1a65d91e7530d92a6298e",
+   "provenance": "attention mutations",
+   "storage": "local",
+   "large_asset": false
+  },
+  {
+   "path": "/opt/work/qir12/artifacts/h08/VAE_MUTATION_RESULTS.json",
+   "kind": "mutation",
+   "bytes": 793,
+   "sha256": "f5d03f08a64bee3f0a0136f7d1f01eae932468c02f34c5b95d2cecc2ffb41530",
+   "provenance": "VAE mutations",
+   "storage": "local",
+   "large_asset": false
+  },
+  {
+   "path": "/opt/work/qir12/artifacts/h08/triton_rca.json",
+   "kind": "rca",
+   "bytes": 684,
+   "sha256": "da2e66b33ccde5afe4671589fef4fbc249edbedab37575a1e5d87843f8e84549",
+   "provenance": "Triton hip libdevice",
+   "storage": "local",
+   "large_asset": false
+  },
+  {
+   "path": "/opt/work/qir12/artifacts/h03h04/h03_probe.json",
+   "kind": "probe",
+   "bytes": 750,
+   "sha256": "d8444d21a24b3f6b1cfec49cb631f2b5baa69b4904a456ca543aa5a8fd6b296f",
+   "provenance": "query chunking/split-KV",
+   "storage": "local",
+   "large_asset": false
+  },
+  {
+   "path": "/opt/work/qir12/artifacts/h03h04/bf16_40/record.json",
+   "kind": "result",
+   "bytes": 2880,
+   "sha256": "5822dd8264a56a405882d4ed4c911f2e2c25ec94a1835f6716dda1dc86647484",
+   "provenance": "fresh BF16 40-step pair",
+   "storage": "local",
+   "large_asset": false
+  },
+  {
+   "path": "/opt/work/qir12/artifacts/h06/quality_tiled_2048.json",
+   "kind": "quality",
+   "bytes": 1485,
+   "sha256": "64e16eeae239118fa38ab213f0b95cf326147e6128598d78c1480e570f32e12a",
+   "provenance": "tiled VAE metrics",
+   "storage": "local",
+   "large_asset": false
+  }
+ ]
+}

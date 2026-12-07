@@ -1,0 +1,104 @@
+{
+ "mission_id": "QIR-KERNEL-1.2",
+ "created_at": "2026-12-07T05:16:49Z",
+ "status": "PRE_REGISTERED_BEFORE_ATTENTION_AND_VAE_RESULTS",
+ "note": "Written after the H00 fresh baseline (reproduction of QIR-SAFE 1.1) and before any H01-H06 candidate measurement. No threshold is relaxed after observing results. The inherited QIR-1.1 Tier-R verdicts are not retroactively changed.",
+ "inherited_from_qir11": {
+  "tier_S": "fixed conditioning: operator bitwise, full 8-step trajectory bitwise, decoded RGB bitwise, cross-process",
+  "tier_N_latent": {
+   "max_abs_delta_max": 0.05,
+   "cosine_min": 0.9999
+  },
+  "performance_gate": {
+   "dit_total_reduction_pct_min": 2.0,
+   "e2e_no_statistically_supported_regression": true
+  }
+ },
+ "attention": {
+  "mechanics": {
+   "bench": {
+    "warmup": 10,
+    "iters": 30,
+    "stability_reps_min": 50,
+    "timer": "torch.cuda.Event",
+    "stats": [
+     "median",
+     "p95",
+     "CV"
+    ]
+   },
+   "confirmation": "autotune/search on 1024 and synthesized shapes; confirmation on 1536/2048 and the frozen 3-seed DiT set; bootstrap 5000 resamples, CI95 must exclude 0",
+   "numerics": "candidate output compared bitwise to the QIR-SAFE 1.1 kernel output on every head of real dumped Q/K/V; additionally vs an independent chunked FP32 reference on >=2 sampled heads"
+  },
+  "tiers": {
+   "S": "operator bitwise on real dumps; full 8-step latent bitwise; PNG pixel bytes bitwise; 3 seeds; 1024 and 2048",
+   "N": "not bitwise but satisfies inherited latent gate (max|d|<=0.05, cos>=0.9999) AND image SSIM>=0.999, LPIPS<=0.01, OCR text-exact; human review PENDING",
+   "R": "anything else; research only, never default"
+  },
+  "performance": {
+   "cached_step_reduction_pct_min": 2.0,
+   "dit_8step_reduction_pct_min": 2.0,
+   "no_e2e_regression": true,
+   "require_paired_ci_excludes_zero": true
+  }
+ },
+ "vae": {
+  "reference": "frozen real DiT latents (safe profile, seed 42), untiled decode on the same VAE weights",
+  "tiers": {
+   "S": "decoder float RGB bitwise and PNG pixel bytes bitwise vs untiled reference at 1024 and 2048; only residency/lifetime changes allowed for this tier",
+   "N_MEMORY": "any tiling/streaming/decomposition: SSIM>=0.999, PSNR>=45 dB, LPIPS-AlexNet<=0.01, max seam |d|<=2/255 on the pre-declared seam crops, typography OCR exact; human review PENDING",
+   "R": "below the above, or hidden CPU/PCIe cost, or unverified tile boundaries"
+  },
+  "metrics": [
+   "decode_gpu_ms",
+   "decode_wall_s",
+   "peak_device_vram_bytes",
+   "torch_peak_alloc_bytes",
+   "torch_peak_reserved_bytes",
+   "image_sha256",
+   "pixel_sha256",
+   "MAE",
+   "PSNR",
+   "SSIM",
+   "LPIPS",
+   "seam_max_abs",
+   "seam_ssim",
+   "ocr_cer"
+  ],
+  "sampling": "seam crops: 16 tiles of 128x128 centred on pre-declared tile boundaries; full-image metrics on every paired sample"
+ },
+ "memory": {
+  "low_memory_budget_bytes": 23622320128,
+  "low_memory_budget_label": "22GiB",
+  "require_exact_peak_bytes": true,
+  "performance_cost_must_be_declared": true,
+  "throughput_disclosure": "single-image latency and repeated-image throughput (including any model reload) both required"
+ },
+ "bf16": {
+  "qir11_status_remains": "Tier R (inherited; not re-scored)",
+  "new_protocol": {
+   "name": "QIR12-BF16-NONINFERIORITY",
+   "preregistered": true,
+   "latent": {
+    "max_abs_delta_max": 0.05,
+    "cosine_min": 0.9999
+   },
+   "image": {
+    "SSIM_min": 0.999,
+    "LPIPS_max": 0.01,
+    "PSNR_min": 45.0,
+    "OCR": "exact on typography crop"
+   },
+   "trajectory": "40-step full trajectory, first-divergence step and tensor SHA256 recorded",
+   "dataset": "independent frozen confirmation set (prompts/seeds not used for algorithm selection)",
+   "human_review": "required before any production claim; PENDING if unavailable",
+   "on_failure": "Tier R, declared as negative/partial result"
+  }
+ },
+ "contracts": {
+  "A": "DiT-only, frozen conditioning/noise/latent/sigmas/sampler/scheduler",
+  "V": "VAE-only, frozen latent, independent of DiT",
+  "B": "GPU pipeline from conditioning-ready through PNG bytes; report compute sum AND wall AND client-observed time separately",
+  "C": "full heterogeneous E2E with CPU OpenVINO TE; NOT_ESTABLISHED in this environment"
+ }
+}

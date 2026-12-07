@@ -1,0 +1,36 @@
+{
+ "mission_id": "QIR-KERNEL-1.2",
+ "created_at": "2026-12-07T06:31:56Z",
+ "status": "PRE_REGISTERED_BEFORE_QIR12_BF16_RUN",
+ "name": "QIR12-BF16-NONINFERIORITY",
+ "scope": "Applies only to NEW BF16 candidates evaluated in QIR-1.2. The QIR-1.1 BF16 TunableOp verdict (Tier R) is inherited unchanged and is not re-scored.",
+ "reference": "BF16 checkpoint qwen_image_2.1_bf16.safetensors, same ComfyUI/ROCm/torch pin, same frozen conditioning and seed",
+ "candidate": "PyTorch TunableOp selected algorithms (PYTORCH_TUNABLEOP_ENABLED=1, TUNING=0 against the existing results file) OR any new BF16 algorithm",
+ "dataset": {
+  "primary": "frozen confirmation set: 3 prompts x 2 seeds at 1024^2, 40 steps",
+  "exclusion": "no prompt/seed/shape used for algorithm selection may be in the confirmation arm"
+ },
+ "gates": {
+  "latent_trajectory": {
+   "max_abs_le": 0.05,
+   "cosine_ge": 0.9999,
+   "must_record_first_divergence_step": true,
+   "tensor_sha256": true
+  },
+  "image": {
+   "psnr_db_ge": 45.0,
+   "ssim_ge": 0.999,
+   "lpips_alex_le": 0.01,
+   "ocr": "text-exact on the typography crop"
+  },
+  "human_review": "required before production; PENDING if unavailable",
+  "performance": {
+   "dit_8step_reduction_pct_ge": 2.0,
+   "paired_ci_excludes_zero": true,
+   "no_e2e_regression": true
+  }
+ },
+ "on_pass": "Tier N (numerically qualified), never Tier S",
+ "on_fail": "Tier R research-only; do not ship in a default path",
+ "known_inherited_result": "QIR-1.1 TunableOp: first divergence at step 0 max|d|=0.1328 > 0.05, final max|d|=2.07, cosine 0.9984 -> FAILS this latent gate; image SSIM 0.9957 / LPIPS 0.0024 at 40 steps; remains Tier R"
+}

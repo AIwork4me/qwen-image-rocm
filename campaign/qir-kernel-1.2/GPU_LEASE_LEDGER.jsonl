@@ -1,0 +1,7 @@
+{"id": "gpu-lease-001", "start": "2026-12-07T05:00:00Z", "end": "2026-12-07T05:03:00Z", "cmd": "H00 baseline 1024/2048 AB", "result": "PASS", "exclusive": true}
+{"id": "gpu-lease-002", "start": "2026-12-07T05:08:00Z", "end": "2026-12-07T05:16:00Z", "cmd": "H01 traces (2048/1024/1536/768, profiles)", "result": "PASS", "exclusive": true}
+{"id": "gpu-lease-003", "start": "2026-12-07T05:17:00Z", "end": "2026-12-07T05:27:00Z", "cmd": "H02 standalone attention autotune (7 variants)", "result": "PASS", "exclusive": true}
+{"id": "gpu-lease-004", "start": "2026-12-07T05:30:00Z", "end": "2026-12-07T05:58:00Z", "cmd": "H02 full-package/attention-lib A/B + profiler", "result": "PASS (wall effect not established)", "exclusive": true}
+{"id": "gpu-lease-005", "start": "2026-12-07T06:00:00Z", "end": "2026-12-07T06:27:00Z", "cmd": "H05/H06 VAE profiling, residency, conv2d, quality", "result": "PASS", "exclusive": true}
+{"id": "gpu-lease-006", "start": "2026-12-07T06:28:00Z", "end": "2026-12-07T06:40:00Z", "cmd": "H08 trajectory A/B", "result": "PASS", "exclusive": true}
+{"id": "gpu-lease-007", "start": "2026-12-07T06:40:00Z", "end": "(pending)", "cmd": "H09 soak 30 images + post-soak probes + matrix", "result": "IN_PROGRESS", "exclusive": true}

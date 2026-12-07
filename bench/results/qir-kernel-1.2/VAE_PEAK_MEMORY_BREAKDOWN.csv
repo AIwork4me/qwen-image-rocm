@@ -1,0 +1,5 @@
+component,bytes
+pyTorch live tensors at peak (incl. VAE weights + residual DiT),14449691648
+pyTorch cached/fragmented within reserved,2432381952
+"non-torch (MIOpen workspace, HIP allocations, driver)",2995467059.200001
+TOTAL measured device peak,19877540659.2

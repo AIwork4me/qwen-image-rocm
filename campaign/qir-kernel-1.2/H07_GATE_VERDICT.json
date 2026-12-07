@@ -1,0 +1,25 @@
+{
+ "wp": "H07",
+ "status": "PARTIAL",
+ "bf16": {
+  "inherited": "Tier R",
+  "fresh_40step": {
+   "base_s": 65.326,
+   "tunableop_s": 55.305,
+   "delta_pct": -15.34,
+   "image_pair": {
+    "psnr_db": 34.0,
+    "ssim": 0.9799,
+    "lpips": 0.0177,
+    "pixel_equal": false
+   }
+  },
+  "new_protocol": "PRE_REGISTERED",
+  "admission": "NOT_ADMITTED_TIER_R"
+ },
+ "remaining": {
+  "not_run_rows_reconciled": 36,
+  "q01_shared_quantization": "1GEMM/1quant and 3GEMM/3quant measured; 3GEMM/1quant NOT_RUN",
+  "tunableop_algorithm_search": "NOT_RUN (time); first-divergence is step 0 per inherited trajectory"
+ }
+}

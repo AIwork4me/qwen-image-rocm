@@ -1,0 +1,45 @@
+{
+ "device": "gfx1100 96 CU, 1760 MHz, 48GiB",
+ "shapes_2048_cached": {
+  "q": 16384,
+  "kv": 16436,
+  "heads": 32,
+  "head_dim": 128,
+  "prefix": 52
+ },
+ "flops_per_block_qk_pv": 4412005154816,
+ "int8_blocks_1_31": {
+  "flops": 136772159799296,
+  "kernel_ms": 1782.36,
+  "effective_tops": 76.74
+ },
+ "block0_bf16_flash": {
+  "flops": 4412005154816,
+  "kernel_ms": 279.21,
+  "effective_tflops": 15.8,
+  "first_step_kernel_ms": 219.34,
+  "first_step_tflops": 20.11
+ },
+ "combined_attention": {
+  "ms": 2061.57,
+  "flops": 141184164954112,
+  "effective_tops": 68.48
+ },
+ "ceilings": {
+  "pure_issue_tops": 100.1,
+  "lds_fed_tops": 94.2,
+  "real_gemm_tops": 90.3
+ },
+ "efficiency_vs_ceiling_pct": {
+  "vs_issue": 76.7,
+  "vs_lds_fed": 81.5,
+  "vs_real_gemm": 85.0
+ },
+ "floor_ms_blocks_1_31_at": {
+  "issue_100.1": 1366.4,
+  "lds_fed_94.2": 1451.9,
+  "real_gemm_90.3": 1514.6
+ },
+ "verdict": "2048 cached attention is compute-bound at ~77 TOPS; <=1500 ms requires >=91% of the real-GEMM rate and is not reachable with this transposed online-softmax algorithm without changing math. <=1000 ms is physically impossible in INT8 (floor 1366 ms at the pure-issue ceiling).",
+ "source": "profiles qir-kernel-1.2 H01 prof2048_cached + H02 standalone bench"
+}
