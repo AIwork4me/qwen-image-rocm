@@ -18,6 +18,7 @@ inert. It is research code, not a production dispatch path.
 """
 
 import os
+
 import torch
 
 FUSE = os.environ.get("QIR_FUSE_QKV", "0").lower() not in ("", "0", "false", "no")
@@ -42,7 +43,10 @@ def _fused_quantized(ws):
         raise RuntimeError("QIR fused QKV: mixed quant layouts")
     if any(getattr(w._params, "convrot", False) != getattr(p0, "convrot", False) for w in ws):
         raise RuntimeError("QIR fused QKV: mixed convrot flags")
-    if any(getattr(w._params, "convrot_groupsize", 256) != getattr(p0, "convrot_groupsize", 256) for w in ws):
+    if any(
+        getattr(w._params, "convrot_groupsize", 256) != getattr(p0, "convrot_groupsize", 256)
+        for w in ws
+    ):
         raise RuntimeError("QIR fused QKV: mixed convrot group sizes")
     qdata = torch.cat([w._qdata for w in ws], dim=0)
     scales = [w._params.scale for w in ws]
@@ -113,12 +117,17 @@ def _fused_forward(self, x, pe, attn_fn, prefix_len, transformer_options={}):
     if comfy.model_management.in_training or patches:
         q, k = self.norm_q(q), self.norm_k(k)
         if patches:
-            q, k, v, pe = q.transpose(1, 2), k.transpose(1, 2), v.transpose(1, 2), pe.transpose(1, 2)
+            q, k, v, pe = (
+                q.transpose(1, 2), k.transpose(1, 2), v.transpose(1, 2), pe.transpose(1, 2)
+            )
             extra_options = {**transformer_options, "img_slice": [prefix_len, N]}
             for p in patches:
                 out = p(q, k, v, pe=pe, attn_mask=None, extra_options=extra_options)
                 q, k, v, pe = out.get("q", q), out.get("k", k), out.get("v", v), out.get("pe", pe)
-            q, k, v, pe = q.transpose(1, 2).contiguous(), k.transpose(1, 2).contiguous(), v.transpose(1, 2).contiguous(), pe.transpose(1, 2).contiguous()
+            q, k, v, pe = (
+                q.transpose(1, 2).contiguous(), k.transpose(1, 2).contiguous(),
+                v.transpose(1, 2).contiguous(), pe.transpose(1, 2).contiguous(),
+            )
         q = apply_rope1(q, pe)
         k = apply_rope1(k, pe)
     else:
@@ -141,6 +150,7 @@ def _install_fusion():
 
 def _install_trace():
     import json as _json
+
     import comfy.ldm.qwen_image21.model as m21
     if TRACE_DIR:
         os.makedirs(TRACE_DIR, exist_ok=True)
