@@ -19,7 +19,6 @@ import json
 import statistics
 import threading
 import time
-import uuid
 from datetime import datetime
 from pathlib import Path
 
@@ -78,7 +77,7 @@ class LinuxRunMonitor(comfyui_client.RunMonitor):
 
         def csv_cols(args: list[str]) -> list[list[str]]:
             r = subprocess.run(args, capture_output=True, text=True, timeout=5)
-            lines = [l for l in r.stdout.splitlines() if l.strip()]
+            lines = [line for line in r.stdout.splitlines() if line.strip()]
             if len(lines) < 2:
                 return []
             header = [h.strip() for h in lines[0].split(",")]
@@ -114,7 +113,6 @@ class LinuxRunMonitor(comfyui_client.RunMonitor):
         ManualSigmas protocol) counts as the denoise node, like KSampler."""
         summary = super().summarize(workflow)
         extra = 0.0
-        classes = {nid: node["class_type"] for nid, node in workflow.items()}
         for name, dur in summary.get("node_timings_s", {}).items():
             # node_timings keys are f"{class}#{id}"
             if name.startswith("SamplerCustomAdvanced#"):
