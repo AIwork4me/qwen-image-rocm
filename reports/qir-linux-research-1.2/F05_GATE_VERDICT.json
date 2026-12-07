@@ -1,0 +1,17 @@
+{
+  "gate": "F05",
+  "status": "PASS_WITH_DECLARED_LIMITATIONS",
+  "tested_source_commit": "dfdb37d1513c3e2d6a61e1d7b1ff8dec4674677f",
+  "soak_planned_desired": {"1024": 100, "2048": 20, "mixed": 10},
+  "soak_executed": {"1024": 20, "2048": 5, "mixed": 5, "total": 30},
+  "soak_failures": 0,
+  "max_device_peak_mb": 18441.9,
+  "max_vae_peak_mb": 17795.9,
+  "prompt_variation": true,
+  "seed_variation": true,
+  "resolution_variation": true,
+  "weight_reload_after_each_vae": true,
+  "profile_matrix": "reports/qir-linux-research-1.2/FINAL_PROFILE_MATRIX.csv",
+  "pipeline_scoreboard": "reports/qir-linux-research-1.2/FINAL_GPU_PIPELINE_SCOREBOARD.csv",
+  "limitations": ["not the full 100/20/10 stability target", "22G profile only for soak", "16G profile measured in F03, not a long soak", "Contract C not established"]
+}

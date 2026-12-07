@@ -1,0 +1,7 @@
+profile,resolution,gpu_wall_s,sampled_peak_gib,numerical,source
+Original baseline,2048,59.47,25.886,bitwise reference,F03 M00
+QIR-SAFE 1.1,2048,58.76,26.806,bitwise reference,F03 M01
+QIR12-MEMORY-22G,2048,60.86,20.232,bitwise identical,F03 M02/M05
+QIR12-MEMORY-16G,2048,60.71,15.861,bitwise identical,F03 M06
+QIR12-MEMORY-22G warm soak,1024,10.676,9.26,pixel exact,F05 soak
+QIR12-MEMORY-22G warm soak,2048,45.997,18.01,pixel exact,F05 soak

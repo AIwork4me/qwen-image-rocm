@@ -1,0 +1,9 @@
+metric,configuration,historical_value,current_value,unit,source,status
+VAE 1024 Conv3D baseline,untiled 3D,0.911,0.9017,s,QIR-1.2 / F02,revalidated
+VAE 1024 Conv2D,QIR12 conv2d research,0.548,0.5032,s,QIR-1.2 / F02,revalidated
+VAE 2048 Conv3D baseline,untiled 3D,3.417,3.6624,s,QIR-1.2 / F02,revalidated
+VAE 2048 Conv2D,QIR12 conv2d research,2.210,2.4126,s,QIR-1.2 / F02,revalidated
+VAE 1024 reduction,conv2d vs conv3d,39.85,44.20,%,QIR-1.2 / F02,revalidated
+VAE 2048 reduction,conv2d vs conv3d,35.32,34.12,%,QIR-1.2 / F02,revalidated
+DiT 1024 step,QIR-SAFE 1.1 vs base,918/874 (cached),932.5/890.0,ms,QIR-1.1 / F04,revalidated
+DiT 2048 step,QIR-SAFE 1.1 vs base,41.392/40.198 (full),41.718/40.649,s,QIR-1.1 / F04,revalidated
