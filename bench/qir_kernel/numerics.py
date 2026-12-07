@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import hashlib
 import json
-import math
 from pathlib import Path
 
 import torch
@@ -91,7 +90,9 @@ def compare_tensors(a: torch.Tensor, b: torch.Tensor, label: str = "") -> dict:
     d = (af - bf).abs()
     out["max_abs"] = float(d[finite].max().item()) if finite.any() else None
     out["mean_abs"] = float(d[finite].mean().item()) if finite.any() else None
-    out["rmse"] = float(torch.sqrt(((af - bf)[finite] ** 2).mean()).item()) if finite.any() else None
+    out["rmse"] = (
+        float(torch.sqrt(((af - bf)[finite] ** 2).mean()).item()) if finite.any() else None
+    )
     denom = bf[finite].abs()
     out["max_rel"] = float((d[finite] / (denom + 1e-12)).max().item()) if finite.any() else None
     if finite.any() and af[finite].numel() > 1:
