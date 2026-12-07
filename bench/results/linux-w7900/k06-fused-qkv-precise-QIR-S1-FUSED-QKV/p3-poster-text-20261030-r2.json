@@ -1,0 +1,100 @@
+{
+  "experiment": "QIR-S1-FUSED-QKV",
+  "phase": 6,
+  "framework": "comfyui",
+  "precision": "int8-convrot",
+  "width": 1024,
+  "height": 1024,
+  "steps": 8,
+  "seed": 20261030,
+  "prompt_id": "p3-poster-text",
+  "protocol_version": "linux-lab-v1 (protocol v1.3 timing semantics)",
+  "runs": [
+    {
+      "kind": "warm",
+      "total_s": 8.409,
+      "text_encode_s": 0,
+      "denoise_s": 8.329,
+      "vae_decode_s": 0.903,
+      "step_times_s": [
+        0.076,
+        0.909,
+        0.902,
+        0.903,
+        0.903,
+        0.902,
+        0.904,
+        0.901
+      ]
+    }
+  ],
+  "vram_peak_mb": 25458.8,
+  "env_ref": "snapshot-20261206-145822.json",
+  "created_at": "2026-12-06T15:00:45+00:00",
+  "run_kind": "measure",
+  "attention_backend": "pytorch-sdpa-default(checkpoint-ck-31/32)",
+  "execution_time_s": 8.329,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "cfg": 1.0,
+  "ksampler_s": 7.274,
+  "node_timings_s": {
+    "KSampler#ks_7162c636": 7.274,
+    "VAEDecode#dec_6a66a9e4": 0.903,
+    "SaveImage#save_c9058854": 0.152
+  },
+  "cached_nodes": [
+    "UNETLoader#unet_da980d7a",
+    "CLIPLoader#clip_c71da7dd",
+    "VAELoader#vae_d5da5787",
+    "CLIPTextEncode#pos_e7348e75",
+    "CLIPTextEncode#neg_e83a5b91",
+    "EmptyLatentImage#latent_bc0a28f5"
+  ],
+  "vram_residency_mb": 24978.0,
+  "unet": "qwen_image_2.1_turbo_int8_convrot.safetensors",
+  "clip": "qwen3vl_8b_bf16.safetensors",
+  "vae": "qwen_image_2.1_vae_bf16.safetensors",
+  "weight_dtype": "default",
+  "tiled_vae": false,
+  "session_id": "k06-fused-qkv-precise-QIR-S1-FUSED-QKV",
+  "restart_idx": 0,
+  "lab": "linux-w7900",
+  "run_id": "k06-fused-qkv-precise-QIR-S1-FUSED-QKV",
+  "category": "combined",
+  "steady_step_median_s": 0.903,
+  "server_boot_s": null,
+  "attention_evidence": {
+    "Using pytorch attention": [
+      "\u001b[32m[INFO]\u001b[0m Using pytorch attention"
+    ],
+    "Using .* attention": [
+      "\u001b[32m[INFO]\u001b[0m Using pytorch attention",
+      "\u001b[32m[INFO]\u001b[0m Using split attention in VAE",
+      "\u001b[32m[INFO]\u001b[0m Using split attention in VAE"
+    ],
+    "attention": [
+      "\u001b[32m[INFO]\u001b[0m Using pytorch attention",
+      "\u001b[32m[INFO]\u001b[0m Using split attention in VAE",
+      "\u001b[32m[INFO]\u001b[0m Using split attention in VAE"
+    ],
+    "Set: torch\\.backends\\.cudnn": [
+      "\u001b[32m[INFO]\u001b[0m Set: torch.backends.cudnn.enabled = False for better AMD performance."
+    ],
+    "AMD arch": [
+      "\u001b[32m[INFO]\u001b[0m AMD arch: gfx1100"
+    ],
+    "ROCm version": [
+      "\u001b[32m[INFO]\u001b[0m ROCm version: (7, 2)"
+    ]
+  },
+  "vram_device_peak_mb": 27758.8,
+  "gpu_util_pct_p50": 100.0,
+  "gpu_util_pct_max": 100.0,
+  "host_mem": {
+    "host_mem_available_mib": 478.1,
+    "host_swap_used_mib": 0.0
+  },
+  "image_sha256": "61e9dd2a44165570ad7225e3553cd0b17a35b5ee4a25b8e966501d0f926839dd",
+  "image_path": "bench/results/linux-w7900/raw/k06-fused-qkv-precise-QIR-S1-FUSED-QKV/p3-poster-text-20261030-r2.png"
+}

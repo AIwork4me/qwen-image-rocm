@@ -1,0 +1,26 @@
+{
+  "status": "PUSH_VERIFIED",
+  "branch": "mission/qir-kernel-1.0-rdna3-dit-acceleration",
+  "base": "feat/linux-w7900-optimization-lab",
+  "base_head": "538aca6eaaa0a6b3b734ea93948fdf1e58c35203",
+  "stage1_commit": "88f104b334877ccc235eb2d7c0c0bf21531fbfa4",
+  "stage2_commit": "943a65282bcea43e09fbff4e5397ea8d54797e41",
+  "stage3_commit": "96a6d0ac2169858f8a467f5e78176a6775a19e52",
+  "stage4_head": "PENDING",
+  "pr_url": "https://github.com/AIwork4me/qwen-image-rocm/pull/9",
+  "pr_number": 9,
+  "pr_draft": true,
+  "exact_head_ci": "FAILED_INHERITED_RED_BASE_538ACA6",
+  "verified_at": "2026-12-06T23:24:42Z",
+  "note": "branch/tree/blob re-read verified after each push; base CI already failed at 538aca6 before this branch; no claim of green CI",
+  "final_metadata_head": "PENDING",
+  "verified_heads": [
+    "88f104b334877ccc235eb2d7c0c0bf21531fbfa4",
+    "943a65282bcea43e09fbff4e5397ea8d54797e41",
+    "96a6d0ac2169858f8a467f5e78176a6775a19e52",
+    "83655ee3752dd02b27cce6998970a3fd3e325d6a"
+  ],
+  "pr_head_at_verification": "83655ee3752dd02b27cce6998970a3fd3e325d6a",
+  "exact_head_ci_run": "https://github.com/AIwork4me/qwen-image-rocm/actions/runs/47716080771",
+  "exact_head_ci_result": "failure (inherited red stacked base 538aca6)"
+}

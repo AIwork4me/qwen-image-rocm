@@ -1,0 +1,6 @@
+config,precision,measured_runs,ksampler_median_s,ksampler_p95_s,step_median_s,total_median_s,total_p95_s,ksampler_speedup_pct,paired_ci95_s,admission
+REF-TURBO-INT8-8,INT8,9,7.400,7.423,0.917,8.535,8.739,0.00,reference,reference
+QIR-S1-FUSED-QKV,INT8,9,7.292,7.346,0.905,8.446,8.610,1.46,"[-0.112,-0.055]",FAIL performance gate (<2% DiT) despite Tier S
+QIR-S1-FUSED-QKV-BF16,BF16,9,12.358,12.366,1.536,13.829,14.018,1.18,"[-0.195,-0.141]",FAIL performance gate (<2% DiT) despite Tier S
+REF-TURBO-INT8-CK-8,INT8,9,7.322,7.381,0.908,8.520,8.869,1.02,"[-0.083,-0.022]",FAIL Tier R numerics
+QIR-S1-CK-FUSED,INT8,9,7.212,7.218,0.895,8.308,8.527,2.57,"[-0.193,-0.186]",FAIL Tier R numerics

@@ -23,6 +23,7 @@ import re
 from . import lab_env
 
 EXPERIMENTS_DIR = lab_env.LAB / "experiments"
+QIR_EXPERIMENTS_DIR = lab_env.REPO / "bench" / "qir_kernel" / "experiments"
 
 REQUIRED_FIELDS = (
     "id", "category", "description", "framework", "precision",
@@ -42,7 +43,33 @@ OPTIONAL_DEFAULTS = {
 
 _ID_RE = re.compile(r"[A-Z]\d*[a-z0-9-]*")  # B0, L1, F1, LF1, LF3, H1, H2, BEST, ...
 
-KNOWN_IDS = ("B0", "L1", "L1O", "F1", "F2", "LF1", "LF2", "LF3", "H1", "H2", "BEST")
+KNOWN_IDS = (
+    "B0",
+    "L1",
+    "L1O",
+    "F1",
+    "F2",
+    "LF1",
+    "LF2",
+    "LF3",
+    "H1",
+    "H2",
+    "BEST",
+    "REF-BF16-40",
+    "REF-TURBO-BF16-8",
+    "REF-TURBO-INT8-8",
+    "REF-TURBO-INT8-CK-8",
+    "QIR-S1-FUSED-QKV",
+    "QIR-S1-CK-FUSED",
+    "QIR-S1-FUSED-QKV-BF16",
+    "REF-TURBO-INT8-2048",
+    "QIR-S1-FUSED-QKV-2048",
+    "QIR-S1-FUSED-QKV-BF16-40",
+    "QIR-S1-INT8TE-1024",
+    "QIR-S1-INT8TE-2048",
+    "QIR-MEM-LOWVRAM-1024",
+    "QIR-MEM-LOWVRAM-2048",
+)
 
 
 def validate_manifest(m: dict) -> None:
@@ -63,9 +90,14 @@ def validate_manifest(m: dict) -> None:
 def load_manifest(name: str) -> dict:
     path = EXPERIMENTS_DIR / f"{name}.json"
     if not path.is_file():
+        # QIR memory-study variants live in a separate dir so the frozen lab
+        # protocol test (BF16 TE) keeps applying to every lab manifest.
+        path = QIR_EXPERIMENTS_DIR / f"{name}.json"
+    if not path.is_file():
         available = sorted(p.stem for p in EXPERIMENTS_DIR.glob("*.json"))
         raise FileNotFoundError(
-            f"no manifest {name!r} under bench/linux_w7900/experiments/ (available: {available})")
+            f"no manifest {name!r} under bench/linux_w7900/experiments/ "
+            f"or bench/qir_kernel/experiments/ (available: {available})")
     m = json.loads(path.read_text(encoding="utf-8"))
     validate_manifest(m)
     merged = dict(m)

@@ -1,0 +1,103 @@
+{
+  "experiment": "QIR-S1-CK-FUSED",
+  "phase": 6,
+  "framework": "comfyui",
+  "precision": "int8-convrot",
+  "width": 1024,
+  "height": 1024,
+  "steps": 8,
+  "seed": 42,
+  "prompt_id": "p1-zh-scene",
+  "protocol_version": "linux-lab-v1 (protocol v1.3 timing semantics)",
+  "runs": [
+    {
+      "kind": "fresh",
+      "total_s": 8.548,
+      "text_encode_s": 0.217,
+      "denoise_s": 8.519,
+      "vae_decode_s": 0.912,
+      "step_times_s": [
+        0.079,
+        0.899,
+        0.895,
+        0.894,
+        0.896,
+        0.894,
+        0.895,
+        0.897
+      ]
+    }
+  ],
+  "vram_peak_mb": 26517.6,
+  "env_ref": "snapshot-20261206-150121.json",
+  "created_at": "2026-12-06T15:03:53+00:00",
+  "run_kind": "fresh_prompt",
+  "attention_backend": "ck-all-blocks",
+  "execution_time_s": 8.519,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "cfg": 1.0,
+  "ksampler_s": 7.215,
+  "node_timings_s": {
+    "CLIPTextEncode#pos_320c78b2": 0.217,
+    "KSampler#ks_e31edec3": 7.215,
+    "VAEDecode#dec_83e4a78e": 0.912,
+    "SaveImage#save_f379530b": 0.174
+  },
+  "cached_nodes": [
+    "UNETLoader#unet_c7da2259",
+    "CLIPLoader#clip_0253e8ea",
+    "VAELoader#vae_49ca05e8",
+    "CLIPTextEncode#neg_0d6afe94",
+    "EmptyLatentImage#latent_ff56a716"
+  ],
+  "vram_residency_mb": 24965.5,
+  "unet": "qwen_image_2.1_turbo_int8_convrot.safetensors",
+  "clip": "qwen3vl_8b_bf16.safetensors",
+  "vae": "qwen_image_2.1_vae_bf16.safetensors",
+  "weight_dtype": "default",
+  "tiled_vae": false,
+  "session_id": "k06-fused-ck-precise-QIR-S1-CK-FUSED",
+  "restart_idx": 0,
+  "lab": "linux-w7900",
+  "run_id": "k06-fused-ck-precise-QIR-S1-CK-FUSED",
+  "category": "combined",
+  "steady_step_median_s": 0.895,
+  "server_boot_s": null,
+  "attention_evidence": {
+    "Using pytorch attention": [
+      "\u001b[32m[INFO]\u001b[0m Using pytorch attention"
+    ],
+    "Using Comfy Kitchen attention": [
+      "\u001b[32m[INFO]\u001b[0m Using Comfy Kitchen attention"
+    ],
+    "Using .* attention": [
+      "\u001b[32m[INFO]\u001b[0m Using Comfy Kitchen attention",
+      "\u001b[32m[INFO]\u001b[0m Using split attention in VAE",
+      "\u001b[32m[INFO]\u001b[0m Using split attention in VAE"
+    ],
+    "attention": [
+      "\u001b[32m[INFO]\u001b[0m Using Comfy Kitchen attention",
+      "\u001b[32m[INFO]\u001b[0m Using split attention in VAE",
+      "\u001b[32m[INFO]\u001b[0m Using split attention in VAE"
+    ],
+    "Set: torch\\.backends\\.cudnn": [
+      "\u001b[32m[INFO]\u001b[0m Set: torch.backends.cudnn.enabled = False for better AMD performance."
+    ],
+    "AMD arch": [
+      "\u001b[32m[INFO]\u001b[0m AMD arch: gfx1100"
+    ],
+    "ROCm version": [
+      "\u001b[32m[INFO]\u001b[0m ROCm version: (7, 2)"
+    ]
+  },
+  "vram_device_peak_mb": 27024.3,
+  "gpu_util_pct_p50": 100.0,
+  "gpu_util_pct_max": 100.0,
+  "host_mem": {
+    "host_mem_available_mib": 478.2,
+    "host_swap_used_mib": 0.0
+  },
+  "image_sha256": "ecea131511ff06191e80c8c842b0c8c5c7e4343242a7d7b886028add2ebb6d0e",
+  "image_path": "bench/results/linux-w7900/raw/k06-fused-ck-precise-QIR-S1-CK-FUSED/p1-zh-scene-42-fresh_prompt.png"
+}

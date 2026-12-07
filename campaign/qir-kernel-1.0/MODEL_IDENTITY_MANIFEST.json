@@ -1,0 +1,59 @@
+{
+  "weights": [
+    {
+      "rel": "diffusion_models/qwen_image_2.1_bf16.safetensors",
+      "bytes": 14230280616,
+      "sha256": "89f4158d066cc33906a199fca85634f766892dd78f49b6698dabf187ac86c4bc",
+      "present": true,
+      "verified": "download-time SHA256 check via tools/download_parallel_v2.py; pin from bench/quickstart_config.py",
+      "repo": "Comfy-Org/Qwen-Image-2.1",
+      "revision": "aacf31a6d48e707f352ecba714cee0680da3479b"
+    },
+    {
+      "rel": "diffusion_models/qwen_image_2.1_turbo_bf16.safetensors",
+      "bytes": 14230280616,
+      "sha256": "8b74237a7f505773e2c66726fa696444b4c704585c93a347cff9044937f7914a",
+      "present": true,
+      "verified": "download-time SHA256 check via tools/download_parallel_v2.py; pin from bench/quickstart_config.py",
+      "repo": "Comfy-Org/Qwen-Image-2.1",
+      "revision": "aacf31a6d48e707f352ecba714cee0680da3479b"
+    },
+    {
+      "rel": "diffusion_models/qwen_image_2.1_turbo_int8_convrot.safetensors",
+      "bytes": 7256787829,
+      "sha256": "8144a0182964aa8403ad6dbc011db837304167d235161b9aabaa8532e967314c",
+      "present": true,
+      "verified": "download-time SHA256 check via tools/download_parallel_v2.py; pin from bench/quickstart_config.py",
+      "repo": "Comfy-Org/Qwen-Image-2.1",
+      "revision": "aacf31a6d48e707f352ecba714cee0680da3479b"
+    },
+    {
+      "rel": "text_encoders/qwen3vl_8b_bf16.safetensors",
+      "bytes": 17534334616,
+      "sha256": "68bdc82bc1b66851162ae656225e7e2068166b603db19bd5d5a3b90eb12669a9",
+      "present": true,
+      "verified": "download-time SHA256 check via tools/download_parallel_v2.py; pin from bench/quickstart_config.py",
+      "repo": "Comfy-Org/Qwen-Image-2.1",
+      "revision": "aacf31a6d48e707f352ecba714cee0680da3479b"
+    },
+    {
+      "rel": "text_encoders/qwen3vl_8b_int8_convrot.safetensors",
+      "bytes": 9350798360,
+      "sha256": "8bfd0f6e12abf2d2d697ecc888e5e90b0d6741d6708f05799f53afa560452e8f",
+      "present": true,
+      "verified": "download-time SHA256 check via tools/download_parallel_v2.py; pin from bench/quickstart_config.py",
+      "repo": "Comfy-Org/Qwen-Image-2.1",
+      "revision": "aacf31a6d48e707f352ecba714cee0680da3479b"
+    },
+    {
+      "rel": "vae/qwen_image_2.1_vae_bf16.safetensors",
+      "bytes": 675509688,
+      "sha256": "bb21f7473051e1ac368515dd3f2e15cd44d7a11748ee8823e1ddca3e4876b7c9",
+      "present": true,
+      "verified": "download-time SHA256 check via tools/download_parallel_v2.py; pin from bench/quickstart_config.py",
+      "repo": "Comfy-Org/Qwen-Image-2.1",
+      "revision": "aacf31a6d48e707f352ecba714cee0680da3479b"
+    }
+  ],
+  "note": "weights are not committed; SHA pins are the trust anchor"
+}

@@ -1,0 +1,13 @@
+configuration,round,precision,steps,resolution,baseline_total_s,optimized_total_s,total_speedup_pct,baseline_dit_s,optimized_dit_s,dit_speedup_pct,quality_tier,admission,evidence
+REF-BF16-40,historical-vs-fresh,bf16,40,1024,55.21 (historical),63.854 (fresh),-15.7,53.88 (historical),62.413 (fresh),-15.8,PENDING_HUMAN_REVIEW,reference-only,k00-baseline-bf16-40
+QIR-S1-FUSED-QKV-BF16-40,fresh,bf16,40,1024,63.854,62.896,1.50,62.413,61.547,1.39,Tier S (8-step measured; 40-step trace not re-run),FAIL perf gate (<2%),k06-bf16-40-fused
+REF-TURBO-BF16-8,fresh,bf16,8,1024,13.840,13.840,0.0,12.507,12.507,0.0,PENDING_HUMAN_REVIEW,reference,k00-baseline-tbf16
+REF-TURBO-INT8-8,fresh,int8,8,1024,8.535,8.535,0.0,7.400,7.400,0.0,Tier S reference,reference,k06-baseline-i8-precise
+QIR-S1-FUSED-QKV,fresh,int8,8,1024,8.535,8.446,1.04,7.400,7.292,1.46,Tier S (fixed-cond),FAIL perf gate (<2% DiT; E2E CI incl 0),k06-fused-qkv-precise
+QIR-S1-FUSED-QKV-BF16,fresh,bf16,8,1024,13.840,13.829,0.08,12.507,12.358,1.18,Tier S (fixed-cond),FAIL perf gate,k02-fused-bf16
+QIR-S1-CK-FUSED,fresh,int8,8,1024,8.535,8.308,2.66,7.400,7.212,2.57,Tier R (fixed-cond),REJECTED numerics,k06-fused-ck-precise
+REF-TURBO-INT8-CK-8,fresh,int8,8,1024,8.535,8.520,0.18,7.400,7.322,1.02,Tier R (fixed-cond),REJECTED numerics,k00-baseline-i8ck-r
+REF-TURBO-INT8-2048,fresh,int8,8,2048,45.763,45.763,0.0,41.324,41.324,0.0,PENDING_HUMAN_REVIEW,reference,k06-2048-baseline
+QIR-S1-FUSED-QKV-2048,fresh,int8,8,2048,45.763,45.704,0.13,41.324,41.507,-0.44,mixed/negative,NOT_ADMITTED (no DiT gain),k06-2048-fused
+QIR-S1-INT8TE-1024,fresh,int8,8,1024,8.446,8.421,-0.3,7.292,7.290,0.0,quality risk (INT8 TE),research-24GB candidate,k06-int8te-1024
+QIR-S1-INT8TE-2048,fresh,int8,8,2048,45.704,45.381,-0.7,41.507,41.091,+1.0,quality risk (INT8 TE),research-24GB candidate,k06-int8te-2048

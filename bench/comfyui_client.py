@@ -325,7 +325,10 @@ def wait_for_result(base_url: str, prompt_id: str, timeout_s: int = 1800) -> dic
                 msgs = status.get("messages", [])
                 raise RuntimeError(f"comfyui execution error: {msgs}")
             return entry
-        time.sleep(1.0)
+        # 0.1 s polling: resolves the client E2E at sub-100 ms granularity while
+        # remaining far below the ~9 s generation time (1 s polling quantized
+        # every warm total to 9.02 s and hid real 0.1 s effects).
+        time.sleep(0.1)
     raise TimeoutError(f"no result for {prompt_id} within {timeout_s}s")
 
 

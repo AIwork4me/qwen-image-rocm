@@ -1,0 +1,100 @@
+{
+  "experiment": "QIR-MEM-LOWVRAM-1024",
+  "phase": 0,
+  "framework": "comfyui",
+  "precision": "int8-convrot",
+  "width": 1024,
+  "height": 1024,
+  "steps": 8,
+  "seed": 42,
+  "prompt_id": "p3-poster-text",
+  "protocol_version": "linux-lab-v1 (protocol v1.3 timing semantics)",
+  "runs": [
+    {
+      "kind": "warm",
+      "total_s": 22.943,
+      "text_encode_s": 14.323,
+      "denoise_s": 22.707,
+      "vae_decode_s": 0.902,
+      "step_times_s": [
+        0.134,
+        0.906,
+        0.902,
+        0.902,
+        0.903,
+        0.902,
+        0.902,
+        0.902
+      ]
+    }
+  ],
+  "vram_peak_mb": 9684.4,
+  "env_ref": "snapshot-20261206-230532.json",
+  "created_at": "2026-12-06T23:07:37+00:00",
+  "run_kind": "measure",
+  "attention_backend": "pytorch-sdpa-default(checkpoint-ck-31/32)",
+  "execution_time_s": 22.707,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "cfg": 1.0,
+  "ksampler_s": 7.327,
+  "node_timings_s": {
+    "CLIPTextEncode#pos_62a376c1": 14.323,
+    "KSampler#ks_7852861f": 7.327,
+    "VAEDecode#dec_dc989515": 0.902,
+    "SaveImage#save_2abd2056": 0.385
+  },
+  "cached_nodes": [
+    "UNETLoader#unet_0bfbab67",
+    "CLIPLoader#clip_f153cd28",
+    "VAELoader#vae_4f9111ac",
+    "CLIPTextEncode#neg_1eb24340",
+    "EmptyLatentImage#latent_f1c1eaf0"
+  ],
+  "vram_residency_mb": 8130.7,
+  "unet": "qwen_image_2.1_turbo_int8_convrot.safetensors",
+  "clip": "qwen3vl_8b_bf16.safetensors",
+  "vae": "qwen_image_2.1_vae_bf16.safetensors",
+  "weight_dtype": "default",
+  "tiled_vae": false,
+  "session_id": "k06-lowvram-1024-QIR-MEM-LOWVRAM-1024-smoke",
+  "restart_idx": 0,
+  "lab": "linux-w7900",
+  "run_id": "k06-lowvram-1024-QIR-MEM-LOWVRAM-1024-smoke",
+  "category": "research-memory",
+  "steady_step_median_s": 0.902,
+  "server_boot_s": null,
+  "attention_evidence": {
+    "Using pytorch attention": [
+      "\u001b[32m[INFO]\u001b[0m Using pytorch attention"
+    ],
+    "Using .* attention": [
+      "\u001b[32m[INFO]\u001b[0m Using pytorch attention",
+      "\u001b[32m[INFO]\u001b[0m Using split attention in VAE",
+      "\u001b[32m[INFO]\u001b[0m Using split attention in VAE"
+    ],
+    "attention": [
+      "\u001b[32m[INFO]\u001b[0m Using pytorch attention",
+      "\u001b[32m[INFO]\u001b[0m Using split attention in VAE",
+      "\u001b[32m[INFO]\u001b[0m Using split attention in VAE"
+    ],
+    "Set: torch\\.backends\\.cudnn": [
+      "\u001b[32m[INFO]\u001b[0m Set: torch.backends.cudnn.enabled = False for better AMD performance."
+    ],
+    "AMD arch": [
+      "\u001b[32m[INFO]\u001b[0m AMD arch: gfx1100"
+    ],
+    "ROCm version": [
+      "\u001b[32m[INFO]\u001b[0m ROCm version: (7, 2)"
+    ]
+  },
+  "vram_device_peak_mb": 10075.2,
+  "gpu_util_pct_p50": 0.0,
+  "gpu_util_pct_max": 100.0,
+  "host_mem": {
+    "host_mem_available_mib": 461.4,
+    "host_swap_used_mib": 0.0
+  },
+  "image_sha256": "ce7c487585b7502d32f8209672e0689ea55a513c6cb6bed50e8ae8aadfb7dc60",
+  "image_path": "bench/results/linux-w7900/raw/k06-lowvram-1024-QIR-MEM-LOWVRAM-1024-smoke/p3-poster-text-42-r0.png"
+}

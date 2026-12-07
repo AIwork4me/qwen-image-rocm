@@ -1,0 +1,6 @@
+comparison,conditioning,steps_compared,bitwise_steps,pixels_exact,final_step_max_abs,final_step_cosine,verdict
+INT8 fused QKV vs baseline,frozen text conditioning (same context tensor),8,8/8,yes,0.0,1.0,Tier S
+BF16 fused QKV vs baseline,frozen text conditioning,8,8/8,yes,0.0,1.0,Tier S
+INT8 CK all blocks vs baseline,frozen text conditioning,8,0/8,no,1.08984,0.996674,Tier R (fails Tier-N max_abs<=0.05 and cosine>=0.9999)
+INT8 fused+CK vs baseline,frozen text conditioning,8,0/8,no,>=1.09 (CK divergence),<=0.9967,Tier R
+INT8 fused QKV vs baseline,normal pipeline (TE runs),8,n/a (baseline TE nondeterministic),no,0.0,1.0 within noise floor; candidate vs baseline LPIPS median 0.0102

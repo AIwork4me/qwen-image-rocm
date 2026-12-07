@@ -1,0 +1,18 @@
+{
+  "mission_id": "QIR-KERNEL-1.0",
+  "hardware": "gfx1100 48GB W7900-class",
+  "environment_lock": "campaign/qir-kernel-1.0/ENVIRONMENT_LOCK.json",
+  "phase": "K02",
+  "status": "PASS_RESEARCH",
+  "tier": "S",
+  "diT_improvement_pct": 1.46,
+  "ci95_s": [
+    -0.112,
+    -0.055
+  ],
+  "admission": "FAIL_PERFORMANCE_GATE",
+  "reason": "1.46% < 2.0% pre-registered DiT gate; E2E CI includes zero",
+  "blockers": [
+    "performance gate"
+  ]
+}

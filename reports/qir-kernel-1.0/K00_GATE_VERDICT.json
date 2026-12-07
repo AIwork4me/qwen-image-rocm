@@ -1,0 +1,21 @@
+{
+  "mission_id": "QIR-KERNEL-1.0",
+  "hardware": "gfx1100 48GB W7900-class",
+  "environment_lock": "campaign/qir-kernel-1.0/ENVIRONMENT_LOCK.json",
+  "phase": "K00",
+  "status": "PASS",
+  "baselines_frozen": [
+    "REF-BF16-40",
+    "REF-TURBO-BF16-8",
+    "REF-TURBO-INT8-8",
+    "REF-TURBO-INT8-CK-8"
+  ],
+  "reproduction": {
+    "int8_8step_total_s": 8.535,
+    "historical_best_s": 9.02,
+    "bf16_40_total_s": 63.854,
+    "historical_b0_s": 55.21,
+    "deviation": "BF16 stack drift documented"
+  },
+  "blockers": []
+}

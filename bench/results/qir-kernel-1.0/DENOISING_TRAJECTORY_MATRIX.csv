@@ -1,0 +1,25 @@
+comparison,step,sigma,input_bitwise,input_max_abs,context_bitwise,output_bitwise,output_max_abs,output_cosine,output_ulp_p99,output_ulp_max
+INT8 fused vs baseline (frozen cond),0,1.0,True,0.0,True,True,0.0,0.9999797344207764,0,0
+INT8 fused vs baseline (frozen cond),1,0.933137,True,0.0,True,True,0.0,0.99997878074646,0,0
+INT8 fused vs baseline (frozen cond),2,0.856757,True,0.0,True,True,0.0,0.9999774098396301,0,0
+INT8 fused vs baseline (frozen cond),3,0.768672,True,0.0,True,True,0.0,0.9999770522117615,0,0
+INT8 fused vs baseline (frozen cond),4,0.665967,True,0.0,True,True,0.0,0.9999761581420898,0,0
+INT8 fused vs baseline (frozen cond),5,0.544674,True,0.0,True,True,0.0,0.9999748468399048,0,0
+INT8 fused vs baseline (frozen cond),6,0.399245,True,0.0,True,True,0.0,0.9999777674674988,0,0
+INT8 fused vs baseline (frozen cond),7,0.221679,True,0.0,True,True,0.0,0.9999779462814331,0,0
+BF16 fused vs baseline (frozen cond),0,1.0,True,0.0,True,True,0.0,0.9999803304672241,0,0
+BF16 fused vs baseline (frozen cond),1,0.933137,True,0.0,True,True,0.0,0.999977171421051,0,0
+BF16 fused vs baseline (frozen cond),2,0.856757,True,0.0,True,True,0.0,0.9999776482582092,0,0
+BF16 fused vs baseline (frozen cond),3,0.768672,True,0.0,True,True,0.0,0.9999769926071167,0,0
+BF16 fused vs baseline (frozen cond),4,0.665967,True,0.0,True,True,0.0,0.9999768733978271,0,0
+BF16 fused vs baseline (frozen cond),5,0.544674,True,0.0,True,True,0.0,0.9999754428863525,0,0
+BF16 fused vs baseline (frozen cond),6,0.399245,True,0.0,True,True,0.0,0.9999760985374451,0,0
+BF16 fused vs baseline (frozen cond),7,0.221679,True,0.0,True,True,0.0,0.999978244304657,0,0
+forced CK vs baseline (frozen cond),0,1.0,True,0.0,True,False,0.1953125,0.9999200105667114,124,31446
+forced CK vs baseline (frozen cond),1,0.933137,False,0.03125,True,False,0.6953125,0.9994656443595886,380,32017
+forced CK vs baseline (frozen cond),2,0.856757,False,0.0625,True,False,1.34375,0.9988774657249451,30515,32336
+forced CK vs baseline (frozen cond),3,0.768672,False,0.15625,True,False,1.5947265625,0.9985718131065369,30648,32334
+forced CK vs baseline (frozen cond),4,0.665967,False,0.3134765625,True,False,1.6796875,0.9984519481658936,30689,32358
+forced CK vs baseline (frozen cond),5,0.544674,False,0.5078125,True,False,1.796875,0.9980654716491699,30830,32375
+forced CK vs baseline (frozen cond),6,0.399245,False,0.76953125,True,False,2.015625,0.9976514577865601,31056,32479
+forced CK vs baseline (frozen cond),7,0.221679,False,1.08984375,True,False,2.41015625,0.996674120426178,31247,32547

@@ -1,0 +1,8 @@
+configuration,resolution,weights_resident_gb,torch_peak_gb,device_peak_gb,note
+REF-TURBO-INT8-8,1024,~24.3,26.25,27.21,BF16 TE + INT8 DiT + VAE all resident
+QIR-S1-FUSED-QKV,1024,~24.3,25.55,27.63,no persistent fused-weight increase
+REF-TURBO-INT8-2048,2048,~24.3,29.65,44.19,O(S^2) attention scratch dominates
+QIR-S1-FUSED-QKV-2048,2048,~24.3,28.79,43.79,slightly lower device peak
+QIR-S1-INT8TE-1024,1024,~17.3,17.8,20.8,INT8 TE resident; only profile that fits 24GB with headroom
+QIR-S1-INT8TE-2048,2048,~17.3,22.2,35.9,INT8 TE; still >24GB at 2048
+QIR-MEM-LOWVRAM-1024,1024,offloaded,8.7,10.1,lowvram peak fits 24GB; fresh prompt TE reload 14-25s

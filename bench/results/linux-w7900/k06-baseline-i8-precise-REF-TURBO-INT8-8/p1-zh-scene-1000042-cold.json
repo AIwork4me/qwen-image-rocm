@@ -1,0 +1,99 @@
+{
+  "experiment": "REF-TURBO-INT8-8",
+  "phase": 6,
+  "framework": "comfyui",
+  "precision": "int8-convrot",
+  "width": 1024,
+  "height": 1024,
+  "steps": 8,
+  "seed": 1000042,
+  "prompt_id": "p1-zh-scene",
+  "protocol_version": "linux-lab-v1 (protocol v1.3 timing semantics)",
+  "runs": [
+    {
+      "kind": "cold",
+      "total_s": 22.889,
+      "text_encode_s": 1.014,
+      "denoise_s": 22.638,
+      "vae_decode_s": 1.227,
+      "step_times_s": [
+        4.091,
+        0.9,
+        0.918,
+        0.917,
+        0.917,
+        0.918,
+        0.918,
+        0.918
+      ]
+    }
+  ],
+  "vram_peak_mb": 26206.8,
+  "env_ref": "snapshot-20261206-145522.json",
+  "created_at": "2026-12-06T14:55:52+00:00",
+  "run_kind": "cold",
+  "attention_backend": "pytorch-sdpa-default",
+  "execution_time_s": 22.638,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "cfg": 1.0,
+  "ksampler_s": 11.379,
+  "node_timings_s": {
+    "VAELoader#vae_b0616720": 0.794,
+    "EmptyLatentImage#latent_1720dcb8": 0.001,
+    "CLIPLoader#clip_7ae8ebae": 7.993,
+    "CLIPTextEncode#neg_00beedf0": 0.781,
+    "CLIPTextEncode#pos_509f2cdf": 0.233,
+    "UNETLoader#unet_eb4ba47f": 0.037,
+    "KSampler#ks_6882c8d7": 11.379,
+    "VAEDecode#dec_18be206d": 1.227,
+    "SaveImage#save_7a973a3c": 0.43
+  },
+  "cached_nodes": [],
+  "vram_residency_mb": 24964.4,
+  "unet": "qwen_image_2.1_turbo_int8_convrot.safetensors",
+  "clip": "qwen3vl_8b_bf16.safetensors",
+  "vae": "qwen_image_2.1_vae_bf16.safetensors",
+  "weight_dtype": "default",
+  "tiled_vae": false,
+  "session_id": "k06-baseline-i8-precise-REF-TURBO-INT8-8",
+  "restart_idx": 0,
+  "lab": "linux-w7900",
+  "run_id": "k06-baseline-i8-precise-REF-TURBO-INT8-8",
+  "category": "final",
+  "steady_step_median_s": 0.918,
+  "server_boot_s": 6.32,
+  "attention_evidence": {
+    "Using pytorch attention": [
+      "\u001b[32m[INFO]\u001b[0m Using pytorch attention"
+    ],
+    "Using .* attention": [
+      "\u001b[32m[INFO]\u001b[0m Using pytorch attention",
+      "\u001b[32m[INFO]\u001b[0m Using split attention in VAE",
+      "\u001b[32m[INFO]\u001b[0m Using split attention in VAE"
+    ],
+    "attention": [
+      "\u001b[32m[INFO]\u001b[0m Using pytorch attention",
+      "\u001b[32m[INFO]\u001b[0m Using split attention in VAE",
+      "\u001b[32m[INFO]\u001b[0m Using split attention in VAE"
+    ],
+    "Set: torch\\.backends\\.cudnn": [
+      "\u001b[32m[INFO]\u001b[0m Set: torch.backends.cudnn.enabled = False for better AMD performance."
+    ],
+    "AMD arch": [
+      "\u001b[32m[INFO]\u001b[0m AMD arch: gfx1100"
+    ],
+    "ROCm version": [
+      "\u001b[32m[INFO]\u001b[0m ROCm version: (7, 2)"
+    ]
+  },
+  "vram_device_peak_mb": 27390.3,
+  "gpu_util_pct_p50": 13.0,
+  "gpu_util_pct_max": 100.0,
+  "host_mem": {
+    "host_mem_available_mib": 477.9,
+    "host_swap_used_mib": 0.0
+  },
+  "image_sha256": "33be4a4bf28fcbbb9339eb684f5a4fefefdb86af485c0763324ab6b071147e68",
+  "image_path": "bench/results/linux-w7900/raw/k06-baseline-i8-precise-REF-TURBO-INT8-8/p1-zh-scene-1000042-cold.png"
+}
