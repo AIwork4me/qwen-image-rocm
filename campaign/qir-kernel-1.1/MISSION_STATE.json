@@ -1,0 +1,25 @@
+{
+ "mission_id": "QIR-KERNEL-1.1",
+ "started_at": "2026-12-07T03:27:13Z",
+ "status": "RUNNING",
+ "gpu00": "PASS",
+ "gpu01": "PASS",
+ "gpu02": "PASS",
+ "gpu03": "PASS",
+ "gpu04": "PASS",
+ "gpu05": "PASS",
+ "gpu06": "PASS",
+ "gpu07": "PASS",
+ "gpu08": "PARTIAL",
+ "gpu09": "PASS",
+ "notes": [
+  "Frozen conditioning (Contract A/B); CPU OpenVINO TE not established, Contract C NOT_ESTABLISHED.",
+  "NFS free 2.3GiB at start; raw traces stay on overlay and are indexed by SHA256.",
+  "100x1024 + 20x2048 soak: 0 failures, VRAM drift -0.4 MB.",
+  "QIR-SAFE admitted opt-in for 1024 (-4.68%) and 2048 (-2.88%), Tier S pixel exact.",
+  "BF16 TunableOp -15.7% 40-step but Tier R; Contract C NOT_ESTABLISHED.",
+  "Mutation gate rejects all 4 deliberate defects; Triton B06 blocked by libdevice.rint."
+ ],
+ "mission_status": "SCIENTIFIC_RESEARCH_COMPLETE_WITH_DECLARED_CAVEATS",
+ "completed_at": "2026-12-07T04:18:06Z"
+}

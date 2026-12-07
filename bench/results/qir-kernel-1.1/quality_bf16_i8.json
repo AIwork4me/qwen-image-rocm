@@ -1,0 +1,94 @@
+{
+ "bf16_p3_8step": {
+  "label": "bf16_p3_8step",
+  "pixel_equal": false,
+  "mae": 0.0025402989704161882,
+  "psnr": 37.24946287569767,
+  "ssim": 0.996116042137146,
+  "lpips_alex": 0.00230593653395772
+ },
+ "bf16_p1_8step": {
+  "label": "bf16_p1_8step",
+  "pixel_equal": false,
+  "mae": 0.005308143794536591,
+  "psnr": 35.69266538058757,
+  "ssim": 0.9906593561172485,
+  "lpips_alex": 0.00816753227263689
+ },
+ "bf16_p3_base_ocr": {
+  "lines": [
+   {
+    "text": "\u661f\u9645\u8fdc\u822a",
+    "score": 0.998941570520401,
+    "y": 517.0,
+    "x": 155.0
+   },
+   {
+    "text": "2026\u5e7410\u670830\u65e5\u5168\u7403\u4e0a\u6620",
+    "score": 0.9988230307896931,
+    "y": 649.5,
+    "x": 206.0
+   }
+  ],
+  "text": "\u661f\u9645\u8fdc\u822a2026\u5e7410\u670830\u65e5\u5168\u7403\u4e0a\u6620",
+  "reader": "rapidocr_onnxruntime/PP-OCR",
+  "device": "cpu"
+ },
+ "bf16_p3_cand_ocr": {
+  "lines": [
+   {
+    "text": "\u661f\u9645\u8fdc\u822a",
+    "score": 0.9989613890647888,
+    "y": 517.0,
+    "x": 155.0
+   },
+   {
+    "text": "2026\u5e7410\u670830\u65e5\u5168\u7403\u4e0a\u6620",
+    "score": 0.998836080233256,
+    "y": 649.5,
+    "x": 206.0
+   }
+  ],
+  "text": "\u661f\u9645\u8fdc\u822a2026\u5e7410\u670830\u65e5\u5168\u7403\u4e0a\u6620",
+  "reader": "rapidocr_onnxruntime/PP-OCR",
+  "device": "cpu"
+ },
+ "i8_p3_base_ocr": {
+  "lines": [
+   {
+    "text": "\u661f\u9645\u8fdc\u822a",
+    "score": 0.998481959104538,
+    "y": 518.0,
+    "x": 157.0
+   },
+   {
+    "text": "2026\u5e7410\u670830\u65e5\u5168\u7403\u4e0a\u6620",
+    "score": 0.9989480098088582,
+    "y": 650.5,
+    "x": 205.0
+   }
+  ],
+  "text": "\u661f\u9645\u8fdc\u822a2026\u5e7410\u670830\u65e5\u5168\u7403\u4e0a\u6620",
+  "reader": "rapidocr_onnxruntime/PP-OCR",
+  "device": "cpu"
+ },
+ "i8_p3_cand_ocr": {
+  "lines": [
+   {
+    "text": "\u661f\u9645\u8fdc\u822a",
+    "score": 0.998481959104538,
+    "y": 518.0,
+    "x": 157.0
+   },
+   {
+    "text": "2026\u5e7410\u670830\u65e5\u5168\u7403\u4e0a\u6620",
+    "score": 0.9989480098088582,
+    "y": 650.5,
+    "x": 205.0
+   }
+  ],
+  "text": "\u661f\u9645\u8fdc\u822a2026\u5e7410\u670830\u65e5\u5168\u7403\u4e0a\u6620",
+  "reader": "rapidocr_onnxruntime/PP-OCR",
+  "device": "cpu"
+ }
+}

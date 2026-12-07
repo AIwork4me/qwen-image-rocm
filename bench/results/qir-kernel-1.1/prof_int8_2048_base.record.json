@@ -1,0 +1,34 @@
+{
+  "tag": "prof_int8_2048_base",
+  "unet": "qwen_image_2.1_turbo_int8_convrot.safetensors",
+  "steps": 8,
+  "seed": 42,
+  "prompt": "p1-zh-scene",
+  "env": {
+    "QIR_TRACE_DIR": "/opt/work/qir11/traces/prof_int8_2048_base",
+    "QIR_TRACE_BLOCKS": "0",
+    "QIR_PROFILE_DIR": "/opt/work/qir11/profiles/int8_2048_base",
+    "QIR_PROFILE_CALL": "2"
+  },
+  "server_flags": [],
+  "started_at": "2026-12-07T02:49:45Z",
+  "server_boot_s": 6.26,
+  "wall_s_traced_not_perf": 52.643,
+  "ksampler_s": 46.948,
+  "text_encode_s": 0,
+  "vae_decode_s": 3.728,
+  "step_times_s": [
+    9.851,
+    5.177,
+    6.084,
+    5.166,
+    5.168,
+    5.167,
+    5.167,
+    5.168
+  ],
+  "image_sha256": "55da8631605b6e2d4ca5c81745e90d0a601856434c5b02bcafbf48b536b1ada4",
+  "image": "/opt/work/qir11/results/prof_int8_2048_base.png",
+  "trace_files": 8,
+  "status": "PASS"
+}

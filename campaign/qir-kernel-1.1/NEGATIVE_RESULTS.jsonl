@@ -1,0 +1,10 @@
+{"ts": "2026-12-07T03:46:11Z", "experiment_id": "G02", "hypothesis": "Dual-M 256-row shares B", "verdict": "NEGATIVE", "evidence": "sweep_gemm.json", "detail": "87.4 TOPS"}
+{"ts": "2026-12-07T03:46:11Z", "experiment_id": "G03", "hypothesis": "Dual-N / 128x256 tile", "verdict": "NEGATIVE", "evidence": "GEMM_TILE_SCOREBOARD.csv", "detail": "82.6\u201388.3 TOPS"}
+{"ts": "2026-12-07T03:46:11Z", "experiment_id": "G04", "hypothesis": "Grouped work ordering", "verdict": "NO_GAIN", "evidence": "GEMM_TILE_SCOREBOARD.csv", "detail": "\u00b10.3%"}
+{"ts": "2026-12-07T03:46:11Z", "experiment_id": "G11", "hypothesis": "Coalesced activation staging", "verdict": "NEGATIVE", "evidence": "GEMM_TILE_SCOREBOARD.csv", "detail": "87.4 TOPS"}
+{"ts": "2026-12-07T03:46:11Z", "experiment_id": "G12", "hypothesis": "Weight-specific LDS layout", "verdict": "NO_GAIN", "evidence": "GEMM_TILE_SCOREBOARD.csv", "detail": "90.3 TOPS"}
+{"ts": "2026-12-07T03:46:11Z", "experiment_id": "G13", "hypothesis": "Double buffering LDS", "verdict": "NEGATIVE", "evidence": "GEMM_TILE_SCOREBOARD.csv", "detail": "82.2 TOPS"}
+{"ts": "2026-12-07T03:46:11Z", "experiment_id": "G18", "hypothesis": "Barrier minimization", "verdict": "NEGATIVE", "evidence": "GEMM_TILE_SCOREBOARD.csv", "detail": "82.2"}
+{"ts": "2026-12-07T03:46:11Z", "experiment_id": "Q08", "hypothesis": "INT8 epilogue specialization", "verdict": "NO_GAIN", "evidence": "GEMM_TILE_SCOREBOARD.csv", "detail": "no gain (tile negative)"}
+{"ts": "2026-12-07T03:46:11Z", "experiment_id": "A04", "hypothesis": "Exact query chunking", "verdict": "NEGATIVE", "evidence": "i8_2048_quad", "detail": "5.167 s"}
+{"ts": "2026-12-07T03:46:11Z", "experiment_id": "M10", "hypothesis": "Exact query chunking", "verdict": "NEGATIVE", "evidence": "i8_2048_quad", "detail": "5.167 s"}

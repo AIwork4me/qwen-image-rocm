@@ -1,0 +1,18 @@
+[
+ {
+  "label": "bf16_8step_base_vs_tunable",
+  "pixel_equal": false,
+  "mae": 0.005399797577410936,
+  "psnr": 35.41163118227986,
+  "ssim": 0.9873067140579224,
+  "lpips_alex": 0.011108914390206337
+ },
+ {
+  "label": "bf16_40step_base_vs_tunable_seed42",
+  "pixel_equal": false,
+  "mae": 0.0035461250226944685,
+  "psnr": 41.77422016604857,
+  "ssim": 0.9957371354103088,
+  "lpips_alex": 0.0023776874877512455
+ }
+]

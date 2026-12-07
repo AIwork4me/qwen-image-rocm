@@ -1,0 +1,87 @@
+{
+ "tag": "bf16_2048_tun",
+ "args": {
+  "width": 2048,
+  "height": 2048,
+  "steps": 8,
+  "seed": 42,
+  "seeds": "42,1337",
+  "prompt": "p1-zh-scene",
+  "cond_path": "/opt/work/cond/p1_s42.pt",
+  "unet": "qwen_image_2.1_turbo_bf16.safetensors",
+  "clip": "qwen3vl_8b_bf16.safetensors",
+  "vae": "qwen_image_2.1_vae_bf16.safetensors",
+  "sampler": "euler",
+  "scheduler": "simple",
+  "cfg": 1.0,
+  "sdp_mode": "none",
+  "tiled_vae": true,
+  "vae_tile": 1536,
+  "vae_overlap": 128,
+  "server_flag": [],
+  "rounds": 1,
+  "order": "base",
+  "env": [
+   "PYTORCH_TUNABLEOP_ENABLED=1",
+   "PYTORCH_TUNABLEOP_TUNING=0"
+  ],
+  "out": "/opt/work/qir11/results/ab",
+  "port": 8192,
+  "tag": "bf16_2048_tun",
+  "labels": "base=PYTORCH_TUNABLEOP_ENABLED=1,PYTORCH_TUNABLEOP_TUNING=0"
+ },
+ "arms": {
+  "base": {
+   "label": "base",
+   "env": {
+    "QIR_GEMM11": null,
+    "QIR_GEMM11_CFG": null,
+    "QIR_FUSE_QKV": null
+   },
+   "rounds": [
+    {
+     "round": 0,
+     "wall_s": 107.5631,
+     "vram_peak_mb": 27900.8,
+     "image": "/opt/work/qir11/results/ab/bf16_2048_tun/base_r0.png",
+     "image_sha256": "be5f9f6b7ccc26b72d298db5e0a82983a925555ec87c7fe75f69f501caf2be4d",
+     "ksampler_s": 90.454,
+     "text_encode_s": 0,
+     "vae_decode_s": 12.169,
+     "step_times_s": [
+      3.174,
+      12.548,
+      10.662,
+      10.676,
+      10.686,
+      10.686,
+      10.68,
+      10.677,
+      1.613,
+      1.247,
+      1.245,
+      1.328,
+      1.326,
+      1.333,
+      1.945,
+      0.839,
+      0.865,
+      0.398
+     ]
+    },
+    {
+     "round": 1,
+     "wall_s": 0.1071,
+     "vram_peak_mb": 15044.8,
+     "image": "/opt/work/qir11/results/ab/bf16_2048_tun/base_r1.png",
+     "image_sha256": "be5f9f6b7ccc26b72d298db5e0a82983a925555ec87c7fe75f69f501caf2be4d",
+     "ksampler_s": 0,
+     "text_encode_s": 0,
+     "vae_decode_s": 0,
+     "step_times_s": []
+    }
+   ],
+   "server_boot_s": 6.21
+  }
+ }
+}

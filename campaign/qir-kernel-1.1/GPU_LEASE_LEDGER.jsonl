@@ -1,0 +1,1 @@
+{"ts": "2026-12-07T03:46:11Z", "event": "GPU lease session", "gpu": "gfx1100 48GB", "uuid": "32306365-3062-6639-6364-353061386332", "note": "single-tenant container; soak/AB sequential; no other GPU jobs run during timed A/B"}

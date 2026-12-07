@@ -1,0 +1,8 @@
+{
+ "work_package": "GPU06",
+ "status": "PASS",
+ "caveats": [
+  "BF16 Tier R",
+  "ROCM stack bisect NOT_RUN"
+ ]
+}

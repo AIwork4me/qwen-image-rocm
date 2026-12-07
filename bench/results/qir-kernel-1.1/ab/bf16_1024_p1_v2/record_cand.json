@@ -1,0 +1,82 @@
+{
+ "label": "cand",
+ "env": {
+  "QIR_GEMM11": null,
+  "QIR_GEMM11_CFG": null,
+  "QIR_FUSE_QKV": null
+ },
+ "rounds": [
+  {
+   "round": 0,
+   "wall_s": 18.3945,
+   "vram_peak_mb": 17380.3,
+   "image": "/opt/work/qir11/results/ab/bf16_1024_p1_v2/cand_r0.png",
+   "image_sha256": "6d30f23b4abfb3cce4499a690ccb5fa2edef67287f4e3e7984611622d1fc3363",
+   "ksampler_s": 13.617,
+   "text_encode_s": 0,
+   "vae_decode_s": 1.215,
+   "step_times_s": [
+    3.206,
+    1.308,
+    1.303,
+    1.302,
+    1.304,
+    1.302,
+    1.303,
+    1.303
+   ]
+  },
+  {
+   "round": 1,
+   "wall_s": 0.1078,
+   "vram_peak_mb": 15002.3,
+   "image": "/opt/work/qir11/results/ab/bf16_1024_p1_v2/cand_r1.png",
+   "image_sha256": "6d30f23b4abfb3cce4499a690ccb5fa2edef67287f4e3e7984611622d1fc3363",
+   "ksampler_s": 0,
+   "text_encode_s": 0,
+   "vae_decode_s": 0,
+   "step_times_s": []
+  },
+  {
+   "round": 2,
+   "wall_s": 11.814,
+   "vram_peak_mb": 20213.7,
+   "image": "/opt/work/qir11/results/ab/bf16_1024_p1_v2/cand_r2.png",
+   "image_sha256": "13fc64623c8d4bfb70df28b0def6950f0412328e7548d4fcd5118b38f57613fd",
+   "ksampler_s": 10.478,
+   "text_encode_s": 0,
+   "vae_decode_s": 0.853,
+   "step_times_s": [
+    0.057,
+    1.305,
+    1.309,
+    1.302,
+    1.304,
+    1.304,
+    1.305,
+    1.304
+   ]
+  },
+  {
+   "round": 3,
+   "wall_s": 11.8423,
+   "vram_peak_mb": 20213.6,
+   "image": "/opt/work/qir11/results/ab/bf16_1024_p1_v2/cand_r3.png",
+   "image_sha256": "ff0638348b41ee6e63189cf9f2ee5875dd2362925a36f542a6c8095a9eea9e0e",
+   "ksampler_s": 10.503,
+   "text_encode_s": 0,
+   "vae_decode_s": 0.855,
+   "step_times_s": [
+    0.058,
+    1.31,
+    1.306,
+    1.306,
+    1.306,
+    1.311,
+    1.307,
+    1.307
+   ]
+  }
+ ],
+ "server_boot_s": 6.27
+}

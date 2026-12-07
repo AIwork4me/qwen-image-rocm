@@ -149,7 +149,7 @@ int main(int argc, char** argv) {
 
     // Numeric layout check on a small independent problem: C_rm = A_rm * B_rm^T
     {
-        const int cm = 8, cn = 5, ck = 7;
+        const int cm = 7, cn = 5, ck = 3;
         std::vector<float> hA(cm * ck), hB(cn * ck), hC(cm * cn, 0.f), ref(cm * cn, 0.f);
         for (int i = 0; i < cm * ck; ++i) hA[i] = ((i * 37) % 19 - 9) / 8.f;
         for (int i = 0; i < cn * ck; ++i) hB[i] = ((i * 53) % 23 - 11) / 8.f;
@@ -197,10 +197,19 @@ int main(int argc, char** argv) {
             g2.initialize(r2[0].algo, ws);
             g2.run(stream);
             hipStreamSynchronize(stream);
-            hipMemcpy(hC.data(), cC, cm*cn*2, hipMemcpyDeviceToHost);
+            // cC is bf16; the QIR-1.0 check decoded it as float, which invalidated every sweep result.
+            std::vector<unsigned short> hCb(cm*cn); hipMemcpy(hCb.data(), cC, cm*cn*2, hipMemcpyDeviceToHost);
+            for (int i = 0; i < cm*cn; ++i) { unsigned v = (unsigned)hCb[i] << 16; memcpy(&hC[i], &v, 4); }
+            // col-major N x M with ld=N is C_rm[M,N] in raw memory; compare linearly.
             float maxerr = 0.f;
             for (int i = 0; i < cm*cn; ++i) maxerr = std::max(maxerr, std::fabs(hC[i]-ref[i]));
-            printf("LAYOUT_CHECK max_abs_err=%.6f (small 8x5x7 BF16)\n", maxerr);
+            float neg = 0.f;
+            for (int m = 0; m < cm; ++m) for (int n = 0; n < cn; ++n)
+                neg = std::max(neg, std::fabs(hC[m*cn+n]-ref[n*cm+m]));
+            printf("LAYOUT_CHECK max_abs_err=%.6f transpose_control=%.6f (%dx%dx%d BF16)\n",
+                   maxerr, neg, cm, cn, ck);
+            if (maxerr > 0.05f || neg <= 0.05f) { printf("LAYOUT_CHECK FAIL\n"); return 2; }
+            printf("LAYOUT_CHECK PASS\n");
         } else {
             printf("LAYOUT_CHECK heuristic failed\n");
         }

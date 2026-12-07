@@ -1,0 +1,7 @@
+{
+ "work_package": "GPU01",
+ "status": "PASS",
+ "caveats": [
+  "custom attention kernels NOT_RUN"
+ ]
+}

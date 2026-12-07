@@ -1,0 +1,1 @@
+{"ts": "2026-12-07T03:46:11Z", "experiment_id": "QIR11-G1-KERNEL-SWEEP", "stage": "coarse+correctness", "configs": 22, "records": 110, "winner_by_shape": {"down_1024": "128x128x128_w8_xor_g4", "gate_up_1024": "128x128x128_w8_xor_g16", "gate_up_2048": "128x128x128_w8_xor_g8", "qkv_1024": "128x128x128_w8_xor_g16", "down_2048": "128x128x128_w8_xor_g4"}}

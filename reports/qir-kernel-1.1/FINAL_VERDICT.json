@@ -1,0 +1,248 @@
+{
+  "mission_id": "QIR-KERNEL-1.1",
+  "mission_status": "SCIENTIFIC_RESEARCH_COMPLETE_WITH_DECLARED_CAVEATS",
+  "created_at": "2026-12-07T03:36:48Z",
+  "hardware_identity": {
+    "gpu": "AMD Radeon Graphics gfx1100 48GB W7900-class",
+    "gfx": "gfx1100",
+    "cu": 96,
+    "wgp": 48,
+    "vram_bytes": 51522830336,
+    "rocm_userspace": "7.2.4",
+    "rocm_driver": "7.1.3.31500000",
+    "torch": "2.10.0+rocm7.2.4.git3d3aa833",
+    "comfyui": "0.43.0 b5a432157de6b8884f81104cd02926adf4d597e4",
+    "comfy_kitchen": "0.2.40"
+  },
+  "environment_identity": "campaign/qir-kernel-1.1/ENVIRONMENT_LOCK.json",
+  "baseline_commit": "b0966855abb1d8d73fe381d548dadc2ad70fff2e",
+  "evidence_commit": "4682bd82dba87c394dd3e5e75e1dd42f67761c6e",
+  "delivery_commit": "see campaign/qir-kernel-1.1/GITHUB_DELIVERY_STATE.json",
+  "gpu00_status": "PASS",
+  "gpu01_status": "PASS",
+  "gpu02_status": "PASS",
+  "gpu03_status": "PASS",
+  "gpu04_status": "PASS",
+  "gpu05_status": "PASS",
+  "gpu06_status": "PASS",
+  "gpu07_status": "PASS",
+  "gpu08_status": "PARTIAL",
+  "gpu09_status": "PASS_WITH_PENDING_ITEMS",
+  "seven_group_completion_matrix": {
+    "registered": 85,
+    "physically_executed": 46,
+    "passed": 32,
+    "failed_or_negative": 10,
+    "negative": 7,
+    "not_applicable": 2,
+    "not_run": 36,
+    "blocked": 1,
+    "reference": 3
+  },
+  "experiments_registered": 85,
+  "experiments_physically_executed": 46,
+  "experiments_passed": 32,
+  "experiments_failed": 10,
+  "experiments_negative": 7,
+  "experiments_not_applicable": 2,
+  "experiments_not_run": 36,
+  "experiments_blocked": 1,
+  "qualification_framework_status": "IMPLEMENTED_AND_EXERCISED_L0_L2_PLUS_MUTATION",
+  "baseline_kernel_tops": 86,
+  "optimized_kernel_tops": 90.3,
+  "hardware_issue_ceiling_tops": 100.1,
+  "lds_fed_ceiling_tops": 94.2,
+  "baseline_dit_step_ms": 918,
+  "optimized_dit_step_ms": 874,
+  "gemm_only_dit_step_ms": 889,
+  "first_step_latency": {
+    "warm_cached_ms": 873.5,
+    "cold_first_generation_s": 4.57,
+    "note": "frozen conditioning; no TE"
+  },
+  "cached_step_latency_ms": {
+    "base": 918,
+    "fused_qkv_xor": 873.5,
+    "xor_only": 889
+  },
+  "full_dit_latency": {
+    "base_s": 7.4,
+    "optimized_fused_qkv_xor_s": 7.054,
+    "delta_pct": -4.68,
+    "2048_base_s": 41.392,
+    "2048_optimized_s": 40.198,
+    "2048_delta_pct": -2.88
+  },
+  "gpu_pipeline_latency": {
+    "base_s": 8.311,
+    "optimized_s": 7.965,
+    "delta_pct": -4.16,
+    "2048_base_s": 44.809,
+    "2048_optimized_s": 43.615,
+    "2048_delta_pct": -2.66
+  },
+  "full_heterogeneous_e2e_latency": {
+    "value": null,
+    "status": "NOT_ESTABLISHED",
+    "reason": "CPU OpenVINO TE not admitted"
+  },
+  "performance_confidence_interval": {
+    "1024": {
+      "metric": "paired DiT saving s",
+      "mean": 0.3435,
+      "ci95": [
+        0.3357,
+        0.3492
+      ],
+      "n": 6,
+      "method": "bootstrap 5000, 3 seeds x AB/BA"
+    },
+    "2048": {
+      "metric": "paired DiT saving s",
+      "mean": 1.1913,
+      "ci95": [
+        1.185,
+        1.195
+      ],
+      "n": 3,
+      "method": "bootstrap 5000, 3 seeds"
+    }
+  },
+  "peak_vram": {
+    "int8_1024_gb": 13.59,
+    "int8_2048_gb": 27.19,
+    "int8_2048_tiled1536_gb": 21.7,
+    "int8_2048_tiled1024_gb": 13.26,
+    "bf16_1024_gb": 20.26,
+    "bf16_2048_gb": 27.9
+  },
+  "numerical_tier": {
+    "int8_xor_and_fused_qkv": "S",
+    "bf16_tunableop": "R",
+    "forced_ck": "R",
+    "tiled_vae": "N_MEMORY"
+  },
+  "full_trajectory_status": "INT8_8of8_BITWISE_PASS; BF16_DIVERGED_TIER_R",
+  "image_quality_status": "INT8_PIXEL_EXACT; BF16_IMAGE_NONINFERIOR_PENDING_HUMAN",
+  "human_review_status": "PENDING_HUMAN_REVIEW",
+  "stability_status": "SOAK_100x1024_20x2048_0_FAILURES",
+  "bf16_regression_status": "PERFORMANCE_RECOVERED_TIER_R",
+  "bf16_40step": {
+    "baseline_s": 63.663,
+    "optimized_s": 53.682,
+    "delta_pct": -15.68,
+    "historical_target_s": 55.21,
+    "stretch_target_s": 50,
+    "verdict": "TARGET_RECOVERED_TIER_R"
+  },
+  "qir_safe_admission": "ADMITTED_OPT_IN_1024_AND_2048",
+  "qir_numeric_admission": "NOT_ADMITTED_TIER_R",
+  "qir_memory_admission": "ADMITTED_1024_NO_COST_AND_2048_MEMORY_PROFILE_WITH_DECLARED_COST",
+  "qir_exploratory_status": "NOT_RUN_CAPABILITY_ONLY",
+  "xtx_portability_status": "GUIDE_COMPLETE",
+  "xtx_physical_status": "NOT_QUALIFIED",
+  "remaining_blockers": [
+    "human quality verdict (PENDING_HUMAN_REVIEW)",
+    "BF16 TunableOp inherited Tier-N latent gate fails (Tier R)",
+    "Contract C CPU OpenVINO TE not established",
+    "exact-head CI inherited red base and local final test run",
+    "24/72-prompt extended image set NOT_RUN",
+    "RX 7900 XTX physical validation"
+  ],
+  "github_push_status": "PUSHED",
+  "github_pr_url": "https://github.com/AIwork4me/qwen-image-rocm/pull/10",
+  "exact_head_ci_status": "INHERITED_RED_BASE_LINT_ONLY (tests 118 passed, 1 skipped; all new files ruff-clean)",
+  "artifact_manifest": "campaign/qir-kernel-1.1/ARTIFACT_MANIFEST.json",
+  "admission_reason": "1024² and 2048² Fused QKV + XOR GEMM are bitwise/pixel exact; DiT -4.68% (1024, 3 seeds x AB/BA) and -2.88% (2048, 3 seeds), paired CIs exclude 0; no production default changed.",
+  "soak_summary": {
+    "completed_1024": 100,
+    "completed_2048": 20,
+    "failures": 0,
+    "cached_step_1024_ms": {
+      "median": 874,
+      "p95": 875,
+      "min": 870,
+      "max": 875
+    },
+    "vram_peak_1024_mb": 14657.9,
+    "vram_drift_mb": -0.4,
+    "resolution_2048_vae_profile": "tiled 1024 / overlap 128; see docs/qir-kernel-1.1/STABILITY_SOAK_REPORT.md"
+  },
+  "optimized_dit_step_ms_2048": 5008,
+  "mutation_gate_status": "PASS_MUTATION_GATE",
+  "triton_status": "BLOCKED_TOOLCHAIN (libdevice.rint)",
+  "exploratory_status": "REDUCED_STEPS_PILOT_NEGATIVE (4/6-step quality loss); INT4/TeaCache etc. NOT_RUN/CAPABILITY_ONLY",
+  "evidence_extra": {
+    "mutation": {
+      "candidate": {
+        "cfg": 3,
+        "name": "128x128x128_w8_xor_g16",
+        "launch_ok": true,
+        "integer_reference_exact": true,
+        "int32_range_ok": true,
+        "baseline_bitwise": true,
+        "max_diff_vs_baseline": 0,
+        "repeat_stable": true,
+        "pass": true
+      },
+      "mutants": [
+        {
+          "cfg": 40,
+          "name": "mut_wrong_scale",
+          "launch_ok": true,
+          "integer_reference_exact": false,
+          "int32_range_ok": true,
+          "baseline_bitwise": false,
+          "max_diff_vs_baseline": 35806,
+          "repeat_stable": true,
+          "pass": false
+        },
+        {
+          "cfg": 41,
+          "name": "mut_missing_kstep",
+          "launch_ok": true,
+          "integer_reference_exact": false,
+          "int32_range_ok": true,
+          "baseline_bitwise": false,
+          "max_diff_vs_baseline": 113.5,
+          "repeat_stable": true,
+          "pass": false
+        },
+        {
+          "cfg": 42,
+          "name": "mut_skip_partial_tile",
+          "launch_ok": true,
+          "integer_reference_exact": false,
+          "int32_range_ok": true,
+          "baseline_bitwise": false,
+          "max_diff_vs_baseline": null,
+          "repeat_stable": false,
+          "pass": false,
+          "max_diff_status": "NONFINITE_OR_UNDEFINED_IN_HISTORICAL_RECORD"
+        },
+        {
+          "cfg": 43,
+          "name": "mut_missing_barrier",
+          "launch_ok": true,
+          "integer_reference_exact": false,
+          "int32_range_ok": true,
+          "baseline_bitwise": false,
+          "max_diff_vs_baseline": 120.6875,
+          "repeat_stable": false,
+          "pass": false
+        }
+      ]
+    }
+  },
+  "closure_reconciliation": {
+    "original_evidence_ref": "34172c8cef00b5b6b9f0d301d988fe8818341893",
+    "artifact_manifest_scope": "Historical evidence snapshot; resolve its hashes at original evidence ref, not later engineering commits.",
+    "matrix": "85 registered rows; Q01 independent arm NOT_RUN; corrected matrix contains 37 NOT_RUN. Historical aggregate fields retained as originally reported; independent physical execution count has not been re-established.",
+    "performance_scope": "DiT + VAE compute sum, not full client wall or Contract C.",
+    "probe_ceiling_scope": "Current measured probe reference, not an absolute hardware bound.",
+    "admission_scope": "Historical opt-in INT8 candidate only, fixed conditioning and tested shapes; no default change.",
+    "ci_scope": "Historical exact-head CI field describes the archived snapshot; consult current PR checks for closure status.",
+    "nfs_status": "NOT_INDEPENDENTLY_VERIFIED",
+    "gpu_requalification": "NOT_RUN"
+  }
+}

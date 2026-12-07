@@ -117,15 +117,19 @@ int main(int argc, char** argv) {
             &zero, cc, rocblas_datatype_bf16_r, cn, cc, rocblas_datatype_bf16_r, cn,
             rocblas_datatype_f32_r, rocblas_gemm_algo_standard, 0, 0);
         hipStreamSynchronize(stream);
-        std::vector<float> got(cm*cn); hipMemcpy(got.data(), cc, cm*cn*2, hipMemcpyDeviceToHost);
+        // cc holds bf16 values; decoding them as float was the QIR-1.0 layout-check bug.
+        std::vector<unsigned short> gotb(cm*cn); hipMemcpy(gotb.data(), cc, cm*cn*2, hipMemcpyDeviceToHost);
+        std::vector<float> got(cm*cn); for(int i=0;i<cm*cn;i++){unsigned v=(unsigned)gotb[i]<<16; memcpy(&got[i],&v,4);}
         auto err=[&](const std::vector<float>& r){float e=0;for(int i=0;i<cm*cn;i++)e=std::max(e,std::fabs(got[i]-r[i]));return e;};
-        std::vector<float> refT(cn*cm); for(int m=0;m<cm;m++)for(int n=0;n<cn;n++)refT[n*cm+m]=ref[m*cn+n];
-        std::vector<float> refNoT(cm*cn); for(int m=0;m<cm;m++)for(int n=0;n<cn;n++){float a=0;for(int k=0;k<ck;k++)a+=ha[m*ck+k]*hb[n*ck+k];refNoT[m*cn+n]=a;}
-        // A*B (not B^T): A is cm x ck, B as k x n needs hb[n*ck+k] transposed
-        std::vector<float> refAB(cm*cn); for(int m=0;m<cm;m++)for(int n=0;n<cn;n++){float a=0;for(int k=0;k<ck;k++)a+=ha[m*ck+k]*hb[k*cn+n];refAB[m*cn+n]=a;}
-        printf("LAYOUT_CHECK status=%d err_ref=%.6f err_refT=%.6f err_AxB=%.6f\n",(int)st,err(ref),err(refT),err(refAB));
-        printf("ref[0..4]="); for(int i=0;i<5;i++)printf("%.4f ",ref[i]); printf("\n");
-        printf("got[0..4]="); for(int i=0;i<5;i++)printf("%.4f ",got[i]); printf("\n");
+        // Column-major C' has m'=N rows, n'=M cols, ld=N, so its raw memory is
+        // exactly C_rm[M,N] row-major: got[m*N+n] == C[m,n]. Compare linearly.
+        float e_rm=err(ref);
+        // Negative control: the transpose must not match.
+        std::vector<float> refT(cm*cn); for(int m=0;m<cm;m++)for(int n=0;n<cn;n++)refT[m*cn+n]=ref[n*cm+m];
+        float e_neg=err(refT);
+        printf("LAYOUT_CHECK status=%d err_C_eq_A_Bt=%.6f err_transpose_control=%.6f\n",(int)st,e_rm,e_neg);
+        if (e_rm > 0.05f || e_neg <= 0.05f) { printf("LAYOUT_CHECK FAIL\n"); return 2; }
+        printf("LAYOUT_CHECK PASS\n");
         (void)one;
     }
     return 0;

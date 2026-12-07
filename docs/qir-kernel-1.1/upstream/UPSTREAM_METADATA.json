@@ -1,0 +1,158 @@
+{
+ "comfy-kitchen#338": {
+  "title": "Optimize gfx1151 INT8 GEMM with dual-M tiling and XOR LDS",
+  "state": "open",
+  "merged": false,
+  "base": "main",
+  "head_sha": "faeeaf9af264945f2e0d12742b2f0fb905c1d876",
+  "created_at": "2026-11-11T09:43:32Z",
+  "updated_at": "2026-12-01T15:58:55Z",
+  "changed_files": 2,
+  "additions": 133,
+  "deletions": 27,
+  "url": "https://github.com/Comfy-Org/comfy-kitchen/pull/338",
+  "license": "Apache-2.0 (repo)"
+ },
+ "comfy-kitchen#340": {
+  "title": "Tune large MiniMax H3 INT8 projections on gfx1100",
+  "state": "open",
+  "merged": false,
+  "base": "main",
+  "head_sha": "676faff91844ae9dc021835c921344e0ee5fd8a3",
+  "created_at": "2026-11-12T07:02:54Z",
+  "updated_at": "2026-11-23T06:30:47Z",
+  "changed_files": 6,
+  "additions": 99,
+  "deletions": 5,
+  "url": "https://github.com/Comfy-Org/comfy-kitchen/pull/340",
+  "license": "Apache-2.0 (repo)"
+ },
+ "comfy-kitchen#69": {
+  "title": "RDNA-aware autotune configs for the INT8 matmul kernels",
+  "state": "open",
+  "merged": false,
+  "base": "main",
+  "head_sha": "a78990909a19a8e56841270711e0ab03d2c60924",
+  "created_at": "2026-07-10T02:01:18Z",
+  "updated_at": "2026-07-18T04:09:35Z",
+  "changed_files": 2,
+  "additions": 295,
+  "deletions": 21,
+  "url": "https://github.com/Comfy-Org/comfy-kitchen/pull/69",
+  "license": "Apache-2.0 (repo)"
+ },
+ "comfy-kitchen#380": {
+  "title": "HIP: fix a staging race in the big-tile INT8 GEMM",
+  "state": "open",
+  "merged": false,
+  "base": "main",
+  "head_sha": "f70a5fe8252124f8ad48f0d46afb224d8a1a7ac5",
+  "created_at": "2026-12-02T05:55:26Z",
+  "updated_at": "2026-12-04T01:27:35Z",
+  "changed_files": 2,
+  "additions": 44,
+  "deletions": 24,
+  "url": "https://github.com/Comfy-Org/comfy-kitchen/pull/380",
+  "license": "Apache-2.0 (repo)"
+ },
+ "Comfy-Org/comfy-kitchen": {
+  "full_name": "Comfy-Org/comfy-kitchen",
+  "description": "Fast kernel library for Diffusion inference with multiple compute backends.",
+  "stars": 267,
+  "license": "Apache-2.0",
+  "default_branch": "main",
+  "pushed_at": "2026-12-06T22:29:48Z",
+  "archived": false,
+  "url": "https://github.com/Comfy-Org/comfy-kitchen"
+ },
+ "ROCm/aotriton": {
+  "full_name": "ROCm/aotriton",
+  "description": "Ahead of Time (AOT) Triton Math Library",
+  "stars": 104,
+  "license": "MIT",
+  "default_branch": "main",
+  "pushed_at": "2026-12-04T20:35:36Z",
+  "archived": false,
+  "url": "https://github.com/ROCm/aotriton"
+ },
+ "ROCm/rocWMMA": {
+  "full_name": "ROCm/rocWMMA",
+  "description": "[DEPRECATED] Moved to ROCm/rocm-libraries repo",
+  "stars": 143,
+  "license": "MIT",
+  "default_branch": "develop_deprecated",
+  "pushed_at": "2026-11-16T21:16:48Z",
+  "archived": false,
+  "url": "https://github.com/ROCm/rocWMMA"
+ },
+ "ROCm/hipBLASLt": {
+  "full_name": "ROCm/hipBLASLt",
+  "description": "[DEPRECATED] Moved to ROCm/rocm-libraries repo",
+  "stars": 116,
+  "license": "MIT",
+  "default_branch": "develop_deprecated",
+  "pushed_at": "2026-12-02T03:14:42Z",
+  "archived": false,
+  "url": "https://github.com/ROCm/hipBLASLt"
+ },
+ "ROCm/rocBLAS": {
+  "full_name": "ROCm/rocBLAS",
+  "description": "[DEPRECATED] Moved to ROCm/rocm-libraries repo",
+  "stars": 403,
+  "license": "NOASSERTION",
+  "default_branch": "develop_deprecated",
+  "pushed_at": "2026-12-04T22:21:06Z",
+  "archived": false,
+  "url": "https://github.com/ROCm/rocBLAS"
+ },
+ "ROCm/Tensile": {
+  "full_name": "ROCm/Tensile",
+  "description": "[DEPRECATED] Moved to ROCm/rocm-libraries repo",
+  "stars": 263,
+  "license": "MIT",
+  "default_branch": "develop_deprecated",
+  "pushed_at": "2026-12-03T22:42:21Z",
+  "archived": false,
+  "url": "https://github.com/ROCm/Tensile"
+ },
+ "ROCm/composable_kernel": {
+  "full_name": "ROCm/composable_kernel",
+  "description": "[DEPRECATED] Moved to ROCm/rocm-libraries repo.  NOTE:  develop branch is maintained as a read-only mirror",
+  "stars": 551,
+  "license": "NOASSERTION",
+  "default_branch": "develop",
+  "pushed_at": "2026-12-06T18:05:18Z",
+  "archived": false,
+  "url": "https://github.com/ROCm/composable_kernel"
+ },
+ "triton-lang/triton": {
+  "full_name": "triton-lang/triton",
+  "description": "Development repository for the Triton language and compiler",
+  "stars": 20709,
+  "license": "MIT",
+  "default_branch": "main",
+  "pushed_at": "2026-12-06T20:28:27Z",
+  "archived": false,
+  "url": "https://github.com/triton-lang/triton"
+ },
+ "chelokot/flash-attention-rdna3": {
+  "full_name": "chelokot/flash-attention-rdna3",
+  "description": "FlashAttention-2 Triton kernel for AMD RDNA3 (gfx1100 / Radeon RX 7900 XT/XTX/GRE): forward, backward, and split-K decode",
+  "stars": 9,
+  "license": "MIT",
+  "default_branch": "main",
+  "pushed_at": "2026-07-15T22:13:53Z",
+  "archived": false,
+  "url": "https://github.com/chelokot/flash-attention-rdna3"
+ },
+ "aksugat/ComfyUI-INT8-Fast-ROCM": {
+  "full_name": "aksugat/ComfyUI-INT8-Fast-ROCM",
+  "description": "Custom node to load models in int8-(convrot) & now int4-/convrot) for speed gains on AMD GPU's with ROCM. ",
+  "stars": 3,
+  "license": "AGPL-3.0",
+  "default_branch": "main",
+  "pushed_at": "2026-07-27T14:43:07Z",
+  "archived": false,
+  "url": "https://github.com/aksugat/ComfyUI-INT8-Fast-ROCM"
+ }
+}

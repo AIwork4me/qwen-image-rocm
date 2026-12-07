@@ -1,0 +1,57 @@
+{
+ "mission_id": "QIR-KERNEL-1.1",
+ "created_at": "2026-12-07T03:27:13Z",
+ "inherited_contracts": {
+  "from": "QIR-KERNEL-1.0 QUALITY_CONTRACT.json and FINAL_VERDICT.json",
+  "tier_S": "fixed-conditioning operator bitwise, full 8-step trajectory bitwise, decoded RGB bitwise, cross-process",
+  "tier_N_latent": {
+   "max_abs_delta_max": 0.05,
+   "cosine_min": 0.9999
+  },
+  "performance_gate": {
+   "dit_total_reduction_pct_min": 2.0,
+   "e2e_no_statistically_supported_regression": true
+  },
+  "note": "These thresholds are inherited unchanged. No threshold was relaxed after seeing candidate results."
+ },
+ "new_contracts": {
+  "QIR-NUMERIC-BF16-RECOVERY": {
+   "status": "POST_HOC_IMAGE_LEVEL_OBSERVATION_NOT_PRE_REGISTERED",
+   "why": "Library algorithm selection changes fp32 reduction order; the inherited latent gate was pre-registered for operator fusion where bitwise equality was achievable. This candidate is therefore Tier R for Safe admission.",
+   "reported_metrics": [
+    "pixel exact",
+    "MAE",
+    "PSNR",
+    "SSIM",
+    "LPIPS AlexNet",
+    "OCR CER",
+    "human review"
+   ],
+   "image_non_inferiority_observed": true,
+   "safe_admission": "REJECTED_BY_INHERITED_LATENT_GATE"
+  },
+  "QIR-MEMORY": {
+   "goal_1024_peak_mb_max": 22528,
+   "goal_2048_peak_mb_max": 22528,
+   "performance_cost_must_be_declared": true,
+   "not_a_speed_claim": true
+  },
+  "QIR-EXPLORATORY": {
+   "separate_namespace": true,
+   "must_not_enter_safe_default": true
+  }
+ },
+ "device": "AMD Radeon Graphics gfx1100 48GB (W7900-class), 96 CU / 48 WGP",
+ "measurement": {
+  "warmup": 10,
+  "iters": 30,
+  "timer": "hipEvent / torch.cuda.Event",
+  "statistics": [
+   "median",
+   "min",
+   "max",
+   "paired A/B",
+   "both orders"
+  ]
+ }
+}

@@ -1,0 +1,86 @@
+id,group,hypothesis,source,implementation,hardware,numerical,kernel,dit,e2e,vram,verdict,evidence
+G01,G1,128-row baseline control,comfy-kitchen design / PR338/340,gemm_kernel cfg0 (pad),gfx1100,bitwise,86.0 TOPS gate_up,7.400 s baseline (1024²),NOT_ESTABLISHED,NOT_ESTABLISHED,REFERENCE,sweep_gemm.json; FINAL_OPTIMIZATION_ABLATION.csv
+G02,G1,Dual-M 256-row shares B,comfy-kitchen design / PR338/340,dual kernel (PR338 method),gfx1100,bitwise after warp-grid fix,87.4 TOPS,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,NEGATIVE,sweep_gemm.json
+G03,G1,Dual-N / 128x256 tile,comfy-kitchen design / PR338/340,cfg14/16/25,gfx1100,bitwise,82.6–88.3 TOPS,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,NEGATIVE,GEMM_TILE_SCOREBOARD.csv
+G04,G1,Grouped work ordering,comfy-kitchen design / PR338/340,group 4/8/16,gfx1100,bitwise,±0.3%,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,NO_GAIN,GEMM_TILE_SCOREBOARD.csv
+G05,G1,MLP gate/up specialized tile,comfy-kitchen design / PR338/340,cfg3 XOR g16,gfx1100,"bitwise, integer ref",90.3 TOPS / −4.7% ms,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,PASS,ab/i8_1024_p1_v3
+G06,G1,MLP down (SwiGLU) specialized,comfy-kitchen design / PR338/340,cfg3 + swiglu handler,gfx1100,bitwise,88.8 TOPS / 123.0 ms,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,PASS,ab/i8_1024_p1_v3
+G07,G1,LDS padding 8B,comfy-kitchen design / PR338/340,baseline pad,gfx1100,bitwise,86.0 TOPS,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,REFERENCE,ISA_ANALYSIS.md
+G08,G1,XOR-swizzled LDS,comfy-kitchen design / PR338/340,cfg1/3,gfx1100,bitwise,90.3 TOPS,7.164 s XOR-only (1024²),NOT_ESTABLISHED,NOT_ESTABLISHED,PASS,GEMM_TILE_SCOREBOARD.csv; FINAL_OPTIMIZATION_ABLATION.csv
+G09,G1,Aligned 128-bit LDS read,comfy-kitchen design / PR338/340,XOR load_b128,gfx1100,bitwise,48 ds_load_b128,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,PASS,ISA_ANALYSIS.md
+G10,G1,WMMA A/B fragment layout,comfy-kitchen design / PR338/340,gfx11 v4i whole K-step,gfx1100,bitwise,64 v_wmma/body,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,PASS,ISA_ANALYSIS.md
+G11,G1,Coalesced activation staging,comfy-kitchen design / PR338/340,COAL=true,gfx1100,bitwise,87.4 TOPS,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,NEGATIVE,GEMM_TILE_SCOREBOARD.csv
+G12,G1,Weight-specific LDS layout,comfy-kitchen design / PR338/340,XOR for A and B,gfx1100,bitwise,90.3 TOPS,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,NO_GAIN,GEMM_TILE_SCOREBOARD.csv
+G13,G1,Double buffering LDS,comfy-kitchen design / PR338/340,"2x LDS, 1 barrier",gfx1100,bitwise,82.2 TOPS,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,NEGATIVE,GEMM_TILE_SCOREBOARD.csv
+G14,G1,Single LDS + register prefetch,comfy-kitchen design / PR338/340,baseline pipeline,gfx1100,bitwise,86.0/90.3,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,REFERENCE,qir_gemm.hip
+G15,G1,Staged register commit,comfy-kitchen design / PR338/340,not isolated,gfx1100,—,—,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_RUN,—
+G16,G1,Software pipelining (2-stage),comfy-kitchen design / PR338/340,baseline + XOR,gfx1100,bitwise,90.3,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,PASS,qir_gemm.hip
+G17,G1,128-bit vectorized load/store,comfy-kitchen design / PR338/340,XOR store/load,gfx1100,bitwise,16 ds_store_b128,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,PASS,ISA_ANALYSIS.md
+G18,G1,Barrier minimization,comfy-kitchen design / PR338/340,"double buffer, 1/K-tile",gfx1100,bitwise but slower,82.2,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,NEGATIVE,GEMM_TILE_SCOREBOARD.csv
+G19,G1,Instruction scheduling,comfy-kitchen design / PR338/340,compiler + manual pipeline,gfx1100,bitwise,"0 spill, 176 VGPR",NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,PASS,ISA_ANALYSIS.md
+G20,G1,Loop unroll / K-depth 64/128/256,comfy-kitchen design / PR338/340,BK sweep,gfx1100,bitwise,82/90/80,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,128 BEST,GEMM_TILE_SCOREBOARD.csv
+G21,G1,VGPR pressure / spill,comfy-kitchen design / PR338/340,all candidates,gfx1100,0 spill winner,"176 VGPR, occ 2",NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,PASS,ISA_ANALYSIS.md
+G22,G1,Occupancy tuning,comfy-kitchen design / PR338/340,8/16 waves,gfx1100,bitwise,8-wave best,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,PASS,GEMM_TILE_SCOREBOARD.csv
+B01,G2,hipBLASLt sweep repair,ROCm/comfy-kitchen,bf16 decode + int reference,gfx1100,PASS,52.0/37.2 TFLOPS,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,FIXED,hipblaslt_full.log
+B02,G2,rocBLAS sweep repair,ROCm/comfy-kitchen,bf16 decode + int reference,gfx1100,PASS,56.4/69.8/74.4,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,FIXED,rocblas_full.log
+B03,G2,PyTorch TunableOp,ROCm/comfy-kitchen,offline results file,gfx1100,Tier R,68.8/71.6/72.8,BF16 40-step 63.663→53.682 s (Tier R),NOT_ESTABLISHED,NOT_ESTABLISHED,PASS_PERF_TIER_R,bf16_40_p1
+B04,G2,hipBLASLt offline tuning,ROCm/comfy-kitchen,not run,gfx1100,—,—,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_RUN,—
+B05,G2,TensileLite tuning,ROCm/comfy-kitchen,not run,gfx1100,—,—,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_RUN,—
+B06,G2,Triton RDNA-aware GEMM,ROCm/comfy-kitchen,comfy-kitchen Triton backend attempted,gfx1100,not produced,Triton compile blocked: libdevice.rint missing on ROCm 7.2.4/triton,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,BLOCKED_TOOLCHAIN,bench/results/qir-kernel-1.1/triton_compare.json
+B07,G2,Custom HIP INT8 GEMM,ROCm/comfy-kitchen,qir_gemm.hip,gfx1100,bitwise,90.3 TOPS,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,PASS,GEMM_TILE_SCOREBOARD.csv
+B08,G2,ROCm stack A/B,ROCm/comfy-kitchen,single stack only,gfx1100,—,historical data,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_RUN,—
+B09,G2,CK version/commit bisect,ROCm/comfy-kitchen,not run,gfx1100,—,—,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_RUN,—
+Q01,G3,Shared QKV activation quant,QIR/CK,Independent 3 GEMM / 1 quantization arm not implemented; fused-QKV evidence belongs to Q02,gfx1100,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_RUN,QKV_SHARED_ACTIVATION_ABLATION.csv (scope reconciliation only)
+Q02,G3,Fused QKV,QIR/CK,concat int8 qdata+scale,gfx1100,bitwise,−1.44% DiT,7.400→7.2935 s fused-QKV only (1024²),NOT_ESTABLISHED,"13541.3 MB (reported, source CSV)",PASS,QKV_SHARED_ACTIVATION_ABLATION.csv; FINAL_OPTIMIZATION_ABLATION.csv
+Q03,G3,Quantization wave reduction,QIR/CK,not run,gfx1100,—,—,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_RUN,—
+Q04,G3,Register-staged ConvRot,QIR/CK,not run,gfx1100,—,—,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_RUN,—
+Q05,G3,Hadamard G256 specialization,QIR/CK,existing CK quantizer,gfx1100,bitwise preserved,46.7 ms/step,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,PASS_EXISTING,profiles/int8_base
+Q06,G3,Quantized activation prepacking,QIR/CK,not run,gfx1100,—,—,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_RUN,—
+Q07,G3,Quantization output layout fusion,QIR/CK,not run,gfx1100,—,—,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_RUN,—
+Q08,G3,INT8 epilogue specialization,QIR/CK,EpiRowwiseNoBias in 256-row,gfx1100,bitwise,no gain (tile negative),NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,NO_GAIN,GEMM_TILE_SCOREBOARD.csv
+Q09,G3,GEMM + next operator fusion,QIR/CK,not run,gfx1100,—,—,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_RUN,—
+A01,G4,2048 attention tile autotune,ComfyUI/CK/AOTriton,not run,gfx1100,—,—,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_RUN,—
+A02,G4,Independent Q/KV tile tuning,ComfyUI/CK/AOTriton,not run,gfx1100,—,—,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_RUN,—
+A03,G4,Online softmax optimization,ComfyUI/CK/AOTriton,existing CK path,gfx1100,exact (checkpoint),1782 ms/step,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,PASS_EXISTING,profiles/int8_2048_base
+A04,G4,Exact query chunking,ComfyUI/CK/AOTriton,quad cross-attn probe,gfx1100,image unchanged? no speed,5.167 s,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,NEGATIVE,i8_2048_quad
+A05,G4,Split-KV + online merge,ComfyUI/CK/AOTriton,not run,gfx1100,—,—,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_RUN,—
+A06,G4,Segmented prefix KV read,ComfyUI/CK/AOTriton,existing exact cache,gfx1100,bitwise,—,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,PASS_EXISTING,COMfy model.py / traces
+A07,G4,Q/K/V quant layout fusion,ComfyUI/CK/AOTriton,not run,gfx1100,—,—,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_RUN,—
+A08,G4,QK Norm + RoPE + quant,ComfyUI/CK/AOTriton,existing rms_rope,gfx1100,bitwise,9.4 ms 1024,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,PASS_EXISTING,profiles/int8_base
+A09,G4,Attention output layout fusion,ComfyUI/CK/AOTriton,not run,gfx1100,—,—,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_RUN,—
+A10,G4,Block0 BF16 attention,ComfyUI/CK/AOTriton,default flash,gfx1100,ref,13.9/222.6 ms,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,PASS_EXISTING,profiles
+A11,G4,Blocks1-31 INT8 attention,ComfyUI/CK/AOTriton,checkpoint CK,gfx1100,bitwise per checkpoint,1782 ms 2048,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,PASS_EXISTING,profiles
+M01,G5,Activation lifetime analysis,QIR/CK,profiler timeline,gfx1100,—,DiT 9.77 GB,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,PASS,vram_timeline_2048.json
+M02,G5,Reusable workspace pool,QIR/CK,not run,gfx1100,—,—,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_RUN,—
+M03,G5,Static buffer allocation,QIR/CK,not run,gfx1100,—,—,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_RUN,—
+M04,G5,Safe in-place execution,QIR/CK,not isolated,gfx1100,—,—,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_RUN,—
+M05,G5,Prefix KV preallocation,QIR/CK,existing exact cache,gfx1100,bitwise,—,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,PASS_EXISTING,ComfyUI model.py
+M06,G5,Quantization buffer reuse,QIR/CK,existing allocator,gfx1100,—,—,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,PASS_EXISTING,profiler
+M07,G5,Packed weight layout,QIR/CK,INT8 resident,gfx1100,bitwise,6.92 GB,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,PASS_EXISTING,model manifest
+M08,G5,Layer-wise buffer reuse,QIR/CK,not run,gfx1100,—,—,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_RUN,—
+M09,G5,Attention workspace cap,QIR/CK,not run,gfx1100,—,—,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_RUN,—
+M10,G5,Exact query chunking,QIR/CK,quad probe,gfx1100,non-bitwise/no gain,5.167 s,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,NEGATIVE,i8_2048_quad
+M11,G5,GEMM output streaming,QIR/CK,not run,gfx1100,—,—,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_RUN,—
+M12,G5,Stage-aware memory (VAE tiling),QIR/CK,VAEDecodeTiled 512/1024/1536,gfx1100,Tier N/Memory,VAE 12.3–25.6 s,NOT_ESTABLISHED,+0…+21.3 s (reported cost; historical scope),9.8–27.3 GB (historical),PASS_MEMORY,MEMORY_PARETO_FRONTIER.csv
+F01,G6,AdaLN + activation quantization,ComfyUI/QIR,not run,gfx1100,—,—,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_RUN,—
+F02,G6,GEMM epilogue + residual,ComfyUI/QIR,not run,gfx1100,—,—,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_RUN,—
+F03,G6,QK Norm + RoPE + INT8 quant,ComfyUI/QIR,existing,gfx1100,—,—,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,PASS_EXISTING,profiles
+F04,G6,Attention output + layout,ComfyUI/QIR,existing,gfx1100,—,—,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,PASS_EXISTING,profiles
+F05,G6,MLP intermediate streaming,ComfyUI/QIR,not run,gfx1100,—,—,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_RUN,—
+F06,G6,Shared modulation precompute,ComfyUI/QIR,existing,gfx1100,—,—,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,PASS_EXISTING,model.py
+F07,G6,Prefix cache + attention fusion,ComfyUI/QIR,existing exact cache,gfx1100,—,—,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,PASS_EXISTING,model.py
+F08,G6,HIP Graph replay,ComfyUI/QIR,bounded rejection,gfx1100,—,—,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_RUN,GPU08
+F09,G6,torch.compile / Inductor,ComfyUI/QIR,bounded rejection,gfx1100,—,—,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_RUN,GPU08
+F10,G6,Static address / persistent buffer,ComfyUI/QIR,not run,gfx1100,—,—,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_RUN,—
+F11,G6,Scheduler update fusion,ComfyUI/QIR,not run,gfx1100,—,—,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_RUN,—
+F12,G6,GPU-side denoising loop,ComfyUI/QIR,not run,gfx1100,—,—,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_RUN,—
+X01,G7,Block-wise mixed precision,community literature,NOT_RUN,gfx1100,exploratory,—,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_RUN,GPU08
+X02,G7,INT4 / W4A8,community literature,CAPABILITY_ONLY,gfx1100,exploratory,—,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,CAPABILITY_ONLY,comfy-kitchen
+X03,G7,INT4 / W4A4,community literature,CAPABILITY_ONLY,gfx1100,exploratory,—,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,CAPABILITY_ONLY,comfy-kitchen
+X04,G7,TeaCache,community literature,NOT_RUN,gfx1100,exploratory,—,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_RUN,GPU08
+X05,G7,TaylorSeer,community literature,NOT_RUN,gfx1100,exploratory,—,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_RUN,GPU08
+X06,G7,DeepCache,community literature,NOT_RUN,gfx1100,exploratory,—,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_RUN,GPU08
+X07,G7,First Block Cache,community literature,NOT_RUN,gfx1100,exploratory,—,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_RUN,GPU08
+X08,G7,Sparse Attention,community literature,NOT_RUN,gfx1100,exploratory,—,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_RUN,GPU08
+X09,G7,Token Merging,community literature,NOT_RUN,gfx1100,exploratory,—,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_ESTABLISHED,NOT_RUN,GPU08
+X10,G7,Distillation / reduced steps,community literature,4/6/8-step same cond/seed pilot,gfx1100,4-step SSIM .694 LPIPS .263; 6-step SSIM .887 LPIPS .102; 8-step ref,—,4-step 3.613 s; 6-step 5.388 s; 8-step 7.161 s,NOT_ESTABLISHED,NOT_ESTABLISHED,EXPLORATORY_PILOT,bench/results/qir-kernel-1.1/EXPLORATORY_REDUCED_STEPS.json

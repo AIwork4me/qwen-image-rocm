@@ -1,0 +1,40 @@
+{
+ "mission_id": "QIR-KERNEL-1.1",
+ "created_at": "2026-12-07T04:20:35Z",
+ "repository": "https://github.com/AIwork4me/qwen-image-rocm",
+ "branch": "mission/qir-kernel-1.1-full-stack-dit-compute",
+ "pr_url": "https://github.com/AIwork4me/qwen-image-rocm/pull/10",
+ "pr_number": 10,
+ "pr_state": "open",
+ "pr_draft": true,
+ "pr_base": "mission/qir-kernel-1.0-rdna3-dit-acceleration",
+ "pr_base_note": "stacked on PR #9 b0966855; must not merge before #9",
+ "evidence_commit": "4682bd82dba87c394dd3e5e75e1dd42f67761c6e",
+ "delivery_commit": "this commit (the commit containing GITHUB_DELIVERY_STATE.json); remote HEAD verified after push",
+ "exact_head_ci": {
+  "run_id": 47748425443,
+  "url": "https://github.com/AIwork4me/qwen-image-rocm/actions/runs/47748425443",
+  "head_sha": "4682bd82dba87c394dd3e5e75e1dd42f67761c6e",
+  "tests": "PASS 118 passed, 1 skipped",
+  "lint": "FAIL 104 inherited errors; all QIR-1.1 new files pass ruff",
+  "job_conclusion": "failure (lint only)",
+  "status": "INHERITED_RED_BASE_LINT_ONLY"
+ },
+ "local_tests": {
+  "qir_kernel_lab": "7 passed",
+  "full_suite": "126 passed, 1 failed (inherited mtime-granularity stamp-cache test; passes in CI), 0 skipped"
+ },
+ "artifact_manifest": {
+  "path": "campaign/qir-kernel-1.1/ARTIFACT_MANIFEST.json",
+  "sha256": "a9e1e6f4f345ee971bfe73f1f5b53a69d2ccce29c74c7c72dd205a05c456bf3b",
+  "files": 247
+ },
+ "evidence_mirror": {
+  "path": "/workspace/qir-kernel-1.1/",
+  "fs": "NFS4",
+  "note": "key reports/records/images; raw traces on overlay indexed by SHA"
+ },
+ "no_weights_committed": true,
+ "no_credentials_committed": true,
+ "production_default_unchanged": true
+}

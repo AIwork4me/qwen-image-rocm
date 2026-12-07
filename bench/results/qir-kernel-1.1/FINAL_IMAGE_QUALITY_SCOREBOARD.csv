@@ -1,0 +1,6 @@
+comparison,pixel_exact,lpips,ssim,ocr
+INT8 p1/p2/p3 x3 seeds 1024,True,0.0,1.0,exact (identical)
+BF16 p1 8-step,False,0.00816753227263689,0.9906593561172485,n/a
+BF16 p3 8-step,False,0.00230593653395772,0.996116042137146,星际远航2026年10月30日全球上映 (CER 0)
+BF16 40-step p1,False,0.002378,0.995737,n/a
+tiled VAE 1536 2048,False,0.000419,0.999136,n/a
