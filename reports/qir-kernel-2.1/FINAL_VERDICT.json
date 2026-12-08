@@ -231,5 +231,7 @@
  "main_cpu_ci": "SUCCESS_878415c",
  "q30_addendum": "reports/qir-kernel-2.1/q30-hipblaslt/FINAL_VERDICT.json",
  "q30_retraction": "reports/qir-kernel-2.1/q30-hipblaslt/Q30_RETRACTION_NOTICE.md",
- "q30_correction_note": "The first Q30 NN claim and its rocBLAS exact timing arm are retracted; see Q30_RETRACTION_NOTICE.md. Delivery package is intentionally unchanged because no Q30 candidate was admitted."
+ "q30_correction_note": "The first Q30 NN claim and its rocBLAS exact timing arm are retracted; see Q30_RETRACTION_NOTICE.md. Delivery package is intentionally unchanged because no Q30 candidate was admitted.",
+ "q30_addendum_pr": "https://github.com/AIwork4me/qwen-image-rocm/pull/17",
+ "q30_addendum_commit": "b7d093d"
 }

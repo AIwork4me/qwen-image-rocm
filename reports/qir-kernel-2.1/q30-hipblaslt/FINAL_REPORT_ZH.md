@@ -278,7 +278,11 @@
 - `bench/qir_kernel_21/q30/retrospective.py`
 - `bench/results/qir-kernel-2.1/q30-hipblaslt/*`（receipts）
 
-原始第一轮 Q30 数据保留并标注为 superseded；见 `Q30_RETRACTION_NOTICE.md`。PR/commit 链接在提交后写入 `FINAL_VERDICT.json` 和本报告的交付回执。
+原始第一轮 Q30 数据保留并标注为 superseded；见 `Q30_RETRACTION_NOTICE.md`。
+
+**Research PR:** https://github.com/AIwork4me/qwen-image-rocm/pull/17
+**Branch:** `mission/qir-kernel-2.1-q30-corrected`
+**Commit:** `b7d093d`
 
 ---
 

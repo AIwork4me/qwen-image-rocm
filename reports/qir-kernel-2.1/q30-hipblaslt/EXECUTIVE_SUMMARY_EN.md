@@ -63,3 +63,6 @@ Keep the QIR2.1 EXACT table. No customer autotune, no new layout adapter, no
 fused QKV, no default backend change. The XTX 24GB target remains physically
 unverified. Q30 will be re-run once the compute queue is reset; the guarded
 `cross_library.cpp` and the recovery runbook are in the repository.
+
+**PR:** https://github.com/AIwork4me/qwen-image-rocm/pull/17 (branch
+`mission/qir-kernel-2.1-q30-corrected`, commit `b7d093d`).

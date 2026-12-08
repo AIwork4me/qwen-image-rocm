@@ -437,8 +437,12 @@
   "gpu_wedge_rca": "reports/qir-kernel-2.1/q30-hipblaslt/LT_GPU_WEDGE_RCA.md",
   "scoreboard": "reports/qir-kernel-2.1/q30-hipblaslt/CROSS_LIBRARY_GEMM_SCOREBOARD.csv",
   "ledger": "bench/results/qir-kernel-2.1/q30-hipblaslt/EXACT_SOLUTION_SELECTION_LEDGER.jsonl",
-  "harness": "bench/qir_kernel_21/q30/cross_library.cpp"
+  "harness": "bench/qir_kernel_21/q30/cross_library.cpp",
+  "research_pr": "https://github.com/AIwork4me/qwen-image-rocm/pull/17"
  },
  "q30_legacy_guard": "bench/qir_kernel_21/q30 legacy scripts refuse to run unless Q30_ALLOW_LEGACY_INVALID=1",
- "q30_preflight_required": true
+ "q30_preflight_required": true,
+ "q30_research_pr": "https://github.com/AIwork4me/qwen-image-rocm/pull/17",
+ "q30_branch": "mission/qir-kernel-2.1-q30-corrected",
+ "q30_commit": "b7d093d"
 }
