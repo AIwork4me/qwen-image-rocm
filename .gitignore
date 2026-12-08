@@ -20,3 +20,6 @@ bench/results/linux-w7900/raw/
 bench/results/linux-w7900/p2-profile-profile/**/*_trace.csv
 kernels/rdna3/hipblaslt_sweep
 kernels/rdna3/rocblas_sweep
+
+# Q30 corrected harness build output (source is tracked)
+bench/qir_kernel_21/q30/cross_library

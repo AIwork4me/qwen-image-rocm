@@ -85,3 +85,23 @@ ROCM tree was observed.
 3. The stock baseline on gfx1100 is Tensile default unless
    `ROCBLAS_USE_HIPBLASLT=1`; our fair benchmark keeps the environment
    unforced and records the actual backend for each arm.
+
+## 6. Q30 corrected enumeration design (not executed)
+
+The corrected `cross_library.cpp` uses:
+
+- `rocblas_gemm_ex_get_solutions` on the concrete problem (beta API) and
+  executes every returned ID with `rocblas_gemm_algo_solution_index`;
+- direct `hipblaslt_ext::getAllAlgos` + `algoGetHeuristic` with the corrected
+  TN/NN descriptors;
+- a GPU uint16 compare kernel against the stock reference (no D2H per
+  candidate);
+- ABBA 10 warmup / 30 timed for stock, QIR2.1 exact, fastest rocBLAS exact,
+  fastest hipBLASLt exact and fastest hipBLASLt overall;
+- a CPU `--preflight` that rejects `ldc != m`, inner-dimension mismatch, and
+  the old `opB=T` NN mutation before any GPU allocation.
+
+The first layout self-test wedged the W7900 compute queue because an early
+helper passed `ldc = n` (tokens) instead of `ldc = m` (output features). The
+source is fixed and guarded; the fresh run is `BLOCKED_DEPENDENCY`. See
+`LT_GPU_WEDGE_RCA.md`.

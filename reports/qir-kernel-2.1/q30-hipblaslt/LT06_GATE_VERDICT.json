@@ -1,6 +1,14 @@
 {
  "mission": "QIR-KERNEL-2.1-Q30",
  "work_package": "LT06",
- "status": "NOT_APPLICABLE_NO_EXACT_CANDIDATE",
- "note": "no hipBLASLt exact candidate to qualify for workspace/residency"
+ "status": "ANALYTICAL_ONLY_GPU_BLOCKED",
+ "model_gib": 13.253,
+ "vae_gib": 0.629,
+ "qkv_gib": 3.0,
+ "mlp_gib": 9.0,
+ "qkv_duplicate_extra_gib": 3.0,
+ "rx7900xtx_qualification": "TARGET_HARDWARE_PENDING",
+ "new_candidate_workspace": "NOT_ESTABLISHED",
+ "historical_1024_24_peak_gib": 19.835,
+ "evidence": "bench/results/qir-kernel-2.1/q30-hipblaslt/BF16_MODEL_MEMORY.json"
 }

@@ -6,5 +6,7 @@
  "R3_full_dit": "QIR2.1 B-REF composition baseline (stock/A arm)",
  "selected_competition_baseline": "R2_qir21_exact for TN; R0_stock for NN",
  "qir21_composition_matrix": "bench/results/qir-kernel-2.1/q24_composition/COMPOSITION_EXPERIMENT_MATRIX.csv",
- "important": "do not use a slower historical stock to inflate Q30 gains; every Q30 case writes its own stock reference from PyTorch on the same tensors"
+ "important": "do not use a slower historical stock to inflate Q30 gains; every Q30 case writes its own stock reference from PyTorch on the same tensors",
+ "q30_fresh_baseline_status": "BLOCKED_GPU_QUEUE_WEDGE",
+ "q30_fresh_note": "R0/R1/R2 references are frozen; no fresh Q30 same-session A/B was completed. Historical QIR2.0 microbench values are used only as context."
 }

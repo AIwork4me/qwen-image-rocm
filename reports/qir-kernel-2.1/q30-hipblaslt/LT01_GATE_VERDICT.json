@@ -1,13 +1,17 @@
 {
  "mission": "QIR-KERNEL-2.1-Q30",
  "work_package": "LT01",
- "status": "PASS_NEGATIVE_ALL_15_SHAPES",
- "unique_shapes": 15,
- "shape_runs": 25,
+ "status": "RETROSPECTIVE_NEGATIVE_FRESH_BLOCKED",
+ "unique_core_shapes": 15,
+ "extended_shapes": 3,
+ "shape_runs_retrospective": 25,
  "max_candidates_per_shape": 128,
- "candidate_executions": "up_to_3200 (25 runs x 128 cap)",
- "exact_survivors": 0,
+ "candidate_executions_retrospective": 3200,
+ "exact_survivors_retrospective": 0,
  "enumeration": "ALL_COMPATIBLE_PLUS_HEURISTIC_CAPPED_128",
+ "exhaustive": false,
  "workspace_budget_mb": 512,
- "note": "no hipBLASLt TN candidate was raw-byte equal to the stock PyTorch reference"
+ "fresh_corrected_run": "NOT_RUN_GPU_WEDGE",
+ "note": "retrospective direct hipBLASLt TN: 0 raw-byte EXACT; no rocBLAS solution-index requalification; NN retracted",
+ "evidence": "bench/results/qir-kernel-2.1/q30-hipblaslt/RETROSPECTIVE_Q30_TN.csv"
 }

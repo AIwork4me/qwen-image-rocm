@@ -1,0 +1,101 @@
+{
+ "oracle": "pure_python_fp64_with_bf16_operands",
+ "gpu_executed": false,
+ "note": "CPU index algebra only; validates descriptor mapping and the NN retraction. Not a substitute for the GPU layout test, which is blocked by the wedged compute queue.",
+ "cases": [
+  {
+   "case": "square_tn_correct",
+   "expected": "Y = X W^T",
+   "max_rel_err": 0.0,
+   "pass": true
+  },
+  {
+   "case": "square_nn_correct",
+   "expected": "Y = X W' where W'=W^T",
+   "max_rel_err": 0.0,
+   "pass": true
+  },
+  {
+   "case": "square_old_nn_opb_T",
+   "expected": "Y",
+   "max_rel_err_vs_Y": 23.17825213658383,
+   "diagnosis": "opB=T contracts W(N,K) with X(M,K): invalid unless K==M; for K==M it computes W*X, not W*X^T",
+   "detected": true,
+   "pass": false
+  },
+  {
+   "case": "square_old_ldc_equals_tokens",
+   "expected": "Y",
+   "ldc_used": 64,
+   "ldc_required": 64,
+   "additional_elements_beyond_buffer": 0,
+   "diagnosis": "ldc must equal m=output_features for the compact allocation",
+   "applicable": false,
+   "detected": false,
+   "pass": false
+  },
+  {
+   "case": "square_stale_weight_not_transposed",
+   "expected": "Y",
+   "max_rel_err": 29.981007008480546,
+   "detected": true,
+   "pass": false
+  },
+  {
+   "case": "square_dtype_bf16_to_fp16_changes_bits",
+   "expected": "detect dtype change",
+   "bf16_bits": 29002,
+   "overflow_to_inf": true,
+   "detected": true,
+   "pass": false
+  },
+  {
+   "case": "nonsquare_tn_correct",
+   "expected": "Y = X W^T",
+   "max_rel_err": 0.0,
+   "pass": true
+  },
+  {
+   "case": "nonsquare_nn_correct",
+   "expected": "Y = X W' where W'=W^T",
+   "max_rel_err": 0.0,
+   "pass": true
+  },
+  {
+   "case": "nonsquare_old_nn_opb_T",
+   "expected": "Y",
+   "error": "inner dimension mismatch: 40x56 * 48x56",
+   "diagnosis": "invalid contraction unless K==M",
+   "detected": true,
+   "pass": false
+  },
+  {
+   "case": "nonsquare_old_ldc_equals_tokens",
+   "expected": "Y",
+   "ldc_used": 40,
+   "ldc_required": 48,
+   "additional_elements_beyond_buffer": 0,
+   "diagnosis": "ldc must equal m=output_features for the compact allocation",
+   "applicable": true,
+   "detected": true,
+   "pass": false
+  },
+  {
+   "case": "nonsquare_stale_weight_not_transposed",
+   "expected": "Y",
+   "error": "inner dimension mismatch: 56x40 * 56x48",
+   "detected": true,
+   "pass": false
+  },
+  {
+   "case": "nonsquare_dtype_bf16_to_fp16_changes_bits",
+   "expected": "detect dtype change",
+   "bf16_bits": 29002,
+   "overflow_to_inf": true,
+   "detected": true,
+   "pass": false
+  }
+ ],
+ "all_correct_cases_pass": true,
+ "all_mutations_detected": true
+}

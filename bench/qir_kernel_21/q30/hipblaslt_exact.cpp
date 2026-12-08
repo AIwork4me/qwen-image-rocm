@@ -1,3 +1,7 @@
+// LEGACY_UNSAFE — SUPERSEDED by cross_library.cpp.
+// This first Q30 harness used rocblas_gemm_algo_standard (ignored the solution
+// index) and an NN descriptor with opB=T. Do not run it for new work.
+// See ../../../reports/qir-kernel-2.1/q30-hipblaslt/Q30_RETRACTION_NOTICE.md
 // QIR-KERNEL-2.1 Q30: quality-constrained hipBLASLt vs rocBLAS competition.
 //
 // Reads raw BF16 A (M,K), B (TN: N,K; NN: K,N), reference C (M,N) written by

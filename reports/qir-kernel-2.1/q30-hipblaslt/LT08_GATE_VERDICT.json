@@ -1,6 +1,11 @@
 {
  "mission": "QIR-KERNEL-2.1-Q30",
  "work_package": "LT08",
- "status": "SOURCE_AUDIT_PASS_PHYSICAL_DEFERRED",
- "note": "rocBLAS negative=Tensile, positive=hipBLASLt, gfx1100 not default hipBLASLt; no latest-stack comparison"
+ "status": "SOURCE_PASS_PHYSICAL_DEFERRED",
+ "profiler": "NOT_RUN_GPU_WEDGE",
+ "kernel_microarch_rca": "NOT_ESTABLISHED",
+ "latest_stack_physical": "DEFERRED",
+ "established": "gfx1100 defaults to Tensile; negative index Tensile; positive index hipBLASLt; 0/3200 retrospective TN exact",
+ "hypotheses": "TN/NN exact-substitution opportunity not established",
+ "evidence": "reports/qir-kernel-2.1/q30-hipblaslt/UPSTREAM_CONTRIBUTION_CANDIDATES.md"
 }

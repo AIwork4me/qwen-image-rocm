@@ -5,8 +5,16 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import subprocess
+import sys
 from pathlib import Path
+
+if os.environ.get("Q30_ALLOW_LEGACY_INVALID") != "1":
+    sys.exit(
+        "LEGACY_INVALID: fused_qkv.py drives the first Q30 harness. "
+        "Use cross_library.cpp with --preflight for any new fused run."
+    )
 
 import torch
 from safetensors import safe_open

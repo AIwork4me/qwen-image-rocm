@@ -1,0 +1,3 @@
+arm,time_ms,status,notes
+original_linear,NOT_MEASURED_Q30,NO_OPPORTUNITY,no bias
+hipblaslt_bias_epilogue,NOT_RUN,NO_OPPORTUNITY,no bias

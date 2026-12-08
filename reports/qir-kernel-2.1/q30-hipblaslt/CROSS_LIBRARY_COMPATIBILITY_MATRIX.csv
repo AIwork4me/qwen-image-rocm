@@ -1,0 +1,7 @@
+backend,path,current_dispatch,exact_status,performance_status,admission,note
+rocBLAS Tensile,negative solution index via rocblas_gemm_ex_get_solutions,QIR2.1 TunableOp QIR21 exact table,PASS_QIR2.1_DELIVERY,HISTORICAL_QIR2.0_MICROBENCH,RETAINED,current product path
+rocBLAS hipBLASLt,positive solution index (needs hipBLASLt path),not used on gfx1100 default,NOT_ESTABLISHED,NOT_MEASURED,NOT_ADMITTED,fresh run blocked
+hipBLASLt direct TN,hipblaslt_ext algorithm,not used,0/3200 retrospective raw-byte EXACT,NOT_MEASURED_FOR_NONEXACT,NOT_ADMITTED,no exact survivor
+hipBLASLt direct NN,pre-transposed W' + opA=N/opB=N,not used,OLD_RESULT_RETRACTED,NOT_MEASURED,NOT_ADMITTED,corrected descriptor not run
+BF16 Fused QKV,concat Wq/Wk/Wv N=12288,not used,CPU_ALGEBRA_ONLY,NOT_MEASURED,NOT_ADMITTED,+3 GiB duplicate if used
+Epilogue GEMM+Bias,hipBLASLt bias epilogue,not applicable,NO_OPPORTUNITY,NO_OPPORTUNITY,NOT_APPLICABLE,base DiT has zero bias tensors

@@ -5,8 +5,16 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import statistics
+import sys
 from pathlib import Path
+
+if os.environ.get("Q30_ALLOW_LEGACY_INVALID") != "1":
+    sys.exit(
+        "LEGACY_INVALID: nn_layout_test.py uses the retracted NN descriptor. "
+        "Use cross_library.cpp with --preflight."
+    )
 
 import torch
 from safetensors import safe_open

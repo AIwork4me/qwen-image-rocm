@@ -1,0 +1,7 @@
+path,operation,bias_present,epilogue_candidate,model_share,status
+attention.to_q/k/v/out,BF16 GEMM,false,none,dominant,NO_OPPORTUNITY
+mlp.gate_up,BF16 GEMM,false,none,major,NO_OPPORTUNITY
+mlp.out,BF16 GEMM + SwiGLU input act,false,none,moderate,NO_OPPORTUNITY_FOR_HIPBLASLT_BIAS
+img_in/proj_out,BF16 GEMM,false,none,small,NO_OPPORTUNITY
+modulation/timestep,small linear,false,none,small,NO_OPPORTUNITY
+FunControl editing branch,linear with default bias,possible,not base path,not measured,OUT_OF_SCOPE_NOT_PHYSICALLY_VERIFIED

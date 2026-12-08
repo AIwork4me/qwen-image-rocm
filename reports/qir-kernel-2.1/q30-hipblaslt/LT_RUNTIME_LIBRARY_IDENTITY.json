@@ -41,5 +41,8 @@
   "default_solution": "0 or -1",
   "gfx1100_default_hipblaslt": false,
   "forced_env": "ROCBLAS_USE_HIPBLASLT=1"
- }
+ },
+ "post_incident_gpu_queue_state": "WEDGED_COMPUTE_QUEUE",
+ "q30_fresh_run_status": "BLOCKED_DEPENDENCY",
+ "qir21_actual_dispatch_status": "PASS_577_TABLE_HITS_3_STEP_1024"
 }
