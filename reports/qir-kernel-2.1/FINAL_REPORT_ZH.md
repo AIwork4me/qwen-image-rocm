@@ -110,7 +110,7 @@ RX 7900 XTX、人工评审和 16h 长窗仍未完成，因此
 - Source RCA: negative rocBLAS IDs are Tensile; positive IDs are hipBLASLt;
   gfx1100 is not a default-hipBLASLt architecture.
 - 15 core + 3 extended TN shapes, up to 128 retrospective candidates each:
-  3,200 executions, **0 hipBLASLt raw-byte EXACT survivors** against stock.
+  3,200 candidate entries (1,391 executed), **0 hipBLASLt raw-byte EXACT survivors** against stock.
   This is retrospective, not a fresh controlled A/B.
 - **Retraction:** the earlier “pre-transposed NN 1.685 ms / 1.57x” result is
   invalid. The old NN descriptor used `opB=T` and computed a different

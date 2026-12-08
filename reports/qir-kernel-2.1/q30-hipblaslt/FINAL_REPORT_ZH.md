@@ -14,7 +14,7 @@
 |---|---|---|
 | LT00 源码/运行时审计 | **PASS** | 负 index = Tensile，正 index = hipBLASLt；gfx1100 默认 Tensor；库 hash 已锁定 |
 | LT01 15-shape 真实 Shape 清单 | **PASS** | 15 个核心 + 3 个 16384 扩展 Shape |
-| LT01 旧 Q30 TN 数值筛查 | **RETROSPECTIVE_PASS_NEGATIVE** | 3,200 次候选执行，0 个 raw-byte EXACT；但基线臂不完整 |
+| LT01 旧 Q30 TN 数值筛查 | **RETROSPECTIVE_PASS_NEGATIVE** | 3,200 个 candidate entry，1,391 次实际执行，0 个 raw-byte EXACT；但基线臂不完整 |
 | LT01 修正后 GPU 枚举/比较 | **BLOCKED** | GPU queue wedge；`cross_library.cpp` 已修正并加 preflight |
 | LT02 Fair cross-library A/B | **BLOCKED** | 未得到受控同环境计时 |
 | LT03 TN/NN Layout | **NN 结果撤回** | 旧 NN descriptor 错误；修正版 CPU oracle 通过，GPU 未跑 |
@@ -65,7 +65,7 @@
 |---|---|---|
 | QIR2.0 EXACT 选型 | 6 个代表 Shape × 160 个 rocBLAS candidate | 每 Shape 74 个 EXACT survivor；见 `EXACT_SOLUTION_PROVENANCE_MATRIX.csv` |
 | QIR2.0 未覆盖 Shape | 9/15 个交付 Shape | **无 per-shape candidate enumeration**，只有后续 15-shape microbench |
-| Q30 旧 direct hipBLASLt TN | 15 核心 + 3 扩展 × 最多 128 个去重 algorithm | 3,200 次执行；0 raw-byte EXACT；max_abs 0.015625–1.0（随输出量级，约 1 BF16 ulp 级） |
+| Q30 旧 direct hipBLASLt TN | 15 核心 + 3 扩展 × 最多 128 个去重 algorithm | 3,200 个 entry、1,391 次执行；0 raw-byte EXACT；max_abs 0.015625–1.0（随输出量级，约 1 BF16 ulp 级） |
 | Q30 旧 NN | 3 个 Shape | **INVALID**：`opB=T`，max_abs 34.19–70.0 |
 | Q30 修正版 harness | 已编译、已加 `--preflight`、30/30 TN+NN Shape preflight PASS、CPU oracle 通过 | **GPU 未执行**：queue wedge |
 | Workspace 0/32/128/256/512 MiB | 旧 TN 筛查在 M=4096,N=24576 上全部 0 EXACT | 不能证明全 workspace space |
@@ -236,7 +236,7 @@
 
 - `bench/qir_kernel_21/q30/cross_library.cpp`（修正版，含 preflight）；
 - `layout_oracle.py`、`qkv_fusion_oracle.py`、`model_memory.py`；
-- `RETROSPECTIVE_Q30_TN.csv`（15+3 Shape，3,200 次候选执行，0 EXACT）；
+- `RETROSPECTIVE_Q30_TN.csv`（15+3 Shape，3,200 个 candidate entry / 1,391 次执行，0 EXACT）；
 - `CROSS_LIBRARY_GEMM_SCOREBOARD.csv`、`EXACT_SOLUTION_PROVENANCE_MATRIX.csv`。
 
 已复现的问题（不是 Bug）：

@@ -73,6 +73,7 @@ def main() -> int:
         "tn_runs": len(rows),
         "tn_exact_survivors": sum(r["exact"] for r in rows),
         "tn_candidates": sum(r["candidates"] or 0 for r in rows),
+        "tn_executed_candidates": sum(r["ran"] or 0 for r in rows),
         "tn_stock_cpp_bitwise_all": all(r["stock_cpp_bitwise_vs_ref"] for r in rows),
         "tn_max_abs_range": [
             min((r["max_abs_min"] for r in rows if r["max_abs_min"] is not None), default=None),

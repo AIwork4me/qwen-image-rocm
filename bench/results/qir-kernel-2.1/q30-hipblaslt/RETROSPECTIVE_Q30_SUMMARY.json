@@ -4,6 +4,7 @@
  "tn_runs": 25,
  "tn_exact_survivors": 0,
  "tn_candidates": 3200,
+ "tn_executed_candidates": 1391,
  "tn_stock_cpp_bitwise_all": true,
  "tn_max_abs_range": [
   0.015625,

@@ -260,7 +260,7 @@
  "rx7900xtx_qualification": "TARGET_HARDWARE_PENDING",
  "latest_rocm_physical_status": "LATEST_STACK_PHYSICAL_TEST_DEFERRED",
  "upstream_contribution_candidates": [
-  "gfx1100 BF16 TN exact-substitution gap: 0/3200 retrospective raw-byte EXACT",
+  "gfx1100 BF16 TN exact-substitution gap: 0/1391 executed (3200 entries) retrospective raw-byte EXACT",
   "gfx1100 default backend is Tensile; positive rocBLAS index needs hipBLASLt opt-in",
   "TN/NN layout opportunity is unproven; old NN claim retracted"
  ],
@@ -351,11 +351,12 @@
   "note": "QIR2.1 qualified_shapes.json points at evidence/GEMM_SELECTION_W7900.jsonl; that file exists only in the QIR2.0 package and covers 6 representative shapes."
  },
  "q30_retrospective_tn": {
-  "source": "external lab corpus /work/qir21/q30/cases; hashes and parser retained",
+  "source": "external lab corpus /work/qir21/q30/cases; hashes and parser retained (RAW_ARTIFACT_NOT_RETAINED outside lab)",
   "tn_shapes": 18,
   "tn_runs": 25,
   "tn_exact_survivors": 0,
   "tn_candidates": 3200,
+  "tn_executed_candidates": 1391,
   "tn_stock_cpp_bitwise_all": true,
   "tn_max_abs_range": [
    0.015625,
@@ -444,5 +445,6 @@
  "q30_preflight_required": true,
  "q30_research_pr": "https://github.com/AIwork4me/qwen-image-rocm/pull/17",
  "q30_branch": "mission/qir-kernel-2.1-q30-corrected",
- "q30_commit": "b7d093d"
+ "q30_commit": "b7d093d",
+ "hipblaslt_executed_candidate_count": 1391
 }

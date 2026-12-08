@@ -11,7 +11,7 @@ owners. It separates **reproduced facts** from **hypotheses**.
 - Problem: `Y = X W^T` with M ∈ {4096, 6912, 8160, 12288, 16512}, N=4096 / 24576,
   K=4096 / 12288, BF16 inputs, FP32 compute, BF16 output, alpha=1, beta=0.
 - Result: 15 core shapes, up to 128 deduplicated direct hipBLASLt TN algorithms,
-  3,200 executions, **0 raw-byte EXACT survivors** against the stock
+  3,200 candidate entries (1,391 executed), **0 raw-byte EXACT survivors** against the stock
   rocBLAS/Tensile reference. All candidates are numerically close
   (`max_abs` = 0.015625–1.0, output-magnitude dependent, ~1 BF16 ulp), i.e. this
   is a legal reduction-order difference, not a correctness bug.

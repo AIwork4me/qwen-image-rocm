@@ -20,7 +20,7 @@ its NN descriptor used `opB=T` and computed a different contraction
    hipBLASLt (one-based). `gfx1100` is not a default-hipBLASLt architecture.
    QIR2.1 `Gemm_Rocblas_-1140856068/-1140856061` are Tensile.
 2. **Retrospective TN screen.** 15 core + 3 extended shapes, up to 128
-   deduplicated hipBLASLt algorithms, 3,200 candidate executions, **0 raw-byte
+   deduplicated hipBLASLt algorithms, 3,200 candidate entries (1,391 executed), **0 raw-byte
    EXACT survivors** against the stock reference. All candidate outputs differ
    by roughly one BF16 ulp; the stock C++ call is bitwise-equal to the Python
    reference. This is real but retrospective: it did not requalify the rocBLAS

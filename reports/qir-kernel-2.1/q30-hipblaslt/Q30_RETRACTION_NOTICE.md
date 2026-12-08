@@ -28,7 +28,7 @@ claims remain valid.
 
 * The **TN numerical screen** in `RETROSPECTIVE_Q30_TN.csv`: 15 core shapes
   (plus 3 extended) × up to 128 deduplicated hipBLASLt algorithms; 3,200
-  candidate executions; **0 raw-byte EXACT survivors** against the stock
+  candidate entries (1,391 executed); **0 raw-byte EXACT survivors** against the stock
   reference. The C++ stock call was bitwise-equal to the Python reference for
   every retained case, and the TN descriptors are the standard model layout.
   This is a real negative for direct hipBLASLt TN, but it is **not** a fresh

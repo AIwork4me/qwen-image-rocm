@@ -6,12 +6,13 @@
  "extended_shapes": 3,
  "shape_runs_retrospective": 25,
  "max_candidates_per_shape": 128,
- "candidate_executions_retrospective": 3200,
+ "candidate_executions_retrospective": 1391,
  "exact_survivors_retrospective": 0,
  "enumeration": "ALL_COMPATIBLE_PLUS_HEURISTIC_CAPPED_128",
  "exhaustive": false,
  "workspace_budget_mb": 512,
  "fresh_corrected_run": "NOT_RUN_GPU_WEDGE",
  "note": "retrospective direct hipBLASLt TN: 0 raw-byte EXACT; no rocBLAS solution-index requalification; NN retracted",
- "evidence": "bench/results/qir-kernel-2.1/q30-hipblaslt/RETROSPECTIVE_Q30_TN.csv"
+ "evidence": "bench/results/qir-kernel-2.1/q30-hipblaslt/RETROSPECTIVE_Q30_TN.csv",
+ "candidate_entries_retrospective": 3200
 }
