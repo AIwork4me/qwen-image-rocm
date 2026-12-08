@@ -148,7 +148,10 @@ def main() -> int:
         ),
         dict(
             claim_id="C10",
-            claim_description="Standalone 16512-token K/V layout cliff exists but in-model gain is not established",
+            claim_description=(
+                "Standalone 16512-token K/V layout cliff exists but "
+                "in-model gain is not established"
+            ),
             baseline_run_id="QIR20-LAYOUT-BASE",
             candidate_run_id="QIR20-LAYOUT-RESEARCH",
             source_code_path="delivery/qir-kernel-2.0/src/attention_layout.py",
