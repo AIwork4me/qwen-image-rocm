@@ -1,0 +1,13 @@
+# Verified stack (W7900 qualification). Do not upgrade silently.
+torch==2.10.0+rocm7.2.4.git3d3aa833
+triton==3.6.0+rocm7.2.4.git4ed88892
+comfy-kitchen==0.2.40
+numpy==2.4.6
+scipy==1.17.1
+pillow==12.2.0
+safetensors>=0.4
+lpips>=0.1.4
+rapidocr_onnxruntime>=1.3
+# System: ROCm 7.2.4 userspace / 7.1.3.31500000 driver
+#         rocBLAS 5.2.0.dabb6df2b9 / hipBLASLt 100202-dabb6df2b9
+#         ComfyUI 0.43.0 b5a432157de6b8884f81104cd02926adf4d597e4

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "profile_id": "QIR20-F0-ATTENTION",
+  "status": "BLOCKED_DEPENDENCY",
+  "reason": "flash_attn with FLASH_ATTENTION_TRITON_AMD_ENABLE (the product F0 backend) was not installed in the mission environment, and the product qwen_f0.py source was not accessible. No offline autotune result is claimed.",
+  "attempted": [
+    "pip download flash-attn (PyPI CUDA build) fails on ROCm; ROCm source build was not executed inside the frozen baseline window",
+    "ROCm/flash-attention source inspected; Triton backend install requires the aiter submodule and may replace Triton"
+  ],
+  "shapes": {},
+  "fallback": "stock ComfyUI SDPA priority (flash/AOTriton -> efficient -> math)",
+  "required_to_qualify": [
+    "Freeze the product F0/AITER/Triton source and exact environment variables",
+    "Record the actual default F0 kernel configuration",
+    "Run FLASH_ATTENTION_TRITON_AMD_AUTOTUNE=TRUE offline per shape",
+    "Prove BF16 QK/softmax/PV semantics, masks, odd lengths and non-contiguous inputs",
+    "Qualify the resulting per-shape JSON offline; never autotune on the customer device"
+  ]
+}

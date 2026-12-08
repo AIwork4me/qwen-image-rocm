@@ -1,0 +1,50 @@
+[
+  {
+    "label": "1024x1024_s24",
+    "sheet": "HUMAN_REVIEW_PACKAGE/1024x1024_s24_AB.png",
+    "A": "/opt/work/qir20/raw/final_1024_s24/final_1024_s24/base_r1.png",
+    "B": "/opt/work/qir20/raw/final_1024_s24/final_1024_s24/exact_r1.png"
+  },
+  {
+    "label": "1024x1024_s40",
+    "sheet": "HUMAN_REVIEW_PACKAGE/1024x1024_s40_AB.png",
+    "A": "/opt/work/qir20/raw/m_1024_s40/m_1024_s40/exact_r1.png",
+    "B": "/opt/work/qir20/raw/m_1024_s40/m_1024_s40/base_r1.png"
+  },
+  {
+    "label": "1024x1024_s24_seed1337",
+    "sheet": "HUMAN_REVIEW_PACKAGE/1024x1024_s24_seed1337_AB.png",
+    "A": "/opt/work/qir20/raw/final_1024_s24_seed1337/seed1337/exact_r1.png",
+    "B": "/opt/work/qir20/raw/final_1024_s24_seed1337/seed1337/base_r1.png"
+  },
+  {
+    "label": "1024x1024_s24_p3",
+    "sheet": "HUMAN_REVIEW_PACKAGE/1024x1024_s24_p3_AB.png",
+    "A": "/opt/work/qir20/raw/final_p3_1024_s24/p3_1024_s24/exact_r1.png",
+    "B": "/opt/work/qir20/raw/final_p3_1024_s24/p3_1024_s24/base_r1.png"
+  },
+  {
+    "label": "1536x1152_s24",
+    "sheet": "HUMAN_REVIEW_PACKAGE/1536x1152_s24_AB.png",
+    "A": "/opt/work/qir20/raw/ab_exact_1536x1152_s24/exact_1536x1152_s24/exact_r1.png",
+    "B": "/opt/work/qir20/raw/ab_exact_1536x1152_s24/exact_1536x1152_s24/base_r1.png"
+  },
+  {
+    "label": "1920x1088_s24",
+    "sheet": "HUMAN_REVIEW_PACKAGE/1920x1088_s24_AB.png",
+    "A": "/opt/work/qir20/raw/m_1920x1088_s24/m_1920x1088_s24/base_r1.png",
+    "B": "/opt/work/qir20/raw/m_1920x1088_s24/m_1920x1088_s24/exact_r1.png"
+  },
+  {
+    "label": "1536x2048_s24",
+    "sheet": "HUMAN_REVIEW_PACKAGE/1536x2048_s24_AB.png",
+    "A": "/opt/work/qir20/raw/m_1536x2048_s24/m_1536x2048_s24/exact_r1.png",
+    "B": "/opt/work/qir20/raw/m_1536x2048_s24/m_1536x2048_s24/base_r1.png"
+  },
+  {
+    "label": "2752x1536_s24",
+    "sheet": "HUMAN_REVIEW_PACKAGE/2752x1536_s24_AB.png",
+    "A": "/opt/work/qir20/raw/ab_exact_2752x1536_s24/exact_2752x1536_s24/exact_r1.png",
+    "B": "/opt/work/qir20/raw/ab_exact_2752x1536_s24/exact_2752x1536_s24/base_r1.png"
+  }
+]

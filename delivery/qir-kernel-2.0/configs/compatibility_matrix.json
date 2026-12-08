@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-08T00:00:00Z",
+  "rows": [
+    {
+      "hardware": "AMD Radeon PRO W7900-class 48GB",
+      "gfx": "gfx1100",
+      "vram_gb": 48,
+      "stack": "ROCm 7.2.4 / torch 2.10.0+rocm7.2.4 / rocBLAS 5.2.0",
+      "exact_gemm": "QUALIFIED_PHYSICAL",
+      "physical_validation": "W7900",
+      "notes": "48GiB lab card; 2752x1536 peak observed 33.5GB"
+    },
+    {
+      "hardware": "AMD Radeon RX 7900 XTX 24GB",
+      "gfx": "gfx1100",
+      "vram_gb": 24,
+      "stack": "unknown on target",
+      "exact_gemm": "TARGET_HARDWARE_PENDING",
+      "physical_validation": "NOT_RUN",
+      "notes": "same gfx arch is not a hardware qualification; no unit available"
+    },
+    {
+      "hardware": "other gfx1100",
+      "gfx": "gfx1100",
+      "vram_gb": null,
+      "stack": "any",
+      "exact_gemm": "DISABLED_FAIL_CLOSED",
+      "physical_validation": "NOT_RUN",
+      "notes": "profile match requires 48GiB VRAM range and exact stack validators"
+    },
+    {
+      "hardware": "any non-gfx1100",
+      "gfx": "other",
+      "vram_gb": null,
+      "stack": "any",
+      "exact_gemm": "UNSUPPORTED",
+      "physical_validation": "NOT_RUN",
+      "notes": "rocBLAS solution IDs are architecture-specific"
+    }
+  ]
+}

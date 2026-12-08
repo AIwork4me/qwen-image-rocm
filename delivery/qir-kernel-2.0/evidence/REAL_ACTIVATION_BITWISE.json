@@ -1,0 +1,82 @@
+[
+  {
+    "key": "1x4096x4096",
+    "rows": 1,
+    "solution": -1140856068,
+    "rc": 0,
+    "bitwise": true,
+    "max_abs": 0.0
+  },
+  {
+    "key": "2x16384x4096",
+    "status": "not_a_primary_gemm"
+  },
+  {
+    "key": "2x4096x256",
+    "status": "not_a_primary_gemm"
+  },
+  {
+    "key": "2x4096x4096",
+    "rows": 2,
+    "solution": -1140856068,
+    "rc": 0,
+    "bitwise": true,
+    "max_abs": 0.0
+  },
+  {
+    "key": "4096x24576x4096",
+    "rows": 256,
+    "solution": -1140856061,
+    "rc": 0,
+    "bitwise": true,
+    "max_abs": 0.0
+  },
+  {
+    "key": "4096x4096x12288",
+    "rows": 256,
+    "solution": -1140856068,
+    "rc": 0,
+    "bitwise": true,
+    "max_abs": 0.0
+  },
+  {
+    "key": "4096x4096x4096",
+    "rows": 256,
+    "solution": -1140856068,
+    "rc": 0,
+    "bitwise": true,
+    "max_abs": 0.0
+  },
+  {
+    "key": "4096x4096x64",
+    "status": "not_a_primary_gemm"
+  },
+  {
+    "key": "4096x64x4096",
+    "status": "not_a_primary_gemm"
+  },
+  {
+    "key": "52x24576x4096",
+    "rows": 52,
+    "solution": -1140856061,
+    "rc": 0,
+    "bitwise": true,
+    "max_abs": 0.0
+  },
+  {
+    "key": "52x4096x12288",
+    "rows": 52,
+    "solution": -1140856068,
+    "rc": 0,
+    "bitwise": false,
+    "max_abs": 0.03125
+  },
+  {
+    "key": "52x4096x4096",
+    "rows": 52,
+    "solution": -1140856068,
+    "rc": 0,
+    "bitwise": true,
+    "max_abs": 0.0
+  }
+]

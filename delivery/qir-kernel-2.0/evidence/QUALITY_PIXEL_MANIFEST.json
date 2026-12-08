@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "note": "decoded RGB pixel hashes; PNG file hashes are metadata-dependent",
+  "pairs": [
+    {
+      "label": "1024x1024_s24",
+      "base_path": "/opt/work/qir20/raw/final_1024_s24/final_1024_s24/base_r1.png",
+      "exact_path": "/opt/work/qir20/raw/final_1024_s24/final_1024_s24/exact_r1.png",
+      "base_pixel_sha256": "9ac1cf72e38ca0bb62eccbd2ea5b2fc28db8d9d635a9f575292995d48a6f7cbc",
+      "exact_pixel_sha256": "9ac1cf72e38ca0bb62eccbd2ea5b2fc28db8d9d635a9f575292995d48a6f7cbc",
+      "pixel_exact": true,
+      "base_file_sha256": "3e951aaf38fa8f9bb8f4118053187676a8c1a97371b0c07332caa6a88cfcd987",
+      "exact_file_sha256": "635156b4e5df511186d776f159b7d459ed1e5ab3405521e3fe9dabf71c85b8a3"
+    },
+    {
+      "label": "1024x1024_s40",
+      "base_path": "/opt/work/qir20/raw/m_1024_s40/m_1024_s40/base_r1.png",
+      "exact_path": "/opt/work/qir20/raw/m_1024_s40/m_1024_s40/exact_r1.png",
+      "base_pixel_sha256": "c5b6ef170de73231da12b766f0630110d62846fd964a4697a16a48d169be9543",
+      "exact_pixel_sha256": "c5b6ef170de73231da12b766f0630110d62846fd964a4697a16a48d169be9543",
+      "pixel_exact": true,
+      "base_file_sha256": "a2764b31a2c833ca6c09b130085170609653757e28af76a6180d61d39807fc72",
+      "exact_file_sha256": "a22df1ac1283fc119aefe00822c92bcf660151c940c75067392493339804f28c"
+    },
+    {
+      "label": "1024x1024_s24_seed1337",
+      "base_path": "/opt/work/qir20/raw/final_1024_s24_seed1337/seed1337/base_r1.png",
+      "exact_path": "/opt/work/qir20/raw/final_1024_s24_seed1337/seed1337/exact_r1.png",
+      "base_pixel_sha256": "ec75d42749ef62a1b1278a63fdcbbe4239ce79d46312e5fbde228695147d4b10",
+      "exact_pixel_sha256": "ec75d42749ef62a1b1278a63fdcbbe4239ce79d46312e5fbde228695147d4b10",
+      "pixel_exact": true,
+      "base_file_sha256": "dc209449ab190fd2ed0108e66f7f2cd9b3c7986ffa46d5412f8e1cf973fb5aa6",
+      "exact_file_sha256": "6dc5a6376cb8012a7b2466a403e1361ee0039e4ecd2c501ea03269456d29d90d"
+    },
+    {
+      "label": "1024x1024_s24_p3",
+      "base_path": "/opt/work/qir20/raw/final_p3_1024_s24/p3_1024_s24/base_r1.png",
+      "exact_path": "/opt/work/qir20/raw/final_p3_1024_s24/p3_1024_s24/exact_r1.png",
+      "base_pixel_sha256": "52997e6e3cd5d2ec3bd6876a9e822add9b16d79be4dff7ec8840c4e05a95c8ed",
+      "exact_pixel_sha256": "52997e6e3cd5d2ec3bd6876a9e822add9b16d79be4dff7ec8840c4e05a95c8ed",
+      "pixel_exact": true,
+      "base_file_sha256": "2463359d477b7682f6eb8f9240c740bcfb11ea367bc3a70cf978908f6d6c8079",
+      "exact_file_sha256": "4e5907053a9983c73de7b5d132b1a63133229e2b4fbe6151867b697e10a38605"
+    },
+    {
+      "label": "1536x1152_s24",
+      "base_path": "/opt/work/qir20/raw/ab_exact_1536x1152_s24/exact_1536x1152_s24/base_r1.png",
+      "exact_path": "/opt/work/qir20/raw/ab_exact_1536x1152_s24/exact_1536x1152_s24/exact_r1.png",
+      "base_pixel_sha256": "9b1587c3db26f1e0e0ba80470200608546bf8d58a5441715638b230b15cb9537",
+      "exact_pixel_sha256": "9b1587c3db26f1e0e0ba80470200608546bf8d58a5441715638b230b15cb9537",
+      "pixel_exact": true,
+      "base_file_sha256": "da8db356afe6e040e69a6e7ff98111f60d8d89319614ce407d4bf1e28bbdd6fb",
+      "exact_file_sha256": "5a44d200842f10a9f7dcafa7a430e4b3650d2f4b08f9c99ca838182db930ce92"
+    },
+    {
+      "label": "1920x1088_s24",
+      "base_path": "/opt/work/qir20/raw/m_1920x1088_s24/m_1920x1088_s24/base_r1.png",
+      "exact_path": "/opt/work/qir20/raw/m_1920x1088_s24/m_1920x1088_s24/exact_r1.png",
+      "base_pixel_sha256": "8339482dc32a40ac5101e71c37dc58b2be18305f30083f3f0c90ad2887155e7e",
+      "exact_pixel_sha256": "8339482dc32a40ac5101e71c37dc58b2be18305f30083f3f0c90ad2887155e7e",
+      "pixel_exact": true,
+      "base_file_sha256": "5f21c8c0dd57811741ee9b230207c8cd449ae2b838d8ca01be90f8c42c071afd",
+      "exact_file_sha256": "2d17f457dc246980c37439b89db39e795b5cfe3ec722809f149cab87a0169e48"
+    },
+    {
+      "label": "1536x2048_s24",
+      "base_path": "/opt/work/qir20/raw/m_1536x2048_s24/m_1536x2048_s24/base_r1.png",
+      "exact_path": "/opt/work/qir20/raw/m_1536x2048_s24/m_1536x2048_s24/exact_r1.png",
+      "base_pixel_sha256": "183c20de4dae8f089f8ee9f1eff42b015602d2c2ddc0d1a9fbd1276e30bcb6fb",
+      "exact_pixel_sha256": "183c20de4dae8f089f8ee9f1eff42b015602d2c2ddc0d1a9fbd1276e30bcb6fb",
+      "pixel_exact": true,
+      "base_file_sha256": "af45b4e972c0b15d71a1c6cc2c758a813aa4e1296197ecafef9244e6b9678200",
+      "exact_file_sha256": "6f787242c9559d994e5fb01656764ef376d470dd9ec567d29098ee40ff685f9d"
+    },
+    {
+      "label": "2752x1536_s24",
+      "base_path": "/opt/work/qir20/raw/ab_exact_2752x1536_s24/exact_2752x1536_s24/base_r1.png",
+      "exact_path": "/opt/work/qir20/raw/ab_exact_2752x1536_s24/exact_2752x1536_s24/exact_r1.png",
+      "base_pixel_sha256": "84e544d4a28ed8c2d7eb6cce4242d223242648f00715fcea7e609d302ccb93e4",
+      "exact_pixel_sha256": "84e544d4a28ed8c2d7eb6cce4242d223242648f00715fcea7e609d302ccb93e4",
+      "pixel_exact": true,
+      "base_file_sha256": "3a4e36006ef21f31f8ddd24268d909af5d96d382bff2e2608e4f9af1562e32ba",
+      "exact_file_sha256": "7f883b6896bdd843035d8a7babe6a9fe9788aea9a03fcabe7065f28cf86b263d"
+    }
+  ],
+  "images": [
+    {
+      "path": "/opt/work/qir20/raw/final_1024_s24/final_1024_s24/base_r1.png",
+      "pixel_sha256": "9ac1cf72e38ca0bb62eccbd2ea5b2fc28db8d9d635a9f575292995d48a6f7cbc",
+      "arm": "base",
+      "label": "1024x1024_s24"
+    },
+    {
+      "path": "/opt/work/qir20/raw/final_1024_s24/final_1024_s24/exact_r1.png",
+      "pixel_sha256": "9ac1cf72e38ca0bb62eccbd2ea5b2fc28db8d9d635a9f575292995d48a6f7cbc",
+      "arm": "exact",
+      "label": "1024x1024_s24"
+    },
+    {
+      "path": "/opt/work/qir20/raw/m_1024_s40/m_1024_s40/base_r1.png",
+      "pixel_sha256": "c5b6ef170de73231da12b766f0630110d62846fd964a4697a16a48d169be9543",
+      "arm": "base",
+      "label": "1024x1024_s40"
+    },
+    {
+      "path": "/opt/work/qir20/raw/m_1024_s40/m_1024_s40/exact_r1.png",
+      "pixel_sha256": "c5b6ef170de73231da12b766f0630110d62846fd964a4697a16a48d169be9543",
+      "arm": "exact",
+      "label": "1024x1024_s40"
+    },
+    {
+      "path": "/opt/work/qir20/raw/final_1024_s24_seed1337/seed1337/base_r1.png",
+      "pixel_sha256": "ec75d42749ef62a1b1278a63fdcbbe4239ce79d46312e5fbde228695147d4b10",
+      "arm": "base",
+      "label": "1024x1024_s24_seed1337"
+    },
+    {
+      "path": "/opt/work/qir20/raw/final_1024_s24_seed1337/seed1337/exact_r1.png",
+      "pixel_sha256": "ec75d42749ef62a1b1278a63fdcbbe4239ce79d46312e5fbde228695147d4b10",
+      "arm": "exact",
+      "label": "1024x1024_s24_seed1337"
+    },
+    {
+      "path": "/opt/work/qir20/raw/final_p3_1024_s24/p3_1024_s24/base_r1.png",
+      "pixel_sha256": "52997e6e3cd5d2ec3bd6876a9e822add9b16d79be4dff7ec8840c4e05a95c8ed",
+      "arm": "base",
+      "label": "1024x1024_s24_p3"
+    },
+    {
+      "path": "/opt/work/qir20/raw/final_p3_1024_s24/p3_1024_s24/exact_r1.png",
+      "pixel_sha256": "52997e6e3cd5d2ec3bd6876a9e822add9b16d79be4dff7ec8840c4e05a95c8ed",
+      "arm": "exact",
+      "label": "1024x1024_s24_p3"
+    },
+    {
+      "path": "/opt/work/qir20/raw/ab_exact_1536x1152_s24/exact_1536x1152_s24/base_r1.png",
+      "pixel_sha256": "9b1587c3db26f1e0e0ba80470200608546bf8d58a5441715638b230b15cb9537",
+      "arm": "base",
+      "label": "1536x1152_s24"
+    },
+    {
+      "path": "/opt/work/qir20/raw/ab_exact_1536x1152_s24/exact_1536x1152_s24/exact_r1.png",
+      "pixel_sha256": "9b1587c3db26f1e0e0ba80470200608546bf8d58a5441715638b230b15cb9537",
+      "arm": "exact",
+      "label": "1536x1152_s24"
+    },
+    {
+      "path": "/opt/work/qir20/raw/m_1920x1088_s24/m_1920x1088_s24/base_r1.png",
+      "pixel_sha256": "8339482dc32a40ac5101e71c37dc58b2be18305f30083f3f0c90ad2887155e7e",
+      "arm": "base",
+      "label": "1920x1088_s24"
+    },
+    {
+      "path": "/opt/work/qir20/raw/m_1920x1088_s24/m_1920x1088_s24/exact_r1.png",
+      "pixel_sha256": "8339482dc32a40ac5101e71c37dc58b2be18305f30083f3f0c90ad2887155e7e",
+      "arm": "exact",
+      "label": "1920x1088_s24"
+    },
+    {
+      "path": "/opt/work/qir20/raw/m_1536x2048_s24/m_1536x2048_s24/base_r1.png",
+      "pixel_sha256": "183c20de4dae8f089f8ee9f1eff42b015602d2c2ddc0d1a9fbd1276e30bcb6fb",
+      "arm": "base",
+      "label": "1536x2048_s24"
+    },
+    {
+      "path": "/opt/work/qir20/raw/m_1536x2048_s24/m_1536x2048_s24/exact_r1.png",
+      "pixel_sha256": "183c20de4dae8f089f8ee9f1eff42b015602d2c2ddc0d1a9fbd1276e30bcb6fb",
+      "arm": "exact",
+      "label": "1536x2048_s24"
+    },
+    {
+      "path": "/opt/work/qir20/raw/ab_exact_2752x1536_s24/exact_2752x1536_s24/base_r1.png",
+      "pixel_sha256": "84e544d4a28ed8c2d7eb6cce4242d223242648f00715fcea7e609d302ccb93e4",
+      "arm": "base",
+      "label": "2752x1536_s24"
+    },
+    {
+      "path": "/opt/work/qir20/raw/ab_exact_2752x1536_s24/exact_2752x1536_s24/exact_r1.png",
+      "pixel_sha256": "84e544d4a28ed8c2d7eb6cce4242d223242648f00715fcea7e609d302ccb93e4",
+      "arm": "exact",
+      "label": "2752x1536_s24"
+    }
+  ]
+}

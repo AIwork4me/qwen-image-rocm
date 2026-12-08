@@ -1,0 +1,20 @@
+{
+  "gate": "QIR20-QUALITY-V1",
+  "quality_class": "EXACT",
+  "measured": {
+    "operator_bitwise_15_shapes": true,
+    "real_activation_rows_bitwise": true,
+    "dit_trajectory_bitwise_1024_24": "24/24",
+    "decoded_pixel_exact_configs": 8,
+    "ocr_cer_p3": 0.0
+  },
+  "human_review": "HUMAN_REVIEW_PENDING",
+  "editing_semantics": "NOT_ESTABLISHED",
+  "product_admission": "NOT_ESTABLISHED",
+  "limitations": [
+    "measured points only",
+    "40-step high-resolution not measured",
+    "editing/F0 source unavailable",
+    "human blind review pending"
+  ]
+}
