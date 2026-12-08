@@ -1,0 +1,4 @@
+case,shape,spatial,full_gpu_equal,full_gpu_max_abs,full_gpu_mean_abs,full_gpu_rel_l2,full_nan,full_inf,fp64_ref_max_abs,fp64_ref_mean_abs,fp64_ref_rel_l2,fp64_ref_equal,gpu_bf16_vs_fp64_max_abs,gpu_bf16_vs_fp64_mean_abs,gpu_bf16_vs_fp64_rel_l2,assert_close_bf16
+decoder.conv1,"(1152, 64, 1, 3, 3)",128,True,0.0,0.0,0.0,0,0,0.0,0.0,0.0,True,0.028212610632181168,0.0013308610890802148,0.002352368108677916,True
+decoder.middle.0.residual.2,"(1152, 1152, 1, 3, 3)",128,True,0.0,0.0,0.0,0,0,0.0,0.0,0.0,True,0.12095535095340892,0.006387169575378668,0.0023512747717050653,True
+decoder.head.2,"(4, 144, 1, 3, 3)",2048,True,0.0,0.0,0.0,0,0,0.0,0.0,0.0,True,0.011090099633292994,0.001644567578891424,0.00196766131938607,True

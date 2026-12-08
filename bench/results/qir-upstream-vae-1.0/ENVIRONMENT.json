@@ -1,0 +1,95 @@
+{
+ "mission": "QIR-UPSTREAM-VAE-1.0",
+ "generated_at": "2026-12-07T14:57:06.014675+00:00",
+ "host": {
+  "kernel": "6.8.0-79-generic",
+  "machine": "x86_64",
+  "cpu": "AMD EPYC 9334 32-Core Processor",
+  "nproc": 128
+ },
+ "gpu": {
+  "marketing_name_os": "AMD Radeon Graphics (generic string from amdgpu/rocm-smi)",
+  "identified_board": "Navi31 XTW-C A0 GDDR6 48GB 2Slot; IFWI PART_NUMBER 113-D7070910-100; matches AMD Radeon PRO W7900 Dual Slot 48GB SKU",
+  "pci_id": "1002:744B",
+  "subsystem_id": "1002:0E0C",
+  "bdf": "0000:23:00.0",
+  "gfx": "gfx1100",
+  "compute_units_amd_smi": 96,
+  "vram_bytes": 51522830336,
+  "uuid": "GPU-20ce0bf9cd50a8c2",
+  "driver": "amdgpu 7.1.3.31500000",
+  "ifwi_version": "00162356"
+ },
+ "software": {
+  "python": "3.12.3",
+  "torch": "2.10.0+rocm7.2.4.git3d3aa833",
+  "hip": "7.2.53211",
+  "rocm_userspace": "ROCm version: 7.2.4",
+  "amdgpu_kernel_driver": "7.1.3.31500000",
+  "rocm_smi": "/opt/rocm/bin/rocm-smi",
+  "triton": "3.6.0+rocm7.2.4.git4ed88892",
+  "comfy_kitchen_installed": "0.2.40",
+  "comfyui_frontend": "1.57.6",
+  "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+ },
+ "upstream": {
+  "repo": "https://github.com/Comfy-Org/ComfyUI",
+  "master_commit": "237920dcce5b5c100e91789f9058c486ceeb60cc",
+  "master_commit_date": "2026-12-06T13:09:13Z",
+  "pr_17906": {
+   "title": "Speed up MiniMax and Wan VAE convs on ROCm",
+   "state": "open",
+   "draft": false,
+   "head_sha": "427eebc836cebac17903dd5d35642e1b87de88b5",
+   "base_sha": "237920dcce5b5c100e91789f9058c486ceeb60cc",
+   "changed_files": 3,
+   "additions": 12,
+   "deletions": 12,
+   "ci": "17/17 check-runs success on tested head",
+   "tested_tree_reconstruction": "exact; all 1380 blob SHA1s of the head tree verified locally"
+  },
+  "pr_16524": {
+   "title": "[HIP] Use Conv2d for single-frame BF16 VAE convolutions",
+   "state": "open",
+   "head_sha": "c494a7c17bae8b19b9a651638a89e8ac89335271",
+   "base_sha": "1568e6cfd04586a4b3c4e1817ea7dde09b1bf9e7",
+   "changed_files": 2,
+   "additions": 125,
+   "deletions": 2
+  },
+  "comfy_kitchen_pr_378": {
+   "title": "Use linear for HIP pointwise conv3d",
+   "merged": true,
+   "merged_at": "2026-12-01T21:12:20Z",
+   "merge_commit": "fb39ade8c98f20a1ba2369401faf631116df65b9",
+   "tag_v0_2_42": "6022b48b7",
+   "v0_2_42_contains_378": false,
+   "note": "v0.2.42 tag predates #378; #17906 pins comfy-kitchen==0.2.42, installed 0.2.40"
+  }
+ },
+ "tested_source": {
+  "arm_A": "PR head 427eebc with single-frame branch removed (3D baseline)",
+  "arm_B": "PR head 427eebc unchanged",
+  "arm_C": "PR head 427eebc with conservative BF16 guard (this report)",
+  "arm_A_ops_sha256": "7db63008a41f04677995c797b818556758db8caa5c65b9632136fb91a4040e5b",
+  "arm_B_ops_sha256": "d32d20b3aae264ba9d9266bb35df23c982941c64f57259b6daa1e7216c89359b",
+  "arm_C_ops_sha256": "329233305210a1b50d7b5b41e36dcb973b67889201780e94d6ac09654c36b7be"
+ },
+ "inputs": {
+  "vae": "/opt/work/models/vae/qwen_image_2.1_vae_bf16.safetensors",
+  "vae_sha256": "bb21f7473051e1ac368515dd3f2e15cd44d7a11748ee8823e1ddca3e4876b7c9",
+  "latent_1024": "/opt/work/qir12/latents/qsafe11_s42_1024.pt",
+  "latent_1024_sha256": "e24ec07ff7e89f78196ab028b40fd06834805b3201d3252b4c4c2ef5ce9992d1",
+  "latent_2048": "/opt/work/qir12/latents/qsafe11_s42_2048.pt",
+  "latent_2048_sha256": "8e087bf91efa91bb4695d8160d4a6bb96d8a511d53e49042e7a92ef5c1bad492",
+  "vae_dtype": "torch.bfloat16",
+  "latent_storage_dtype": "torch.float32"
+ },
+ "method": {
+  "vae_decode": "comfy.sd.VAE.decode on the native WanVAE path, wrapped in torch.inference_mode() (same as ComfyUI execution)",
+  "timing": "torch.cuda.Event, synchronized before/after; 1 first decode, 1 warmup, 5 measured per latent per arm per pass; 2 passes with reversed arm order (A,B,C then C,B,A)",
+  "memory": "torch.cuda.max_memory_allocated/reserved per decode; sysfs mem_info_vram_used sampled every 20 ms and bound by HIP PCI BDF 0000:23:00.0",
+  "numerical_reference": "FP64 CPU F.conv3d on real VAE weights and crops; full VAE output compared raw-bitwise and as uint8 RGBA",
+  "profiler": "torch.profiler CPU+CUDA; traces exported; formal timing excludes profiler"
+ }
+}
