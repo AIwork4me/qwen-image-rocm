@@ -4,8 +4,8 @@
   "repository": "AIwork4me/qwen-image-rocm",
   "commit": "0908fa9cc1152d4e237320dbcc58b78eb373f36c",
   "artifact_manifest": "evidence/ARTIFACT_MANIFEST.json",
-  "artifact_count": 108,
-  "total_bytes": 5645087,
+  "artifact_count": 109,
+  "total_bytes": 5646223,
   "product_gate": "PRODUCT_GATE_VERDICT.json",
   "final_verdict": "FINAL_VERDICT.json"
 }

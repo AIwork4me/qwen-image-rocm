@@ -1,6 +1,6 @@
 {
   "mission": "QIR-KERNEL-2.0",
-  "created_at": "2026-12-08T02:29:38.467195+00:00",
+  "created_at": "2026-12-08T02:36:48.558190+00:00",
   "repository_commit": "0908fa9cc1152d4e237320dbcc58b78eb373f36c",
   "artifacts": [
     {
@@ -12,7 +12,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/00_README_CN.md",
       "sha256": "bd5dcb570fd8b1ad99cc379766d8a02e541ec03e523fc8bf4c9de3c8b8bd51e1",
       "size_bytes": 5517,
-      "created_at": "2026-12-08T02:24:50.375719+00:00",
+      "created_at": "2026-12-08T02:30:51.242043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -24,7 +24,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/01_EXECUTIVE_SUMMARY_CN.md",
       "sha256": "dd254fe6684e2d53a89dfbe20e64d75a3c6fefe54700ad0d3f51f03721138df5",
       "size_bytes": 3355,
-      "created_at": "2026-12-08T02:24:50.375719+00:00",
+      "created_at": "2026-12-08T02:30:51.242043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -36,7 +36,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/02_QUICKSTART_CN.md",
       "sha256": "d338df9318ba0512ebab4e82f8f58043b25b77252fa20515cc746dd316f93dff",
       "size_bytes": 2451,
-      "created_at": "2026-12-08T02:24:50.376719+00:00",
+      "created_at": "2026-12-08T02:30:51.242043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -48,7 +48,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/03_PRODUCTION_INTEGRATION_CN.md",
       "sha256": "3abf1046da96c2ff0b3ebd6785aabb012c580b1f40ad7d27c720ccb4cded5722",
       "size_bytes": 2672,
-      "created_at": "2026-12-08T02:24:50.376719+00:00",
+      "created_at": "2026-12-08T02:30:51.242043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -60,7 +60,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/04_PERFORMANCE_REPORT_CN.md",
       "sha256": "1340ef5a4d7744945f77ebccb07dd8afd0484b9babd60b3c03c9182a8282820d",
       "size_bytes": 3441,
-      "created_at": "2026-12-08T02:24:50.376719+00:00",
+      "created_at": "2026-12-08T02:30:51.242043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -72,7 +72,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/05_QUALITY_QUALIFICATION_CN.md",
       "sha256": "57a979db982699fa847606d05e96cd40902a20220ffb2f01f26f3fec15158fa9",
       "size_bytes": 2584,
-      "created_at": "2026-12-08T02:24:50.376719+00:00",
+      "created_at": "2026-12-08T02:30:51.242043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -84,7 +84,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/06_HARDWARE_SUPPORT_MATRIX.md",
       "sha256": "b9270c2a229e27516bd670ffd8f15bb04c1ee34c53363621822b83d1be4d5776",
       "size_bytes": 1769,
-      "created_at": "2026-12-08T02:24:50.376719+00:00",
+      "created_at": "2026-12-08T02:30:51.242043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -96,7 +96,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/07_KNOWN_LIMITATIONS.md",
       "sha256": "9c50fa5825d888769fb0429334fdf419340cafb96ac146051a594d0e4acd35bc",
       "size_bytes": 2550,
-      "created_at": "2026-12-08T02:24:50.376719+00:00",
+      "created_at": "2026-12-08T02:30:51.242043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -108,7 +108,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/08_ROLLBACK_GUIDE_CN.md",
       "sha256": "cc103d1f9debc42a3dd6b54efa72f987eb91f465020c64695648521d4a3b489a",
       "size_bytes": 1500,
-      "created_at": "2026-12-08T02:24:50.376719+00:00",
+      "created_at": "2026-12-08T02:30:51.242043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -120,7 +120,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/CHANGELOG.md",
       "sha256": "dd344a264578b0b0de9a5df54f7021e2defc8875717758841afcd2c752dc009e",
       "size_bytes": 972,
-      "created_at": "2026-12-08T02:24:50.376719+00:00",
+      "created_at": "2026-12-08T02:30:51.242043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -132,7 +132,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/FINAL_VERDICT.json",
       "sha256": "9bda6e8d46054a19666e0ed818e86ed738e3d07748c8b257d3de529fc1691217",
       "size_bytes": 2793,
-      "created_at": "2026-12-08T02:29:30.961637+00:00",
+      "created_at": "2026-12-08T02:30:51.243043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -144,7 +144,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/HUMAN_REVIEW_PACKAGE/1024x1024_s24_AB.png",
       "sha256": "aeecc81fcbb2a8a87b196708cc3241eb40f8cc888aa941268323ecdb34a04de7",
       "size_bytes": 441115,
-      "created_at": "2026-12-08T02:24:50.378719+00:00",
+      "created_at": "2026-12-08T02:30:51.244043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -156,7 +156,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/HUMAN_REVIEW_PACKAGE/1024x1024_s24_p3_AB.png",
       "sha256": "27c7ec5fcf24c55267677c4862d4e2a505ab829d83629a9356406c4ca757534f",
       "size_bytes": 381428,
-      "created_at": "2026-12-08T02:24:50.380719+00:00",
+      "created_at": "2026-12-08T02:30:51.246043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -168,7 +168,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/HUMAN_REVIEW_PACKAGE/1024x1024_s24_seed1337_AB.png",
       "sha256": "912d4f13b9ea2c3389e5bd26c4d07ac7b461d4bd1813b296dba7399254cd4749",
       "size_bytes": 435142,
-      "created_at": "2026-12-08T02:24:50.382719+00:00",
+      "created_at": "2026-12-08T02:30:51.248044+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -180,7 +180,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/HUMAN_REVIEW_PACKAGE/1024x1024_s40_AB.png",
       "sha256": "4ced383c272907622315799e34eed628188de7c5a50c119e7ddd6926a0ab7ad4",
       "size_bytes": 450139,
-      "created_at": "2026-12-08T02:24:50.384719+00:00",
+      "created_at": "2026-12-08T02:30:51.250043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -192,7 +192,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/HUMAN_REVIEW_PACKAGE/1536x1152_s24_AB.png",
       "sha256": "2799357e06a9d9747473b8691a07f08a7632d53b1468f4fcddeb2c55c19802ae",
       "size_bytes": 332628,
-      "created_at": "2026-12-08T02:24:50.385719+00:00",
+      "created_at": "2026-12-08T02:30:51.251043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -204,7 +204,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/HUMAN_REVIEW_PACKAGE/1536x2048_s24_AB.png",
       "sha256": "c399974214bc09475ca98a5b3186a020d8605d6ae40c00acdc271e05b7029f7a",
       "size_bytes": 574244,
-      "created_at": "2026-12-08T02:24:50.387719+00:00",
+      "created_at": "2026-12-08T02:30:51.253043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -216,7 +216,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/HUMAN_REVIEW_PACKAGE/1920x1088_s24_AB.png",
       "sha256": "3ead2e94e060848b1c64bc5bea1771e3a729ed60bc3a60ecf0c653b350d2edfe",
       "size_bytes": 275983,
-      "created_at": "2026-12-08T02:24:50.389719+00:00",
+      "created_at": "2026-12-08T02:30:51.254043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -228,7 +228,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/HUMAN_REVIEW_PACKAGE/2752x1536_s24_AB.png",
       "sha256": "f90998e824d10b031279165731953255a35ecdf80fda64bb43aebe66fcb1e4f5",
       "size_bytes": 270380,
-      "created_at": "2026-12-08T02:24:50.390719+00:00",
+      "created_at": "2026-12-08T02:30:51.256043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -240,7 +240,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/HUMAN_REVIEW_PACKAGE/README_CN.md",
       "sha256": "58785a5965809ed6f7b2b4bc656ff4a67a2469b845bca0da02491730db5d07b6",
       "size_bytes": 513,
-      "created_at": "2026-12-08T02:24:50.390719+00:00",
+      "created_at": "2026-12-08T02:30:51.256043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -252,7 +252,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/HUMAN_REVIEW_PACKAGE/REVIEW_KEY.json",
       "sha256": "3be8071ecf69410e266304a9dd9420ad680a648febf0cfb036bc0c991dbdc9ac",
       "size_bytes": 2037,
-      "created_at": "2026-12-08T02:24:50.390719+00:00",
+      "created_at": "2026-12-08T02:30:51.256043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -264,7 +264,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/LICENSES.md",
       "sha256": "9d31ab0b305898765d3adce3ddac6e17b69698452afd083ac75676dbc6485cc4",
       "size_bytes": 1009,
-      "created_at": "2026-12-08T02:24:50.390719+00:00",
+      "created_at": "2026-12-08T02:30:51.256043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -276,7 +276,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/PRODUCT_GATE_VERDICT.json",
       "sha256": "4afb6731604c5e2c867da21bd0a500173bc0a506906d7ff0704eb7f72a3c37ae",
       "size_bytes": 582,
-      "created_at": "2026-12-08T02:29:30.961637+00:00",
+      "created_at": "2026-12-08T02:30:51.256043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -288,19 +288,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/PRODUCT_OWNER_REQUIRED_INPUTS.md",
       "sha256": "57eb9251df8d5d64fa89a90b37482f8e3cb22eeafb8f8a00b15707d95c088cdc",
       "size_bytes": 3272,
-      "created_at": "2026-12-08T02:24:50.390719+00:00",
-      "verification_status": "READBACK_HASH_VERIFIED"
-    },
-    {
-      "artifact_id": "de2a4ceb5db8034e",
-      "run_id": "QIR20-DELIVERY",
-      "artifact_type": "delivery",
-      "repository_commit": "0908fa9cc1152d4e237320dbcc58b78eb373f36c",
-      "relative_path": "RELEASE_MANIFEST.json",
-      "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/RELEASE_MANIFEST.json",
-      "sha256": "d8841cf004a0d5fcec258c4e74710a94152baacc4bb196f05289b2d9c9bc4d9c",
-      "size_bytes": 362,
-      "created_at": "2026-12-08T02:29:31.039636+00:00",
+      "created_at": "2026-12-08T02:30:51.256043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -312,7 +300,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/benchmarks/build_pixel_manifest.py",
       "sha256": "caed6b8d712234ca03176e45fa87a929dea002ba54b4d9ae2818cf5ee9e98769",
       "size_bytes": 2548,
-      "created_at": "2026-12-08T02:24:50.390719+00:00",
+      "created_at": "2026-12-08T02:30:51.256043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -324,7 +312,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/benchmarks/compare_trajectory.py",
       "sha256": "7698eec217183b87e5cf2c143d0d51495e604779dcf967b147bee45bbca1f542",
       "size_bytes": 2479,
-      "created_at": "2026-12-08T02:24:50.390719+00:00",
+      "created_at": "2026-12-08T02:30:51.256043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -336,7 +324,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/benchmarks/generate_scoreboard.py",
       "sha256": "c2e7d2f0a478022895ca77f17db83b0a1ee5e4cbda663bdf9f5744c0774bef00",
       "size_bytes": 4085,
-      "created_at": "2026-12-08T02:24:50.390719+00:00",
+      "created_at": "2026-12-08T02:30:51.256043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -348,7 +336,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/benchmarks/hip_event_profiler.py",
       "sha256": "8a849a6102f625dfd4b0138499c141b401d8ab4a8bbc8c1a12ea827260b94be5",
       "size_bytes": 16519,
-      "created_at": "2026-12-08T02:24:50.390719+00:00",
+      "created_at": "2026-12-08T02:30:51.257043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -360,7 +348,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/benchmarks/hip_event_timer.hpp",
       "sha256": "ac69dfea90bf7d45a0b1e63534a5ac85ce4f91bf403f498a058b239c309bf72c",
       "size_bytes": 4194,
-      "created_at": "2026-12-08T02:24:50.391719+00:00",
+      "created_at": "2026-12-08T02:30:51.257043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -372,7 +360,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/benchmarks/layout_scoreboard.py",
       "sha256": "a4d01270f948e4af274e6748c6c5e5cfe1e16b64d15278686192075adeba0488",
       "size_bytes": 2080,
-      "created_at": "2026-12-08T02:24:50.391719+00:00",
+      "created_at": "2026-12-08T02:30:51.257043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -384,7 +372,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/benchmarks/make_review_sheets.py",
       "sha256": "3388cfec72c9230fa08e248d3c8e54dae939e96e5d6e00ae89da7c79e55123dc",
       "size_bytes": 2595,
-      "created_at": "2026-12-08T02:24:50.391719+00:00",
+      "created_at": "2026-12-08T02:30:51.257043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -396,7 +384,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/benchmarks/mixed_queue_soak.py",
       "sha256": "4d1ac81988efb34aea9a8e42ea3c82fd71f23c2bf553c4a51022117abe905e4e",
       "size_bytes": 7718,
-      "created_at": "2026-12-08T02:24:50.391719+00:00",
+      "created_at": "2026-12-08T02:30:51.257043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -408,7 +396,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/benchmarks/parse_profile.py",
       "sha256": "9727538d8bdda386bc98dd16c4baeaac7f5a54e82f0236eff916e1f3dafe85f3",
       "size_bytes": 4357,
-      "created_at": "2026-12-08T02:24:50.391719+00:00",
+      "created_at": "2026-12-08T02:30:51.257043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -420,7 +408,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/benchmarks/run_ab_test.py",
       "sha256": "a6f3bd7e27cb9ac1c707bf406d14a1571fb961c26937f18a36bcd2fd63079a82",
       "size_bytes": 3127,
-      "created_at": "2026-12-08T02:24:50.391719+00:00",
+      "created_at": "2026-12-08T02:30:51.257043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -432,7 +420,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/benchmarks/select_exact_solutions.py",
       "sha256": "083ab380d4de50a749e776ee965aec403f46f30ca3946b7cadeb5499cdb69a77",
       "size_bytes": 9852,
-      "created_at": "2026-12-08T02:24:50.391719+00:00",
+      "created_at": "2026-12-08T02:30:51.257043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -444,7 +432,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/benchmarks/summarize_run.py",
       "sha256": "a00ac6ede7f106225f2b10289c722e37d93eb2a5990701a55a99d4cff62b423d",
       "size_bytes": 2802,
-      "created_at": "2026-12-08T02:24:50.391719+00:00",
+      "created_at": "2026-12-08T02:30:51.257043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -456,7 +444,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/configs/attention_layout.json",
       "sha256": "5117cc41b9f3ca8e2ba8d510f9f6fdfe9f90551f53662a04d5a7064842786679",
       "size_bytes": 1523,
-      "created_at": "2026-12-08T02:24:50.391719+00:00",
+      "created_at": "2026-12-08T02:30:51.257043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -468,7 +456,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/configs/compatibility_matrix.json",
       "sha256": "dbad3774c45c6a8e4387d0b1bc2eaa9eeeecb06eabbc42992588f55097050c0e",
       "size_bytes": 1262,
-      "created_at": "2026-12-08T02:24:50.391719+00:00",
+      "created_at": "2026-12-08T02:30:51.258043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -480,7 +468,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/configs/flash_attention_tuned.json",
       "sha256": "d29218e17ee422c19c375a9ae3d55eab2cb5a9904b71985f47c7947a22b11e95",
       "size_bytes": 1119,
-      "created_at": "2026-12-08T02:24:50.391719+00:00",
+      "created_at": "2026-12-08T02:30:51.258043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -492,7 +480,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/configs/gemm_algorithms.json",
       "sha256": "0a61172fa2800c104636158d0f7fa21227796c6e5b621a30eb4486d8ed751f99",
       "size_bytes": 1437,
-      "created_at": "2026-12-08T02:24:50.392719+00:00",
+      "created_at": "2026-12-08T02:30:51.258043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -504,7 +492,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/configs/gemm_exact_w7900_linux.csv",
       "sha256": "f7386f47bd2f318ff4536507d4751420d7ec9c9ac60f5c409dcb9124ae0e4afb",
       "size_bytes": 1610,
-      "created_at": "2026-12-08T02:24:50.392719+00:00",
+      "created_at": "2026-12-08T02:30:51.258043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -516,7 +504,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/configs/qualified_shapes.json",
       "sha256": "61c02e4e3747d581ac38398e6d5c3443744862540f7fef35e00878c5edc5da11",
       "size_bytes": 3469,
-      "created_at": "2026-12-08T02:24:50.392719+00:00",
+      "created_at": "2026-12-08T02:30:51.258043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -528,7 +516,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/configs/rx7900xtx_linux.json",
       "sha256": "d5e12b2a61b2376e319260b1a894b9cc427ef4e33b4c0835c41763dfc27cd4e2",
       "size_bytes": 847,
-      "created_at": "2026-12-08T02:24:50.392719+00:00",
+      "created_at": "2026-12-08T02:30:51.258043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -540,7 +528,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/configs/w7900_linux.json",
       "sha256": "10b66bd21849457b38418c77f656ba2476e042019b06361de0df43921439288f",
       "size_bytes": 1296,
-      "created_at": "2026-12-08T02:24:50.392719+00:00",
+      "created_at": "2026-12-08T02:30:51.258043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -552,7 +540,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/evidence/ATTENTION_MICROBENCH.jsonl",
       "sha256": "29662d0a14a636554b13ddca62d84302e3d7cef76404d955ca3261e87f1fbb9c",
       "size_bytes": 29981,
-      "created_at": "2026-12-08T02:24:50.392719+00:00",
+      "created_at": "2026-12-08T02:30:51.258043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -564,7 +552,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/evidence/BASELINE_PIXEL_IDENTITY.json",
       "sha256": "e7e0d1cdda3f3db3622eec6e981e90a2b1b4ead723af72f9b1d63a92853386d6",
       "size_bytes": 1357,
-      "created_at": "2026-12-08T02:24:50.392719+00:00",
+      "created_at": "2026-12-08T02:30:51.258043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -576,7 +564,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/evidence/CLAIM_EVIDENCE_MATRIX.csv",
       "sha256": "c9f245b7b55b3812e0fbe38cdb371b23a6a122d287851d700bf9944a68b12ea4",
       "size_bytes": 5566,
-      "created_at": "2026-12-08T02:29:30.997637+00:00",
+      "created_at": "2026-12-08T02:30:51.259043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -588,7 +576,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/evidence/DIT_TRAJECTORY_BITWISE.json",
       "sha256": "c9067003ab5e1768956522073e4160af2bb69f30541f7927b1a5deeac363ad27",
       "size_bytes": 9864,
-      "created_at": "2026-12-08T02:24:50.392719+00:00",
+      "created_at": "2026-12-08T02:30:51.259043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -600,7 +588,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/evidence/GEMM_MICROBENCH_EXACT.jsonl",
       "sha256": "3bb3765652cf3a35ce4d464f7c3a7d3d01f609ad07a20841f8e4c47f8af380e4",
       "size_bytes": 10367,
-      "created_at": "2026-12-08T02:24:50.392719+00:00",
+      "created_at": "2026-12-08T02:30:51.259043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -612,7 +600,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/evidence/GEMM_MICROBENCH_STOCK.jsonl",
       "sha256": "71ded93ccf650c5802886a0211e5be866292bdc41afa76b04bd5e0a230e313e1",
       "size_bytes": 10092,
-      "created_at": "2026-12-08T02:24:50.393719+00:00",
+      "created_at": "2026-12-08T02:30:51.259043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -624,7 +612,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/evidence/GEMM_MICROBENCH_W7900.csv",
       "sha256": "7efbb9b0ce7c862a37c194cbc3d9c94462c7b023eddc28f334f016fecd860733",
       "size_bytes": 990,
-      "created_at": "2026-12-08T02:24:50.393719+00:00",
+      "created_at": "2026-12-08T02:30:51.259043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -636,7 +624,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/evidence/GEMM_SELECTION_W7900.jsonl",
       "sha256": "77ba7fecf78db2c83cecaf75a95aeb0a1c2d7627eec3b2aca446c86395049408",
       "size_bytes": 214879,
-      "created_at": "2026-12-08T02:24:50.393719+00:00",
+      "created_at": "2026-12-08T02:30:51.259043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -648,7 +636,19 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/evidence/GEMM_SELECTION_W7900.summary.json",
       "sha256": "49579935d80bcd016aca3b6718adcf1fe7630d2100aa3f08c3437f91333ba34f",
       "size_bytes": 1254,
-      "created_at": "2026-12-08T02:24:50.393719+00:00",
+      "created_at": "2026-12-08T02:30:51.259043+00:00",
+      "verification_status": "READBACK_HASH_VERIFIED"
+    },
+    {
+      "artifact_id": "19d03b2ba15fb923",
+      "run_id": "QIR20-DELIVERY",
+      "artifact_type": "delivery",
+      "repository_commit": "0908fa9cc1152d4e237320dbcc58b78eb373f36c",
+      "relative_path": "evidence/GITHUB_DELIVERY_STATE.json",
+      "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/evidence/GITHUB_DELIVERY_STATE.json",
+      "sha256": "58731b1a2770e069c37cb1e067f944dc786249b9ae580292337290e82d3386c4",
+      "size_bytes": 1208,
+      "created_at": "2026-12-08T02:35:15.370096+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -660,7 +660,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/evidence/INTEGRATED_AB_SCOREBOARD.csv",
       "sha256": "1136d17845b65b53b260362a36dbe4d25b828ec62ecefa1659fcd41cde7b9a97",
       "size_bytes": 815,
-      "created_at": "2026-12-08T02:24:50.393719+00:00",
+      "created_at": "2026-12-08T02:30:51.260043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -672,7 +672,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/evidence/LAYOUT_COPY_PROBE.json",
       "sha256": "76957a54d0e570a3c7fb36b2db544b39557b565a6a7491107af236b093fdb4b7",
       "size_bytes": 1908,
-      "created_at": "2026-12-08T02:24:50.393719+00:00",
+      "created_at": "2026-12-08T02:30:51.260043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -684,7 +684,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/evidence/LAYOUT_SCOREBOARD.csv",
       "sha256": "c6498752feb38dec871dc3a27bb657ad06f7589d0d6e7f3fa5b1131059cb499e",
       "size_bytes": 558,
-      "created_at": "2026-12-08T02:24:50.394719+00:00",
+      "created_at": "2026-12-08T02:30:51.260043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -696,7 +696,19 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/evidence/MIXED_QUEUE_LEDGER.jsonl",
       "sha256": "638c1697a145b9f39257d219ce15d0f0998756626a8e30aaaf35bc9362797926",
       "size_bytes": 9035,
-      "created_at": "2026-12-08T02:24:50.394719+00:00",
+      "created_at": "2026-12-08T02:30:51.260043+00:00",
+      "verification_status": "READBACK_HASH_VERIFIED"
+    },
+    {
+      "artifact_id": "af410223707cfe53",
+      "run_id": "QIR20-DELIVERY",
+      "artifact_type": "delivery",
+      "repository_commit": "0908fa9cc1152d4e237320dbcc58b78eb373f36c",
+      "relative_path": "evidence/NFS_VERIFICATION.json",
+      "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/evidence/NFS_VERIFICATION.json",
+      "sha256": "acdb0d59aafe1ceca9ea4275fdb37a7a6282dc3ddf5854e98ae9fc85e7899d6f",
+      "size_bytes": 212,
+      "created_at": "2026-12-08T02:30:51.260043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -708,7 +720,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/evidence/OCR_P3.json",
       "sha256": "cb255c20914aa2cfdadc8ed719de67a3c0c01c3d73d776022a49bd44147b117c",
       "size_bytes": 208,
-      "created_at": "2026-12-08T02:24:50.394719+00:00",
+      "created_at": "2026-12-08T02:30:51.260043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -720,7 +732,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/evidence/OPERATOR_LATENCY.csv",
       "sha256": "101cccc74910266afc70d4544ab710ea511661e4156525f8176fde16ad8e9ee0",
       "size_bytes": 143954,
-      "created_at": "2026-12-08T02:24:50.394719+00:00",
+      "created_at": "2026-12-08T02:30:51.260043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -732,7 +744,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/evidence/OPERATOR_LATENCY_BASE.csv",
       "sha256": "325687d672b3445a52beb8008c2e9143d4a3bf0317fd01c6fcaee67e6948375e",
       "size_bytes": 72376,
-      "created_at": "2026-12-08T02:24:50.394719+00:00",
+      "created_at": "2026-12-08T02:30:51.261043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -744,7 +756,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/evidence/OPERATOR_LATENCY_EXACT.csv",
       "sha256": "75cee7aaeae654bcb7fd88666041ee1c0bdea3e04b33cb7e3a5a436d566090bf",
       "size_bytes": 71762,
-      "created_at": "2026-12-08T02:24:50.395719+00:00",
+      "created_at": "2026-12-08T02:30:51.261043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -756,7 +768,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/evidence/OPTIMIZATION_ABLATION_MATRIX.csv",
       "sha256": "950fc269fdb6af6ab622ed1178b479f2841d7e9fddaf0a230bab89428aa0a6c4",
       "size_bytes": 278,
-      "created_at": "2026-12-08T02:24:50.395719+00:00",
+      "created_at": "2026-12-08T02:30:51.261043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -768,7 +780,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/evidence/PERFORMANCE_SCOREBOARD.csv",
       "sha256": "8bab5873c5534cbf7344da979c69989b6d440b0997ef567372d11763b2dc228c",
       "size_bytes": 1928,
-      "created_at": "2026-12-08T02:24:50.395719+00:00",
+      "created_at": "2026-12-08T02:30:51.261043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -780,7 +792,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/evidence/QUALITY_CONTRACT_V1.json",
       "sha256": "0d258c2470dedc51c3d9e59fcf17b58b0c567f74cd2ceca61ce7fc64ba135ccc",
       "size_bytes": 3389,
-      "created_at": "2026-12-08T02:24:50.395719+00:00",
+      "created_at": "2026-12-08T02:30:51.261043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -792,7 +804,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/evidence/QUALITY_GATE_VERDICT.json",
       "sha256": "7f882ade94881fe42b5db595ee312570e17b7b8e332631ac72e26a12facc5d07",
       "size_bytes": 563,
-      "created_at": "2026-12-08T02:24:50.395719+00:00",
+      "created_at": "2026-12-08T02:30:51.261043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -804,7 +816,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/evidence/QUALITY_PIXEL_MANIFEST.json",
       "sha256": "59e50cafa643b22543d8d43ed885bd35f38408c8ca879a67ff4f68d2527580e2",
       "size_bytes": 9003,
-      "created_at": "2026-12-08T02:24:50.395719+00:00",
+      "created_at": "2026-12-08T02:30:51.261043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -816,7 +828,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/evidence/QUALITY_SCOREBOARD.csv",
       "sha256": "a1dfd85a5e078825fc677b43094b137ff6f91a6e83de2203ccb7d37a80bab140",
       "size_bytes": 680,
-      "created_at": "2026-12-08T02:24:50.395719+00:00",
+      "created_at": "2026-12-08T02:30:51.261043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -828,7 +840,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/evidence/REAL_ACTIVATION_BITWISE.json",
       "sha256": "2f3ebb25a83b098fd9a1cec9a9543c24627133257cafed401b5ca7d7c7616678",
       "size_bytes": 1370,
-      "created_at": "2026-12-08T02:24:50.395719+00:00",
+      "created_at": "2026-12-08T02:30:51.261043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -840,7 +852,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/evidence/RX7900XTX_PRODUCT_GATE.json",
       "sha256": "0d9a6ca6ff91c353d81f7f297d3406363150eacbca6734ae1279c3fb4be52de1",
       "size_bytes": 366,
-      "created_at": "2026-12-08T02:29:30.961637+00:00",
+      "created_at": "2026-12-08T02:30:51.261043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -852,7 +864,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/evidence/STABILITY_GATE_VERDICT.json",
       "sha256": "0cb83b92a1496fb881a12043819888cdbda06c1cdf6d5569578054a2d0d8ed56",
       "size_bytes": 360,
-      "created_at": "2026-12-08T02:24:50.395719+00:00",
+      "created_at": "2026-12-08T02:30:51.261043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -864,7 +876,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/evidence/STABILITY_SCOREBOARD.csv",
       "sha256": "43617e1e2c02b83dbb99f01e2259fbcdc1c18cf74019b08480f82f745e10cf56",
       "size_bytes": 295,
-      "created_at": "2026-12-08T02:24:50.395719+00:00",
+      "created_at": "2026-12-08T02:30:51.262043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -876,7 +888,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/evidence/STABILITY_SUMMARY.json",
       "sha256": "60de4dcdf6c1754ef75e215646cf3cc520c62c4043c769f90341ffe24b969dba",
       "size_bytes": 206,
-      "created_at": "2026-12-08T02:24:50.395719+00:00",
+      "created_at": "2026-12-08T02:30:51.262043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -888,7 +900,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/evidence/frozen_conditioning/p1-zh-scene.pt",
       "sha256": "8f2131a0f05435ba4c13e577a3de437cc9febd5513e7e700a9cada66643195a3",
       "size_bytes": 853637,
-      "created_at": "2026-12-08T02:24:50.400719+00:00",
+      "created_at": "2026-12-08T02:30:51.266043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -900,7 +912,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/evidence/frozen_conditioning/p2-en-scene.pt",
       "sha256": "7118ddcce7ec3ef04ab988fe90a952ead42f50dd47f2f46d9ef2d6e29e458ec8",
       "size_bytes": 304773,
-      "created_at": "2026-12-08T02:24:50.402719+00:00",
+      "created_at": "2026-12-08T02:30:51.267043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -912,7 +924,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/evidence/frozen_conditioning/p3-poster-text.pt",
       "sha256": "4176a05e688a59e11c4b992d3e1af617f458531184a51ee7deb595dde1e58d64",
       "size_bytes": 525978,
-      "created_at": "2026-12-08T02:24:50.404719+00:00",
+      "created_at": "2026-12-08T02:30:51.270043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -924,7 +936,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/integrations/comfyui/qir20_exact_gemm/__init__.py",
       "sha256": "78407d21a9b1b093cd488be7c4bc1ce9d218674e025afa6314b74e88c3fe44ad",
       "size_bytes": 1673,
-      "created_at": "2026-12-08T02:24:50.405719+00:00",
+      "created_at": "2026-12-08T02:30:51.270043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -936,7 +948,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/patches/runtime-integration/INTEGRATION_CONTRACT.md",
       "sha256": "889cb303b312e39020fc7431d0a252ed4db4e6499abecb5be4529d24c4b23bab",
       "size_bytes": 1479,
-      "created_at": "2026-12-08T02:24:50.405719+00:00",
+      "created_at": "2026-12-08T02:30:51.270043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -948,7 +960,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/patches/upstream-candidates/README.md",
       "sha256": "05b238746898b805add17f2a4d8fac5ee76c875a8f65a9f02b42f538fac49f84",
       "size_bytes": 1227,
-      "created_at": "2026-12-08T02:24:50.405719+00:00",
+      "created_at": "2026-12-08T02:30:51.270043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -960,7 +972,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/requirements.lock",
       "sha256": "068cda1cca3edb8ca1eb19d9674587f6e05fdca5f98cc6fb3ab45568ac08b309",
       "size_bytes": 443,
-      "created_at": "2026-12-08T02:24:50.405719+00:00",
+      "created_at": "2026-12-08T02:30:51.270043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -970,9 +982,9 @@
       "repository_commit": "0908fa9cc1152d4e237320dbcc58b78eb373f36c",
       "relative_path": "scripts/build_claim_matrix.py",
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/scripts/build_claim_matrix.py",
-      "sha256": "fd2f6f293366c7b4a28f51f01d6ef4373b727c30c41ef054d74872ffd09d9462",
-      "size_bytes": 9016,
-      "created_at": "2026-12-08T02:24:50.405719+00:00",
+      "sha256": "ea5e3e7097be2c3f8e30823e7bed5433bffbd2258e991885978e1bbc20faaf79",
+      "size_bytes": 9067,
+      "created_at": "2026-12-08T02:32:28.397326+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -982,9 +994,9 @@
       "repository_commit": "0908fa9cc1152d4e237320dbcc58b78eb373f36c",
       "relative_path": "scripts/build_release_manifest.py",
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/scripts/build_release_manifest.py",
-      "sha256": "f7296f5b75d0ca74c198da475ec19b2ab95e7df4f6cbe223306abf4480c7ff62",
-      "size_bytes": 3144,
-      "created_at": "2026-12-08T02:24:50.405719+00:00",
+      "sha256": "017176204133d56dc94f6813cbc9e847bbe89556c27050515d21dca90a08ecdd",
+      "size_bytes": 3171,
+      "created_at": "2026-12-08T02:36:48.516411+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -996,7 +1008,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/scripts/build_verdicts.py",
       "sha256": "0cf581ff39b5c6807ca8d453856a880f6250caf8c065c1464dbd11cd89ceb7d8",
       "size_bytes": 6826,
-      "created_at": "2026-12-08T02:24:50.405719+00:00",
+      "created_at": "2026-12-08T02:30:51.271043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -1008,7 +1020,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/scripts/health_check.py",
       "sha256": "2e4749d9645b7fc0cc050e8e10b8eebc413e4aeb83b5eb16f03ece81e2abc3a7",
       "size_bytes": 1613,
-      "created_at": "2026-12-08T02:24:50.405719+00:00",
+      "created_at": "2026-12-08T02:30:51.271043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -1020,7 +1032,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/scripts/health_check.sh",
       "sha256": "a49bb628e9dd197b1fc1f670d505a02a00e01e0f5b49ee39b4fb0f4e68e23aba",
       "size_bytes": 142,
-      "created_at": "2026-12-08T02:24:50.405719+00:00",
+      "created_at": "2026-12-08T02:30:51.271043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -1032,7 +1044,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/scripts/install.sh",
       "sha256": "4f765930e980bf9d77d1471e10f01032f4591ab9c0667fb16f43ec9bbddd91fc",
       "size_bytes": 2293,
-      "created_at": "2026-12-08T02:24:50.406719+00:00",
+      "created_at": "2026-12-08T02:30:51.271043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -1044,7 +1056,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/scripts/qualify_rx7900xtx_linux.sh",
       "sha256": "061e9da22fb0f93afb45c830b411308c767b15d3e3a171e1e0a2a6f19e02ab5b",
       "size_bytes": 2468,
-      "created_at": "2026-12-08T02:24:50.406719+00:00",
+      "created_at": "2026-12-08T02:30:51.271043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -1056,7 +1068,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/scripts/qualify_w7900_linux.sh",
       "sha256": "2039b16027d30c04078903aa326aa3ec15d27d78fb6c80cbf68ca62d76a049c5",
       "size_bytes": 2712,
-      "created_at": "2026-12-08T02:24:50.406719+00:00",
+      "created_at": "2026-12-08T02:30:51.271043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -1068,7 +1080,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/scripts/reproduce.sh",
       "sha256": "80f566460f710fec99e6d1288793d995ce9fb5d81fee8f35296fdf204d03fb1a",
       "size_bytes": 1045,
-      "created_at": "2026-12-08T02:24:50.406719+00:00",
+      "created_at": "2026-12-08T02:30:51.271043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -1080,7 +1092,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/scripts/rollback.sh",
       "sha256": "e620316de765d2524dbe3ae1eeabe193557c986acd1c0c23970f9648bceb6cc7",
       "size_bytes": 1062,
-      "created_at": "2026-12-08T02:24:50.406719+00:00",
+      "created_at": "2026-12-08T02:30:51.271043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -1092,7 +1104,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/scripts/run_product_regression.sh",
       "sha256": "050d9ba17f3e7075155bb75c5994daada3e70fb460593c14bca6c410f5f64bca",
       "size_bytes": 912,
-      "created_at": "2026-12-08T02:24:50.406719+00:00",
+      "created_at": "2026-12-08T02:30:51.271043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -1104,7 +1116,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/src/__init__.py",
       "sha256": "508aff97341934187c634d789eb0b40ba896b633d02f970245d79d3dc1a0d87e",
       "size_bytes": 96,
-      "created_at": "2026-12-08T02:24:50.406719+00:00",
+      "created_at": "2026-12-08T02:30:51.271043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -1116,7 +1128,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/src/attention_dispatch.py",
       "sha256": "6478fcc5e17e55f6b7eb5c8a2203b18eb3acf111ea6dd807a328770d4bc3970c",
       "size_bytes": 3256,
-      "created_at": "2026-12-08T02:24:50.406719+00:00",
+      "created_at": "2026-12-08T02:30:51.271043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -1128,7 +1140,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/src/attention_layout.py",
       "sha256": "300c24a7c1b77c55506f29b2e768d3b4a6174df9ec7079ed522a201271667690",
       "size_bytes": 5185,
-      "created_at": "2026-12-08T02:24:50.406719+00:00",
+      "created_at": "2026-12-08T02:30:51.272043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -1140,7 +1152,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/src/editing_attention.py",
       "sha256": "ebd5b79cc7d83e624ff52f2d1e9a64f6676178710f9e401786e970a84377f3bf",
       "size_bytes": 4477,
-      "created_at": "2026-12-08T02:24:50.406719+00:00",
+      "created_at": "2026-12-08T02:30:51.272043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -1152,7 +1164,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/src/gemm_dispatch.py",
       "sha256": "bbbc7bdb1fb6f1cd44ccb5a58377c7764790d02050b18747dc444f046c75e5e6",
       "size_bytes": 7353,
-      "created_at": "2026-12-08T02:24:50.406719+00:00",
+      "created_at": "2026-12-08T02:30:51.272043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -1164,7 +1176,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/src/hardware_detection.py",
       "sha256": "6a36d931b2ea81f6f1a46f86dbae107336e9bb674347dfe945418a3224340720",
       "size_bytes": 6061,
-      "created_at": "2026-12-08T02:24:50.406719+00:00",
+      "created_at": "2026-12-08T02:30:51.272043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -1176,7 +1188,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/src/layout_dispatch.py",
       "sha256": "df65036f77bf54401e7399c7de4ac96d109dd9e9a04661fc10f7dc481bccb862",
       "size_bytes": 1911,
-      "created_at": "2026-12-08T02:24:50.407719+00:00",
+      "created_at": "2026-12-08T02:30:51.272043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -1188,7 +1200,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/src/mlp_fusion/README.md",
       "sha256": "5d6daa3a0980c49bfeb9561fe9527727302029b38dba18f7e697d6a75ae0a811",
       "size_bytes": 489,
-      "created_at": "2026-12-08T02:24:50.407719+00:00",
+      "created_at": "2026-12-08T02:30:51.272043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -1200,7 +1212,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/src/runtime_guards.py",
       "sha256": "72474dca6bbfe6040effd6d05b9706ac41a3f68a3348ed408009ee6429f0a10c",
       "size_bytes": 1535,
-      "created_at": "2026-12-08T02:24:50.407719+00:00",
+      "created_at": "2026-12-08T02:30:51.272043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -1212,7 +1224,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/src/runtime_memory_guards.py",
       "sha256": "689eb89ebd6dfbbcf51f0311fef051cdff2b6ce803fab8dd9eabfcd6e9b2bcac",
       "size_bytes": 2151,
-      "created_at": "2026-12-08T02:24:50.407719+00:00",
+      "created_at": "2026-12-08T02:30:51.272043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -1224,7 +1236,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/tests/test_attention_numerics.py",
       "sha256": "a1898a32080c566d4e70be63f09bfb118dfbc74d6f0bbd362802d043ac7140ed",
       "size_bytes": 2750,
-      "created_at": "2026-12-08T02:24:50.407719+00:00",
+      "created_at": "2026-12-08T02:30:51.272043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -1236,7 +1248,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/tests/test_editing_semantics.py",
       "sha256": "546c8c5ba03ddc2a777dc7c8b6d4ec6aef0317e4c89fc3a3340a3e42b505ab11",
       "size_bytes": 2625,
-      "created_at": "2026-12-08T02:24:50.407719+00:00",
+      "created_at": "2026-12-08T02:30:51.272043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -1248,7 +1260,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/tests/test_fallback.py",
       "sha256": "50b82b8e6cb641614ac06f1c907329552cf7c1fa1dde4e11540e607f4952bab4",
       "size_bytes": 1912,
-      "created_at": "2026-12-08T02:24:50.407719+00:00",
+      "created_at": "2026-12-08T02:30:51.272043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -1260,7 +1272,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/tests/test_gemm_numerics.py",
       "sha256": "70c5fc30224b8a502604f6d8fb0fce85656118fc4a298a6bee9374617cf96104",
       "size_bytes": 4265,
-      "created_at": "2026-12-08T02:24:50.407719+00:00",
+      "created_at": "2026-12-08T02:30:51.272043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -1272,7 +1284,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/tests/test_layout_dispatch.py",
       "sha256": "b32a771b406c03d25c44b9ea5eca27d4b4954561a473e7e13ba1fce851d442ed",
       "size_bytes": 1407,
-      "created_at": "2026-12-08T02:24:50.407719+00:00",
+      "created_at": "2026-12-08T02:30:51.273043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -1284,7 +1296,7 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/tests/test_no_unqualified_features.py",
       "sha256": "274d5bbf7471404a753c8fde1c495afeb8563d05b374c93d164e1d3a9f7dc0d9",
       "size_bytes": 1285,
-      "created_at": "2026-12-08T02:24:50.407719+00:00",
+      "created_at": "2026-12-08T02:30:51.273043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     },
     {
@@ -1296,10 +1308,10 @@
       "persistent_path": "/opt/work/qir20/repo/delivery/qir-kernel-2.0/tests/test_quality_regression.py",
       "sha256": "03e28ccdd63737d3dada4d392dc477a43b8cec00495d8b0fcea2c9c0742b3797",
       "size_bytes": 1125,
-      "created_at": "2026-12-08T02:24:50.407719+00:00",
+      "created_at": "2026-12-08T02:30:51.273043+00:00",
       "verification_status": "READBACK_HASH_VERIFIED"
     }
   ],
-  "count": 108,
-  "total_bytes": 5645087
+  "count": 109,
+  "total_bytes": 5646223
 }

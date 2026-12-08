@@ -51,7 +51,7 @@ def main() -> int:
                 continue
             if p.suffix in (".pyc",) or "__pycache__" in p.parts:
                 continue
-            if p.name == "ARTIFACT_MANIFEST.json":
+            if p.name in ("ARTIFACT_MANIFEST.json", "RELEASE_MANIFEST.json"):
                 continue
             e = entry(p, base, run_id, kind)
             e["repository_commit"] = a.commit
