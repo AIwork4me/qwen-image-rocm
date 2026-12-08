@@ -1,0 +1,21 @@
+layer,check,failure_code,action,physical_test
+platform,linux,OS_NOT_LINUX,refuse,C01 host linux
+platform,hip visible,NO_HIP,refuse,T01
+platform,gfx gfx1100,OK_GFX/PREFLIGHT_REJECTED,refuse,T07
+platform,vram 51-52GB,OK_VRAM/PREFLIGHT_REJECTED,refuse,T08
+environment,live validators,OK_VALIDATOR_*/PREFLIGHT_REJECTED,refuse,T06
+environment,profile stack,OK_PROFILE/PREFLIGHT_REJECTED,refuse,T06
+environment,csv sha256,OK_CSV_SHA256/PREFLIGHT_REJECTED,refuse,T04/T05
+environment,no PYTORCH_TUNABLEOP_ENABLED=1,OK_NO_ENV_FORCE/PREFLIGHT_REJECTED,refuse,T13
+environment,no PYTORCH_TUNABLEOP_TUNING=1,OK_NO_FORCED_TUNING/PREFLIGHT_REJECTED,refuse,T13
+environment,no record untuned,OK_NO_RECORD_UNTUNED/PREFLIGHT_REJECTED,refuse,source RCA
+environment,no external filename,OK_NO_EXTERNAL_FILE/PREFLIGHT_REJECTED,refuse,T12
+operator,strict parse,OK_TABLE_PARSE/PREFLIGHT_REJECTED,refuse,T02-T06/T11
+operator,shape set,OK_SHAPE_SET/PREFLIGHT_REJECTED,refuse,unit test
+operator,TN leading dims,OK_TN_LAYOUT/PREFLIGHT_REJECTED,refuse,unit test
+operator,explicit solutions,OK_EXPLICIT_SOLUTIONS/PREFLIGHT_REJECTED,refuse,unit test
+state,pristine enable,OK_PRISTINE_ENABLE_STATE/PREFLIGHT_REJECTED,refuse,T13
+state,no preexisting results,OK_NO_PREEXISTING_RESULTS/PREFLIGHT_REJECTED,refuse,T12
+state,no cache conflict,OK_NO_CACHE_CONFLICT/PREFLIGHT_REJECTED,refuse,T12
+runtime,self-test bitwise,OK_ACTIVE/SELFTEST_BITWISE_FAILED,rollback+taint,T01/T15
+runtime,cheap guard,DISPATCH_STATE_CHANGED,report,T18

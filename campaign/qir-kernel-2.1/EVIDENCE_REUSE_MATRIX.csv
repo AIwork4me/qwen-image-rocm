@@ -1,0 +1,7 @@
+asset,source,reused_for,revalidation_in_2.1,status
+exact_gemm_table_15_shapes,QIR-KERNEL-2.0 CSV,same W7900 stack and SHA256,operator self-test + 15-shape verify + model dispatch hits,REUSED_WITH_REVALIDATION
+dit_1024_24_trajectory,QIR-KERNEL-2.0,historical reference only,new 24/24 trace on combined arms,NOT_USED_AS_2_1_EVIDENCE
+vae_singleton_conv2d,QIR-CLOSURE-1.1 / UPSTREAM-VAE-1.0,implementation pattern and guard conditions,new adapter at comfy.ops._conv_forward + 512/1024/1536/2048 float bitwise,REUSED_WITH_REVALIDATION
+w7900_solution_performance,QIR-KERNEL-2.0,expectation only,new A/B/C/D composition runs,NOT_SUMMED
+int8_low_vram_22g_16g,QIR-KERNEL-1.2,not reused for BF16,BF16 measured from scratch,EXCLUDED
+comfyui_upstream_pr_17906,QIR-UPSTREAM-VAE-1.0,guard design; native path absent in pinned ComfyUI,adapter + source patch file delivered,ADAPTED

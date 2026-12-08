@@ -1,0 +1,35 @@
+{
+ "mission": "QIR-KERNEL-2.1",
+ "work_package": "Q24",
+ "resolutions_completed": [
+  "1024x1024",
+  "1024x1024",
+  "1536x1152",
+  "1920x1088"
+ ],
+ "pixel_exact_all": true,
+ "latent_exact_all": true,
+ "interaction": [
+  {
+   "resolution": "1024x1024",
+   "interaction_saving_s": 0.1678,
+   "combined_reduction_pct": 16.434
+  },
+  {
+   "resolution": "1024x1024",
+   "interaction_saving_s": -0.2466,
+   "combined_reduction_pct": 16.546
+  },
+  {
+   "resolution": "1536x1152",
+   "interaction_saving_s": -0.0356,
+   "combined_reduction_pct": 12.385
+  },
+  {
+   "resolution": "1920x1088",
+   "interaction_saving_s": -0.0368,
+   "combined_reduction_pct": 10.646
+  }
+ ],
+ "status": "PASS"
+}
