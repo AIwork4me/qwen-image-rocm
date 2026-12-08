@@ -1,0 +1,20 @@
+{
+  "profile_id": "QIR20-RX7900XTX-LINUX-PENDING",
+  "product_status": "TARGET_HARDWARE_PENDING",
+  "created_at": "2026-12-08T00:00:00Z",
+  "match": {
+    "gfx": "gfx1100",
+    "vram_bytes_range": [25000000000, 26000000000],
+    "note": "AMD Radeon RX 7900 XTX 24GB. No physical unit was available to this mission."
+  },
+  "stack": null,
+  "csv": null,
+  "auto_enable": false,
+  "reason": "The W7900 rocBLAS solution table is not transferable without physical RX 7900 XTX re-qualification. Run scripts/qualify_rx7900xtx_linux.sh on the target machine.",
+  "required_actions": [
+    "Record physical GPU identity (VBIOS, PCI BDF, VRAM).",
+    "Re-enumerate rocBLAS solutions on the target stack and re-run the bitwise selector.",
+    "Re-run the 24/40-step pixel-trajectory qualification.",
+    "Run the 24GB memory and 16h stability plans."
+  ]
+}

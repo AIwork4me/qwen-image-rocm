@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "profile_id": "QIR20-EXACT-GEMM-W7900-LINUX-V1",
+  "hardware": "gfx1100 48GiB W7900-class",
+  "stack": {
+    "torch": "2.10.0+rocm7.2.4.git3d3aa833",
+    "hip": "7.2.53211",
+    "rocblas": "5.2.0.dabb6df2b9",
+    "hipblaslt": "100202-dabb6df2b9"
+  },
+  "key_convention": "TunableOp GemmTunableOp_BFloat16_TN key (weight_rows x activation_tokens x K)",
+  "selection_rule": "fastest rocBLAS explicit solution whose bf16 output is bitwise identical to the stock PyTorch result on real Qwen-Image 2.1 BF16 weights",
+  "shapes": {
+    "4096x4096x4096": {"solution": "Gemm_Rocblas_-1140856068", "class": "EXACT", "role": "qkv and attention-out, 1024x1024 (4096 target tokens)", "evidence": "evidence/GEMM_SELECTION_W7900.jsonl"},
+    "24576x4096x4096": {"solution": "Gemm_Rocblas_-1140856061", "class": "EXACT", "role": "mlp gate/up, 1024x1024 (4096 target tokens)", "evidence": "evidence/GEMM_SELECTION_W7900.jsonl"},
+    "4096x4096x12288": {"solution": "Gemm_Rocblas_-1140856068", "class": "EXACT", "role": "mlp down, 1024x1024 (4096 target tokens)", "evidence": "evidence/GEMM_SELECTION_W7900.jsonl"},
+
+    "4096x6912x4096": {"solution": "Gemm_Rocblas_-1140856068", "class": "EXACT", "role": "qkv and attention-out, 1536x1152 (6912 target tokens)", "evidence": "evidence/GEMM_SELECTION_W7900.jsonl"},
+    "24576x6912x4096": {"solution": "Gemm_Rocblas_-1140856061", "class": "EXACT", "role": "mlp gate/up, 1536x1152 (6912 target tokens)", "evidence": "evidence/GEMM_SELECTION_W7900.jsonl"},
+    "4096x6912x12288": {"solution": "Gemm_Rocblas_-1140856068", "class": "EXACT", "role": "mlp down, 1536x1152 (6912 target tokens)", "evidence": "evidence/GEMM_SELECTION_W7900.jsonl"},
+
+    "4096x8160x4096": {"solution": "Gemm_Rocblas_-1140856068", "class": "EXACT", "role": "qkv and attention-out, 1920x1088 (8160 target tokens)", "evidence": "evidence/GEMM_SELECTION_W7900.jsonl"},
+    "24576x8160x4096": {"solution": "Gemm_Rocblas_-1140856061", "class": "EXACT", "role": "mlp gate/up, 1920x1088 (8160 target tokens)", "evidence": "evidence/GEMM_SELECTION_W7900.jsonl"},
+    "4096x8160x12288": {"solution": "Gemm_Rocblas_-1140856068", "class": "EXACT", "role": "mlp down, 1920x1088 (8160 target tokens)", "evidence": "evidence/GEMM_SELECTION_W7900.jsonl"},
+
+    "4096x12288x4096": {"solution": "Gemm_Rocblas_-1140856068", "class": "EXACT", "role": "qkv and attention-out, 12288 target tokens", "evidence": "evidence/GEMM_SELECTION_W7900.jsonl"},
+    "24576x12288x4096": {"solution": "Gemm_Rocblas_-1140856061", "class": "EXACT", "role": "mlp gate/up, 12288 target tokens", "evidence": "evidence/GEMM_SELECTION_W7900.jsonl"},
+    "4096x12288x12288": {"solution": "Gemm_Rocblas_-1140856068", "class": "EXACT", "role": "mlp down, 12288 target tokens", "evidence": "evidence/GEMM_SELECTION_W7900.jsonl"},
+
+    "4096x16512x4096": {"solution": "Gemm_Rocblas_-1140856068", "class": "EXACT", "role": "qkv and attention-out, 2752x1536 (16512 target tokens)", "evidence": "evidence/GEMM_SELECTION_W7900.jsonl"},
+    "24576x16512x4096": {"solution": "Gemm_Rocblas_-1140856061", "class": "EXACT", "role": "mlp gate/up, 2752x1536 (16512 target tokens)", "evidence": "evidence/GEMM_SELECTION_W7900.jsonl"},
+    "4096x16512x12288": {"solution": "Gemm_Rocblas_-1140856068", "class": "EXACT", "role": "mlp down, 2752x1536 (16512 target tokens)", "evidence": "evidence/GEMM_SELECTION_W7900.jsonl"}
+  },
+  "out_of_table_behavior": "stock PyTorch GEMM; tuning disabled"
+}

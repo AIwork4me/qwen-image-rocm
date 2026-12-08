@@ -1,0 +1,227 @@
+{
+ "install_rc": 0,
+ "rollback_rc": 0,
+ "link_exists_after_rollback": false,
+ "stock_before_pixel": "18d42c2da98eca0144e06d6b8aef48b5b580adee250e3b647bcd7adf79748a7b",
+ "combined_pixel": "18d42c2da98eca0144e06d6b8aef48b5b580adee250e3b647bcd7adf79748a7b",
+ "stock_after_disable_pixel": "18d42c2da98eca0144e06d6b8aef48b5b580adee250e3b647bcd7adf79748a7b",
+ "stock_after_rollback_pixel": "18d42c2da98eca0144e06d6b8aef48b5b580adee250e3b647bcd7adf79748a7b",
+ "combined_pixel_exact_vs_stock": true,
+ "disable_restores_pixel_exact": true,
+ "rollback_restores_pixel_exact": true,
+ "health_check_rc_after_rollback": 0,
+ "health_check_result": {
+  "checks": {
+   "package": {
+    "csv_sha256": "f7386f47bd2f318ff4536507d4751420d7ec9c9ac60f5c409dcb9124ae0e4afb",
+    "expected_csv_sha256": "f7386f47bd2f318ff4536507d4751420d7ec9c9ac60f5c409dcb9124ae0e4afb"
+   },
+   "state_before": {
+    "cache_conflicts": [],
+    "cache_files": [
+     "/work/qir21/rollback_comfy/tunableop_results.csv",
+     "/work/qir21/rollback_comfy/tunableop_results0.csv"
+    ],
+    "enabled": false,
+    "env": {
+     "PYTORCH_TUNABLEOP_ENABLED": null,
+     "PYTORCH_TUNABLEOP_FILENAME": null,
+     "PYTORCH_TUNABLEOP_RECORD_UNTUNED": null,
+     "PYTORCH_TUNABLEOP_TUNING": null,
+     "PYTORCH_TUNABLEOP_UNTUNED_FILENAME": null
+    },
+    "errors": [],
+    "filename": "",
+    "result_count": 0,
+    "results_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tunable_available": true,
+    "tuning_enabled": true
+   }
+  },
+  "failures": [],
+  "mission": "QIR-KERNEL-2.1",
+  "package": "/work/qir21/install",
+  "platform": {
+   "compute_units": 48,
+   "device_name": "AMD Radeon Graphics",
+   "device_uuid": "32306365-3062-6639-6364-353061386332",
+   "gfx": "gfx1100",
+   "hip": "7.2.53211",
+   "linux": true,
+   "os": "Linux 6.8.0-79-generic",
+   "pci_bdf": "0000:23:00.0",
+   "python": "3.12.3",
+   "rocblas": "5.2.0.dabb6df2b9",
+   "rocm": "7.2.4",
+   "torch": "2.10.0+rocm7.2.4.git3d3aa833",
+   "tunable_validators": {
+    "GCN_ARCH_NAME": "gfx1100",
+    "HIPBLASLT_VERSION": "100202-dabb6df2b9",
+    "HIP_VERSION": "702",
+    "PT_VERSION": "2.10.0",
+    "ROCBLAS_VERSION": "5.2.0.dabb6df2b9"
+   },
+   "vbios": "113-D7070910-100",
+   "vram_bytes": 51522830336
+  },
+  "python": "3.12.3",
+  "result": "PASS",
+  "ts": 1796734930.574
+ },
+ "stock": {
+  "arm": "stock_before",
+  "seed": 42,
+  "wall_s": 7.5707,
+  "image": "/work/qir21/install_rollback/stock_before.png",
+  "image_sha256": "01b87e70ee1558d5e9dfb604491794a6c88687552111769ab0ed87768dc3a52b",
+  "pixel_sha256": "18d42c2da98eca0144e06d6b8aef48b5b580adee250e3b647bcd7adf79748a7b",
+  "pixel_mode": "RGBA",
+  "ksampler_s": 3.465,
+  "vae_decode_s": 0.702,
+  "text_encode_s": 0,
+  "step_times_s": [
+   2.69,
+   0.415
+  ],
+  "node_timings_s": {
+   "VAELoader#vae_11364954": 0.813,
+   "EmptyLatentImage#latent_7cb1be84": 0.001,
+   "QIRCondLoader#neg_c753ed4d": 0.003,
+   "UNETLoader#unet_25f7f790": 2.271,
+   "KSampler#ks_f18656ea": 3.465,
+   "VAEDecode#dec_6bc4c96b": 0.702,
+   "SaveImage#save_974a2937": 0.048,
+   "QIRPeakStats#peak_c605106d": 0.001
+  },
+  "vram_sampled_peak_bytes": 17617895424,
+  "vram_sampled_peak_mb": 16801.7,
+  "vram_pci_bdf": "0000:23:00.0",
+  "vram_counter": "/sys/class/drm/card2/device/mem_info_vram_used",
+  "vram_sampling_interval_s": 0.02,
+  "torch_peak": {
+   "torch_allocated_bytes": 14946159104,
+   "torch_peak_allocated_bytes": 15703788032,
+   "torch_peak_reserved_bytes": 17112760320,
+   "torch_reserved_bytes": 17112760320,
+   "ts": 1796734881.8220987
+  },
+  "monitor_error": null
+ },
+ "combined": {
+  "arm": "combined",
+  "seed": 42,
+  "wall_s": 8.2715,
+  "image": "/work/qir21/install_rollback/combined.png",
+  "image_sha256": "f66df29fe40e1a0f8623165a4f314d887765fe61835c1280711a1dbf0e1212d0",
+  "pixel_sha256": "18d42c2da98eca0144e06d6b8aef48b5b580adee250e3b647bcd7adf79748a7b",
+  "pixel_mode": "RGBA",
+  "ksampler_s": 3.358,
+  "vae_decode_s": 0.472,
+  "text_encode_s": 0,
+  "step_times_s": [
+   2.596,
+   0.401
+  ],
+  "node_timings_s": {
+   "VAELoader#vae_bf09ad10": 1.633,
+   "EmptyLatentImage#latent_31d1b687": 0.001,
+   "QIRCondLoader#neg_c26be4dd": 0.003,
+   "UNETLoader#unet_b342c7dc": 2.363,
+   "KSampler#ks_4e0fbe8d": 3.358,
+   "VAEDecode#dec_4c0a1372": 0.472,
+   "SaveImage#save_598e8c63": 0.048,
+   "QIRPeakStats#peak_7d7623c5": 0.382
+  },
+  "vram_sampled_peak_bytes": 17676234752,
+  "vram_sampled_peak_mb": 16857.4,
+  "vram_pci_bdf": "0000:23:00.0",
+  "vram_counter": "/sys/class/drm/card2/device/mem_info_vram_used",
+  "vram_sampling_interval_s": 0.02,
+  "torch_peak": {
+   "torch_allocated_bytes": 14979713536,
+   "torch_peak_allocated_bytes": 15737342464,
+   "torch_peak_reserved_bytes": 17146314752,
+   "torch_reserved_bytes": 17146314752,
+   "ts": 1796734897.4855504
+  },
+  "monitor_error": null
+ },
+ "disabled": {
+  "arm": "stock_after_disable",
+  "seed": 42,
+  "wall_s": 7.6619,
+  "image": "/work/qir21/install_rollback/stock_after_disable.png",
+  "image_sha256": "648056841a40c90bfc7894cd9096072286835cc0a801afba45fa63647e0e13d6",
+  "pixel_sha256": "18d42c2da98eca0144e06d6b8aef48b5b580adee250e3b647bcd7adf79748a7b",
+  "pixel_mode": "RGBA",
+  "ksampler_s": 3.459,
+  "vae_decode_s": 0.714,
+  "text_encode_s": 0,
+  "step_times_s": [
+   2.681,
+   0.415
+  ],
+  "node_timings_s": {
+   "VAELoader#vae_fee92ebe": 0.907,
+   "EmptyLatentImage#latent_156cdde8": 0.001,
+   "QIRCondLoader#neg_2e96f716": 0.003,
+   "UNETLoader#unet_a33dc7d3": 2.272,
+   "KSampler#ks_0901059d": 3.459,
+   "VAEDecode#dec_4035c704": 0.714,
+   "SaveImage#save_d8d524d6": 0.049,
+   "QIRPeakStats#peak_b9722cd2": 0.247
+  },
+  "vram_sampled_peak_bytes": 17618829312,
+  "vram_sampled_peak_mb": 16802.6,
+  "vram_pci_bdf": "0000:23:00.0",
+  "vram_counter": "/sys/class/drm/card2/device/mem_info_vram_used",
+  "vram_sampling_interval_s": 0.02,
+  "torch_peak": {
+   "torch_allocated_bytes": 14946159104,
+   "torch_peak_allocated_bytes": 15703788032,
+   "torch_peak_reserved_bytes": 17112760320,
+   "torch_reserved_bytes": 17112760320,
+   "ts": 1796734913.0308077
+  },
+  "monitor_error": null
+ },
+ "after_rollback": {
+  "arm": "stock_after_rollback",
+  "seed": 42,
+  "wall_s": 7.8239,
+  "image": "/work/qir21/install_rollback/stock_after_rollback.png",
+  "image_sha256": "f4e22e26a6ca53856f3430a52e429a0b71724cd660cdbc3d99ef18c32148692f",
+  "pixel_sha256": "18d42c2da98eca0144e06d6b8aef48b5b580adee250e3b647bcd7adf79748a7b",
+  "pixel_mode": "RGBA",
+  "ksampler_s": 3.521,
+  "vae_decode_s": 0.706,
+  "text_encode_s": 0,
+  "step_times_s": [
+   2.746,
+   0.414
+  ],
+  "node_timings_s": {
+   "VAELoader#vae_ca61cb84": 0.813,
+   "EmptyLatentImage#latent_72ae3482": 0.001,
+   "QIRCondLoader#neg_c6085c9e": 0.003,
+   "UNETLoader#unet_7e120420": 2.335,
+   "KSampler#ks_503b7582": 3.521,
+   "VAEDecode#dec_207b4cb6": 0.706,
+   "SaveImage#save_665a0c61": 0.049,
+   "QIRPeakStats#peak_61394837": 0.388
+  },
+  "vram_sampled_peak_bytes": 17618812928,
+  "vram_sampled_peak_mb": 16802.6,
+  "vram_pci_bdf": "0000:23:00.0",
+  "vram_counter": "/sys/class/drm/card2/device/mem_info_vram_used",
+  "vram_sampling_interval_s": 0.02,
+  "torch_peak": {
+   "torch_allocated_bytes": 14946159104,
+   "torch_peak_allocated_bytes": 15703788032,
+   "torch_peak_reserved_bytes": 17112760320,
+   "torch_reserved_bytes": 17112760320,
+   "ts": 1796734928.4661908
+  },
+  "monitor_error": null
+ }
+}

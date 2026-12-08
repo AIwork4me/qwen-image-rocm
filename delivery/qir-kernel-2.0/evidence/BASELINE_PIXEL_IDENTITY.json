@@ -1,0 +1,52 @@
+[
+  {
+    "tag": "run_smoke_port8200",
+    "file_sha256": "56b0f75251d023de9f4034b718046b4a546a1ef048f02c4b18c2de171285eb29",
+    "pixel_sha256": "9ac1cf72e38ca0bb62eccbd2ea5b2fc28db8d9d635a9f575292995d48a6f7cbc",
+    "shape": [
+      1024,
+      1024,
+      3
+    ]
+  },
+  {
+    "tag": "run_ab_smoke_port8201",
+    "file_sha256": "6c6cccecf0be6fd39fbfa34fd459801ab50ff2274bd8cd521ec525843ffd725a",
+    "pixel_sha256": "9ac1cf72e38ca0bb62eccbd2ea5b2fc28db8d9d635a9f575292995d48a6f7cbc",
+    "shape": [
+      1024,
+      1024,
+      3
+    ]
+  },
+  {
+    "tag": "run_ab_exact_port8202",
+    "file_sha256": "a97cd714b44387a0e9dcbc3705d7b20144fe9ecd5ca9f395fd0e2998b2cbd8fa",
+    "pixel_sha256": "9ac1cf72e38ca0bb62eccbd2ea5b2fc28db8d9d635a9f575292995d48a6f7cbc",
+    "shape": [
+      1024,
+      1024,
+      3
+    ]
+  },
+  {
+    "tag": "run_aa_port8203",
+    "file_sha256": "d1731090e844336e2c558eea43605ac4ced410689487b6bcf56bbcef36a014c9",
+    "pixel_sha256": "9ac1cf72e38ca0bb62eccbd2ea5b2fc28db8d9d635a9f575292995d48a6f7cbc",
+    "shape": [
+      1024,
+      1024,
+      3
+    ]
+  },
+  {
+    "tag": "exact_tuned_port8202",
+    "file_sha256": "0e38fa44ab445814c8e45744913db1777db8f463537523a5443514898b250796",
+    "pixel_sha256": "9ac1cf72e38ca0bb62eccbd2ea5b2fc28db8d9d635a9f575292995d48a6f7cbc",
+    "shape": [
+      1024,
+      1024,
+      3
+    ]
+  }
+]

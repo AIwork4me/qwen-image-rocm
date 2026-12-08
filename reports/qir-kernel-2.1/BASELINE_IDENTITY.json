@@ -1,0 +1,18 @@
+{
+ "B-REF": {
+  "id": "QIR21-REF-BF16-SDPA-W7900",
+  "status": "ESTABLISHED",
+  "description": "ComfyUI BF16 SDPA reference path, frozen conditioning, euler/simple, CFG 1, no tiling, no precision change",
+  "comfyui_commit": "b5a432157de6b8884f81104cd02926adf4d597e4",
+  "model_sha256": "89f4158d066cc33906a199fca85634f766892dd78f49b6698dabf187ac86c4bc",
+  "vae_sha256": "bb21f7473051e1ac368515dd3f2e15cd44d7a11748ee8823e1ddca3e4876b7c9",
+  "conditioning": "frozen .pt tensors p1-zh-scene, p2-en-scene, p3-poster-text",
+  "determinism": "observed stable step times and bitwise repeatability on fixed inputs"
+ },
+ "B-F0": {
+  "id": "QIR21-F0-PRODUCT",
+  "status": "BLOCKED_DEPENDENCY",
+  "reason": "product F0 source, private dependencies and product workflows are not accessible in this environment",
+  "substitution": "B-REF is explicitly a substitute; no F0 gain is inferred from B-REF"
+ }
+}

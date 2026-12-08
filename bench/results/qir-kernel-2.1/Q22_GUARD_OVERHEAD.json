@@ -1,0 +1,45 @@
+{
+ "status": {
+  "n": 2000,
+  "median_us": 0.08,
+  "p95_us": 0.09,
+  "mean_us": 0.084
+ },
+ "dispatch_guard": {
+  "n": 2000,
+  "median_us": 0.91,
+  "p95_us": 0.96,
+  "mean_us": 0.934
+ },
+ "activation_timings": {
+  "preflight": 0.161706,
+  "csv_load": 0.000101,
+  "selftest": 0.280717,
+  "activation": 0.633045
+ },
+ "enabled": true,
+ "selftest": {
+  "table_verification": {
+   "loaded_entries": 15,
+   "expected_entries": 15,
+   "extra": 0,
+   "missing": 0,
+   "mismatched": {}
+  },
+  "bitwise": {
+   "ok": true,
+   "checks": {
+    "qualified_4096x4096x4096": {
+     "bitwise": true,
+     "hash": "4709322e5b813087d916c2162c676173138fed8dad44ca47470df963d1ebf2af",
+     "ref_hash": "4709322e5b813087d916c2162c676173138fed8dad44ca47470df963d1ebf2af"
+    },
+    "unknown_12345x37x37": {
+     "bitwise": true,
+     "hash": "040f984997f0d48ed5c11e3e303d53530869f2cae4aad287fa26108096d21ba3",
+     "ref_hash": "040f984997f0d48ed5c11e3e303d53530869f2cae4aad287fa26108096d21ba3"
+    }
+   }
+  }
+ }
+}

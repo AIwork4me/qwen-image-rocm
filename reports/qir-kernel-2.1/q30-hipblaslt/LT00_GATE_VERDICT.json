@@ -1,0 +1,12 @@
+{
+ "mission": "QIR-KERNEL-2.1-Q30",
+ "work_package": "LT00",
+ "source_rca": "PASS",
+ "negative_solution_index_backend": "TENSILE",
+ "positive_solution_index_backend": "HIPBLASLT",
+ "gfx1100_default_hipblaslt": false,
+ "library_identity": "PASS",
+ "mixed_library_tree_detected": false,
+ "baseline_freeze": "PASS",
+ "status": "PASS"
+}

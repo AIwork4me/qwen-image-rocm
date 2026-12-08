@@ -1,0 +1,2 @@
+queue,steps,requests,failures,peak_vram_mb,wall_p50_s,wall_p95_s,bounded_status,long_window_status,scope
+"30 mixed requests (3 prompts, 30 seeds, 1024/1536x1152/1920x1088)",24,30,0,24439.9,38.7855,75.937,PASS,PRODUCT_LONG_WINDOW_PENDING,bounded mixed queue; not the 16h product long-window gate

@@ -1,0 +1,9 @@
+{
+  "requests": 30,
+  "failures": 0,
+  "peak_vram_mb": 24439.9,
+  "wall_p50_s": 38.7855,
+  "wall_p95_s": 75.937,
+  "status": "PASS",
+  "scope": "bounded mixed queue; not the 16h product long-window gate"
+}

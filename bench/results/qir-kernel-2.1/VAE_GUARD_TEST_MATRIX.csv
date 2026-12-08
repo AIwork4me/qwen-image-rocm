@@ -1,0 +1,12 @@
+case,geometry,expected,physical_status,evidence
+T1 kernel_t1 bf16 zeros pad0,HIP BF16 conv2d,eligible,physical PASS,receipts 219 hits at 512
+T1 kernel_t3 bf16 causal_zero,HIP BF16 truncated to last tap,eligible,physical PASS,receipts weight_shape (1152,64,1,3,3)
+T2 input,HIP BF16 Conv3D,fallback,physical PASS,GPU test test_t2_falls_back_without_error
+FP16 input,HIP FP16,product reject -> Conv3D,unit test,test_vae_geometry
+quantized weight,QuantizedTensor,reject -> Conv3D,unit test,test_vae_geometry
+temporal padding nonzero,padding_t=1,reject -> Conv3D,unit test,test_vae_geometry
+non-zero padding mode,reflect,reject -> Conv3D,unit test,test_vae_geometry
+training mode,autograd/training,reject -> Conv3D,unit test,test_vae_geometry
+extra kwargs,arbitrary kwargs,reject -> Conv3D,unit test,test_vae_geometry
+non-Linux,platform,reject install,unit test,test_vae_geometry
+ComfyUI native patch already present,input.squeeze(2) in source,refuse double-specialize,source review,vae_dispatch NATIVE_UPSTREAM_PATH_PRESENT

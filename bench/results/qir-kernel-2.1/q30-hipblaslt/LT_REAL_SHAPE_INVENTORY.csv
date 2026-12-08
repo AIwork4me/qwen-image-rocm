@@ -1,0 +1,19 @@
+M_tokens,N_output,K_input,shape_key,role,qir21_solution,qir21_solution_id,backend,source,extended
+4096,4096,4096,4096x4096x4096,"qkv and attention-out, 1024x1024 (4096 target tokens)",Gemm_Rocblas_-1140856068,-1140856068,Tensile,delivery/qir-kernel-2.1/configs/gemm_exact_w7900_linux.csv,False
+4096,24576,4096,24576x4096x4096,"mlp gate/up, 1024x1024 (4096 target tokens)",Gemm_Rocblas_-1140856061,-1140856061,Tensile,delivery/qir-kernel-2.1/configs/gemm_exact_w7900_linux.csv,False
+4096,4096,12288,4096x4096x12288,"mlp down, 1024x1024 (4096 target tokens)",Gemm_Rocblas_-1140856068,-1140856068,Tensile,delivery/qir-kernel-2.1/configs/gemm_exact_w7900_linux.csv,False
+6912,4096,4096,4096x6912x4096,"qkv and attention-out, 1536x1152 (6912 target tokens)",Gemm_Rocblas_-1140856068,-1140856068,Tensile,delivery/qir-kernel-2.1/configs/gemm_exact_w7900_linux.csv,False
+6912,24576,4096,24576x6912x4096,"mlp gate/up, 1536x1152 (6912 target tokens)",Gemm_Rocblas_-1140856061,-1140856061,Tensile,delivery/qir-kernel-2.1/configs/gemm_exact_w7900_linux.csv,False
+6912,4096,12288,4096x6912x12288,"mlp down, 1536x1152 (6912 target tokens)",Gemm_Rocblas_-1140856068,-1140856068,Tensile,delivery/qir-kernel-2.1/configs/gemm_exact_w7900_linux.csv,False
+8160,4096,4096,4096x8160x4096,"qkv and attention-out, 1920x1088 (8160 target tokens)",Gemm_Rocblas_-1140856068,-1140856068,Tensile,delivery/qir-kernel-2.1/configs/gemm_exact_w7900_linux.csv,False
+8160,24576,4096,24576x8160x4096,"mlp gate/up, 1920x1088 (8160 target tokens)",Gemm_Rocblas_-1140856061,-1140856061,Tensile,delivery/qir-kernel-2.1/configs/gemm_exact_w7900_linux.csv,False
+8160,4096,12288,4096x8160x12288,"mlp down, 1920x1088 (8160 target tokens)",Gemm_Rocblas_-1140856068,-1140856068,Tensile,delivery/qir-kernel-2.1/configs/gemm_exact_w7900_linux.csv,False
+12288,4096,4096,4096x12288x4096,"qkv and attention-out, 12288 target tokens",Gemm_Rocblas_-1140856068,-1140856068,Tensile,delivery/qir-kernel-2.1/configs/gemm_exact_w7900_linux.csv,False
+12288,24576,4096,24576x12288x4096,"mlp gate/up, 12288 target tokens",Gemm_Rocblas_-1140856061,-1140856061,Tensile,delivery/qir-kernel-2.1/configs/gemm_exact_w7900_linux.csv,False
+12288,4096,12288,4096x12288x12288,"mlp down, 12288 target tokens",Gemm_Rocblas_-1140856068,-1140856068,Tensile,delivery/qir-kernel-2.1/configs/gemm_exact_w7900_linux.csv,False
+16512,4096,4096,4096x16512x4096,"qkv and attention-out, 2752x1536 (16512 target tokens)",Gemm_Rocblas_-1140856068,-1140856068,Tensile,delivery/qir-kernel-2.1/configs/gemm_exact_w7900_linux.csv,False
+16512,24576,4096,24576x16512x4096,"mlp gate/up, 2752x1536 (16512 target tokens)",Gemm_Rocblas_-1140856061,-1140856061,Tensile,delivery/qir-kernel-2.1/configs/gemm_exact_w7900_linux.csv,False
+16512,4096,12288,4096x16512x12288,"mlp down, 2752x1536 (16512 target tokens)",Gemm_Rocblas_-1140856068,-1140856068,Tensile,delivery/qir-kernel-2.1/configs/gemm_exact_w7900_linux.csv,False
+16384,4096,4096,4096x16384x4096,2048x2048 qkv/out,NONE,,stock_fallback,QIR2.1 declared gap,True
+16384,24576,4096,24576x16384x4096,2048x2048 mlp gate/up,NONE,,stock_fallback,QIR2.1 declared gap,True
+16384,4096,12288,4096x16384x12288,2048x2048 mlp down,NONE,,stock_fallback,QIR2.1 declared gap,True

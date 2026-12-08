@@ -1,0 +1,19 @@
+{
+ "mission": "QIR-KERNEL-2.1",
+ "work_package": "Q20",
+ "repo_audit": {
+  "main_head": "aecc23f80049faaef7dec58191474ddece9ca13f",
+  "tag_qir_linux_research_1_2": "858308cf8548d06d774e5df315e7ac147f049a44",
+  "pr12_head": "5acbfaab373c62d82480eeee642f91847f235fe5",
+  "pr13_head": "85192c0b0244d09ddfeef623d29f05ec52811845",
+  "pr14_head": "c6cab2e6cd184a73e4a2625098bcd6de09158d5c",
+  "pr12_status": "OPEN_READY_FOR_BOUNDED_RESEARCH_REVIEW",
+  "pr13_status": "OPEN_READY_FOR_BOUNDED_RESEARCH_REVIEW",
+  "pr14_status": "DRAFT_SUPERSEDED_BY_2_1_DELIVERY_BRANCH"
+ },
+ "baseline_ref": "ESTABLISHED",
+ "baseline_f0": "BLOCKED_DEPENDENCY",
+ "environment_frozen": true,
+ "gpu_window": "no explicit lease timestamp exposed; conservative bounded execution",
+ "status": "PASS_WITH_F0_DEPENDENCY_BLOCKED"
+}

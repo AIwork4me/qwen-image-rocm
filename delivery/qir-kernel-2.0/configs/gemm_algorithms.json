@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "profile_id": "QIR20-EXACT-GEMM-W7900-LINUX-V1",
+  "backend": "rocBLAS explicit solution via PyTorch TunableOp lookup table",
+  "tuning_on_customer_device": false,
+  "selection_algorithm": [
+    "For each real Qwen-Image 2.1 BF16 Linear shape, compute the stock PyTorch output C0.",
+    "Enumerate rocBLAS explicit solutions with rocblas_gemm_ex_get_solutions (160 solutions on gfx1100).",
+    "Run each solution on the same weight/activation tensors and compare with C0 using torch.equal.",
+    "Keep only bitwise-identical solutions; benchmark the survivors with HIP events.",
+    "Select the fastest survivor; write its solution ID into the TunableOp CSV."
+  ],
+  "why_bitwise": "Solutions that preserve the same per-output sequential K accumulation order reproduce torch's result bit-for-bit. Solutions that split or reassociate K are faster on some shapes but are excluded.",
+  "gfx1100": {
+    "solutions_enumerated_per_shape": 160,
+    "selected": {
+      "qkv_and_attention_out": "Gemm_Rocblas_-1140856068",
+      "mlp_gate_up": "Gemm_Rocblas_-1140856061",
+      "mlp_down": "Gemm_Rocblas_-1140856068"
+    }
+  },
+  "fallback": "If any validator, profile, or CSV check fails, PyTorch remains on its stock heuristic and no tuning is attempted.",
+  "evidence": [
+    "evidence/GEMM_SELECTION_W7900.jsonl",
+    "evidence/GEMM_MICROBENCH_W7900.csv",
+    "reports/qir-kernel-2.0/GEMM_ALGORITHM_RCA.md"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+ "mission": "QIR-KERNEL-2.1",
+ "work_package": "Q29",
+ "reports_dir": "reports/qir-kernel-2.1",
+ "claim_matrix": "reports/qir-kernel-2.1/CLAIM_EVIDENCE_MATRIX.csv",
+ "status": "PASS"
+}

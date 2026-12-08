@@ -1,0 +1,6 @@
+{
+ "mission": "QIR-KERNEL-2.1-Q30",
+ "work_package": "LT04",
+ "status": "NOT_RUN_TIMEBOX",
+ "note": "fused QKV enumeration exceeded the GPU timebox; no result claimed"
+}

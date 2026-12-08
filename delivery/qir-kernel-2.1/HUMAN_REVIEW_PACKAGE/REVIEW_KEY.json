@@ -1,0 +1,37 @@
+{
+ "status": "HUMAN_REVIEW_PENDING",
+ "items": [
+  {
+   "file": "C01-1024x1024-s24_A_D.jpg",
+   "sha256": "08b928f645bb2c584371e616fbe3040167927f7a1ee512cb82cd9d78d2105e76"
+  },
+  {
+   "file": "C02-1024x1024-s40_A_D.jpg",
+   "sha256": "b6716561823d362e9a28e49d7f73bc38e5360cf4305cefff0edeb9d116cf394a"
+  },
+  {
+   "file": "C03-1536x1152-s24_A_D.jpg",
+   "sha256": "c3fa622f63b1d8b6dbcc2f6241a779db8330d6a1f1ec3e4e067905038c924de0"
+  },
+  {
+   "file": "C04-1920x1088-s24_A_D.jpg",
+   "sha256": "a5943281ef43511b29cb4a50670a004c140cb7e66601cff4860b086d62280e43"
+  },
+  {
+   "file": "C05-2048x1536-s24_A_D.jpg",
+   "sha256": "22c380f5a798181363b7b07b023fb7972681a0897b6ce66dcb568e2baed2e02b"
+  },
+  {
+   "file": "C06-1536x2048-s24_A_D.jpg",
+   "sha256": "b71c19137819d41119368da83b3a507e4c3f26b7eeef703a9ff8b637572a1439"
+  },
+  {
+   "file": "C07-2048x2048-s24_A_D.jpg",
+   "sha256": "7eba0ea4a0abfd66c43209713a205c2175df544fd151b899d1cd8065ac2ddfc4"
+  },
+  {
+   "file": "C08-2752x1536-s24_A_D.jpg",
+   "sha256": "e589a4f874319e5a7eb560a3bbeb4ca751cb7939a3cec96cfd9cc7774a4777e6"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "profile_id": "QIR20-QWEN21-LAYOUT-W7900-V1",
+  "status": "NO_ESTABLISHED_GAIN_IN_MODEL",
+  "class": "RESEARCH_NEGATIVE",
+  "scope": "Qwen-Image 2.1 BF16 ComfyUI SDPA path only",
+  "min_q_length": 15000,
+  "max_tested_q_length": 16512,
+  "copy_included_in_measurement": true,
+  "evidence": {
+    "microbench": "evidence/LAYOUT_COPY_PROBE.json",
+    "scoreboard": "evidence/LAYOUT_SCOREBOARD.csv",
+    "e2e_2752_layout_only_s": 270.323,
+    "e2e_2752_baseline_s": 276.626,
+    "e2e_2752_combo_s": 254.624,
+    "pixel_exact": true,
+    "e2e_2752_fresh_base_s": 270.1,
+    "e2e_2752_fresh_exact_gemm_s": 254.672,
+    "e2e_2752_fresh_exact_gemm_reduction_pct": 5.712,
+    "layout_in_model_increment_pct": "0 (not established)",
+    "note": "The global hook layout-only/combo runs were within clock drift of the fresh exact-GEMM arm; the scoped adapter produced no hits in the fresh run. Standalone microbench cliff does not transfer."
+  },
+  "decision": "NOT SHIPPED AS A PRODUCT OPTIMIZATION. Research negative; layout adapter remains opt-in research only and is disabled by default. GEMM table is the qualified product candidate.",
+  "limitations": [
+    "Only 2752x1536 / 24 steps measured end-to-end; 40 steps and other >=15000-token shapes not yet measured.",
+    "The standalone attention microbench shows a 30% cliff; the in-model gain is ~2% and that is the only admitted number.",
+    "If the product uses the F0 flash_attn backend instead of ComfyUI SDPA, this adapter may not apply."
+  ]
+}

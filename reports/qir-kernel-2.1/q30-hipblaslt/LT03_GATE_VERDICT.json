@@ -1,0 +1,11 @@
+{
+ "mission": "QIR-KERNEL-2.1-Q30",
+ "work_package": "LT03",
+ "status": "NN_FASTER_BUT_NOT_BITWISE",
+ "tn_stock_ms_4096": 2.6446,
+ "nn_stock_ms_4096": 1.68517,
+ "nn_speedup": 1.569,
+ "nn_bitwise_vs_tn": false,
+ "hipblaslt_nn_exact": 0,
+ "note": "pre-transposed NN is faster but changes BF16 bits; not admitted"
+}

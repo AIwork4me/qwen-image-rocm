@@ -1,0 +1,9 @@
+{
+  "gate": "QIR20-Q12-STABILITY",
+  "bounded_mixed_queue": "PASS_30_REQUESTS_0_FAILURES",
+  "long_window": "PRODUCT_LONG_WINDOW_PENDING",
+  "peak_vram_mb": 24439.9,
+  "memory_leak": "NO_MONOTONIC_GROWTH_OBSERVED_IN_30_REQUESTS",
+  "cancellation_oom_recovery": "NOT_RUN_PRODUCT_RUNTIME",
+  "scope": "bounded mixed queue; not the 16h product long-window gate"
+}

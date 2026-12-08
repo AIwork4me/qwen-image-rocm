@@ -1,0 +1,45 @@
+{
+ "mission": "QIR-KERNEL-2.1-Q30",
+ "captured_while_qir21_composition_was_running": true,
+ "gpu": {
+  "device_id": "0x744b",
+  "subsystem_id": "0x0e0c",
+  "gfx": "gfx1100",
+  "virtualization_mode": "W7900 48GB reference",
+  "pci_bdf": "0000:23:00.0",
+  "device_uuid_torch": "32306365-3062-6639-6364-353061386332",
+  "vram_total_bytes": 51522830336
+ },
+ "dynamic_snapshot": {
+  "sclk_mhz": 2010,
+  "mclk_mhz": 1124,
+  "power_w": 274.0,
+  "temp_edge_c": 52.0,
+  "temp_junction_c": 63.0,
+  "note": "snapshot taken while a QIR2.1 generation was running; not an idle baseline"
+ },
+ "libraries": {
+  "rocblas_path": "/opt/rocm/lib/librocblas.so.5.2.70204",
+  "rocblas_sha256": "3f0e5b227d6cf340ac94b08c3061429064f58e18ef62c883bbb543248e1e814b",
+  "hipblaslt_path": "/opt/rocm/lib/libhipblaslt.so.1.2.70204",
+  "hipblaslt_sha256": "4c89a592944beafe388d21cd491c654820baba3d0c12d35fb8fe7020722bb950",
+  "rocblas_gfx1100_code_object_sha256": "d12599c8d692d29e35eb41cab2a46075c8f060be4da57c5a6943de65becb1a93",
+  "hipblaslt_gfx1100_code_object_sha256": "cf667872aa42800216383f4f9c95a5c07f982dc90b4361f86c67d898f14b2328",
+  "torch_libtorch_hip_resolution": "librocblas.so.5 and libhipblaslt.so.1 both -> /opt/rocm/lib"
+ },
+ "versions": {
+  "rocm_userspace": "7.2.4",
+  "rocblas": "5.2.0.70204",
+  "hipblaslt": "1.2.2.70204",
+  "hip": "7.2.53211",
+  "torch": "2.10.0+rocm7.2.4.git3d3aa833",
+  "rocm_source_tag": "rocm-7.2.4 (ROCm/rocm-libraries)"
+ },
+ "backend_source_facts": {
+  "negative_solution_index": "Tensile (index < -10)",
+  "positive_solution_index": "hipBLASLt (index > 0, one-based)",
+  "default_solution": "0 or -1",
+  "gfx1100_default_hipblaslt": false,
+  "forced_env": "ROCBLAS_USE_HIPBLASLT=1"
+ }
+}

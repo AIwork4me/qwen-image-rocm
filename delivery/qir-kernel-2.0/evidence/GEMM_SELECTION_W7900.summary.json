@@ -1,0 +1,51 @@
+{
+  "rocblas": "5.2.0.dabb6df2b9",
+  "torch": "2.10.0+rocm7.2.4.git3d3aa833",
+  "hip": "7.2.53211",
+  "device": "AMD Radeon Graphics",
+  "gfx": "gfx1100",
+  "selection": [
+    {
+      "key": "4096x4096x4096",
+      "default_ms": 2.6790939569473267,
+      "solution": -1140856063,
+      "best_ms": 1.9418489933013916,
+      "speedup_pct": 27.518
+    },
+    {
+      "key": "4096x16512x4096",
+      "default_ms": 9.435683250427246,
+      "solution": -1140856068,
+      "best_ms": 7.682036876678467,
+      "speedup_pct": 18.585
+    },
+    {
+      "key": "24576x4096x4096",
+      "default_ms": 13.884129047393799,
+      "solution": -1140856068,
+      "best_ms": 12.225144386291504,
+      "speedup_pct": 11.949
+    },
+    {
+      "key": "24576x16512x4096",
+      "default_ms": 59.68136787414551,
+      "solution": -1140856063,
+      "best_ms": 49.70555114746094,
+      "speedup_pct": 16.715
+    },
+    {
+      "key": "4096x4096x12288",
+      "default_ms": 8.014372825622559,
+      "solution": -1140856068,
+      "best_ms": 6.462323188781738,
+      "speedup_pct": 19.366
+    },
+    {
+      "key": "4096x16512x12288",
+      "default_ms": 32.65427589416504,
+      "solution": -1140856068,
+      "best_ms": 28.69343376159668,
+      "speedup_pct": 12.13
+    }
+  ]
+}

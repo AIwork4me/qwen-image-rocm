@@ -1,0 +1,18 @@
+{
+  "gate": "W7900_REFERENCE_BASELINE_PRODUCT_GATE",
+  "status": "W7900_QUALIFIED_REFERENCE_BASELINE_EXACT",
+  "quality_class": "EXACT",
+  "performance": {
+    "1024x1024/24": 16.125,
+    "1024x1024/40": 16.091,
+    "1536x1152/24": 11.931,
+    "1920x1088/24": 10.15,
+    "1536x2048/24": 5.842,
+    "2752x1536/24": 6.085
+  },
+  "rx7900xtx": "TARGET_HARDWARE_PENDING",
+  "product_integration": "ADAPTER_DELIVERED_INTEGRATION_NOT_PHYSICALLY_VERIFIED",
+  "human_review": "HUMAN_REVIEW_PENDING",
+  "long_window": "PRODUCT_LONG_WINDOW_PENDING",
+  "product_admission": "NOT_ESTABLISHED"
+}

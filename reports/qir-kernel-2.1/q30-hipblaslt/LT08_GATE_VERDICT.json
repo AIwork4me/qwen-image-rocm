@@ -1,0 +1,6 @@
+{
+ "mission": "QIR-KERNEL-2.1-Q30",
+ "work_package": "LT08",
+ "status": "SOURCE_AUDIT_PASS_PHYSICAL_DEFERRED",
+ "note": "rocBLAS negative=Tensile, positive=hipBLASLt, gfx1100 not default hipBLASLt; no latest-stack comparison"
+}
