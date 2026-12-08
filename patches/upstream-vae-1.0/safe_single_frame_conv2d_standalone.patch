@@ -1,0 +1,35 @@
+--- a/comfy/ops.py
++++ b/comfy/ops.py
+@@ -695,6 +695,32 @@
+         def _conv_forward(self, input, weight, bias, autopad=None, *args, **kwargs):
+             if autopad == "causal_zero":
+                 weight = weight[:, :, -input.shape[2]:, :, :]
++                if (
++                    torch.version.hip is not None
++                    and input.device.type == "cuda"
++                    and input.ndim == 5
++                    and weight.ndim == 5
++                    and input.shape[2] == 1
++                    and weight.shape[2] == 1
++                    and isinstance(self.padding, tuple)
++                    and self.padding[0] == 0
++                    and self.padding_mode == "zeros"
++                    and input.dtype == weight.dtype
++                    and input.dtype == torch.bfloat16
++                    and not isinstance(weight, QuantizedTensor)
++                    and not args
++                    and not kwargs
++                ):
++                    # one frame against one temporal tap is a 2D conv on ROCm
++                    return torch.nn.functional.conv2d(
++                        input.squeeze(2),
++                        weight.squeeze(2),
++                        bias,
++                        stride=self.stride[1:],
++                        padding=self.padding[1:],
++                        dilation=self.dilation[1:],
++                        groups=self.groups,
++                    ).unsqueeze(2)
+             if NVIDIA_MEMORY_CONV_BUG_WORKAROUND and weight.dtype in (torch.float16, torch.bfloat16):
+                 out = torch.cudnn_convolution(input, weight, self.padding, self.stride, self.dilation, self.groups, benchmark=False, deterministic=False, allow_tf32=True)
+                 if bias is not None:

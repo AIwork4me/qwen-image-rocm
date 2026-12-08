@@ -1,0 +1,56 @@
+[
+ {
+  "key": "aten::slow_conv_dilated3d",
+  "count": 680,
+  "self_cuda_ms": 1315081.9570000002,
+  "self_cpu_ms": 208830.66000001642
+ },
+ {
+  "key": "void at::native::vol2col_kernel<c10::BFloat16>(long, c10::BFloat16 const*, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, c10::BFloat16*)",
+  "count": 680,
+  "self_cuda_ms": 468848.0400000068,
+  "self_cpu_ms": 0
+ },
+ {
+  "key": "aten::_slow_conv2d_forward",
+  "count": 129,
+  "self_cuda_ms": 416782.7099999984,
+  "self_cpu_ms": 2919.8789999989967
+ },
+ {
+  "key": "void at::native::im2col_kernel<c10::BFloat16>(long, c10::BFloat16 const*, long, long, long, long, long, long, long, long, long, long, long, long, c10::BFloat16*)",
+  "count": 127,
+  "self_cuda_ms": 93049.2759999999,
+  "self_cpu_ms": 0
+ },
+ {
+  "key": "aten::conv3d",
+  "count": 680,
+  "self_cuda_ms": 0.0,
+  "self_cpu_ms": 1011.6319999905797
+ },
+ {
+  "key": "aten::convolution",
+  "count": 809,
+  "self_cuda_ms": 0.0,
+  "self_cpu_ms": 1529.8870000025195
+ },
+ {
+  "key": "aten::_convolution",
+  "count": 809,
+  "self_cuda_ms": 0.0,
+  "self_cpu_ms": 3539.7900000081722
+ },
+ {
+  "key": "aten::conv2d",
+  "count": 129,
+  "self_cuda_ms": 0.0,
+  "self_cpu_ms": 113.46899999950983
+ },
+ {
+  "key": "aten::thnn_conv2d",
+  "count": 129,
+  "self_cuda_ms": 0.0,
+  "self_cpu_ms": 155.8299999978408
+ }
+]
