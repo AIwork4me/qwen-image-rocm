@@ -199,9 +199,9 @@
  "production_long_window_status": "PRODUCT_LONG_WINDOW_PENDING",
  "product_admission": "PRODUCT_ADMISSION_NOT_ESTABLISHED",
  "production_default_changed": false,
- "research_pr": "TO_BE_FILLED_AFTER_PUSH",
- "delivery_pr": "TO_BE_FILLED_AFTER_PUSH",
- "exact_head_ci_status": "TO_BE_FILLED_AFTER_PUSH",
+ "research_pr": "https://github.com/AIwork4me/qwen-image-rocm/pull/15",
+ "delivery_pr": "https://github.com/AIwork4me/qwen-image-rocm/pull/16",
+ "exact_head_ci_status": "PENDING_CHECK",
  "evidence_retention_status": "GITHUB_FIRST_RAW_ARTIFACTS_HASHED",
  "remaining_blockers": [
   "F0 product source and workflows inaccessible",
@@ -220,5 +220,9 @@
   "human review + OCR",
   "high-res 40/40 traces",
   "editing workflow"
- ]
+ ],
+ "delivery_pr_status": "DRAFT_SUPERSEDES_PR_14_PRODUCT_GATE_PENDING",
+ "q30_status": "RESEARCH_COMPLETE_WITH_NEGATIVE_RESULTS",
+ "q30_mission_status": "HIPBLASLT_TN_NO_EXACT_CANDIDATE_NN_FASTER_NOT_BITWISE",
+ "q30_table_changed": false
 }
