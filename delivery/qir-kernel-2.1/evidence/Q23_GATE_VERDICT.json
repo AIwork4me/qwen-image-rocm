@@ -1,0 +1,10 @@
+{
+ "mission": "QIR-KERNEL-2.1",
+ "work_package": "Q23",
+ "vae_float_bitwise": "PASS",
+ "decoder_stage_hashes": "PASS",
+ "alpha_rgba": "PASS_RGBA4",
+ "actual_dispatch": "PASS",
+ "fallback_conv3d": "PASS_T2_OPERATOR_TEST",
+ "status": "PASS"
+}

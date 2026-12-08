@@ -1,0 +1,101 @@
+{
+ "gate": "W7900_REFERENCE_PRODUCT_GATE",
+ "status": "W7900_REFERENCE_QUALIFIED_PRODUCT_BLOCKED",
+ "w7900_reference": "PASS",
+ "f0": "F0_PRODUCT_BASELINE_PENDING",
+ "rx7900xtx": "TARGET_HARDWARE_PENDING",
+ "human_review": "HUMAN_REVIEW_PENDING",
+ "long_window": "PRODUCT_LONG_WINDOW_PENDING",
+ "production_admission": "PRODUCT_ADMISSION_NOT_ESTABLISHED",
+ "production_default_changed": false,
+ "performance": {
+  "1024x1024/24": {
+   "steps": 24,
+   "A": 38.7566,
+   "B": 32.9395,
+   "C": 38.3721,
+   "D": 32.3872,
+   "reduction_pct": 16.434,
+   "A_measured_s": null,
+   "A_factorial_s": null,
+   "reduction_pct_factorial": null
+  },
+  "1024x1024/40": {
+   "steps": 40,
+   "A": 63.9391,
+   "B": 53.7584,
+   "C": 63.2939,
+   "D": 53.3598,
+   "reduction_pct": 16.546,
+   "A_measured_s": null,
+   "A_factorial_s": null,
+   "reduction_pct_factorial": null
+  },
+  "1536x1152/24": {
+   "steps": 24,
+   "A": 75.8565,
+   "B": 66.9872,
+   "C": 75.2956,
+   "D": 66.4619,
+   "reduction_pct": 12.385,
+   "A_measured_s": null,
+   "A_factorial_s": null,
+   "reduction_pct_factorial": null
+  },
+  "1920x1088/24": {
+   "steps": 24,
+   "A": 96.4021,
+   "B": 86.864,
+   "C": 95.6404,
+   "D": 86.1391,
+   "reduction_pct": 10.646,
+   "A_measured_s": null,
+   "A_factorial_s": null,
+   "reduction_pct_factorial": null
+  },
+  "2048x1536/24": {
+   "steps": 24,
+   "A": 172.5267,
+   "B": 160.4204,
+   "C": 171.7728,
+   "D": 161.8582,
+   "reduction_pct": 6.184,
+   "A_measured_s": null,
+   "A_factorial_s": null,
+   "reduction_pct_factorial": null
+  },
+  "1536x2048/24": {
+   "steps": 24,
+   "A": 172.5312,
+   "B": 160.348,
+   "C": 175.3483,
+   "D": 159.7953,
+   "reduction_pct": 7.382,
+   "A_measured_s": null,
+   "A_factorial_s": null,
+   "reduction_pct_factorial": null
+  },
+  "2048x2048/24": {
+   "steps": 24,
+   "A": 319.8335,
+   "B": 278.2938,
+   "C": 276.3141,
+   "D": 273.7837,
+   "reduction_pct": 14.398,
+   "A_measured_s": 319.8335,
+   "A_factorial_s": 280.8242,
+   "reduction_pct_factorial": 2.507
+  },
+  "2752x1536/24": {
+   "steps": 24,
+   "A": 279.1725,
+   "B": 264.11,
+   "C": 277.412,
+   "D": 265.9081,
+   "reduction_pct": 4.751,
+   "A_measured_s": null,
+   "A_factorial_s": null,
+   "reduction_pct_factorial": null
+  }
+ }
+}

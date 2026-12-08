@@ -1,0 +1,13 @@
+{
+  "profile_id": "QIR21-EXACT-GEMM-RX7900XTX-LINUX-PENDING",
+  "product_status": "TARGET_HARDWARE_PENDING",
+  "auto_enable_allowed": false,
+  "match": {
+    "gfx": "gfx1100",
+    "vram_bytes_range": [
+      23000000000,
+      26000000000
+    ]
+  },
+  "note": "This profile intentionally contains no solution table. Run scripts/qualify_rx7900xtx_linux.sh on the real card; W7900 solution IDs are not authorized for XTX."
+}

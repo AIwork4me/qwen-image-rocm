@@ -1,0 +1,18 @@
+{
+ "mission": "QIR-KERNEL-2.1",
+ "work_package": "Q27",
+ "stability_planned": 30,
+ "stability_completed": 30,
+ "stability_failures": 0,
+ "stability_status": "PASS_BOUNDED",
+ "stability_peak_mb": 29335.0,
+ "stability_wall_p50_s": 53.452,
+ "stability_wall_p95_s": 159.3367,
+ "worker_restarts": 1,
+ "reloads": 3,
+ "long_window": "PRODUCT_LONG_WINDOW_PENDING",
+ "memory_rows": 32,
+ "memory_measurement": "SAMPLED_OBSERVED_PEAK_20MS",
+ "rx7900xtx": "TARGET_HARDWARE_PENDING",
+ "status": "PASS_WITH_DECLARED_LONG_WINDOW_AND_XTX_PENDING"
+}

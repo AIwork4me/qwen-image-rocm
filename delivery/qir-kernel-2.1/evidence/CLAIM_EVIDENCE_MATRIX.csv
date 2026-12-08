@@ -1,0 +1,13 @@
+claim,scope,baseline,candidate,evidence,verdict,limitation
+15 real BF16 GEMM shapes are bitwise exact,"W7900 gfx1100 48GiB, frozen stack",stock PyTorch GEMM,EXACT table (SHA256 f7386f47...),bench/results/qir-kernel-2.1/q26_quality + /work/qir21/operator/operator_verify.json,PASS,shape-level key; Qwen activations
+1024x1024 24-step DiT trajectory is bitwise,"W7900, p1 frozen conditioning",A stock,B/C/D,q26_trajectory/TRAJECTORY_SUMMARY.json,PASS,
+40-step DiT trajectory is bitwise for traced resolutions,measured 40-step tags,A stock,D combined,q26_trajectory/TRAJECTORY_SUMMARY.json,PASS,check per-resolution call count
+VAE float/RGBA output is bitwise,1024/1536/2048 latents,Conv3D,guarded Conv2D,q23_vae/VAE_FLOAT_OUTPUT_COMPARISON.jsonl,PASS,4-channel RGBA; alpha included
+Composition keeps pipeline pixels exact,8 mandatory resolutions,A,B/C/D,q24_composition/COMPOSITION_NUMERICAL_SCOREBOARD.csv,PASS,C07 2048x2048 GEMM falls back (16384 tokens not in table)
+Runtime guard overhead is negligible,W7900,n/a,QIR21 guard,Q22_GUARD_OVERHEAD.json,PASS,hot check 0.91us; preflight 0.16s
+Unknown shapes stay on stock GEMM,W7900,stock,QIR21 active,q21_faults/TUNABLEOP_FAULT_INJECTION_RESULTS.json T09/T10,PASS,
+Install and rollback restore stock on a real ComfyUI tree,W7900,stock before,install/enable/disable/rollback,Q28 install/rollback results,PASS,isolated real tree; not F0
+RX 7900 XTX is qualified,24GB target,n/a,n/a,TARGET_QUALIFICATION_PLAN.md,TARGET_HARDWARE_PENDING,no physical XTX
+F0 product baseline is qualified,product,F0,QIR21,F0_INTEGRATION_CONTRACT.md,F0_PRODUCT_BASELINE_PENDING,source inaccessible
+Editing semantics are physically verified,multi-reference,F0 editing,QIR21,n/a,INTEGRATION_NOT_PHYSICALLY_VERIFIED,workflow inaccessible
+OCR text quality,poster prompt,baseline OCR,candidate OCR,OCR_SCOREBOARD.csv,NOT_RUN_NO_OCR_ENGINE,pixel exact implies identical text
