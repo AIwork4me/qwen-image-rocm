@@ -1,0 +1,67 @@
+{
+  "mission_id": "QIR-KERNEL-2.0",
+  "started_at": "2026-12-07T23:40:00Z",
+  "updated_at": "2026-12-08T02:30:00Z",
+  "branch": "mission/qir-kernel-2.0-linux-quality-first",
+  "base_commit": "aecc23f80049faaef7dec58191474ddece9ca13f",
+  "hardware": "gfx1100 48GiB W7900-class (VBIOS 113-D7070910-100, PCI 0000:23:00.0)",
+  "product_source_access": {
+    "Hardwear-Station-AMDTest": "NOT_FOUND",
+    "moduoduo-Runtime-Image": "NOT_FOUND"
+  },
+  "work_packages": {
+    "Q00": {
+      "status": "PASS_WITH_DECLARED_F0_SUBSTITUTION"
+    },
+    "Q01": {
+      "status": "PASS_WITH_DECLARED_OVERHEAD"
+    },
+    "Q02": {
+      "status": "PASS_EXACT",
+      "detail": "15 shapes bitwise; DiT -16.13% at 1024/24; -6.09% at 2752/24"
+    },
+    "Q03": {
+      "status": "BLOCKED_DEPENDENCY"
+    },
+    "Q04": {
+      "status": "INTEGRATION_NOT_PHYSICALLY_VERIFIED"
+    },
+    "Q05": {
+      "status": "NO_ESTABLISHED_GAIN_IN_MODEL"
+    },
+    "Q06": {
+      "status": "NO_GO_LOW_ROI"
+    },
+    "Q07": {
+      "status": "NO_GO_NO_BOTTLENECK"
+    },
+    "Q08": {
+      "status": "PARTIAL_NOT_RUN"
+    },
+    "Q09": {
+      "status": "PASS_EXACT_GEMM_ONLY"
+    },
+    "Q10": {
+      "status": "EXACT_MEASURED_HUMAN_PENDING"
+    },
+    "Q11": {
+      "status": "TARGET_HARDWARE_PENDING"
+    },
+    "Q12": {
+      "status": "PASS_30_REQUESTS_0_FAILURES; PRODUCT_LONG_WINDOW_PENDING"
+    },
+    "Q13": {
+      "status": "DELIVERY_PACKAGE_PUSHED"
+    }
+  },
+  "evidence_roots": {
+    "local_overlay": "/opt/work/qir20",
+    "nfs": "/workspace/qir-kernel-2.0",
+    "repo": "reports/qir-kernel-2.0, delivery/qir-kernel-2.0, bench/results/qir-kernel-2.0"
+  },
+  "notes": "Primary deliverable is an EXACT bitwise-identical rocBLAS solution table for BF16 GEMM; baseline is the reconstructed ComfyUI SDPA reference, not product F0.",
+  "research_commit": "e9d4c0bd6f1b10948ae27206545f9f79a5e22be7",
+  "delivery_commit": "192e87a6073a61fc312802bb32519723699cba03",
+  "research_pr": "https://github.com/AIwork4me/qwen-image-rocm/pull/13",
+  "engineering_pr": "https://github.com/AIwork4me/qwen-image-rocm/pull/14"
+}
