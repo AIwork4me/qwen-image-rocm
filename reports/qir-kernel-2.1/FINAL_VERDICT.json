@@ -1,8 +1,8 @@
 {
  "mission_id": "QIR-KERNEL-2.1",
  "mission_status": "RESEARCH_AND_W7900_TRANSFER_PACKAGE_QUALIFIED",
- "research_base_commit": "REPO_HEAD_AT_FINALIZE",
- "delivery_commit": "REPO_HEAD_AT_FINALIZE",
+ "research_base_commit": "69153ed76af6",
+ "delivery_commit": "878415c4e4f8b5411c343b5569a490ae99106c75",
  "hardware_identity": {
   "marketing_name": "AMD Radeon PRO W7900 48GB (reference lab card; sysfs exposes AMD Radeon Graphics)",
   "device_id": "0x744b",
@@ -201,7 +201,7 @@
  "production_default_changed": false,
  "research_pr": "https://github.com/AIwork4me/qwen-image-rocm/pull/15",
  "delivery_pr": "https://github.com/AIwork4me/qwen-image-rocm/pull/16",
- "exact_head_ci_status": "SUCCESS_PR15_5ba6df_PR16_c011aa",
+ "exact_head_ci_status": "SUCCESS_PR15_69153ed_PR16_237fd24_MAIN_878415c",
  "evidence_retention_status": "GITHUB_FIRST_RAW_ARTIFACTS_HASHED",
  "remaining_blockers": [
   "F0 product source and workflows inaccessible",
@@ -221,10 +221,12 @@
   "high-res 40/40 traces",
   "editing workflow"
  ],
- "delivery_pr_status": "DRAFT_SUPERSEDES_PR_14_PRODUCT_GATE_PENDING",
+ "delivery_pr_status": "DRAFT_CONTENT_MERGED_VIA_PR15_PRODUCT_GATE_PENDING",
  "q30_status": "RESEARCH_COMPLETE_WITH_NEGATIVE_RESULTS",
  "q30_mission_status": "HIPBLASLT_TN_NO_EXACT_CANDIDATE_NN_FASTER_NOT_BITWISE",
  "q30_table_changed": false,
- "research_pr_head": "5ba6df578475",
- "delivery_pr_head": "c011aa938e26"
+ "research_pr_head": "69153ed76af6",
+ "delivery_pr_head": "237fd241bd60",
+ "main_merge_commit": "878415c4e4f8b5411c343b5569a490ae99106c75",
+ "main_cpu_ci": "SUCCESS_878415c"
 }
