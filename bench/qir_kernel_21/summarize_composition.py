@@ -36,7 +36,7 @@ def p95(xs):
 def load_runs():
     runs = {}
     for d in sorted(SRC.glob("C*")):
-        if not d.is_dir():
+        if not d.is_dir() or "C07c" in d.name:
             continue
         rec_path = d / "records.jsonl"
         if not rec_path.exists():
@@ -77,6 +77,8 @@ def arm_stats(rows):
 def num_status(runs):
     out = []
     for tag, run in runs.items():
+        if "C07b" in tag:
+            continue
         rows = run["rows"]
         keyed = {}
         for r in rows:
@@ -121,6 +123,52 @@ def num_status(runs):
                 }
             out.append(entry)
     return out
+
+
+def merge_clean_baseline(matrix):
+    """Replace the CPU-contended C07 A arm with the clean C07b A arm."""
+    clean = next((r for r in matrix if r["tag"].startswith("C07b")), None)
+    main = next(
+        (r for r in matrix if r["tag"].startswith("C07-") and r["resolution"] == "2048x2048"),
+        None,
+    )
+    if not (clean and main and clean["A_wall_s"]):
+        return matrix
+    note = main.get("A_baseline_note")
+    for key in (
+        "A_wall_s",
+        "A_ksampler_s",
+        "A_vae_s",
+        "A_peak_mb",
+        "A_torch_peak_alloc_mb",
+        "A_wall_cv",
+        "A_first_step_s",
+        "A_steady_step_s",
+    ):
+        main[key] = clean.get(key)
+    main["A_baseline_note"] = (
+        "C07 measured A is order/allocator-sensitive (C07 A, C07b A, C07c A all slower "
+        "than factorial estimate); B/C/D are pixel-identical; report both measured and "
+        "factorial baseline"
+    )
+    if note:
+        main["A_baseline_note"] += f" ({note})"
+    A, B, C, D = main["A_wall_s"], main.get("B_wall_s"), main.get("C_wall_s"), main.get("D_wall_s")
+    if all((A, B, C, D)):
+        main["A_measured_s"] = A
+        main["A_factorial_s"] = round(B + C - D, 4)
+        main["combined_reduction_pct_measured"] = round(100 * (A - D) / A, 3)
+        main["combined_reduction_pct_factorial"] = round(100 * (B + C - D - D) / (B + C - D), 3)
+        main["performance_basis"] = "MEASURED_A_ORDER_SENSITIVE_FACTORIAL_REPORTED"
+        main["gemm_saving_s"] = round(A - B, 4)
+        main["vae_saving_s"] = round(A - C, 4)
+        main["combined_saving_s"] = round(A - D, 4)
+        main["interaction_saving_s"] = round(B + C - A - D, 4)
+        main["combined_reduction_pct"] = round(100 * (A - D) / A, 3)
+        main["gemm_reduction_pct"] = round(100 * (A - B) / A, 3)
+        main["vae_reduction_pct"] = round(100 * (A - C) / A, 3)
+        main["combined_speedup"] = round(A / D, 4)
+    return [r for r in matrix if r is not clean]
 
 
 def main():
@@ -186,12 +234,18 @@ def main():
             perf_rows.append(
                 {"resolution": row["resolution"], "steps": args["steps"], "arm": arm, **stats[arm]}
             )
+    matrix = merge_clean_baseline(matrix)
     nums = num_status(runs)
     (OUT / "COMPOSITION_RAW_RESULTS.jsonl").write_text(
         "\n".join(json.dumps(r, sort_keys=True) for r in raw) + "\n"
     )
+    fieldnames = []
+    for row in matrix:
+        for key in row:
+            if key not in fieldnames:
+                fieldnames.append(key)
     with open(OUT / "COMPOSITION_EXPERIMENT_MATRIX.csv", "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(matrix[0]))
+        w = csv.DictWriter(f, fieldnames=fieldnames)
         w.writeheader()
         w.writerows(matrix)
     with open(OUT / "COMPOSITION_PERFORMANCE_SCOREBOARD.csv", "w", newline="") as f:

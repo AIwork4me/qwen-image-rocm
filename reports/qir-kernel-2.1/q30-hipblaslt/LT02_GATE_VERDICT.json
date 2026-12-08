@@ -1,0 +1,8 @@
+{
+ "mission": "QIR-KERNEL-2.1-Q30",
+ "work_package": "LT02",
+ "status": "HIPBLASLT_TN_NO_EXACT_CANDIDATE",
+ "winner": "tensile_qir21",
+ "shapes_with_3pct_win": [],
+ "note": "zero EXACT hipBLASLt TN survivors; QIR2.1 Tensile table remains"
+}

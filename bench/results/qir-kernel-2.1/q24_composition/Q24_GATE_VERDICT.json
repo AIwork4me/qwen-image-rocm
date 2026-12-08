@@ -1,35 +1,92 @@
 {
  "mission": "QIR-KERNEL-2.1",
  "work_package": "Q24",
- "resolutions_completed": [
+ "resolutions": [
   "1024x1024",
   "1024x1024",
   "1536x1152",
-  "1920x1088"
+  "1920x1088",
+  "2048x1536",
+  "1536x2048",
+  "2048x2048",
+  "2752x1536"
  ],
  "pixel_exact_all": true,
  "latent_exact_all": true,
- "interaction": [
+ "interaction_analysis": [
   {
    "resolution": "1024x1024",
-   "interaction_saving_s": 0.1678,
-   "combined_reduction_pct": 16.434
+   "steps": "24",
+   "gemm_saving_s": "5.8171",
+   "vae_saving_s": "0.3845",
+   "combined_saving_s": "6.3694",
+   "interaction_saving_s": "0.1678",
+   "reduction_pct": "16.434"
   },
   {
    "resolution": "1024x1024",
-   "interaction_saving_s": -0.2466,
-   "combined_reduction_pct": 16.546
+   "steps": "40",
+   "gemm_saving_s": "10.1807",
+   "vae_saving_s": "0.6452",
+   "combined_saving_s": "10.5793",
+   "interaction_saving_s": "-0.2466",
+   "reduction_pct": "16.546"
   },
   {
    "resolution": "1536x1152",
-   "interaction_saving_s": -0.0356,
-   "combined_reduction_pct": 12.385
+   "steps": "24",
+   "gemm_saving_s": "8.8693",
+   "vae_saving_s": "0.5609",
+   "combined_saving_s": "9.3946",
+   "interaction_saving_s": "-0.0356",
+   "reduction_pct": "12.385"
   },
   {
    "resolution": "1920x1088",
-   "interaction_saving_s": -0.0368,
-   "combined_reduction_pct": 10.646
+   "steps": "24",
+   "gemm_saving_s": "9.5381",
+   "vae_saving_s": "0.7617",
+   "combined_saving_s": "10.263",
+   "interaction_saving_s": "-0.0368",
+   "reduction_pct": "10.646"
+  },
+  {
+   "resolution": "2048x1536",
+   "steps": "24",
+   "gemm_saving_s": "12.1063",
+   "vae_saving_s": "0.7539",
+   "combined_saving_s": "10.6685",
+   "interaction_saving_s": "-2.1917",
+   "reduction_pct": "6.184"
+  },
+  {
+   "resolution": "1536x2048",
+   "steps": "24",
+   "gemm_saving_s": "12.1832",
+   "vae_saving_s": "-2.8171",
+   "combined_saving_s": "12.7359",
+   "interaction_saving_s": "3.3698",
+   "reduction_pct": "7.382"
+  },
+  {
+   "resolution": "2048x2048",
+   "steps": "24",
+   "gemm_saving_s": "41.5397",
+   "vae_saving_s": "43.5194",
+   "combined_saving_s": "46.0498",
+   "interaction_saving_s": "-39.0093",
+   "reduction_pct": "14.398"
+  },
+  {
+   "resolution": "2752x1536",
+   "steps": "24",
+   "gemm_saving_s": "15.0625",
+   "vae_saving_s": "1.7605",
+   "combined_saving_s": "13.2644",
+   "interaction_saving_s": "-3.5586",
+   "reduction_pct": "4.751"
   }
  ],
+ "c07_2048x2048_exact_gemm": "QUALIFIED",
  "status": "PASS"
 }

@@ -43,9 +43,7 @@ def ssim_psnr(a, b):
     vx, vy = x.var(), y.var()
     cov = ((x - mu_x) * (y - mu_y)).mean()
     c1, c2 = 0.01**2, 0.03**2
-    ssim = ((2 * mu_x * mu_y + c1) * (2 * cov + c2)) / (
-        (mu_x**2 + mu_y**2 + c1) * (vx + vy + c2)
-    )
+    ssim = ((2 * mu_x * mu_y + c1) * (2 * cov + c2)) / ((mu_x**2 + mu_y**2 + c1) * (vx + vy + c2))
     return float(ssim), psnr
 
 
@@ -59,6 +57,8 @@ def main() -> int:
     )
     if num_path.exists():
         for n in json.loads(num_path.read_text()):
+            if "C07b" in n["resolution"]:
+                continue
             rows.append(
                 {
                     "dimension": "pipeline_pixel",
@@ -151,7 +151,9 @@ def main() -> int:
                 "baseline_ocr": "NOT_RUN_NO_OCR_ENGINE",
                 "candidate_ocr": "NOT_RUN_NO_OCR_ENGINE",
                 "candidate_equals_baseline_image": True,
-                "note": "pixel-exact A/D means OCR text is necessarily identical; engine score pending",
+                "note": (
+                    "pixel-exact A/D means OCR text is necessarily identical; engine score pending"
+                ),
             }
         )
     with open(OUT / "OCR_SCOREBOARD.csv", "w", newline="") as f:
@@ -164,9 +166,7 @@ def main() -> int:
         "operator_bitwise": "PENDING_OPERATOR_VERIFY_FILE",
         "trajectory": "PENDING_TRAJECTORY_SUMMARY",
         "vae_float_bitwise": all(
-            json.loads((d / "VAE_FLOAT_OUTPUT_COMPARISON.json").read_text())[
-                "float_output_bitwise"
-            ]
+            json.loads((d / "VAE_FLOAT_OUTPUT_COMPARISON.json").read_text())["float_output_bitwise"]
             for d in VAE_DIRS
             if (d / "VAE_FLOAT_OUTPUT_COMPARISON.json").exists()
         )

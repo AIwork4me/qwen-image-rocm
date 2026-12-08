@@ -25,13 +25,35 @@ def main() -> int:
     conv2d = out / "conv2d.json"
     receipt = out / "conv2d_receipts.jsonl"
     subprocess.run(
-        [PY, str(verify), "--mode", "stock", "--latent", args.latent,
-         "--out", str(stock), "--iters", str(args.iters)],
+        [
+            PY,
+            str(verify),
+            "--mode",
+            "stock",
+            "--latent",
+            args.latent,
+            "--out",
+            str(stock),
+            "--iters",
+            str(args.iters),
+        ],
         check=True,
     )
     subprocess.run(
-        [PY, str(verify), "--mode", "conv2d", "--latent", args.latent,
-         "--out", str(conv2d), "--iters", str(args.iters), "--receipt", str(receipt)],
+        [
+            PY,
+            str(verify),
+            "--mode",
+            "conv2d",
+            "--latent",
+            args.latent,
+            "--out",
+            str(conv2d),
+            "--iters",
+            str(args.iters),
+            "--receipt",
+            str(receipt),
+        ],
         check=True,
     )
     a = json.loads(stock.read_text())

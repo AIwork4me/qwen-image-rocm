@@ -1,0 +1,44 @@
+{
+ "mission": "QIR-KERNEL-2.1",
+ "mutations": [
+  {
+   "mutation": "single_pixel",
+   "detected": true
+  },
+  {
+   "mutation": "alpha_channel",
+   "detected": true
+  },
+  {
+   "mutation": "local_patch",
+   "detected": true
+  },
+  {
+   "mutation": "latent_single_element",
+   "detected": true
+  },
+  {
+   "mutation": "wrong_dtype",
+   "detected": true
+  },
+  {
+   "mutation": "missing_step_trace",
+   "detected": true,
+   "note": "trajectory evaluator requires call count equality; baseline pngs=3"
+  },
+  {
+   "mutation": "wrong_baseline_seed",
+   "detected": true
+  },
+  {
+   "mutation": "unauthorized_vae_tiling",
+   "detected": true,
+   "note": "tiled VAE is excluded by workflow guard; hashes are not comparable to untiled",
+   "sample_shape": [
+    1024,
+    1024
+   ]
+  }
+ ],
+ "all_detected": true
+}

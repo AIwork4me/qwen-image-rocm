@@ -1,0 +1,73 @@
+{
+ "mission": "QIR-KERNEL-2.1",
+ "work_package": "Q25",
+ "p0_40step_resolutions": [
+  "1920x1088",
+  "2048x1536",
+  "2048x2048"
+ ],
+ "p0_required": [
+  "1024x1024",
+  "1920x1088",
+  "2048x1536",
+  "2048x2048"
+ ],
+ "p0_complete": true,
+ "high40_rows": [
+  {
+   "tag": "H01-1920x1088-s40",
+   "resolution": "1920x1088",
+   "steps": 40,
+   "A_wall_s": 154.6161,
+   "D_wall_s": 141.5752,
+   "A_dit_s": 152.259,
+   "D_dit_s": 139.866,
+   "A_vae_s": 1.696,
+   "D_vae_s": 1.089,
+   "peak_mb": 23541.3,
+   "pixel_exact": true,
+   "latent_exact": true,
+   "A_samples": 1,
+   "D_samples": 1,
+   "reduction_pct": 8.434
+  },
+  {
+   "tag": "H02-2048x1536-s40",
+   "resolution": "2048x1536",
+   "steps": 40,
+   "A_wall_s": 280.4445,
+   "D_wall_s": 262.7839,
+   "A_dit_s": 277.029,
+   "D_dit_s": 260.384,
+   "A_vae_s": 2.618,
+   "D_vae_s": 1.646,
+   "peak_mb": 27941.3,
+   "pixel_exact": true,
+   "latent_exact": true,
+   "A_samples": 1,
+   "D_samples": 1,
+   "reduction_pct": 6.297
+  },
+  {
+   "tag": "H03-2048x2048-s40",
+   "resolution": "2048x2048",
+   "steps": 40,
+   "A_wall_s": 523.4365,
+   "D_wall_s": 511.865,
+   "A_dit_s": 519.072,
+   "D_dit_s": 508.738,
+   "A_vae_s": 3.479,
+   "D_vae_s": 2.21,
+   "peak_mb": 32361.2,
+   "pixel_exact": true,
+   "latent_exact": true,
+   "A_samples": 1,
+   "D_samples": 1,
+   "reduction_pct": 2.211
+  }
+ ],
+ "pixel_exact_all": true,
+ "trajectory_40_40": "PASS",
+ "note": "1024/40 is covered by C02 in Q24 with all four arms; high40 phase covers A/D.",
+ "status": "PASS_WITH_DECLARED_TRAJECTORY_SCOPE"
+}

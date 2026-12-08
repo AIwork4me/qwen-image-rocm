@@ -1,0 +1,6 @@
+{
+ "mission": "QIR-KERNEL-2.1-Q30",
+ "work_package": "LT05",
+ "status": "NO_OPPORTUNITY",
+ "note": "Qwen-Image 2.1 Attention/MLP Linears are bias=False; no GEMM+Bias epilogue opportunity"
+}

@@ -1,0 +1,6 @@
+{
+ "mission": "QIR-KERNEL-2.1-Q30",
+ "work_package": "LT09",
+ "status": "NO_CHANGE_KEEP_QIR21_EXACT",
+ "note": "no cross-library candidate admitted; delivery/runtime default unchanged"
+}

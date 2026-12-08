@@ -129,7 +129,18 @@ def main() -> int:
     env = dict(os.environ)
     env["QIR21_EXACT_GEMM"] = "off"
     subprocess.run(
-        [PY, __file__, "--mode", "stock", "--child-out", str(ref_path)],
+        [
+            PY,
+            __file__,
+            "--mode",
+            "stock",
+            "--capture-dir",
+            args.capture_dir,
+            "--child-out",
+            str(ref_path),
+            "--out",
+            str(out),
+        ],
         check=True,
         env=env,
     )
@@ -149,6 +160,8 @@ def main() -> int:
                     args.capture_dir,
                     "--child-out",
                     str(cand_path),
+                    "--out",
+                    str(out),
                 ],
                 check=True,
                 env=env,

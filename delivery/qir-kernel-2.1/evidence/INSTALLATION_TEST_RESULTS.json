@@ -1,0 +1,71 @@
+{
+ "install_rc": 0,
+ "rollback_rc": 0,
+ "link_exists_after_rollback": false,
+ "stock_before_pixel": "18d42c2da98eca0144e06d6b8aef48b5b580adee250e3b647bcd7adf79748a7b",
+ "combined_pixel": "18d42c2da98eca0144e06d6b8aef48b5b580adee250e3b647bcd7adf79748a7b",
+ "stock_after_disable_pixel": "18d42c2da98eca0144e06d6b8aef48b5b580adee250e3b647bcd7adf79748a7b",
+ "stock_after_rollback_pixel": "18d42c2da98eca0144e06d6b8aef48b5b580adee250e3b647bcd7adf79748a7b",
+ "combined_pixel_exact_vs_stock": true,
+ "disable_restores_pixel_exact": true,
+ "rollback_restores_pixel_exact": true,
+ "health_check_rc_after_rollback": 0,
+ "health_check_result": {
+  "checks": {
+   "package": {
+    "csv_sha256": "f7386f47bd2f318ff4536507d4751420d7ec9c9ac60f5c409dcb9124ae0e4afb",
+    "expected_csv_sha256": "f7386f47bd2f318ff4536507d4751420d7ec9c9ac60f5c409dcb9124ae0e4afb"
+   },
+   "state_before": {
+    "cache_conflicts": [],
+    "cache_files": [
+     "/work/qir21/rollback_comfy/tunableop_results.csv",
+     "/work/qir21/rollback_comfy/tunableop_results0.csv"
+    ],
+    "enabled": false,
+    "env": {
+     "PYTORCH_TUNABLEOP_ENABLED": null,
+     "PYTORCH_TUNABLEOP_FILENAME": null,
+     "PYTORCH_TUNABLEOP_RECORD_UNTUNED": null,
+     "PYTORCH_TUNABLEOP_TUNING": null,
+     "PYTORCH_TUNABLEOP_UNTUNED_FILENAME": null
+    },
+    "errors": [],
+    "filename": "",
+    "result_count": 0,
+    "results_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tunable_available": true,
+    "tuning_enabled": true
+   }
+  },
+  "failures": [],
+  "mission": "QIR-KERNEL-2.1",
+  "package": "/work/qir21/install",
+  "platform": {
+   "compute_units": 48,
+   "device_name": "AMD Radeon Graphics",
+   "device_uuid": "32306365-3062-6639-6364-353061386332",
+   "gfx": "gfx1100",
+   "hip": "7.2.53211",
+   "linux": true,
+   "os": "Linux 6.8.0-79-generic",
+   "pci_bdf": "0000:23:00.0",
+   "python": "3.12.3",
+   "rocblas": "5.2.0.dabb6df2b9",
+   "rocm": "7.2.4",
+   "torch": "2.10.0+rocm7.2.4.git3d3aa833",
+   "tunable_validators": {
+    "GCN_ARCH_NAME": "gfx1100",
+    "HIPBLASLT_VERSION": "100202-dabb6df2b9",
+    "HIP_VERSION": "702",
+    "PT_VERSION": "2.10.0",
+    "ROCBLAS_VERSION": "5.2.0.dabb6df2b9"
+   },
+   "vbios": "113-D7070910-100",
+   "vram_bytes": 51522830336
+  },
+  "python": "3.12.3",
+  "result": "PASS",
+  "ts": 1796734930.574
+ }
+}

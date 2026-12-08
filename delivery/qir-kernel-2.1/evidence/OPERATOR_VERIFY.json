@@ -1,0 +1,424 @@
+{
+ "mission": "QIR-KERNEL-2.1",
+ "shapes": 15,
+ "all_bitwise": true,
+ "unknown_shape_bitwise": true,
+ "fp16_unknown_bitwise": true,
+ "comparisons": [
+  {
+   "key": "4096x4096x4096",
+   "input": "real_activation_full",
+   "bitwise": true,
+   "stock_hash": "f769ff7dc02d2f6f8041f1419c2f355242a7ea80f507727a5f45c2e002d72bab",
+   "exact_hash": "f769ff7dc02d2f6f8041f1419c2f355242a7ea80f507727a5f45c2e002d72bab"
+  },
+  {
+   "key": "24576x4096x4096",
+   "input": "real_activation_full",
+   "bitwise": true,
+   "stock_hash": "90ec252ef88dcf6a00c8e12054d5d55986941f7163c311a77d3464f847002523",
+   "exact_hash": "90ec252ef88dcf6a00c8e12054d5d55986941f7163c311a77d3464f847002523"
+  },
+  {
+   "key": "4096x4096x12288",
+   "input": "real_activation_full",
+   "bitwise": true,
+   "stock_hash": "d02412846b0389354dc68ca215316bae9d26c9577984bfede0552ee4ddafeddc",
+   "exact_hash": "d02412846b0389354dc68ca215316bae9d26c9577984bfede0552ee4ddafeddc"
+  },
+  {
+   "key": "4096x6912x4096",
+   "input": "frozen_random",
+   "bitwise": true,
+   "stock_hash": "d38baa06f5de74d07b7ac31732d1b3ae4b32390cc28e4e1566fc84a1f5b649f3",
+   "exact_hash": "d38baa06f5de74d07b7ac31732d1b3ae4b32390cc28e4e1566fc84a1f5b649f3"
+  },
+  {
+   "key": "24576x6912x4096",
+   "input": "frozen_random",
+   "bitwise": true,
+   "stock_hash": "9f3f3e8c5bcea61a01ad888cb3c57dbbb7bc791ee5524ebc4a0a66e24c541422",
+   "exact_hash": "9f3f3e8c5bcea61a01ad888cb3c57dbbb7bc791ee5524ebc4a0a66e24c541422"
+  },
+  {
+   "key": "4096x6912x12288",
+   "input": "frozen_random",
+   "bitwise": true,
+   "stock_hash": "bfcaabeb95644cbe80af26dfbf01d40b6b814a8cec61fd6e123a0dbb6b1b0543",
+   "exact_hash": "bfcaabeb95644cbe80af26dfbf01d40b6b814a8cec61fd6e123a0dbb6b1b0543"
+  },
+  {
+   "key": "4096x8160x4096",
+   "input": "frozen_random",
+   "bitwise": true,
+   "stock_hash": "cb25246e71f47ccce5da9c0b0d9195425aa889d568dd0d735f7bbaedc745a6d2",
+   "exact_hash": "cb25246e71f47ccce5da9c0b0d9195425aa889d568dd0d735f7bbaedc745a6d2"
+  },
+  {
+   "key": "24576x8160x4096",
+   "input": "frozen_random",
+   "bitwise": true,
+   "stock_hash": "ee24ae90c133b531657ed84b9d388ef6c0a749ce16d32ec5c89b0582be278f65",
+   "exact_hash": "ee24ae90c133b531657ed84b9d388ef6c0a749ce16d32ec5c89b0582be278f65"
+  },
+  {
+   "key": "4096x8160x12288",
+   "input": "frozen_random",
+   "bitwise": true,
+   "stock_hash": "28b34bc412a73b6f6327477251428c454b7add6bf02a757bf026f7a07660e5f0",
+   "exact_hash": "28b34bc412a73b6f6327477251428c454b7add6bf02a757bf026f7a07660e5f0"
+  },
+  {
+   "key": "4096x12288x4096",
+   "input": "frozen_random",
+   "bitwise": true,
+   "stock_hash": "86c2b1696c28fdc566a8d81845204770b786aa450a2bf43ed131a9faa9a6ec1d",
+   "exact_hash": "86c2b1696c28fdc566a8d81845204770b786aa450a2bf43ed131a9faa9a6ec1d"
+  },
+  {
+   "key": "24576x12288x4096",
+   "input": "frozen_random",
+   "bitwise": true,
+   "stock_hash": "f227a0cfa9948a8dc68fe4cc8d6d5c3e3d7d3518c2b014bddfcbd2c7a5291901",
+   "exact_hash": "f227a0cfa9948a8dc68fe4cc8d6d5c3e3d7d3518c2b014bddfcbd2c7a5291901"
+  },
+  {
+   "key": "4096x12288x12288",
+   "input": "frozen_random",
+   "bitwise": true,
+   "stock_hash": "6791c516eecce59ca61cd263d29479bf3cfa031068901706a9fd27f269107175",
+   "exact_hash": "6791c516eecce59ca61cd263d29479bf3cfa031068901706a9fd27f269107175"
+  },
+  {
+   "key": "4096x16512x4096",
+   "input": "frozen_random",
+   "bitwise": true,
+   "stock_hash": "f81185c37e92a470d36e1dea5136d59a9b5b8527de8f2b379786f4018da24553",
+   "exact_hash": "f81185c37e92a470d36e1dea5136d59a9b5b8527de8f2b379786f4018da24553"
+  },
+  {
+   "key": "24576x16512x4096",
+   "input": "frozen_random",
+   "bitwise": true,
+   "stock_hash": "4d91cb825a9a962d04a664f9188ecce8f27af558423b0269ece808091fde9e30",
+   "exact_hash": "4d91cb825a9a962d04a664f9188ecce8f27af558423b0269ece808091fde9e30"
+  },
+  {
+   "key": "4096x16512x12288",
+   "input": "frozen_random",
+   "bitwise": true,
+   "stock_hash": "e675f320913923e77a5c394b987a448d74a3c1aefa3ace998d4f6d7b509de83d",
+   "exact_hash": "e675f320913923e77a5c394b987a448d74a3c1aefa3ace998d4f6d7b509de83d"
+  }
+ ],
+ "dispatch_hits": {
+  "tn_4096_4096_4096_ld_4096_4096_4096": 2,
+  "tn_24576_4096_4096_ld_4096_4096_24576": 1,
+  "tn_4096_4096_12288_ld_12288_12288_4096": 1,
+  "tn_4096_6912_4096_ld_4096_4096_4096": 1,
+  "tn_24576_6912_4096_ld_4096_4096_24576": 1,
+  "tn_4096_6912_12288_ld_12288_12288_4096": 1,
+  "tn_4096_8160_4096_ld_4096_4096_4096": 1,
+  "tn_24576_8160_4096_ld_4096_4096_24576": 1,
+  "tn_4096_8160_12288_ld_12288_12288_4096": 1,
+  "tn_4096_12288_4096_ld_4096_4096_4096": 1,
+  "tn_24576_12288_4096_ld_4096_4096_24576": 1,
+  "tn_4096_12288_12288_ld_12288_12288_4096": 1,
+  "tn_4096_16512_4096_ld_4096_4096_4096": 1,
+  "tn_24576_16512_4096_ld_4096_4096_24576": 1,
+  "tn_4096_16512_12288_ld_12288_12288_4096": 1
+ },
+ "default_dispatch_count": 3,
+ "exact_dispatch_status": {
+  "state": "ACTIVE",
+  "enabled": true,
+  "reason_code": "OK_ACTIVE",
+  "reason": "exact GEMM lookup table active; tuning disabled; unknown shapes use stock PyTorch",
+  "mode": "on",
+  "profile_id": "QIR21-EXACT-GEMM-W7900-LINUX-V1",
+  "csv_path": "/work/qwen-image-rocm/delivery/qir-kernel-2.1/configs/gemm_exact_w7900_linux.csv",
+  "csv_sha256": "f7386f47bd2f318ff4536507d4751420d7ec9c9ac60f5c409dcb9124ae0e4afb",
+  "entries": 15,
+  "fingerprint": "ba31d0226cf52f70",
+  "platform": {
+   "os": "Linux 6.8.0-79-generic",
+   "linux": true,
+   "python": "3.12.3",
+   "torch": "2.10.0+rocm7.2.4.git3d3aa833",
+   "hip": "7.2.53211",
+   "gfx": "gfx1100",
+   "device_name": "AMD Radeon Graphics",
+   "device_uuid": "32306365-3062-6639-6364-353061386332",
+   "vram_bytes": 51522830336,
+   "compute_units": 48,
+   "pci_bdf": "0000:23:00.0",
+   "vbios": "113-D7070910-100",
+   "rocm": "7.2.4",
+   "rocblas": "5.2.0.dabb6df2b9",
+   "tunable_validators": {
+    "PT_VERSION": "2.10.0",
+    "HIP_VERSION": "702",
+    "HIPBLASLT_VERSION": "100202-dabb6df2b9",
+    "GCN_ARCH_NAME": "gfx1100",
+    "ROCBLAS_VERSION": "5.2.0.dabb6df2b9"
+   }
+  },
+  "preflight": {
+   "ok": true,
+   "elapsed_s": 0.160072,
+   "blocked_codes": [],
+   "errors": [],
+   "results": [
+    {
+     "layer": "platform",
+     "name": "linux",
+     "ok": true,
+     "code": "OK_LINUX",
+     "detail": ""
+    },
+    {
+     "layer": "platform",
+     "name": "hip",
+     "ok": true,
+     "code": "OK_HIP",
+     "detail": ""
+    },
+    {
+     "layer": "platform",
+     "name": "gfx",
+     "ok": true,
+     "code": "OK_GFX",
+     "detail": "live=gfx1100 required=gfx1100"
+    },
+    {
+     "layer": "platform",
+     "name": "vram",
+     "ok": true,
+     "code": "OK_VRAM",
+     "detail": "live=51522830336 range=[51000000000,52000000000]"
+    },
+    {
+     "layer": "environment",
+     "name": "validator:PT_VERSION",
+     "ok": true,
+     "code": "OK_VALIDATOR_PT_VERSION",
+     "detail": "live=2.10.0 table=2.10.0"
+    },
+    {
+     "layer": "environment",
+     "name": "validator:HIP_VERSION",
+     "ok": true,
+     "code": "OK_VALIDATOR_HIP_VERSION",
+     "detail": "live=702 table=702"
+    },
+    {
+     "layer": "environment",
+     "name": "validator:HIPBLASLT_VERSION",
+     "ok": true,
+     "code": "OK_VALIDATOR_HIPBLASLT_VERSION",
+     "detail": "live=100202-dabb6df2b9 table=100202-dabb6df2b9"
+    },
+    {
+     "layer": "environment",
+     "name": "validator:GCN_ARCH_NAME",
+     "ok": true,
+     "code": "OK_VALIDATOR_GCN_ARCH_NAME",
+     "detail": "live=gfx1100 table=gfx1100"
+    },
+    {
+     "layer": "environment",
+     "name": "validator:ROCBLAS_VERSION",
+     "ok": true,
+     "code": "OK_VALIDATOR_ROCBLAS_VERSION",
+     "detail": "live=5.2.0.dabb6df2b9 table=5.2.0.dabb6df2b9"
+    },
+    {
+     "layer": "environment",
+     "name": "profile",
+     "ok": true,
+     "code": "OK_PROFILE",
+     "detail": "profile matched"
+    },
+    {
+     "layer": "environment",
+     "name": "csv_sha256",
+     "ok": true,
+     "code": "OK_CSV_SHA256",
+     "detail": "live=f7386f47bd2f318ff4536507d4751420d7ec9c9ac60f5c409dcb9124ae0e4afb"
+    },
+    {
+     "layer": "environment",
+     "name": "product_status",
+     "ok": true,
+     "code": "OK_PRODUCT_STATUS",
+     "detail": "status=W7900_QUALIFIED_REFERENCE"
+    },
+    {
+     "layer": "environment",
+     "name": "no_forced_tunableop",
+     "ok": true,
+     "code": "OK_NO_ENV_FORCE",
+     "detail": "PYTORCH_TUNABLEOP_ENABLED=1 cannot be overridden by enable(False)"
+    },
+    {
+     "layer": "environment",
+     "name": "no_forced_tuning",
+     "ok": true,
+     "code": "OK_NO_FORCED_TUNING",
+     "detail": "PYTORCH_TUNABLEOP_TUNING=1 present"
+    },
+    {
+     "layer": "environment",
+     "name": "no_record_untuned",
+     "ok": true,
+     "code": "OK_NO_RECORD_UNTUNED",
+     "detail": "PYTORCH_TUNABLEOP_RECORD_UNTUNED=1 present"
+    },
+    {
+     "layer": "environment",
+     "name": "no_external_results_file",
+     "ok": true,
+     "code": "OK_NO_EXTERNAL_FILE",
+     "detail": "PYTORCH_TUNABLEOP_FILENAME is set"
+    },
+    {
+     "layer": "operator",
+     "name": "table_parse",
+     "ok": true,
+     "code": "OK_TABLE_PARSE",
+     "detail": ""
+    },
+    {
+     "layer": "operator",
+     "name": "shape_set",
+     "ok": true,
+     "code": "OK_SHAPE_SET",
+     "detail": "table_only=[] profile_only=[]"
+    },
+    {
+     "layer": "operator",
+     "name": "entry_count",
+     "ok": true,
+     "code": "OK_ENTRY_COUNT",
+     "detail": "live=15"
+    },
+    {
+     "layer": "operator",
+     "name": "op_signature",
+     "ok": true,
+     "code": "OK_OP_SIGNATURE",
+     "detail": "GemmTunableOp_BFloat16_TN"
+    },
+    {
+     "layer": "operator",
+     "name": "tn_leading_dimensions",
+     "ok": true,
+     "code": "OK_TN_LAYOUT",
+     "detail": "requires lda==k, ldb==k, ldc==m"
+    },
+    {
+     "layer": "operator",
+     "name": "explicit_solutions",
+     "ok": true,
+     "code": "OK_EXPLICIT_SOLUTIONS",
+     "detail": "Default rows would not be an optimization"
+    },
+    {
+     "layer": "state",
+     "name": "tunable_available",
+     "ok": true,
+     "code": "OK_TUNABLE_AVAILABLE",
+     "detail": ""
+    },
+    {
+     "layer": "state",
+     "name": "not_enabled_by_other",
+     "ok": true,
+     "code": "OK_PRISTINE_ENABLE_STATE",
+     "detail": "TunableOp is already enabled or forced by environment"
+    },
+    {
+     "layer": "state",
+     "name": "no_preexisting_results",
+     "ok": true,
+     "code": "OK_NO_PREEXISTING_RESULTS",
+     "detail": "results=0"
+    },
+    {
+     "layer": "state",
+     "name": "no_conflicting_cache_file",
+     "ok": true,
+     "code": "OK_NO_CACHE_CONFLICT",
+     "detail": "files=[]"
+    }
+   ],
+   "snapshot": {
+    "tunable_available": true,
+    "enabled": false,
+    "tuning_enabled": true,
+    "filename": "",
+    "result_count": 0,
+    "results_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "PYTORCH_TUNABLEOP_ENABLED": null,
+     "PYTORCH_TUNABLEOP_TUNING": null,
+     "PYTORCH_TUNABLEOP_RECORD_UNTUNED": null,
+     "PYTORCH_TUNABLEOP_FILENAME": null,
+     "PYTORCH_TUNABLEOP_UNTUNED_FILENAME": null
+    },
+    "cache_files": [
+     "/work/qwen-image-rocm/tunableop_results.csv",
+     "/work/qwen-image-rocm/tunableop_results0.csv"
+    ],
+    "cache_conflicts": [],
+    "errors": []
+   },
+   "table": {
+    "path": "/work/qwen-image-rocm/delivery/qir-kernel-2.1/configs/gemm_exact_w7900_linux.csv",
+    "sha256": "f7386f47bd2f318ff4536507d4751420d7ec9c9ac60f5c409dcb9124ae0e4afb",
+    "entries": 15,
+    "validators": {
+     "PT_VERSION": "2.10.0",
+     "HIP_VERSION": "702",
+     "HIPBLASLT_VERSION": "100202-dabb6df2b9",
+     "GCN_ARCH_NAME": "gfx1100",
+     "ROCBLAS_VERSION": "5.2.0.dabb6df2b9"
+    },
+    "errors": []
+   }
+  },
+  "timings_s": {
+   "preflight": 0.160103,
+   "csv_load": 0.000195,
+   "selftest": 0.281756,
+   "activation": 0.630069
+  },
+  "selftest": {
+   "table_verification": {
+    "loaded_entries": 15,
+    "expected_entries": 15,
+    "extra": 0,
+    "missing": 0,
+    "mismatched": {}
+   },
+   "bitwise": {
+    "ok": true,
+    "checks": {
+     "qualified_4096x4096x4096": {
+      "bitwise": true,
+      "hash": "4709322e5b813087d916c2162c676173138fed8dad44ca47470df963d1ebf2af",
+      "ref_hash": "4709322e5b813087d916c2162c676173138fed8dad44ca47470df963d1ebf2af"
+     },
+     "unknown_12345x37x37": {
+      "bitwise": true,
+      "hash": "040f984997f0d48ed5c11e3e303d53530869f2cae4aad287fa26108096d21ba3",
+      "ref_hash": "040f984997f0d48ed5c11e3e303d53530869f2cae4aad287fa26108096d21ba3"
+     }
+    }
+   }
+  },
+  "process_tainted": false,
+  "global_state_mutated": true,
+  "warnings": []
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "mission": "QIR-KERNEL-2.1-Q30",
+ "R0_stock": "PyTorch BF16 rocBLAS default (Tensile default on gfx1100 unless ROCBLAS_USE_HIPBLASLT=1)",
+ "R1_qir20_exact": "QIR2.0 15-shape EXACT rocBLAS/Tensile table (SHA256 f7386f47bd2f318ff4536507d4751420d7ec9c9ac60f5c409dcb9124ae0e4afb)",
+ "R2_qir21_exact": "QIR2.1 revalidated same 15-entry table; operator/trajectory/pixel PASS",
+ "R3_full_dit": "QIR2.1 B-REF composition baseline (stock/A arm)",
+ "selected_competition_baseline": "R2_qir21_exact for TN; R0_stock for NN",
+ "qir21_composition_matrix": "bench/results/qir-kernel-2.1/q24_composition/COMPOSITION_EXPERIMENT_MATRIX.csv",
+ "important": "do not use a slower historical stock to inflate Q30 gains; every Q30 case writes its own stock reference from PyTorch on the same tensors"
+}

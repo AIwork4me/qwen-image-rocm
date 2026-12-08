@@ -1,0 +1,22 @@
+{
+ "mission": "QIR-KERNEL-2.1",
+ "work_package": "Q22",
+ "guard_layers": 4,
+ "default_policy": "off",
+ "auto_enable_w7900": false,
+ "transactional_activation": "PASS_WITH_FRESH_WORKER_ROLLBACK",
+ "in_process_rollback": "STOCK_DISPATCH_RESTORED_BUT_WORKER_TAINTED",
+ "fresh_worker_recovery": "PASS",
+ "idempotent_activation": "PASS",
+ "concurrent_activation": "PASS",
+ "hot_path_guard_median_us": 0.91,
+ "hot_path_guard_p95_us": 0.96,
+ "status_lookup_median_us": 0.08,
+ "preflight_warm_s": 0.16,
+ "csv_load_ms": 0.1,
+ "activation_selftest_s": 0.28,
+ "full_activation_s": 0.63,
+ "actual_unknown_shape_fallback": "PASS_BITWISE_STOCK",
+ "fault_injection": "T01-T20 executed; 18 physical, 2 mock labelled",
+ "status": "PASS"
+}

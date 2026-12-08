@@ -1,0 +1,4 @@
+{"id":"LT00","hypothesis":"negative rocBLAS IDs are Tensile, positive are hipBLASLt","source":"ROCm/rocm-libraries rocm-7.2.4","result":"CONFIRMED_BY_SOURCE","physical_gpu":false}
+{"id":"LT01","hypothesis":"some direct hipBLASLt algorithm is bitwise equal to stock and faster than QIR2.1 Tensile EXACT","status":"NOT_RUN_GPU_BUDGET_QIR21_PRIORITY"}
+{"id":"LT02","hypothesis":"cross-library competition changes per-shape winner","status":"NOT_RUN_GPU_BUDGET_QIR21_PRIORITY"}
+{"id":"LT03","hypothesis":"pre-transposed NN layout enables faster exact hipBLASLt kernels","status":"NOT_RUN_GPU_BUDGET_QIR21_PRIORITY"}

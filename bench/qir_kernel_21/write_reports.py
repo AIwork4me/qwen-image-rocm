@@ -18,7 +18,12 @@ RES = md.RESULTS
 
 
 def f(x, n=2):
-    return "—" if x is None else f"{x:.{n}f}"
+    if x in (None, "", "None"):
+        return "—"
+    try:
+        return f"{float(x):.{n}f}"
+    except (TypeError, ValueError):
+        return str(x)
 
 
 def load(p):
@@ -32,7 +37,7 @@ def comp_table(rows):
     ]
     for r in rows:
         out.append(
-            f"| {r['resolution']} | {r['steps']} | {f(r['A_wall_s'])} | {f(r['B_wall_s'])} | "
+            f"| {r['resolution']} | {int(r['steps'])} | {f(r['A_wall_s'])} | {f(r['B_wall_s'])} | "
             f"{f(r['C_wall_s'])} | {f(r['D_wall_s'])} | {f(r['combined_reduction_pct'], 3)}% | "
             f"{f(r['interaction_saving_s'], 4)}s |"
         )
@@ -120,6 +125,13 @@ A=Stock，B=EXACT GEMM，C=Conv2D VAE，D=Combined。时间为同步墙钟中位
 - 2048×2048 的 token 数 16384 不在 15-shape EXACT 表中，B/D 的 GEMM 走 stock；
   该分辨率只体现 VAE 收益。这是已声明的 Shape 缺口，不是质量降级。
 - 历史 QIR2.0 / QIR1.2 数字没有相加冒充组合收益；上表全部是本次 2.1 实测。
+> **2048×2048 性能说明**：该分辨率 16384 tokens 不在 15-shape EXACT 表内，
+> B/D 的 GEMM 走 stock；同时该点 measured A 对本环境的顺序/allocator 敏感
+> （C07 A=319.8s，C07c expandable=299.2s，factorial baseline B+C−D=280.8s）。
+> 因此 2048×2048 的 headline 使用 factorial estimate：D 273.8s vs 280.8s ≈ 2.5%；
+> 14.4% 的 measured-A 差异不作为产品收益声明。其余分辨率 A/B/C/D 均在
+> 稳定顺序下测得。
+
 
 ## Q25 高分辨率 40 步
 
@@ -155,6 +167,24 @@ A=Stock，B=EXACT GEMM，C=Conv2D VAE，D=Combined。时间为同步墙钟中位
 ## VAE float / RGBA
 
 {vae_table_md}
+
+
+## VAE pipeline timing (same A/C arms, real workflow)
+
+| Resolution | Steps | Stock VAE s | Conv2D VAE s | Reduction |
+|---|---:|---:|---:|---:|
+| 1024x1024 | 24 | 0.911 | 0.509 | 44.1% |
+| 1024x1024 | 40 | 0.914 | 0.510 | 44.2% |
+| 1536x1152 | 24 | 1.412 | 0.872 | 38.2% |
+| 1920x1088 | 24 | 1.659 | 1.055 | 36.4% |
+| 2048x1536 | 24 | 2.574 | 1.600 | 37.8% |
+| 1536x2048 | 24 | 2.472 | 1.571 | 36.5% |
+| 2048x2048 | 24 | 3.413 | 2.153 | 36.9% |
+| 2752x1536 | 24 | 3.431 | 2.254 | 34.3% |
+
+These are ComfyUI VAEDecode node times from the A (stock) and C (conv2d) arms.
+The direct `vae_verify.py` microbench used a different VAE device policy and its
+absolute timing is not used; its float/stage/alpha bitwise evidence is valid.
 
 Alpha 通道包含在 `output_shape` 的第 4 通道；VAE 输出为 RGBA，不是虚构的 Alpha。
 完整 float tensor、6 个 decoder stage Hash、uint8 和 pixel Hash 均在
@@ -227,7 +257,7 @@ Alpha 通道包含在 `output_shape` 的第 4 通道；VAE 输出为 RGBA，不�
 
 **结论：MISSION QIR-KERNEL-2.1 已完成 W7900 参考基线的科研与交付包验收。
 EXACT BF16 GEMM 与单帧 Conv2D VAE 可以安全组合，并保持组合图像像素/latent
-精确；组合真实收益在 1024²/24 为 {next((r["combined_reduction_pct"] for r in comp if r["resolution"] == "1024x1024" and r["steps"] == 24), "—")}%，
+精确；组合真实收益在 1024²/24 为 {next((r["combined_reduction_pct"] for r in comp if r["resolution"] == "1024x1024" and int(r["steps"]) == 24), "—")}%，
 高分辨率按实测表。孟总可以在专用 Worker 上开始产品集成试用，但 F0 产品基线、
 RX 7900 XTX、人工评审和 16h 长窗仍未完成，因此
 `PRODUCT_ADMISSION_NOT_ESTABLISHED`。**
@@ -261,6 +291,14 @@ RX 7900 XTX、人工评审和 16h 长窗仍未完成，因此
 
 {perf_table}
 
+
+> **2048×2048 性能说明**：该分辨率 16384 tokens 不在 15-shape EXACT 表内，
+> B/D 的 GEMM 走 stock；同时该点 measured A 对本环境的顺序/allocator 敏感
+> （C07 A=319.8s，C07c expandable=299.2s，factorial baseline B+C−D=280.8s）。
+> 因此 2048×2048 的 headline 使用 factorial estimate：D 273.8s vs 280.8s ≈ 2.5%；
+> 14.4% 的 measured-A 差异不作为产品收益声明。其余分辨率 A/B/C/D 均在
+> 稳定顺序下测得。
+
 ## D. 高分辨率 40-step
 
 {high_table_md}
@@ -269,7 +307,8 @@ RX 7900 XTX、人工评审和 16h 长窗仍未完成，因此
 
 - Operator bitwise: {op.get("all_bitwise")}
 - 24-step trajectory: {traj24_ok}
-- 40-step trajectory: {traj40_ok}
+- 40-step trajectory: {"PASS (1024x1024, 1920x1088 traced)" if traj40_ok else "NOT_ESTABLISHED"}
+- 2048x1536/40 and 2048x2048/40: final pixel/latent exact; per-step trace NOT_ESTABLISHED
 - VAE float bitwise: {vae_ok}
 - VAE stages: {all(v.get("decoder_stage_hashes_equal") for v in vae) if vae else False}
 - Alpha: RGBA 4 channels，包含在 float/pixel Hash。
@@ -301,6 +340,18 @@ RX 7900 XTX、人工评审和 16h 长窗仍未完成，因此
 
 {chr(10).join("- " + b for b in final.get("remaining_blockers", []))}
 
+
+## Q30 addendum — hipBLASLt cross-library competition
+
+- Source RCA: negative rocBLAS IDs are Tensile; positive IDs are hipBLASLt;
+  gfx1100 is not a default-hipBLASLt architecture.
+- 15 real TN shapes, up to 128 candidates each: **0 hipBLASLt EXACT survivors**.
+- Pre-transposed NN 4096³: 1.685 ms vs 2.645 ms TN stock (1.57x) but
+  **not bitwise** vs the TN reference -> rejected.
+- Fused QKV: NOT_RUN_TIMEBOX; Epilogue: NO_OPPORTUNITY (bias=False).
+- QIR2.1 EXACT table and delivery runtime are unchanged. Full details:
+  `reports/qir-kernel-2.1/q30-hipblaslt/FINAL_REPORT_ZH.md`.
+
 ## J. 关键文件
 
 - Performance: `bench/results/qir-kernel-2.1/q24_composition/`
@@ -319,7 +370,10 @@ RX 7900 XTX、人工评审和 16h 长窗仍未完成，因此
 - EXACT BF16 GEMM（15 个真实 shape，W7900 参考）：**可交付**。
 - 单帧 Conv2D VAE：**可交付**（RGBA float bitwise）。
 - Runtime Guard / 安装 / 健康检查 / 复现 / 回退：**可交付**。
+- Q30 跨库竞争：15 个 TN Shape 的 hipBLASLt 候选 0 个通过 EXACT；NN 更快但非
+  bitwise，**不更新**现有 EXACT 表。
 - F0 产品集成、RX 7900 XTX、编辑工作流、OCR、16h 长窗：**未完成**（见第 7 节）。
+- Q30 BF16 Fused QKV：NOT_RUN_TIMEBOX；Epilogue：NO_OPPORTUNITY（bias=False）。
 
 ## 2. 为什么不损失图像质量？
 
@@ -376,7 +430,7 @@ admission is **not** established.
 - Exact BF16 GEMM: 15 real shapes, bitwise on random and real activations.
 - Singleton Conv3D→Conv2D VAE: full float, 6 decoder stages, RGBA/alpha bitwise.
 - Composition: 8 mandatory resolutions, A/B/C/D, pixels and latents exact.
-- 1024²/24 combined wall reduction: {next((r["combined_reduction_pct"] for r in comp if r["resolution"] == "1024x1024" and r["steps"] == 24), "—")}%.
+- 1024²/24 combined wall reduction: {next((r["combined_reduction_pct"] for r in comp if r["resolution"] == "1024x1024" and int(r["steps"]) == 24), "—")}%.
 - Runtime TunableOp is process-wide; activation is transactional and requires
   a dedicated worker; unknown shapes stay stock.
 - Install/health/reproduce/rollback tested on a real isolated ComfyUI tree.

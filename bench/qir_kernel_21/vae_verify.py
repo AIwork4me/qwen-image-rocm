@@ -97,7 +97,7 @@ def main() -> int:
     blob = torch.load(args.latent, map_location="cpu", weights_only=False)
     latent = (blob["samples"] if isinstance(blob, dict) else blob).to("cuda", torch.bfloat16)
     sd = comfy.utils.load_torch_file(str(VAE_PATH), safe_load=True)
-    vae = comfy.sd.VAE(sd=sd, dtype=torch.bfloat16)
+    vae = comfy.sd.VAE(sd=sd, dtype=torch.bfloat16, device=torch.device("cuda"))
     fsm = vae.first_stage_model
     dec = getattr(fsm, "decoder", None)
     stages = []

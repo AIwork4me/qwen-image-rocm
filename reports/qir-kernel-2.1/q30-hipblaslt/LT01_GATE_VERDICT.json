@@ -1,0 +1,13 @@
+{
+ "mission": "QIR-KERNEL-2.1-Q30",
+ "work_package": "LT01",
+ "status": "PASS_NEGATIVE_ALL_15_SHAPES",
+ "unique_shapes": 15,
+ "shape_runs": 25,
+ "max_candidates_per_shape": 128,
+ "candidate_executions": "up_to_3200 (25 runs x 128 cap)",
+ "exact_survivors": 0,
+ "enumeration": "ALL_COMPATIBLE_PLUS_HEURISTIC_CAPPED_128",
+ "workspace_budget_mb": 512,
+ "note": "no hipBLASLt TN candidate was raw-byte equal to the stock PyTorch reference"
+}

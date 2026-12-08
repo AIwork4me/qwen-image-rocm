@@ -36,7 +36,9 @@ def main() -> int:
         "file_count": len(files),
         "sha256": files,
         "solution_table_sha256": files.get("configs/gemm_exact_w7900_linux.csv"),
-        "source_runtime": "torch 2.10.0+rocm7.2.4.git3d3aa833 / ComfyUI b5a432157de6b8884f81104cd02926adf4d597e4",
+        "source_runtime": (
+            "torch 2.10.0+rocm7.2.4.git3d3aa833 / ComfyUI b5a432157de6b8884f81104cd02926adf4d597e4"
+        ),
     }
     (ROOT / "ARTIFACT_MANIFEST.json").write_text(json.dumps(out, indent=1, sort_keys=True) + "\n")
     print("manifest files", len(files))

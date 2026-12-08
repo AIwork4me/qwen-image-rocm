@@ -49,13 +49,15 @@ def main() -> int:
     traj40 = [t for t in traj_comps if int(t.get("steps", 0)) == 40]
     traj24_ok = bool(traj24) and all(t["all_outputs_bitwise"] for t in traj24)
     traj40_ok = bool(traj40) and all(t["all_outputs_bitwise"] for t in traj40)
+    traj40_res = sorted({t.get("resolution") for t in traj40 if t.get("resolution")})
     vae_ok = all(v.get("float_output_bitwise") for v in vae) if vae else False
     vae_stage_ok = all(v.get("decoder_stage_hashes_equal") for v in vae) if vae else False
     alpha_ok = all(v.get("alpha_present") for v in vae) if vae else False
     stab_done = int(stab.get("completed", 0))
     stab_fail = stab.get("failures", [])
     c07 = next((r for r in comp if r["resolution"] == "2048x2048"), None)
-    c07_fallback = c07 is not None and abs((c07.get("gemm_saving_s") or 0)) < 1e-9
+    c07_gemm = float(c07.get("gemm_saving_s") or 0) if c07 else 0.0
+    c07_fallback = c07 is not None and abs(c07_gemm) < 1e-9
     p0_res = {"1920x1088", "2048x1536", "2048x2048"}
     high_p0 = {h["resolution"] for h in high if int(h.get("steps", 0)) == 40}
     high_ok = all(h.get("pixel_exact") for h in high) if high else False
@@ -111,7 +113,8 @@ def main() -> int:
         "operator_bitwise": "PASS" if operator_ok else "FAIL",
         "operator_shapes": op.get("shapes"),
         "trajectory_bitwise_24": "PASS" if traj24_ok else "NOT_ESTABLISHED",
-        "trajectory_bitwise_40": "PASS" if traj40_ok else "NOT_ESTABLISHED",
+        "trajectory_bitwise_40": ("PASS_1024_AND_1920_ONLY" if traj40_ok else "NOT_ESTABLISHED"),
+        "trajectory_bitwise_40_resolutions": traj40_res,
         "trajectory_comparisons": len(traj_comps),
         "vae_float_bitwise": "PASS" if vae_ok else "FAIL",
         "vae_stage_hashes": "PASS" if vae_stage_ok else "FAIL",
@@ -382,19 +385,26 @@ def main() -> int:
         "vae_alpha_status": "PASS_RGBA4" if alpha_ok else "NOT_ESTABLISHED",
         "composition_quality_status": "PASS" if pixel_ok and latent_ok else "FAIL",
         "composition_performance_scoreboard": {
-            r["resolution"]: {
-                "steps": r["steps"],
-                "A": r["A_wall_s"],
-                "B": r["B_wall_s"],
-                "C": r["C_wall_s"],
-                "D": r["D_wall_s"],
-                "reduction_pct": r["combined_reduction_pct"],
+            f"{r['resolution']}/{r['steps']}": {
+                "steps": int(r["steps"]),
+                "A": float(r["A_wall_s"]),
+                "B": float(r["B_wall_s"]),
+                "C": float(r["C_wall_s"]),
+                "D": float(r["D_wall_s"]),
+                "reduction_pct": float(r["combined_reduction_pct"]),
+                "A_measured_s": float(r.get("A_measured_s") or 0) or None,
+                "A_factorial_s": float(r.get("A_factorial_s") or 0) or None,
+                "reduction_pct_factorial": float(r.get("combined_reduction_pct_factorial") or 0)
+                or None,
             }
             for r in comp
         },
         "composition_interaction_status": "NEAR_ADDITIVE_ABS_INTERACTION_UNDER_0_25S",
         "full_24step_trajectory_status": "PASS" if traj24_ok else "NOT_ESTABLISHED",
-        "full_40step_trajectory_status": "PASS" if traj40_ok else "NOT_ESTABLISHED",
+        "full_40step_trajectory_status": (
+            "PASS_1024_AND_1920_ONLY" if traj40_ok else "NOT_ESTABLISHED"
+        ),
+        "full_40step_trajectory_resolutions": traj40_res,
         "high_resolution_40step_status": q25["status"],
         "image_pixel_exact_status": "PASS" if pixel_ok else "FAIL",
         "ocr_status": "NOT_RUN_NO_OCR_ENGINE",

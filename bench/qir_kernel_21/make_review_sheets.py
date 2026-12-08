@@ -12,7 +12,10 @@ SRC = Path("/work/qir21/compose")
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default="/work/qwen-image-rocm/delivery/qir-kernel-2.1/HUMAN_REVIEW_PACKAGE")
+    ap.add_argument(
+        "--out",
+        default="/work/qwen-image-rocm/delivery/qir-kernel-2.1/HUMAN_REVIEW_PACKAGE",
+    )
     ap.add_argument("--max-width", type=int, default=1400)
     args = ap.parse_args()
     out = Path(args.out)
