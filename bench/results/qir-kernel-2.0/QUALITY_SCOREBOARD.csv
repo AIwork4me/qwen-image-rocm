@@ -1,0 +1,9 @@
+config,prompt,seed,steps,baseline_dit_s,arm,arm_dit_s,reduction_pct,pixel_exact,psnr_db,ocr_cer,verdict
+1024x1024,p1-zh-scene,42,24,37.488,exact,31.443,16.125,True,inf,,EXACT
+1024x1024,p1-zh-scene,42,40,62.437,exact,52.39,16.091,True,inf,,EXACT
+1024x1024,p1-zh-scene,1337,24,37.506,exact,31.462,16.115,True,inf,,EXACT
+1024x1024,p3-poster-text,42,24,37.376,exact,31.262,16.358,True,inf,0.0,EXACT
+1536x1152,p1-zh-scene,42,24,73.818,exact,65.011,11.931,True,inf,,EXACT
+1920x1088,p1-zh-scene,42,24,93.999,exact,84.458,10.15,True,inf,,EXACT
+1536x2048,p1-zh-scene,42,24,169.301,exact,159.411,5.842,True,inf,,EXACT
+2752x1536,p1-zh-scene,42,24,276.626,exact,259.793,6.085,True,inf,,EXACT
