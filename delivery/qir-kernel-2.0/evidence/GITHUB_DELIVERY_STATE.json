@@ -1,0 +1,30 @@
+{
+  "repository": "AIwork4me/qwen-image-rocm",
+  "research": {
+    "branch": "mission/qir-kernel-2.0-linux-quality-first",
+    "code_commit": "e9d4c0bd6f1b10948ae27206545f9f79a5e22be7",
+    "head_commit": "749945ea60f91ba3be094d913c5c7d741b0ae4d1",
+    "pr_number": 13,
+    "pr_url": "https://github.com/AIwork4me/qwen-image-rocm/pull/13",
+    "draft": false,
+    "cpu_ci": "SUCCESS",
+    "gpu_ci": "NOT_RUN_MANUAL_SELF_HOSTED_GATE"
+  },
+  "delivery": {
+    "branch": "mission/qir-kernel-2.0-qualified-delivery",
+    "code_commit": "0908fa9cc1152d4e237320dbcc58b78eb373f36c",
+    "head_commit": "41fe21a0d3f3f62b2cfb74978cf83ec9fd163d26",
+    "pr_number": 14,
+    "pr_url": "https://github.com/AIwork4me/qwen-image-rocm/pull/14",
+    "draft": true,
+    "cpu_ci": "SUCCESS",
+    "gpu_ci": "NOT_RUN_MANUAL_SELF_HOSTED_GATE"
+  },
+  "cpu_ci_scope": "GitHub-hosted CPU lint + unit + schema; NOT a GPU acceptance",
+  "nfs_evidence": "NFS_EVIDENCE_VERIFIED: 194 artifacts, 89,597,365 bytes, 0 readback mismatches",
+  "product_admission": "NOT_ESTABLISHED",
+  "notes": [
+    "Delivery PR remains draft until F0 product A/B and RX 7900 XTX qualification",
+    "CPU CI success is not physical GPU qualification"
+  ]
+}
