@@ -1,0 +1,34 @@
+{
+  "mission_id": "QIR-KERNEL-2.0",
+  "started_at": "2026-12-07T23:40:00Z",
+  "updated_at": "2026-12-08T00:45:00Z",
+  "branch": "mission/qir-kernel-2.0-linux-quality-first",
+  "base_commit": "aecc23f80049faaef7dec58191474ddece9ca13f",
+  "hardware": "gfx1100 48GiB W7900-class (VBIOS 113-D7070910-100, PCI 0000:23:00.0)",
+  "product_source_access": {
+    "Hardwear-Station-AMDTest": "NOT_FOUND",
+    "moduoduo-Runtime-Image": "NOT_FOUND"
+  },
+  "work_packages": {
+    "Q00": {"status": "IN_PROGRESS", "done": ["environment freeze", "baseline reproduction", "determinism A/A", "pixel identity"]},
+    "Q01": {"status": "IN_PROGRESS", "done": ["hip event profiler", "selftest", "profiles pending"]},
+    "Q02": {"status": "IN_PROGRESS", "done": ["solution enumeration", "bitwise survivors", "15-shape CSV", "end-to-end A/B 4 resolutions"]},
+    "Q03": {"status": "BLOCKED_DEPENDENCY"},
+    "Q04": {"status": "INTEGRATION_NOT_PHYSICALLY_VERIFIED"},
+    "Q05": {"status": "IN_PROGRESS"},
+    "Q06": {"status": "NO_GO_LOW_ROI"},
+    "Q07": {"status": "NO_GO_NO_BOTTLENECK"},
+    "Q08": {"status": "PARTIAL"},
+    "Q09": {"status": "IN_PROGRESS"},
+    "Q10": {"status": "IN_PROGRESS"},
+    "Q11": {"status": "TARGET_HARDWARE_PENDING"},
+    "Q12": {"status": "PENDING"},
+    "Q13": {"status": "IN_PROGRESS"}
+  },
+  "evidence_roots": {
+    "local_overlay": "/opt/work/qir20",
+    "nfs": "/workspace/qir-kernel-2.0",
+    "repo": "reports/qir-kernel-2.0, delivery/qir-kernel-2.0, bench/results/qir-kernel-2.0"
+  },
+  "notes": "Primary deliverable is an EXACT bitwise-identical rocBLAS solution table for BF16 GEMM; baseline is the reconstructed ComfyUI SDPA reference, not product F0."
+}
