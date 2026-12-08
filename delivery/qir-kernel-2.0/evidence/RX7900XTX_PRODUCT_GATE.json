@@ -1,0 +1,11 @@
+{
+  "gate": "RX7900XTX_PRODUCT_GATE",
+  "status": "TARGET_HARDWARE_PENDING",
+  "reason": "no physical RX 7900 XTX 24GB was available",
+  "actions": [
+    "run scripts/qualify_rx7900xtx_linux.sh on the target machine",
+    "re-enumerate rocBLAS solutions on the target stack",
+    "run 24/40-step pixel-exact A/B",
+    "run 24GB memory and 16h stability plans"
+  ]
+}
