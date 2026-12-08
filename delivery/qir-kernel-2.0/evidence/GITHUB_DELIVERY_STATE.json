@@ -13,12 +13,13 @@
   "delivery": {
     "branch": "mission/qir-kernel-2.0-qualified-delivery",
     "code_commit": "0908fa9cc1152d4e237320dbcc58b78eb373f36c",
-    "head_commit": "41fe21a0d3f3f62b2cfb74978cf83ec9fd163d26",
+    "head_commit": "5c3621dcfc40e4e6a3e99c15c114a7f902430a7d",
     "pr_number": 14,
     "pr_url": "https://github.com/AIwork4me/qwen-image-rocm/pull/14",
     "draft": true,
     "cpu_ci": "SUCCESS",
-    "gpu_ci": "NOT_RUN_MANUAL_SELF_HOSTED_GATE"
+    "gpu_ci": "NOT_RUN_MANUAL_SELF_HOSTED_GATE",
+    "head_scope": "code + sealed verdicts + artifact manifest; this state file is a later metadata commit"
   },
   "cpu_ci_scope": "GitHub-hosted CPU lint + unit + schema; NOT a GPU acceptance",
   "nfs_evidence": "NFS_EVIDENCE_VERIFIED: 194 artifacts, 89,597,365 bytes, 0 readback mismatches",
