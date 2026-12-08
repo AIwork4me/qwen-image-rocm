@@ -211,7 +211,8 @@ gate_up 4096×24576×4096 13.734→11.465 ms（−16.5%），down
   `scripts/rollback.sh`
 - 目标硬件：`scripts/qualify_rx7900xtx_linux.sh`（无真机时只写
   `TARGET_HARDWARE_PENDING`，不填 PASS）
-- PR/commit：见 `campaign/qir-kernel-2.0/GITHUB_DELIVERY_STATE.json`
+- PR/commit/CI：见 `campaign/qir-kernel-2.0/GITHUB_DELIVERY_STATE.json`
+  （Research PR #13，Delivery Draft PR #14；CPU CI 成功，GPU 手动门禁未运行）
 
 ---
 
