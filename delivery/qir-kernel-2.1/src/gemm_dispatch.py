@@ -40,6 +40,7 @@ STATE_FAILURE = "FAILURE"
 STATE_ROLLED_BACK = "ROLLED_BACK"
 STATE_SAFE_FALLBACK = "SAFE_FALLBACK"
 STATE_TAINTED = "TAINTED"
+STATE_RESTART_REQUIRED = "RESTART_REQUIRED"
 
 
 @dataclass
@@ -149,7 +150,8 @@ def _selftest_compare(refs: dict) -> dict:
         y = torch.mm(blob["x"], blob["w"].t())
         torch.cuda.synchronize()
         got = _hash_bytes(y)
-        equal = bool(torch.equal(y, blob["ref"]))
+        equal = bool(torch.equal(y, blob["ref"])) and got == blob["hash"]
+        equal = equal and bool(torch.isfinite(y).all().item())
         out["checks"][name] = {"bitwise": equal, "hash": got, "ref_hash": blob["hash"]}
         if not equal:
             out["ok"] = False
@@ -236,7 +238,13 @@ def enable_exact_gemm(
     cfg = Path(config_dir) if config_dir else CONFIG_DIR
     with runtime_state.activation_lock():
         if mode_n == "off":
+            if _STATUS.global_state_mutated or _STATUS.process_tainted:
+                st = _rollback("off", "RESTART_REQUIRED", "retire this worker", True, True)
+                st.state = STATE_RESTART_REQUIRED
+                return st
             return _set_disabled("off", "FLAG_OFF", "QIR21_EXACT_GEMM is off")
+        if mode_n not in ("on", "auto"):
+            raise ValueError("invalid GEMM activation mode")
         if _STATUS.enabled and _STATUS.mode == mode_n and not _STATUS.process_tainted:
             _STATUS.reason_code = "ALREADY_ACTIVE_IDEMPOTENT"
             return _STATUS
@@ -286,8 +294,10 @@ def enable_exact_gemm(
             import torch.cuda.tunable as tunable
 
             csv_path = cfg / csv_name
-            tunable.enable(True)
+            # Treat even the first attempted mutation as potentially irreversible.
+            mutated = True
             tunable.tuning_enable(False)
+            tunable.enable(True)
             tunable.set_filename(str(csv_path))
             t1 = time.perf_counter()
             loaded = bool(tunable.read_file(str(csv_path)))
