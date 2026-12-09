@@ -1,0 +1,62 @@
+{
+ "name": "g02_w01_1024_gemm",
+ "mode": "gemm",
+ "port": 8206,
+ "command": [
+  "/opt/venv/bin/python3",
+  "/opt/work/qir-install-g02/scripts/worker.py",
+  "/opt/work/ComfyUI_g02",
+  "--mode",
+  "gemm",
+  "--port",
+  "8206",
+  "--startup-timeout",
+  "300"
+ ],
+ "started_at": 1796797179.7494998,
+ "startup_seconds": 6.203,
+ "launcher_running": true,
+ "activation_receipt": {
+  "pid": 113775,
+  "gemm_enabled": true,
+  "vae_enabled": false,
+  "tainted": false,
+  "actual_dispatch": "NOT_OBSERVED"
+ },
+ "http_ready_seconds": 0.003,
+ "generation": {
+  "prompt_id": "637eb059-6ac4-401a-b9b6-a784e6df76b5",
+  "seconds": 39.999,
+  "png_bytes": 1974402,
+  "png_sha256": "3e83cac8281038702ac4df10471dc2dc5cf578f14eefa412bc7bdae1a6eba9e8",
+  "width": 1024,
+  "height": 1024,
+  "steps": 24,
+  "seed": 42,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "cfg": 1.0
+ },
+ "qir21_log": [
+  "[qir21] exact_gemm enabled=True state=ACTIVE code=OK_ACTIVE csv=f7386f47bd2f318ff4536507d4751420d7ec9c9ac60f5c409dcb9124ae0e4afb\n",
+  "[qir21] vae_conv2d enabled=False state=DISABLED code=FLAG_OFF\n",
+  "[qir21] dispatch summary {\"gemm\": {\"csv_path\": \"/opt/work/qir-install-g02/configs/gemm_exact_w7900_linux.csv\", \"csv_sha256\": \"f7386f47bd2f318ff4536507d4751420d7ec9c9ac60f5c409dcb9124ae0e4afb\", \"enabled\": true, \"entries\": 15, \"fingerprint\": \"ba31d0226cf52f70\", \"global_state_mutated\": true, \"mode\": \"on\", \"platform\": {\"compute_units\": 48, \"device_name\": \"AMD Radeon Graphics\", \"device_uuid\": \"32373032-6537-6630-6665-316530333530\", \"gfx\": \"gfx1100\", \"hip\": \"7.2.53211\", \"linux\": true, \"os\": \"Linux 6.8.0-79-generic\", \"pci_bdf\": \"0000:03:00.0\", \"python\": \"3.12.3\", \"rocblas\": \"5.2.0.dabb6df2b9\", \"rocm\": \"7.2.4\", \"torch\": \"2.10.0+rocm7.2.4.git3d3aa833\", \"tunable_validators\": {\"GCN_ARCH_NAME\": \"gfx1100\", \"HIPBLASLT_VERSION\": \"100202-dabb6df2b9\", \"HIP_VERSION\": \"702\", \"PT_VERSION\": \"2.10.0\", \"ROCBLAS_VERSION\": \"5.2.0.dabb6df2b9\"}, \"vbios\": \"113-D7070910-100\", \"vram_bytes\": 51522830336}, \"preflight\": {\"blocked_codes\": [], \"elapsed_s\": 0.005994, \"errors\": [], \"ok\": true, \"results\": [{\"code\": \"OK_LINUX\", \"detail\": \"\", \"layer\": \"platform\", \"name\": \"linux\", \"ok\": true}, {\"code\": \"OK_HIP\", \"detail\": \"\", \"layer\": \"platform\", \"name\": \"hip\", \"ok\": true}, {\"code\": \"OK_GFX\", \"detail\": \"live=gfx1100 required=gfx1100\", \"layer\": \"platform\", \"name\": \"gfx\", \"ok\": true}, {\"code\": \"OK_VRAM\", \"detail\": \"live=51522830336 range=[51000000000,52000000000]\", \"layer\": \"platform\", \"name\": \"vram\", \"ok\": true}, {\"code\": \"OK_VALIDATOR_PT_VERSION\", \"detail\": \"live=2.10.0 table=2.10.0\", \"layer\": \"environment\", \"name\": \"validator:PT_VERSION\", \"ok\": true}, {\"code\": \"OK_VALIDATOR_HIP_VERSION\", \"detail\": \"live=702 table=702\", \"layer\": \"environment\", \"name\": \"validator:HIP_VERSION\", \"ok\": true}, {\"code\": \"OK_VALIDATOR_HIPBLASLT_VERSION\", \"detail\": \"live=100202-dabb6df2b9 table=100202-dabb6df2b9\", \"layer\": \"environment\", \"name\": \"validator:HIPBLASLT_VERSION\", \"ok\": true}, {\"code\": \"OK_VALIDATOR_GCN_ARCH_NAME\", \"detail\": \"live=gfx1100 table=gfx1100\", \"layer\": \"environment\", \"name\": \"validator:GCN_ARCH_NAME\", \"ok\": true}, {\"code\": \"OK_VALIDATOR_ROCBLAS_VERSION\", \"detail\": \"live=5.2.0.dabb6df2b9 table=5.2.0.dabb6df2b9\", \"layer\": \"environment\", \"name\": \"validator:ROCBLAS_VERSION\", \"ok\": true}, {\"code\": \"OK_PROFILE\", \"detail\": \"profile matched\", \"layer\": \"environment\", \"name\": \"profile\", \"ok\": true}, {\"code\": \"OK_CSV_SHA256\", \"detail\": \"live=f7386f47bd2f318ff4536507d4751420d7ec9c9ac60f5c409dcb9124ae0e4afb\", \"layer\": \"environment\", \"name\": \"csv_sha256\", \"ok\": true}, {\"code\": \"OK_PRODUCT_STATUS\", \"detail\": \"status=W7900_QUALIFIED_REFERENCE\", \"layer\": \"environment\", \"name\": \"product_status\", \"ok\": true}, {\"code\": \"OK_NO_ENV_FORCE\", \"detail\": \"PYTORCH_TUNABLEOP_ENABLED=1 cannot be overridden by enable(False)\", \"layer\": \"environment\", \"name\": \"no_forced_tunableop\", \"ok\": true}, {\"code\": \"OK_NO_FORCED_TUNING\", \"detail\": \"PYTORCH_TUNABLEOP_TUNING=1 present\", \"layer\": \"environment\", \"name\": \"no_forced_tuning\", \"ok\": true}, {\"code\": \"OK_NO_RECORD_UNTUNED\", \"detail\": \"PYTORCH_TUNABLEOP_RECORD_UNTUNED=1 present\", \"layer\": \"environment\", \"name\": \"no_record_untuned\", \"ok\": true}, {\"code\": \"OK_NO_EXTERNAL_FILE\", \"detail\": \"PYTORCH_TUNABLEOP_FILENAME is set\", \"layer\": \"environment\", \"name\": \"no_external_results_file\", \"ok\": true}, {\"code\": \"OK_TABLE_PARSE\", \"detail\": \"\", \"layer\": \"operator\", \"name\": \"table_parse\", \"ok\": true}, {\"code\": \"OK_SHAPE_SET\", \"detail\": \"table_only=[] profile_only=[]\", \"layer\": \"operator\", \"name\": \"shape_set\", \"ok\": true}, {\"code\": \"OK_ENTRY_COUNT\", \"detail\": \"live=15\", \"layer\": \"operator\", \"name\": \"entry_count\", \"ok\": true}, {\"code\": \"OK_OP_SIGNATURE\", \"detail\": \"GemmTunableOp_BFloat16_TN\", \"layer\": \"operator\", \"name\": \"op_signature\", \"ok\": true}, {\"code\": \"OK_TN_LAYOUT\", \"detail\": \"requires lda==k, ldb==k, ldc==m\", \"layer\": \"operator\", \"name\": \"tn_leading_dimensions\", \"ok\": true}, {\"code\": \"OK_EXPLICIT_SOLUTIONS\", \"detail\": \"Default rows would not be an optimization\", \"layer\": \"operator\", \"name\": \"explicit_solutions\", \"ok\": true}, {\"code\": \"OK_TUNABLE_AVAILABLE\", \"detail\": \"\", \"layer\": \"state\", \"name\": \"tunable_available\", \"ok\": true}, {\"code\": \"OK_PRISTINE_ENABLE_STATE\", \"detail\": \"TunableOp is already enabled or forced by environment\", \"layer\": \"state\", \"name\": \"not_enabled_by_other\", \"ok\": true}, {\"code\": \"OK_NO_PREEXISTING_RESULTS\", \"detail\": \"results=0\", \"layer\": \"state\", \"name\": \"no_preexisting_results\", \"ok\": true}, {\"code\": \"OK_NO_CACHE_CONFLICT\", \"detail\": \"files=[]\", \"layer\": \"state\", \"name\": \"no_conflicting_cache_file\", \"ok\": true}], \"snapshot\": {\"cache_conflicts\": [], \"cache_files\": [\"/opt/work/ComfyUI_g02/tunableop_results.csv\", \"/opt/work/ComfyUI_g02/tunableop_results0.csv\"], \"enabled\": false, \"env\": {\"PYTORCH_TUNABLEOP_ENABLED\": null, \"PYTORCH_TUNABLEOP_FILENAME\": null, \"PYTORCH_TUNABLEOP_RECORD_UNTUNED\": null, \"PYTORCH_TUNABLEOP_TUNING\": null, \"PYTORCH_TUNABLEOP_UNTUNED_FILENAME\": null}, \"errors\": [], \"filename\": \"\", \"result_count\": 0, \"results_digest\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"tunable_available\": true, \"tuning_enabled\": true}, \"table\": {\"entries\": 15, \"errors\": [], \"path\": \"/opt/work/qir-install-g02/configs/gemm_exact_w7900_linux.csv\", \"sha256\": \"f7386f47bd2f318ff4536507d4751420d7ec9c9ac60f5c409dcb9124ae0e4afb\", \"validators\": {\"GCN_ARCH_NAME\": \"gfx1100\", \"HIPBLASLT_VERSION\": \"100202-dabb6df2b9\", \"HIP_VERSION\": \"702\", \"PT_VERSION\": \"2.10.0\", \"ROCBLAS_VERSION\": \"5.2.0.dabb6df2b9\"}}}, \"process_tainted\": false, \"profile_id\": \"QIR21-EXACT-GEMM-W7900-LINUX-V1\", \"reason\": \"exact GEMM lookup table active; tuning disabled; unknown shapes use stock PyTorch\", \"reason_code\": \"OK_ACTIVE\", \"selftest\": {\"bitwise\": {\"checks\": {\"qualified_4096x4096x4096\": {\"bitwise\": true, \"hash\": \"4709322e5b813087d916c2162c676173138fed8dad44ca47470df963d1ebf2af\", \"ref_hash\": \"4709322e5b813087d916c2162c676173138fed8dad44ca47470df963d1ebf2af\"}, \"unknown_12345x37x37\": {\"bitwise\": true, \"hash\": \"040f984997f0d48ed5c11e3e303d53530869f2cae4aad287fa26108096d21ba3\", \"ref_hash\": \"040f984997f0d48ed5c11e3e303d53530869f2cae4aad287fa26108096d21ba3\"}}, \"ok\": true}, \"table_verification\": {\"expected_entries\": 15, \"extra\": 0, \"loaded_entries\": 15, \"mismatched\": {}, \"missing\": 0}}, \"state\": \"ACTIVE\", \"timings_s\": {\"activation\": 0.504491, \"csv_load\": 0.000104, \"preflight\": 0.006021, \"selftest\": 0.31148}, \"warnings\": []}, \"vae\": {\"calls_total\": 0, \"conv2d_hits\": 0, \"enabled\": false, \"fallback_conv3d\": 0, \"fallback_reasons\": [], \"install_target\": null, \"mode\": \"off\", \"platform\": {}, \"reason\": \"QIR21_VAE_CONV2D is off\", \"reason_code\": \"FLAG_OFF\", \"receipt_path\": null, \"state\": \"DISABLED\"}}\n"
+ ],
+ "stop": {
+  "launcher_pid": 113773,
+  "child_pid": 113775,
+  "launcher_exit": 130,
+  "child_gone": true
+ },
+ "oracle": {
+  "path": "/workspace/qir-closure-ws/bench/results/qir-gpu-requal-1.0/g02_g02_w01_1024_gemm_oracle.jsonl",
+  "sha256": "90f304a6815f64becaaabf579b5dc128b83a229853849a68675821a44b3d87f2",
+  "calls": 5223,
+  "explicit_calls": 4609,
+  "default_calls": 614,
+  "solution_indices": [
+   -1140856068,
+   -1140856061
+  ]
+ }
+}

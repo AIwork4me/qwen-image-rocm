@@ -203,7 +203,8 @@ class Server:
         time.sleep(0.5)
 
 
-def build_workflow(args, seed: int, latent_out: str | None, peak_path: str | None) -> dict:
+def build_workflow(args, seed: int, latent_out: str | None, peak_path: str | None,
+                   vae_float_path: str | None = None) -> dict:
     import json as _json
 
     prompts = _json.loads((REPO / "bench" / "prompts.json").read_text())
@@ -229,6 +230,20 @@ def build_workflow(args, seed: int, latent_out: str | None, peak_path: str | Non
         if node["class_type"] == "CLIPTextEncode":
             node["class_type"] = "QIRCondLoader"
             node["inputs"] = {"cond_path": args.cond_path}
+        if node["class_type"] == "EmptyLatentImage" and getattr(args, "latent_path", ""):
+            node["class_type"] = "QIRLatentLoader"
+            node["inputs"] = {"latent_path": args.latent_path}
+    if vae_float_path:
+        dec = next(nid for nid, n in wf.items() if n["class_type"] == "VAEDecode")
+        cap = f"vaefloat_{uuid.uuid4().hex[:8]}"
+        wf[cap] = {
+            "class_type": "QIRVAEDecodeSave",
+            "inputs": {"samples": wf[dec]["inputs"]["samples"],
+                       "vae": wf[dec]["inputs"]["vae"], "path": vae_float_path},
+        }
+        for node in wf.values():
+            if node["class_type"] == "SaveImage":
+                node["inputs"]["images"] = [cap, 0]
     if latent_out:
         ks = next(nid for nid, n in wf.items() if n["class_type"] == "KSampler")
         wf[f"latsave_{uuid.uuid4().hex[:8]}"] = {
@@ -258,8 +273,10 @@ def pixel_sha(png: bytes) -> tuple[str, str]:
         return "", ""
 
 
-def run_generation(args, port: int, seed: int, out_dir: Path, tag: str, latent_out, peak_path):
-    wf = build_workflow(args, seed, str(latent_out) if latent_out else None, peak_path)
+def run_generation(args, port: int, seed: int, out_dir: Path, tag: str, latent_out, peak_path,
+                   vae_float_path=None):
+    wf = build_workflow(args, seed, str(latent_out) if latent_out else None, peak_path,
+                        str(vae_float_path) if vae_float_path else None)
     import requests
 
     requests.get(
@@ -338,6 +355,8 @@ def main() -> int:
     ap.add_argument("--port", type=int, default=8400)
     ap.add_argument("--timeout", type=int, default=3600)
     ap.add_argument("--save-latent", action="store_true")
+    ap.add_argument("--latent-path", default="")
+    ap.add_argument("--vae-float-dir", default="")
     ap.add_argument("--trace", action="store_true")
     ap.add_argument("--extra-env", action="append", default=[])
     args = ap.parse_args()
@@ -390,6 +409,7 @@ def main() -> int:
                     f"{ARM_LABEL[arm]}_warm{w}",
                     None,
                     str(peak_path),
+                    None,
                 )
                 rec["phase"] = "warmup"
                 records.append(rec)
@@ -399,6 +419,8 @@ def main() -> int:
                 latent_out = None
                 if args.save_latent:
                     latent_out = arm_dir / f"latent_{ARM_LABEL[arm]}_r{r}.pt"
+                vae_float = (arm_dir / f"vae_float_{ARM_LABEL[arm]}_r{r}.pt"
+                             if getattr(args, "vae_float_dir", "") else None)
                 rec = run_generation(
                     args,
                     args.port,
@@ -407,6 +429,7 @@ def main() -> int:
                     f"{ARM_LABEL[arm]}_r{r}",
                     latent_out,
                     str(peak_path),
+                    vae_float,
                 )
                 rec["phase"] = "timed"
                 rec["round"] = r

@@ -123,6 +123,51 @@ class QIRLatentSave:
         return (samples,)
 
 
+class QIRLatentLoader:
+    """Load a frozen initial latent instead of EmptyLatentImage."""
+
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {"required": {"latent_path": ("STRING", {"default": ""})}}
+
+    RETURN_TYPES = ("LATENT",)
+    FUNCTION = "load"
+    CATEGORY = "qir_kernel"
+
+    def load(self, latent_path):
+        blob = torch.load(latent_path, map_location="cpu", weights_only=False)
+        return ({"samples": blob["samples"]},)
+
+
+class QIRVAEDecodeSave:
+    """VAEDecode, plus a raw float image tensor receipt."""
+
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {
+            "required": {
+                "samples": ("LATENT",),
+                "vae": ("VAE",),
+                "path": ("STRING", {"default": ""}),
+            }
+        }
+
+    RETURN_TYPES = ("IMAGE",)
+    FUNCTION = "decode"
+    CATEGORY = "qir_kernel"
+
+    def decode(self, vae, samples, path):
+        latent = samples["samples"]
+        if latent.is_nested:
+            latent = latent.unbind()[0]
+        images = vae.decode(latent)
+        if len(images.shape) == 5:
+            images = images.reshape(-1, images.shape[-3], images.shape[-2], images.shape[-1])
+        cpu = images.detach().to("cpu", copy=True)
+        torch.save({"image": cpu, "shape": list(cpu.shape), "dtype": str(cpu.dtype)}, path)
+        _log(f"saved VAE float {tuple(cpu.shape)} {cpu.dtype} -> {path}")
+        return (images,)
+
 class QIRNullOut:
     @classmethod
     def INPUT_TYPES(cls):
@@ -218,7 +263,9 @@ class QIRPeakLatent:
 
 NODE_CLASS_MAPPINGS = {
     "QIRCondLoader": QIRCondLoader,
+    "QIRLatentLoader": QIRLatentLoader,
     "QIRLatentSave": QIRLatentSave,
+    "QIRVAEDecodeSave": QIRVAEDecodeSave,
     "QIRNullOut": QIRNullOut,
     "QIRLabState": QIRLabState,
     "QIRPeakStats": QIRPeakStats,
@@ -226,6 +273,8 @@ NODE_CLASS_MAPPINGS = {
 }
 NODE_DISPLAY_NAME_MAPPINGS = {
     "QIRCondLoader": "QIR Frozen Conditioning",
+    "QIRLatentLoader": "QIR Frozen Latent",
+    "QIRVAEDecodeSave": "QIR VAE Decode + Float Save",
     "QIRLatentSave": "QIR Latent Save",
     "QIRNullOut": "QIR Null Output",
     "QIRLabState": "QIR Lab State",

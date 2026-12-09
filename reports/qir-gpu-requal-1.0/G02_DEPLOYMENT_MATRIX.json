@@ -1,0 +1,124 @@
+{
+ "experiment": "G02-deployment-fault-matrix",
+ "verdict": "PASS",
+ "results": [
+  {
+   "case": "F01_clean_install",
+   "expected": "installed+linked",
+   "status": "PASS",
+   "link": "/opt/work/qir21-deploy-gmyhfb_s/f01/comfy/custom_nodes/qir21_dispatch",
+   "dest_exists": true
+  },
+  {
+   "case": "F02_repeated_install",
+   "expected": "idempotent",
+   "status": "PASS"
+  },
+  {
+   "case": "F03_rollback",
+   "expected": "link removed, package retained",
+   "status": "PASS"
+  },
+  {
+   "case": "F04_repeated_rollback",
+   "expected": "no-op success",
+   "status": "PASS"
+  },
+  {
+   "case": "F05_missing_manifest",
+   "expected": "refuse",
+   "status": "PASS",
+   "error": "manifest missing or unsafe",
+   "dest_exists": false
+  },
+  {
+   "case": "F06_tampered_manifest",
+   "expected": "refuse",
+   "status": "PASS",
+   "error": "hash mismatch: scripts/health_check.py"
+  },
+  {
+   "case": "F07_incomplete_manifest",
+   "expected": "refuse",
+   "status": "PASS",
+   "error": "empty or inconsistent manifest"
+  },
+  {
+   "case": "F08_existing_user_destination",
+   "expected": "refuse, keep user file",
+   "status": "PASS",
+   "error": "existing destination differs; choose a new versioned directory"
+  },
+  {
+   "case": "F09_legacy_qir20_node",
+   "expected": "refuse",
+   "status": "PASS",
+   "error": "legacy QIR2.0 node present; move it outside custom_nodes",
+   "dest_exists": false
+  },
+  {
+   "case": "F10_unowned_link",
+   "expected": "refuse",
+   "status": "PASS",
+   "error": "existing custom node is not owned; no overwrite"
+  },
+  {
+   "case": "F11_managed_file_modified",
+   "expected": "refuse, preserve modification",
+   "status": "PASS",
+   "error": "hash mismatch: scripts/health_check.py"
+  },
+  {
+   "case": "F12_path_with_spaces",
+   "expected": "install",
+   "status": "PASS",
+   "error": ""
+  },
+  {
+   "case": "F13_link_failure_inert_package",
+   "expected": "package retained, no link",
+   "status": "PASS",
+   "error": "injected link failure"
+  },
+  {
+   "case": "F14_legacy_activation_flag",
+   "expected": "refuse",
+   "status": "PASS",
+   "error": "legacy QIR2.0 activation flag present"
+  },
+  {
+   "case": "F15_missing_parent",
+   "expected": "refuse",
+   "status": "PASS",
+   "error": "destination parent must already exist"
+  },
+  {
+   "case": "F16_destination_symlink",
+   "expected": "refuse",
+   "status": "PASS",
+   "error": "destination must not traverse symlinks"
+  },
+  {
+   "case": "F17_package_only_install",
+   "expected": "installed no link",
+   "status": "PASS"
+  },
+  {
+   "case": "F18_rollback_unowned_link",
+   "expected": "refuse",
+   "status": "PASS",
+   "error": "unowned custom node; refusing rollback",
+   "link_preserved": true
+  },
+  {
+   "case": "F19_concurrent_install",
+   "expected": "both serialize to success or safe refusal",
+   "status": "PASS",
+   "returncodes": [
+    0,
+    0
+   ]
+  }
+ ],
+ "temp_root": "/opt/work/qir21-deploy-gmyhfb_s"
+}

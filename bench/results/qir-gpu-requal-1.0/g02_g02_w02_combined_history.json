@@ -1,0 +1,154 @@
+{
+ "prompt": [
+  0,
+  "ae1baebf-4047-48c6-85ca-21e487384ed1",
+  {
+   "unet_cda26519": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_bf16.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip_0818d2f4": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_bf16.safetensors",
+     "type": "qwen_image"
+    }
+   },
+   "vae_7af534f9": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "pos_586cce90": {
+    "class_type": "QIRCondLoader",
+    "inputs": {
+     "cond_path": "/workspace/qir-kernel-1.2/campaign/frozen/p1-zh-scene.pt"
+    }
+   },
+   "neg_5f912a95": {
+    "class_type": "QIRCondLoader",
+    "inputs": {
+     "cond_path": "/workspace/qir-kernel-1.2/campaign/frozen/p1-zh-scene.pt"
+    }
+   },
+   "latent_662536cf": {
+    "class_type": "QIRLatentLoader",
+    "inputs": {
+     "latent_path": "/workspace/qir-kernel-1.2/campaign/frozen/qsafe11_s42_1024.pt"
+    }
+   },
+   "ks_7765b3ce": {
+    "class_type": "KSampler",
+    "inputs": {
+     "seed": 42,
+     "steps": 24,
+     "cfg": 1.0,
+     "sampler_name": "euler",
+     "scheduler": "simple",
+     "denoise": 1.0,
+     "model": [
+      "unet_cda26519",
+      0
+     ],
+     "positive": [
+      "pos_586cce90",
+      0
+     ],
+     "negative": [
+      "neg_5f912a95",
+      0
+     ],
+     "latent_image": [
+      "latent_662536cf",
+      0
+     ]
+    }
+   },
+   "dec_aa949ff9": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "ks_7765b3ce",
+      0
+     ],
+     "vae": [
+      "vae_7af534f9",
+      0
+     ]
+    }
+   },
+   "save_cabf9a69": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "filename_prefix": "qir_bench",
+     "images": [
+      "dec_aa949ff9",
+      0
+     ]
+    }
+   }
+  },
+  {
+   "create_time": 1796797069379
+  },
+  [
+   "save_cabf9a69"
+  ]
+ ],
+ "outputs": {
+  "save_cabf9a69": {
+   "images": [
+    {
+     "filename": "qir_bench_00005_.png",
+     "subfolder": "",
+     "type": "output",
+     "metadata": {
+      "kind": "image",
+      "width": 1024,
+      "height": 1024
+     }
+    }
+   ]
+  }
+ },
+ "status": {
+  "status_str": "success",
+  "completed": true,
+  "messages": [
+   [
+    "execution_start",
+    {
+     "prompt_id": "ae1baebf-4047-48c6-85ca-21e487384ed1",
+     "timestamp": 1796797069380
+    }
+   ],
+   [
+    "execution_cached",
+    {
+     "nodes": [],
+     "prompt_id": "ae1baebf-4047-48c6-85ca-21e487384ed1",
+     "timestamp": 1796797069381
+    }
+   ],
+   [
+    "execution_success",
+    {
+     "prompt_id": "ae1baebf-4047-48c6-85ca-21e487384ed1",
+     "timestamp": 1796797108870
+    }
+   ]
+  ]
+ },
+ "meta": {
+  "save_cabf9a69": {
+   "node_id": "save_cabf9a69",
+   "display_node": "save_cabf9a69",
+   "parent_node": null,
+   "real_node_id": "save_cabf9a69"
+  }
+ }
+}

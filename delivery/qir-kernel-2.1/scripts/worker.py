@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import signal
 import subprocess
 import sys
 import tempfile
@@ -16,13 +17,25 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def stop_owned(child):
-    if child.poll() is None:
+    """Stop only the child this launcher created (isolated session)."""
+    if child.poll() is not None:
+        return
+    try:
+        os.killpg(os.getpgid(child.pid), signal.SIGTERM)
+    except (ProcessLookupError, PermissionError):
         child.terminate()
+    try:
+        child.wait(timeout=15)
+    except subprocess.TimeoutExpired:
         try:
-            child.wait(timeout=10)
-        except subprocess.TimeoutExpired:
+            os.killpg(os.getpgid(child.pid), signal.SIGKILL)
+        except (ProcessLookupError, PermissionError):
             child.kill()
-            child.wait()
+        child.wait()
+
+
+def _signal_exit(signum, frame):
+    raise KeyboardInterrupt(f"launcher received signal {signum}")
 
 
 def run_worker(comfy, mode, port, timeout):
@@ -53,7 +66,7 @@ def run_worker(comfy, mode, port, timeout):
             "QIR21_ALLOW_UNQUALIFIED": "0",
         })
         cmd = [sys.executable, str(comfy / "main.py"), "--listen", "127.0.0.1", "--port", str(port)]
-        child = subprocess.Popen(cmd, cwd=comfy, env=env)
+        child = subprocess.Popen(cmd, cwd=comfy, env=env, start_new_session=True)
         try:
             deadline = time.monotonic() + timeout
             while time.monotonic() < deadline:
@@ -79,6 +92,8 @@ def run_worker(comfy, mode, port, timeout):
 
 
 def main():
+    signal.signal(signal.SIGTERM, _signal_exit)
+    signal.signal(signal.SIGHUP, _signal_exit)
     ap = argparse.ArgumentParser()
     ap.add_argument("comfy", type=Path)
     ap.add_argument("--mode", choices=("stock", "gemm", "vae", "combined"), default="stock")

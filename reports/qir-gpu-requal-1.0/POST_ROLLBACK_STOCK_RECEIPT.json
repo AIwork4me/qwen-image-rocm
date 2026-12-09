@@ -1,0 +1,11 @@
+{
+ "experiment": "G02-post-rollback-stock",
+ "worker": "plain ComfyUI after qir21_dispatch link removal",
+ "pixel_sha256": "71c5634a3d74a6532bacafde5d7e432e8f7f003b8cee47547b44337a71727254",
+ "reference_stock_pixel_sha256": "71c5634a3d74a6532bacafde5d7e432e8f7f003b8cee47547b44337a71727254",
+ "bitwise_pixel": true,
+ "generation_s": 45.37,
+ "qir21_dispatch_link_present": false,
+ "qir21_package_retained": true,
+ "tunableop_env": "absent"
+}
