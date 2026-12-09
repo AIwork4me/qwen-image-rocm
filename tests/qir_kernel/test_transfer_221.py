@@ -48,7 +48,9 @@ def test_install_idempotent_and_owned_rollback(layout):
     assert dest.is_dir()
 
 
-@pytest.mark.parametrize("mutation", ["missing_manifest", "tampered", "legacy", "foreign_node", "dest"])
+@pytest.mark.parametrize(
+    "mutation", ["missing_manifest", "tampered", "legacy", "foreign_node", "dest"]
+)
 def test_refusal_before_copy(layout, mutation):
     source, dest, comfy = layout
     link = comfy / "custom_nodes/qir21_dispatch"
