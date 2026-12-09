@@ -88,7 +88,9 @@ def main():
     if not 1 <= args.port <= 65535 or not 0 < args.startup_timeout <= 1800:
         ap.error("invalid port or timeout")
     try:
-        return run_worker(args.comfy.resolve(strict=True), args.mode, args.port, args.startup_timeout)
+        return run_worker(
+            args.comfy.resolve(strict=True), args.mode, args.port, args.startup_timeout
+        )
     except (OSError, ValueError, RuntimeError) as exc:
         ap.exit(78, f"Worker not admitted: {exc}\n")
     except KeyboardInterrupt:
