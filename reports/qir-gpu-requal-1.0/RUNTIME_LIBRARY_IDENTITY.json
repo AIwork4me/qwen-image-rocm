@@ -1,0 +1,54 @@
+{
+ "loaded_libraries": {
+  "/opt/rocm-7.2.4/lib/libhsa-runtime64.so.1.18.70204": {
+   "sha256": "b8cdfe93d343649a35c1daf73a0a3a6840f09379ebeee9be65670461ffea43f4",
+   "size": 4248144
+  },
+  "/opt/rocm-7.2.4/lib/libhipblaslt.so.1.2.70204": {
+   "sha256": "4c89a592944beafe388d21cd491c654820baba3d0c12d35fb8fe7020722bb950",
+   "size": 8753200
+  },
+  "/opt/rocm-7.2.4/lib/librocblas.so.5.2.70204": {
+   "sha256": "3f0e5b227d6cf340ac94b08c3061429064f58e18ef62c883bbb543248e1e814b",
+   "size": 55521280
+  },
+  "/opt/rocm-7.2.4/lib/libamdhip64.so.7.2.70204": {
+   "sha256": "f1043337461c8e54ee135e95fa979a7d0e4344676ad5b0554652f844f8f098ac",
+   "size": 27193296
+  },
+  "/opt/venv/lib/python3.12/site-packages/torch/lib/libc10_hip.so": {
+   "sha256": "e5d747a3b1ad15155a3d518d82d16a342b30e80149720e4fdab68dcf6e485241",
+   "size": 736856
+  },
+  "/opt/venv/lib/python3.12/site-packages/torch/lib/libtorch_hip.so": {
+   "sha256": "86c51eecd8617a228b0e00f08e7c3540fe2d2cbbb8be2168281db1b8c5a98c3a",
+   "size": 432569760
+  },
+  "/opt/venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so": {
+   "sha256": "251f90b2df1c949656599443debc3a8478b54fe6900a98671ac2129f49a614a2",
+   "size": 436608304
+  },
+  "/opt/venv/lib/python3.12/site-packages/torch/lib/libtorch_python.so": {
+   "sha256": "a26a56453b27357d49f6834c3899506572de374eb9390688b74b35e4e0d3f9b3",
+   "size": 31923656
+  },
+  "/opt/venv/lib/python3.12/site-packages/torch/lib/libtorch.so": {
+   "sha256": "46ce3ba955ca25c423b3a1e4d073866b564fb9a9b9e229c15776fe7f774e56ae",
+   "size": 28640
+  },
+  "/opt/venv/lib/python3.12/site-packages/torch/lib/libtorch_global_deps.so": {
+   "sha256": "4a8cfb2d6d5dd551cdda52a6d8150f2f61008054ae6ac71e6e3e91b827e72278",
+   "size": 15768
+  }
+ },
+ "versions": {
+  "rocblas_version_string": "5.2.0.dabb6df2b9",
+  "hipblaslt_version_string": "100202-dabb6df2b9",
+  "torch_version": "2.10.0+rocm7.2.4.git3d3aa833",
+  "torch_hip": "7.2.53211",
+  "torch_git": "3d3aa833db84eed6b7f5595cb5f162c2f78300a4",
+  "torch_rocblas": null
+ },
+ "actual_loading_method": "/proc/self/maps after importing torch",
+ "note": "pip list alone is not accepted as library identity."
+}

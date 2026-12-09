@@ -1,0 +1,65 @@
+{
+ "status": "PASS",
+ "steps": [
+  {
+   "step": "device_enumeration",
+   "status": "PASS",
+   "seconds": 0.0001,
+   "detail": {
+    "device_count": 1,
+    "name": "AMD Radeon Graphics"
+   }
+  },
+  {
+   "step": "device_allocation",
+   "status": "PASS",
+   "seconds": 0.0547,
+   "detail": {
+    "bytes": 268435456
+   }
+  },
+  {
+   "step": "h2d_d2h",
+   "status": "PASS",
+   "seconds": 0.0029,
+   "detail": {
+    "elements": 1024,
+    "equal": true
+   }
+  },
+  {
+   "step": "small_kernel",
+   "status": "PASS",
+   "seconds": 0.1039,
+   "detail": {
+    "value": 2.0
+   }
+  },
+  {
+   "step": "bf16_gemm",
+   "status": "PASS",
+   "seconds": 0.1753,
+   "detail": {
+    "hash": "9011707abc0eb6bf143b5c28da400218c96903be8832a1189f004f6941056782"
+   }
+  },
+  {
+   "step": "repeatability",
+   "status": "PASS",
+   "seconds": 0.0006,
+   "detail": {
+    "bitwise": true
+   }
+  },
+  {
+   "step": "sync",
+   "status": "PASS",
+   "seconds": 0.0,
+   "detail": {
+    "ok": true
+   }
+  }
+ ],
+ "collected_at": "2026-12-09T04:59:28.849393+00:00",
+ "note": "Bounded operator-level health gate; not a product admission."
+}

@@ -1,0 +1,24 @@
+{
+ "gate": "G00",
+ "status": "PASS",
+ "gpu_health": "PASS",
+ "environment_compatibility": "EXACT_ENVIRONMENT_MATCH",
+ "vram_bytes": 51522830336,
+ "torch": "2.10.0+rocm7.2.4.git3d3aa833",
+ "rocblas": "5.2.0.dabb6df2b9",
+ "comfyui_commit": "b5a432157de6b8884f81104cd02926adf4d597e4",
+ "model_hashes_match": true,
+ "evidence": [
+  "G00_RAW_ENVIRONMENT.json",
+  "HARDWARE_IDENTITY.json",
+  "RUNTIME_LIBRARY_IDENTITY.json",
+  "GPU_HEALTH_RECEIPT.json",
+  "ENVIRONMENT_LOCK.json",
+  "ENVIRONMENT_COMPATIBILITY_MATRIX.csv",
+  "EXPERIMENT_BUDGET.json"
+ ],
+ "limitations": [
+  "Model and ComfyUI live in the ephemeral container overlay and are identified by hash; they are not uploaded to GitHub.",
+  "Sampled health gate only; not a product admission."
+ ]
+}

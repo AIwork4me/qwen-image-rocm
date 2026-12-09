@@ -1,0 +1,19 @@
+{
+ "gpu_name": "AMD Radeon Graphics",
+ "gpu_uuid_torch": "32373032-6537-6630-6665-316530333530",
+ "gpu_unique_id_rocm_smi": "0x2702e7f0fe1e0350",
+ "pci_bdf_sysfs": "0000:03:00.0",
+ "torch_pci_bdf": 3,
+ "device_id": "0x744b",
+ "subsystem_id": "0x0e0c",
+ "gfx": "gfx1100",
+ "runtime_multiprocessor_count": 48,
+ "wgp_count": 48,
+ "vram_bytes": 51522830336,
+ "vbios": "113-D7070910-100",
+ "raw": "G00_RAW_ENVIRONMENT.json",
+ "pci_bdf": "0000:03:00.0",
+ "physical_cu_rocminfo": 96,
+ "torch_pci_bus_decimal": 3,
+ "note": "Host exposes 8 gfx1100 cards via DRM sysfs; ROCm container lease exposes one device at PCI 0000:03:00.0 (GPU[0])."
+}
