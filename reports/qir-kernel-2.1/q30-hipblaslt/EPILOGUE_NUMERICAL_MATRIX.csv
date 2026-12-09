@@ -1,0 +1,7 @@
+arm,path,bias,status,notes
+E00,original Linear,false,REFERENCE,no bias in base model
+E01,EXACT GEMM + original bias,false,NOT_APPLICABLE,no bias
+E02,hipBLASLt GEMM + bias epilogue,false,NOT_APPLICABLE,no bias
+E03,no-bias control,false,PASS_HISTORICAL,base path
+E04,cancellation test,false,NOT_RUN,no opportunity
+E05,real activation epilogue,false,NOT_RUN,no opportunity

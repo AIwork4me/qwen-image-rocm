@@ -1,0 +1,19 @@
+{
+ "buffer_bounds_status": "PASS_CPU",
+ "canonical_descriptor_status": "PASS_CPP_AND_PYTHON_MIRROR",
+ "cpp_compile_status": "PASS_HIPCC",
+ "cpu_layout_oracle_status": "PASS",
+ "file_length_status": "PASS_CPU",
+ "gate": "SC01",
+ "gate_status": "PASS_CPU_AND_L2_SAFE; L3_PENDING",
+ "gpu_l2_small_safe_status": "PASS_TN_NN_AND_LAYOUT",
+ "gpu_l3_real_shape_status": "NOT_ESTABLISHED_STOCK_REFERENCE_IDENTITY",
+ "gpu_sanitizer_status": "NOT_RUN",
+ "host_sanitizer_status": "PASS_HOST_ONLY_ASAN_UBSAN",
+ "integer_overflow_status": "PASS_CPU",
+ "limitations": [
+  "ASAN/UBSAN do not cover HIP kernel memory safety",
+  "4096 diagnostic reference mismatch must be resolved before L3"
+ ],
+ "mandatory_preflight_status": "PASS"
+}

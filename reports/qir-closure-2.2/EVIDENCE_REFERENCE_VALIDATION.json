@@ -1,0 +1,11 @@
+{
+ "category_1_delivered_matches_ledger_fastest": 3,
+ "category_2_delivered_differs_from_ledger_fastest": 3,
+ "category_3_no_per_shape_enumeration": 9,
+ "exact_bench_sha256": "3bb3765652cf3a35ce4d464f7c3a7d3d01f609ad07a20841f8e4c47f8af380e4",
+ "ledger_sha256": "77ba7fecf78db2c83cecaf75a95aeb0a1c2d7627eec3b2aca446c86395049408",
+ "operator_verify_sha256": "6e3396685803f59c07e23367a9c02a8324cf148301e1e9ab45be33d54673ba33",
+ "rows": 15,
+ "stock_bench_sha256": "71ded93ccf650c5802886a0211e5be866292bdc41afa76b04bd5e0a230e313e1",
+ "table_sha256": "f7386f47bd2f318ff4536507d4751420d7ec9c9ac60f5c409dcb9124ae0e4afb"
+}

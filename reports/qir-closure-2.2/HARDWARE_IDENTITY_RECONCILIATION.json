@@ -1,0 +1,11 @@
+{
+ "device": "AMD Radeon PRO W7900 48GB (gfx1100)",
+ "historical_fallback": "If rocminfo is unavailable, use the historical W7900 96 CU / 48 WGP identity with this limitation.",
+ "physical_compute_units": 96,
+ "reconciliation": "96 CU = 48 WGP. Both historical statements are consistent once the field is named. Do not replace 48 with 96 without naming the field.",
+ "runtime_field": "torch.cuda.get_device_properties().multi_processor_count",
+ "runtime_field_semantics": "PyTorch gfx1100 reports one workgroup processor (48), not the 96 physical CUs",
+ "runtime_reported_multiprocessor_count": 48,
+ "verified_this_mission": true,
+ "workgroup_processors": 48
+}

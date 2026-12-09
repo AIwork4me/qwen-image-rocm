@@ -5,7 +5,16 @@ from __future__ import annotations
 
 import csv
 import json
+import os
+import sys
 from pathlib import Path
+
+if os.environ.get("Q30_ALLOW_LEGACY_INVALID") != "1":
+    sys.exit(
+        "LEGACY_SUPERSEDED: q30_summarize.py rebuilds the retracted Q30 v1 "
+        "reports. The corrected artifacts are already committed; do not run "
+        "this without Q30_ALLOW_LEGACY_INVALID=1."
+    )
 
 REPO = Path(__file__).resolve().parents[3]
 RES = REPO / "bench" / "results" / "qir-kernel-2.1" / "q30-hipblaslt"

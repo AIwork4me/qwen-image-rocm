@@ -1,0 +1,7 @@
+arm,path,M,N,K,status,notes
+FQ00,three stock BF16 GEMMs,4096,4096,4096,REFERENCE_HISTORICAL,stock torch.mm
+FQ01,three EXACT rocBLAS GEMMs,4096,4096,4096,PASS_HISTORICAL,QIR2.1 exact table
+FQ02,fused BF16 rocBLAS,4096,12288,4096,NOT_RUN_GPU_BLOCKED,new N=12288 solution required
+FQ03,fused BF16 hipBLASLt TN,4096,12288,4096,NOT_RUN_GPU_BLOCKED,not admitted
+FQ04,fused BF16 hipBLASLt NN,4096,12288,4096,NOT_RUN_GPU_BLOCKED,prepack +3 GiB duplicate
+FQ05,grouped GEMM,4096,12288,4096,NOT_ESTABLISHED,current version support not established

@@ -6,8 +6,17 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import os
 import subprocess
+import sys
 from pathlib import Path
+
+if os.environ.get("Q30_ALLOW_LEGACY_INVALID") != "1":
+    sys.exit(
+        "LEGACY_INVALID: run_cross_library.py drives the first Q30 harness "
+        "(algo_standard and opB=T). Use cross_library.cpp with --preflight. "
+        "Set Q30_ALLOW_LEGACY_INVALID=1 only for historical reproduction."
+    )
 
 REPO = Path(__file__).resolve().parents[3]
 PKG = REPO / "delivery" / "qir-kernel-2.1"

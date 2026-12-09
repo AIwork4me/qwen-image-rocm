@@ -105,16 +105,27 @@ RX 7900 XTX、人工评审和 16h 长窗仍未完成，因此
 - Editing/multi-reference workflow not physically verified
 
 
-## Q30 addendum — hipBLASLt cross-library competition
+## Q30 addendum — hipBLASLt cross-library competition (corrected)
 
 - Source RCA: negative rocBLAS IDs are Tensile; positive IDs are hipBLASLt;
   gfx1100 is not a default-hipBLASLt architecture.
-- 15 real TN shapes, up to 128 candidates each: **0 hipBLASLt EXACT survivors**.
-- Pre-transposed NN 4096³: 1.685 ms vs 2.645 ms TN stock (1.57x) but
-  **not bitwise** vs the TN reference -> rejected.
-- Fused QKV: NOT_RUN_TIMEBOX; Epilogue: NO_OPPORTUNITY (bias=False).
+- 15 core + 3 extended TN shapes, up to 128 retrospective candidates each:
+  3,200 candidate entries (1,391 executed), **0 hipBLASLt raw-byte EXACT survivors** against stock.
+  This is retrospective, not a fresh controlled A/B.
+- **Retraction:** the earlier “pre-transposed NN 1.685 ms / 1.57x” result is
+  invalid. The old NN descriptor used `opB=T` and computed a different
+  contraction (`max_abs` 34–70). The old “rocBLAS EXACT” timing arm also used
+  `rocblas_gemm_algo_standard`, ignoring the solution index.
+- **Provenance gap:** only 6 of the 15 delivered shapes have a QIR2.0 per-shape
+  candidate ledger; 3 of those 6 delivery IDs are not the ledger-fastest EXACT.
+- **GPU blocker:** the corrected Q30 harness wedged the W7900 compute queue via
+  an early `ldc=n` OOB write; fresh rocBLAS requalification, correct NN,
+  Fused QKV and full DiT are `BLOCKED_DEPENDENCY`.
+- Fused QKV: source/CPU algebra pass, GPU NOT_RUN; Epilogue: NO_OPPORTUNITY
+  (0 bias tensors).
 - QIR2.1 EXACT table and delivery runtime are unchanged. Full details:
-  `reports/qir-kernel-2.1/q30-hipblaslt/FINAL_REPORT_ZH.md`.
+  `reports/qir-kernel-2.1/q30-hipblaslt/FINAL_REPORT_ZH.md` and
+  `Q30_RETRACTION_NOTICE.md`.
 
 ## J. 关键文件
 

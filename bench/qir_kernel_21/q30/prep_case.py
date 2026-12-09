@@ -70,6 +70,15 @@ def main() -> int:
     (out / "a.bin").write_bytes(x.view(torch.uint8).cpu().numpy().tobytes())
     (out / "b.bin").write_bytes(b.view(torch.uint8).cpu().numpy().tobytes())
     (out / "ref.bin").write_bytes(ref.view(torch.uint8).cpu().numpy().tobytes())
+    expected_lengths = {
+        "a.bin": args.M * args.K * 2,
+        "b.bin": args.N * args.K * 2,
+        "ref.bin": args.M * args.N * 2,
+    }
+    for name, want in expected_lengths.items():
+        got = (out / name).stat().st_size
+        if got != want:
+            raise SystemExit(f"{name} length {got} != expected {want}")
     meta = {
         "M": args.M,
         "N": args.N,
@@ -78,6 +87,10 @@ def main() -> int:
         "activation": source,
         "seed": args.seed,
         "weight_key": args.weight_key,
+        "reference_identity": "torch.mm_bf16_product_path",
+        "reference_scope": "torch_mm_on_gpu_rocm",
+        "torch_version": torch.__version__,
+        "hip_version": torch.version.hip,
         "weight_sha256": hashlib.sha256(
             w.contiguous().view(torch.uint8).cpu().numpy().tobytes()
         ).hexdigest(),

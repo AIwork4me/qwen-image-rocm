@@ -1,0 +1,61 @@
+{
+ "file_sha256": {
+  "layout_check_17x13x11.json": "a6af7db008cbf8111ecbf86ac801e0f112d4580d667037e8d84396334e6377fc",
+  "nn_128x256x64_harness.json": "994e18dcf067083879866a4a06669f9aeb269d7054829efe795980663dad4382",
+  "tn_128x256x64_harness.json": "94c4c731bb13aa5110adb442fe1273b54a0e62d2d870ff834787f8894e5570e6",
+  "tn_128x256x64_mutated_reference_harness.json": "1ca7cb0da9f672c1fde853e49c21cae3532bc95c8c0be49aee27874bf3a37dbc",
+  "tn_4096x4096x4096_diagnostic_smoke.json": "c78e54e65fef9e2f4fd9ec9257d5c0d5d50d9f5951c9c21646982b1cdfb498f2"
+ },
+ "gpu_identity": {
+  "device": "AMD Radeon PRO W7900 48GB",
+  "gfx": "gfx1100",
+  "hip": "7.2.53211",
+  "torch": "2.10.0+rocm7.2.4.git3d3aa833",
+  "vram_bytes": 51522830336
+ },
+ "harness_source": "bench/qir_kernel_21/q30/cross_library.cpp",
+ "harness_source_sha256": "72fa7f86bd1660019ffc872a2f9ca4d8a41eb70672011fd05653141bd8b6051d",
+ "mission": "QIR-CLOSURE-2.2",
+ "qualification_scope": "L2 small-safe physical self-test only; NOT L3/L4 real-shape or product qualification",
+ "tests": [
+  {
+   "gpu_dispatched": true,
+   "name": "layout_check_17x13x11",
+   "receipt": "layout_check_17x13x11.json",
+   "status": "PASS"
+  },
+  {
+   "gpu_dispatched": true,
+   "name": "tn_128x256x64",
+   "receipt": "tn_128x256x64_harness.json",
+   "repeatability_checked": true,
+   "status": "PASS",
+   "stock_bitwise": true
+  },
+  {
+   "gpu_dispatched": true,
+   "name": "nn_128x256x64",
+   "receipt": "nn_128x256x64_harness.json",
+   "repeatability_checked": true,
+   "status": "PASS",
+   "stock_bitwise": true
+  },
+  {
+   "gpu_dispatched": true,
+   "name": "tn_4096x4096x4096_diagnostic",
+   "reason": "ad-hoc torch.mm reference and C++ stock rocBLAS default disagree; real-shape stock reference identity not established",
+   "receipt": "tn_4096x4096x4096_diagnostic_smoke.json",
+   "status": "EXECUTED_NOT_QUALIFIED",
+   "stock_bitwise": false
+  },
+  {
+   "gpu_dispatched": true,
+   "name": "tn_128x256x64_mutated_reference",
+   "note": "one reference byte flipped; comparator detected difference",
+   "receipt": "tn_128x256x64_mutated_reference_harness.json",
+   "status": "PASS_DETECTED",
+   "stock_bitwise": false,
+   "stock_diffs": 1
+  }
+ ]
+}

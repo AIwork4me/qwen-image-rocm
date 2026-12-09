@@ -14,5 +14,19 @@
   "vae": "bb21f7473051e1ac368515dd3f2e15cd44d7a11748ee8823e1ddca3e4876b7c9"
  },
  "no_upgrade_during_mission": true,
- "library_paths_checked": true
+ "library_paths_checked": true,
+ "post_incident": {
+  "timestamp_utc": "2026-12-08T15:15:35Z",
+  "gpu_compute_queue": "WEDGED",
+  "gpu_busy_percent": 100,
+  "gpu_power_w": 36.0,
+  "gpu_sclk_mhz": 2235,
+  "gpu_mclk_mhz": 96,
+  "kfd_processes": 0,
+  "kernel_memcpy_works": true,
+  "kernel_launch_sync_hangs": true,
+  "reset_supported": false,
+  "required_action": "host-level GPU reset or pod reschedule",
+  "evidence": "LT_GPU_WEDGE_RCA.md"
+ }
 }

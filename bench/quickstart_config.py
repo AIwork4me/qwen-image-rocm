@@ -173,6 +173,22 @@ def _sha256(path: Path) -> str:
     return h.hexdigest()
 
 
+def _quick_digest(path: Path, size: int) -> str:
+    """Cheap 128 KiB head/tail fingerprint for the stamp cache key.
+
+    It is not a substitute for the pinned full digest; it only prevents a
+    coarse-mtime filesystem from reusing a stale cache entry after a same-size
+    write. Any cache hit is still anchored to the pinned digest.
+    """
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        h.update(f.read(1 << 16))
+        if size > (1 << 16):
+            f.seek(max((1 << 16), size - (1 << 16)))
+            h.update(f.read(1 << 16))
+    return h.hexdigest()
+
+
 def verify_weight(rel: str, update_stamp: bool = True) -> dict:
     """Trusted integrity check: local file sha256 vs the PINNED digest.
 
@@ -196,8 +212,13 @@ def verify_weight(rel: str, update_stamp: bool = True) -> dict:
                 "expected_sha256": pinned}
     stamps = _load_stamps()
     entry = stamps.get(rel)
+    # Small files are cheaper to hash than to trust a coarse-mtime cache key.
+    # Huge weight files still use the size+mtime cache, but a small fixture
+    # corrupted within one timestamp tick must never produce a false PASS.
+    quick = _quick_digest(path, st.st_size)
     if (entry and entry.get("size") == st.st_size
             and entry.get("mtime_ns") == st.st_mtime_ns
+            and entry.get("quick") == quick
             and entry.get("sha256") == pinned):
         return {"rel": rel, "ok": True, "reason": "stamp-cache-hit",
                 "sha256": pinned, "anchor": "pinned-digest+cache"}
@@ -205,6 +226,7 @@ def verify_weight(rel: str, update_stamp: bool = True) -> dict:
     ok = local == pinned
     if ok and update_stamp:
         stamps[rel] = {"size": st.st_size, "mtime_ns": st.st_mtime_ns,
+                       "quick": _quick_digest(path, st.st_size),
                        "sha256": pinned, "verified_at": int(time.time())}
         try:
             STAMP_PATH.write_text(json.dumps(stamps, indent=2), encoding="utf-8")
