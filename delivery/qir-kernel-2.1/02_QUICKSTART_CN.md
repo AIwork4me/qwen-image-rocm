@@ -15,6 +15,7 @@ python scripts/health_check.py --mode package --out /tmp/qir21_package.json
 ## 1. 安装（不启用）
 
 ```bash
+export QIR21_INSTALL_DIR=/opt/qir-transfer-2.2.1
 QIR21_PYTHON=/path/to/comfyui/python scripts/install.sh /path/to/ComfyUI
 ```
 
