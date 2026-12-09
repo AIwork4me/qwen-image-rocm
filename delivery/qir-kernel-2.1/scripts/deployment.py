@@ -112,11 +112,9 @@ def install(source, dest, comfy=None):
                 link.symlink_to(target, target_is_directory=True)
         except BaseException:
             if published:
-                # Only remove our newly published immutable package on failure.
-                # Keep it if the link was created, or the contents changed.
-                if (not link or not os.path.lexists(link)) and owned(dest, link):
-                    if verify(dest) == entries:
-                        shutil.rmtree(dest)
+                # A link failure leaves an inert, verified package for retry.
+                # Never recursively delete a published directory.
+                print(f"Package staged at {dest}; no activation performed")
             raise
         finally:
             if stage.exists():
