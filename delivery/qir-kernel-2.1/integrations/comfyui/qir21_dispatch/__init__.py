@@ -113,3 +113,20 @@ def _counter_summary() -> dict:
 
 
 print(f"[qir21] dispatch summary {json.dumps(_counter_summary(), sort_keys=True)}", flush=True)
+
+# Only the owned launcher supplies a unique private receipt path.
+if _managed and os.environ.get("QIR21_STARTUP_RECEIPT"):
+    _receipt_path = Path(os.environ["QIR21_STARTUP_RECEIPT"])
+    _startup = {
+        "pid": os.getpid(),
+        "gemm_enabled": bool(_GEMM_STATUS and _GEMM_STATUS.enabled),
+        "vae_enabled": bool(_VAE_STATUS and _VAE_STATUS.enabled),
+        "tainted": bool(_GEMM_STATUS is None or _GEMM_STATUS.process_tainted),
+        "actual_dispatch": "NOT_OBSERVED",
+    }
+    try:
+        _tmp = _receipt_path.with_suffix(".tmp")
+        _tmp.write_text(json.dumps(_startup))
+        _tmp.replace(_receipt_path)
+    except OSError:
+        _retire("startup receipt write failed")
