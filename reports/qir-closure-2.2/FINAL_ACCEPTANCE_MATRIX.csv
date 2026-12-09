@@ -1,0 +1,11 @@
+gate,scope,requirement,status,evidence,limitation
+G0,Scientific Truth,All retracted claims accurately propagated,PASS,CLAIM_RETRACTION_REGISTRY.jsonl + EVIDENCE_STATUS_MATRIX.csv,Historical raw files retained
+G1,Descriptor Safety,All normal GPU entries force preflight,PASS,HARNESS_SAFETY_TEST_MATRIX.csv + cross_library.cpp,L3 real-shape pending
+G2,Evaluator Trust,Test failure cannot produce false EXACT,PASS,EVALUATOR_MUTATION_RESULTS.json + L2 negative test,GPU fault injection not run
+G3,Benchmark Trust,Failed calls never recorded as valid low latency,PASS_CPU_INJECTION,BENCHMARK_FAILURE_INJECTION_MATRIX.csv,Real-shape benchmark not run
+G4,Evidence Integrity,All valid claims traceable,PASS,EXACT_SOLUTION_PROVENANCE_MATRIX.csv + HISTORICAL_EVIDENCE_MANIFEST.json,Optimality scoped
+G5,Delivery Integrity,Docs scripts config manifest consistent,PASS_CPU,DELIVERY_INTEGRITY_REPORT_CN.md,GPU install rerun pending
+G6,Integration UX,Clean environment can execute guide,PASS_CPU_AND_RUNTIME_HEALTH,INTEGRATION_UX_ACCEPTANCE_REPORT_CN.md,F0/XTX not available
+G7,Runtime Safety,Default path and process safety unchanged,PASS,RUNTIME_GUARD_REPORT.md + runtime health receipt,Historical GPU receipts not rerun
+G8,GitHub CI,Exact-head CI success,PENDING,EXACT_HEAD_CI_RECEIPT.json,Will update after push
+G9,Physical Qualification,Only real physical evidence claims PASS,PASS_WITH_PENDING_SCOPE,GPU_L2_SMALL_SAFE_RECEIPT.json,L3/L4/product pending
