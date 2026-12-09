@@ -144,6 +144,8 @@ class Server:
         ):
             env.pop(k, None)
         env.update(self.env)
+        # Server owns this fresh subprocess; retire on failed activation.
+        env["QIR21_DEDICATED_WORKER"] = "1"
         cmd = [
             str(VENV_PY),
             str(COMFY / "main.py"),
