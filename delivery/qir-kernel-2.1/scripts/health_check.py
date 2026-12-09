@@ -50,13 +50,18 @@ def package_check() -> dict:
         expected_entries=profile.get("csv_entries"),
     )
     manifest_path = ROOT / "ARTIFACT_MANIFEST.json"
-    manifest = {"present": manifest_path.exists(), "verified": None, "errors": []}
+    manifest = {"present": manifest_path.exists(), "verified": False, "errors": []}
     if manifest_path.exists():
         man = json.loads(manifest_path.read_text())
         bad = []
-        for rel, want in man.get("sha256", {}).items():
+        entries = man.get("sha256", {})
+        if not entries or len(entries) != man.get("file_count"):
+            bad.append("manifest_count")
+        for rel, want in entries.items():
             p = ROOT / rel
-            if not p.exists():
+            if Path(rel).is_absolute() or ".." in Path(rel).parts or p.resolve() != ROOT / rel:
+                bad.append(f"unsafe:{rel}")
+            elif not p.is_file():
                 bad.append(f"missing:{rel}")
             elif sha256_file(p) != want:
                 bad.append(f"hash:{rel}")
@@ -164,16 +169,23 @@ def runtime_checks(receipt: dict, failures: list[str], need_vae: bool) -> None:
     y = torch.mm(x, w.t())
     torch.cuda.synchronize()
     bitwise_ok = bool(st.selftest.get("bitwise", {}).get("ok", False))
+    checks = st.selftest.get("bitwise", {}).get("checks", {})
     receipt["checks"]["actual_dispatch"] = {
-        "table_selftest_bitwise": bitwise_ok,
-        "unknown_shape_stock_bitwise": bitwise_ok,
+        "table_selftest_bitwise": checks.get("qualified_4096x4096x4096", {}).get("bitwise"),
+        "unknown_shape_stock_bitwise": checks.get("unknown_12345x37x37", {}).get("bitwise"),
         "y_hash": tensor_hash(y),
     }
     receipt["status"]["numerical_selftest_passed"] = bitwise_ok
+    table = st.selftest.get("table_verification", {})
     receipt["status"]["solution_table_loaded"] = bool(
-        st.selftest.get("table_verification", {}).get("loaded_entries") == st.entries
+        table.get("loaded_entries") == st.entries
         and st.entries > 0
+        and table.get("extra") == 0
+        and table.get("missing") == 0
+        and not table.get("mismatched")
     )
+    if not receipt["status"]["solution_table_loaded"]:
+        failures.append("gemm:table_not_verified")
     # Table loading and matching tensors cannot distinguish Stock from Fast Path.
     receipt["status"]["actual_gemm_dispatch_verified"] = None
     receipt["checks"]["actual_dispatch"]["status"] = "NOT_OBSERVED_NEEDS_TRACE"
@@ -237,7 +249,14 @@ def main() -> int:
         },
         "checks": {},
     }
-    package = package_check()
+    try:
+        package = package_check()
+    except Exception as exc:  # noqa: BLE001
+        package = {
+            "package_installed": False, "package_integrity_valid": False,
+            "solution_table_valid": False, "evidence_references_valid": False,
+            "error": str(exc),
+        }
     receipt["checks"]["package"] = package
     receipt["status"]["package_installed"] = package["package_installed"]
     receipt["status"]["package_integrity_valid"] = package["package_integrity_valid"]
