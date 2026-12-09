@@ -12,3 +12,11 @@
 - VAE 接入 `comfy.ops.Conv3d._conv_forward`（cast_bias_weight 上下文内），
   不绕过权重 cast / patch / offload / 反量化。
 - 热路径开销：dispatch 状态检查 ~0.9 µs；昂贵检查只在启动 Preflight。
+
+## 2.2.1 Worker 生命周期
+
+`QIR21_DEDICATED_WORKER=1` 是进程所有者显式契约，受控 launcher 自动设置；
+不是安全认证。未声明所有权的 ComfyUI 节点拒绝优化激活。受控子进程在请求的
+激活失败、异常或 TAINTED 时退出 78；launcher 仅管理自己启动的子进程。
+状态 RESTART_REQUIRED 不是已恢复 stock；必须停止旧进程并启动新 stock Worker。
+不得在运行中热切换，也不能依据数值相同推断算法命中。物理重新验收待完成。
