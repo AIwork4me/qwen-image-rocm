@@ -23,17 +23,46 @@ if str(_ROOT) not in sys.path:
 
 from src import gemm_dispatch, vae_dispatch  # noqa: E402
 
+# The flag is an explicit process-owner contract, not a security boundary.
+# Never mutate a shared worker merely because an optimization flag is present.
+_off = ("", "off", "0", "false", "no", "disabled")
+_managed = os.environ.get("QIR21_DEDICATED_WORKER") == "1"
+_gemm_requested = os.environ.get("QIR21_EXACT_GEMM", "off").strip().lower() not in _off
+_vae_requested = os.environ.get("QIR21_VAE_CONV2D", "off").strip().lower() not in _off
+if (_gemm_requested or _vae_requested) and not _managed:
+    raise RuntimeError("QIR21 requires an explicitly owned dedicated worker before activation")
+
+
+def _retire(reason):
+    # ComfyUI may catch import exceptions. An explicitly owned worker must
+    # exit before serving requests rather than continue with uncertain state.
+    print(f"[qir21] WORKER_RETIRED: {reason}; start a fresh stock worker", flush=True)
+    os._exit(78)
+
+
 try:
     _GEMM_STATUS = gemm_dispatch.auto_activate()
 except Exception as exc:  # noqa: BLE001 - a custom node must never kill ComfyUI
     _GEMM_STATUS = None
     print(f"[qir21] exact GEMM activation error: {exc}", flush=True)
+    if _managed and _gemm_requested:
+        _retire("GEMM activation exception")
+
+if _managed and _gemm_requested and (
+    _GEMM_STATUS is None or not _GEMM_STATUS.enabled or _GEMM_STATUS.process_tainted
+):
+    _retire("GEMM activation rejected or tainted")
 
 try:
     _VAE_STATUS = vae_dispatch.auto_activate()
 except Exception as exc:  # noqa: BLE001
     _VAE_STATUS = None
     print(f"[qir21] VAE conv2d activation error: {exc}", flush=True)
+    if _managed and _vae_requested:
+        _retire("VAE activation exception")
+
+if _managed and _vae_requested and (_VAE_STATUS is None or not _VAE_STATUS.enabled):
+    _retire("VAE activation rejected; use a fresh stock worker")
 
 if _GEMM_STATUS is not None:
     print(
