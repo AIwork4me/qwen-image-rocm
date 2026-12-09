@@ -1,0 +1,16 @@
+{
+ "base_sha": "97d77c49732b81ed8a3df2fd538ec8cfd6ffffec",
+ "exact_head_ci": {
+  "conclusion": "success",
+  "run_id": 48204253842
+ },
+ "head_sha": "9b5e7202f7162a0e99956d5c47972b64eb2a00f7",
+ "html_url": "https://github.com/AIwork4me/qwen-image-rocm/pull/17",
+ "merge_commit_sha": "cbc591d259cb26e63fc41226041280bf5db6af40",
+ "merged": true,
+ "merged_at_utc": "2026-12-09T01:23:01Z",
+ "pr": 17,
+ "repository": "AIwork4me/qwen-image-rocm",
+ "state": "closed",
+ "title": "QIR-CLOSURE-2.2: scientific correction and research harness assurance"
+}
