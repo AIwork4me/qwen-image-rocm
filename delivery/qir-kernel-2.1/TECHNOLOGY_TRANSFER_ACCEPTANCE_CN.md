@@ -55,9 +55,10 @@ QIR21_PYTHON=/path/to/comfyui/python scripts/install.sh /path/to/ComfyUI
 # 环境 preflight（GPU，不启用）
 python scripts/health_check.py --mode preflight --out /tmp/qir21_preflight.json
 
-# Dedicated Worker
-QIR21_EXACT_GEMM=off QIR21_VAE_CONV2D=off python main.py --port 8188
-QIR21_EXACT_GEMM=on  QIR21_VAE_CONV2D=on  python main.py --port 8188
+# Dedicated Worker（先设置相同安装目录与产品 Python）
+python /opt/qir-kernel-2.1/scripts/worker.py /path/to/ComfyUI --mode stock
+# 停止前一进程后，GPU 重新验收时才启动 combined
+python /opt/qir-kernel-2.1/scripts/worker.py /path/to/ComfyUI --mode combined
 
 # 自检与回退
 python scripts/health_check.py --mode runtime  --out /tmp/qir21_runtime.json
@@ -69,7 +70,7 @@ scripts/rollback.sh /path/to/ComfyUI   # 然后重启 Worker
 
 默认 OFF；安装与启用分离；专用 Worker；未知 Shape 回退 stock；软件栈/Validator
 不匹配拒绝；不现场 Autotune；检测到 QIR2.0 旧节点默认拒绝；安装只管理本包资产，
-用户文件/缓存/其它节点不删除；升级先备份受管文件；回退后可恢复原节点。若要
+用户文件/缓存/其它节点不删除；不同版本目录拒绝覆盖；回退仅移除本版拥有的链接。若要
 保证进程级全新 stock TunableOp 状态，必须重启 Worker，不能靠热开关。
 
 ## 6. 正式商品化还需要什么
@@ -81,3 +82,10 @@ scripts/rollback.sh /path/to/ComfyUI   # 然后重启 Worker
 5. 16h 长窗、Worker 恢复、最终产品所有者验收。
 
 **产品准入：`PRODUCT_ADMISSION_NOT_ESTABLISHED`。**
+
+## 2.2.1 工程边界（待 GPU 重新验收）
+
+本版本为 CPU 工程候选。历史 W7900 数值/性能结果仅适用于原已测版本。
+安装使用新版本独立目录，不覆盖既有不同内容；停止旧 Worker 后先人工核实并移除
+旧 QIR 链接，旧包及用户文件保留。回退仅解除本版本拥有的链接，不杀外部 PID，
+不递归清理包目录。任何 GPU 行为改动需要重新物理验收；产品准入仍未建立。
