@@ -6,7 +6,7 @@ Modes and success conditions
              No GPU is required.  Exit 0 on success, 5 on failure.
   preflight  Environment + four-layer guard preflight; no activation.
              Requires a live GPU/profile match.  Exit 6 on failure.
-  runtime    Real GPU activation + actual GEMM dispatch self-test + rollback.
+  runtime    Real GPU activation + numerical self-test + rollback; dispatch not inferred.
              Exit 7 on failure.
   physical   runtime + mandatory real VAE operator self-test.  This is an
              operator-level physical self-test, NOT product admission.
@@ -95,25 +95,34 @@ def vae_operator_selftest() -> dict:
     except Exception as exc:  # noqa: BLE001
         return {"status": "NOT_RUN", "reason": f"ComfyUI not importable: {exc}"}
     torch.manual_seed(2026)
-    m = CausalConv3d(8, 8, 3, padding=1).to("cuda", torch.bfloat16)
+    m = CausalConv3d(8, 8, 3, padding=1).to("cuda", torch.bfloat16).eval()
     x = torch.randn((1, 8, 1, 16, 16), device="cuda", dtype=torch.bfloat16)
     with torch.inference_mode():
         stock = m(x).clone()
     st = vae_dispatch.enable_vae_conv2d("on")
     if not st.enabled:
         return {"status": "NOT_ACTIVE", "code": st.reason_code, "reason": st.reason}
-    with torch.inference_mode():
-        cand = m(x).clone()
-    vae_dispatch.uninstall()
-    torch.cuda.synchronize()
-    eq = bool(torch.equal(stock, cand))
+    hits_before = st.conv2d_hits
+    try:
+        with torch.inference_mode():
+            cand = m(x).clone()
+        torch.cuda.synchronize()
+        hits = st.conv2d_hits - hits_before
+    finally:
+        vae_dispatch.uninstall()
+    eq = (
+        bool(torch.equal(stock, cand))
+        and tensor_hash(stock) == tensor_hash(cand)
+        and bool(torch.isfinite(cand).all().item())
+    )
+    qualified = eq and hits > 0
     diff = (stock.float() - cand.float()).abs()
     return {
-        "status": "PASS_BITWISE" if eq else "NUMERICAL_ONLY",
+        "status": "PASS_BITWISE" if qualified else "NOT_QUALIFIED",
         "bitwise": eq,
         "max_abs": float(diff.max()),
         "mean_abs": float(diff.mean()),
-        "dispatch_hits": st.conv2d_hits,
+        "dispatch_hits": hits,
         "dispatch_fallbacks": st.fallback_conv3d,
         "stock_hash": tensor_hash(stock),
         "candidate_hash": tensor_hash(cand),
@@ -123,8 +132,8 @@ def vae_operator_selftest() -> dict:
 def runtime_checks(receipt: dict, failures: list[str], need_vae: bool) -> None:
     platform = detect_platform()
     receipt["platform"] = platform
-    receipt["status"]["runtime_available"] = True
-    receipt["status"]["gpu_detected"] = True
+    receipt["status"]["runtime_available"] = bool(platform.get("hip"))
+    receipt["status"]["gpu_detected"] = bool(platform.get("gfx"))
     profile = json.loads((ROOT / "configs" / "w7900_linux_qir21.json").read_text())
     from src.hardware_detection import match_profile
 
@@ -134,6 +143,7 @@ def runtime_checks(receipt: dict, failures: list[str], need_vae: bool) -> None:
     receipt["profile_reason"] = hw_why
     if not hw_ok:
         failures.append("profile")
+        return
     receipt["checks"]["state_before"] = runtime_state.probe(probe_manager=True).to_dict()
     st = gemm_dispatch.enable_exact_gemm(mode="on")
     receipt["checks"]["gemm"] = st.to_dict()
@@ -159,7 +169,14 @@ def runtime_checks(receipt: dict, failures: list[str], need_vae: bool) -> None:
         "unknown_shape_stock_bitwise": bitwise_ok,
         "y_hash": tensor_hash(y),
     }
-    receipt["status"]["actual_gemm_dispatch_verified"] = bitwise_ok
+    receipt["status"]["numerical_selftest_passed"] = bitwise_ok
+    receipt["status"]["solution_table_loaded"] = bool(
+        st.selftest.get("table_verification", {}).get("loaded_entries") == st.entries
+        and st.entries > 0
+    )
+    # Table loading and matching tensors cannot distinguish Stock from Fast Path.
+    receipt["status"]["actual_gemm_dispatch_verified"] = None
+    receipt["checks"]["actual_dispatch"]["status"] = "NOT_OBSERVED_NEEDS_TRACE"
     if not bitwise_ok:
         failures.append("gemm:selftest")
     rb = gemm_dispatch.rollback("health_check")
@@ -170,10 +187,14 @@ def runtime_checks(receipt: dict, failures: list[str], need_vae: bool) -> None:
         "enabled_after": bool(tunable.is_enabled()),
         "restart_required_for_pristine_state": rb.process_tainted,
     }
+    if receipt["checks"]["rollback"]["enabled_after"]:
+        failures.append("gemm:rollback_still_enabled")
     if need_vae:
         vae = vae_operator_selftest()
         receipt["checks"]["vae_operator"] = vae
-        receipt["status"]["actual_vae_dispatch_verified"] = vae.get("status") == "PASS_BITWISE"
+        receipt["status"]["actual_vae_dispatch_verified"] = (
+            vae.get("status") == "PASS_BITWISE" and vae.get("dispatch_hits", 0) > 0
+        )
         if vae.get("status") != "PASS_BITWISE":
             failures.append("vae_operator")
 
@@ -206,7 +227,9 @@ def main() -> int:
             "solution_table_valid": False,
             "guard_passed": False,
             "feature_enabled": False,
-            "actual_gemm_dispatch_verified": False,
+            "actual_gemm_dispatch_verified": None,
+            "numerical_selftest_passed": None,
+            "solution_table_loaded": None,
             "actual_vae_dispatch_verified": False,
             "worker_healthy": None,
             "product_qualified": False,
@@ -277,12 +300,16 @@ def main() -> int:
         return 0 if not failures else 6
 
     try:
+        if failures:
+            raise RuntimeError("package validation failed; activation refused")
         runtime_checks(receipt, failures, need_vae=(mode == "physical" and not args.skip_vae))
     except Exception as exc:  # noqa: BLE001
         receipt["runtime_error"] = str(exc)
         failures.append("runtime_exception")
     if mode == "physical" and args.skip_vae:
         failures.append("physical_requires_vae")
+    if mode == "physical" and receipt["status"]["actual_gemm_dispatch_verified"] is not True:
+        failures.append("physical_requires_actual_gemm_dispatch_trace")
     receipt["result"] = "PASS" if not failures else "FAIL"
     receipt["failures"] = failures
     out = json.dumps(receipt, indent=1, sort_keys=True)
