@@ -262,7 +262,7 @@ def layer4_state(snap: runtime_state.StateSnapshot) -> list[GuardResult]:
         GuardResult(
             "state",
             "tunable_available",
-            snap.tunable_available,
+            snap.tunable_available and not snap.errors,
             "OK_TUNABLE_AVAILABLE",
             "; ".join(snap.errors),
         ),
