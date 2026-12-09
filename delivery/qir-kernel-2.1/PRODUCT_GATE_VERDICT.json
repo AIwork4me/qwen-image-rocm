@@ -84,7 +84,8 @@
    "reduction_pct": 14.398,
    "A_measured_s": 319.8335,
    "A_factorial_s": 280.8242,
-   "reduction_pct_factorial": 2.507
+   "reduction_pct_factorial": 2.507,
+   "promotion_status": "NOT_FOR_PROMOTION_CONFOUNDED_MEASUREMENT"
   },
   "2752x1536/24": {
    "steps": 24,
@@ -97,5 +98,13 @@
    "A_factorial_s": null,
    "reduction_pct_factorial": null
   }
- }
+ },
+ "q30_status": "PARTIAL_WITH_DECLARED_LIMITATIONS; OLD_NN_AND_EXACT_ARM_RETRACTED; CORRECTED_HARNESS_L2_SMALL_SAFE_PASS",
+ "exact_table_scope": {
+  "correctness": "HISTORICAL_W7900_BITWISE_PASS_ON_TESTED_INPUTS",
+  "performance": "HISTORICAL_W7900_MICROBENCH_GAIN",
+  "optimality": "NOT_ESTABLISHED: 6/15 bounded enumeration, 3 delivered IDs differ, 9/15 no per-shape enumeration"
+ },
+ "composition_interaction_status": "PER_CONFIGURATION; NEAR_ADDITIVE_ONLY_4_OF_8; 2048x2048_NOT_ESTABLISHED_CONTROLLED_REMEASUREMENT_REQUIRED",
+ "product_qualified": false
 }

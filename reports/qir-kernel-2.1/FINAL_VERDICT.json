@@ -171,7 +171,7 @@
    "reduction_pct_factorial": null
   }
  },
- "composition_interaction_status": "NEAR_ADDITIVE_ABS_INTERACTION_UNDER_0_25S",
+ "composition_interaction_status": "PER_CONFIGURATION_DECLARED_NEAR_ADDITIVE_ONLY_4_OF_8; 2048x2048_NOT_ESTABLISHED_CONTROLLED_REMEASUREMENT_REQUIRED",
  "full_24step_trajectory_status": "PASS",
  "full_40step_trajectory_status": "PASS_1024_AND_1920_ONLY",
  "full_40step_trajectory_resolutions": [
@@ -223,7 +223,7 @@
  ],
  "delivery_pr_status": "DRAFT_CONTENT_MERGED_VIA_PR15_PRODUCT_GATE_PENDING",
  "q30_status": "PARTIAL_WITH_DECLARED_LIMITATIONS",
- "q30_mission_status": "BLOCKED_DEPENDENCY_AFTER_GPU_WEDGE; NN_RETRACTED; NO_NEW_TABLE",
+ "q30_mission_status": "PARTIAL_WITH_DECLARED_LIMITATIONS_GPU_REQUALIFICATION_PENDING; OLD_NN_AND_EXACT_ARM_RETRACTED; EXACT_TABLE_UNCHANGED",
  "q30_table_changed": false,
  "research_pr_head": "69153ed76af6",
  "delivery_pr_head": "237fd241bd60",
@@ -233,5 +233,8 @@
  "q30_retraction": "reports/qir-kernel-2.1/q30-hipblaslt/Q30_RETRACTION_NOTICE.md",
  "q30_correction_note": "The first Q30 NN claim and its rocBLAS exact timing arm are retracted; see Q30_RETRACTION_NOTICE.md. Delivery package is intentionally unchanged because no Q30 candidate was admitted.",
  "q30_addendum_pr": "https://github.com/AIwork4me/qwen-image-rocm/pull/17",
- "q30_addendum_commit": "b7d093d"
+ "q30_addendum_commit": "b7d093d",
+ "q30_retraction_reference": "reports/qir-kernel-2.1/q30-hipblaslt/Q30_RETRACTION_NOTICE.md",
+ "q30_corrected_harness_status": "L2_SMALL_SAFE_PHYSICAL_PASS; REAL_SHAPE_REFERENCE_IDENTITY_NOT_ESTABLISHED; FULL_REQUALIFICATION_PENDING",
+ "exact_table_optimality_scope": "6_OF_15_BOUNDED_ENUMERATION; 3_DELIVERED_IDS_DIFFER; 9_NO_PER_SHAPE_ENUMERATION; GLOBAL_OPTIMALITY_NOT_ESTABLISHED"
 }

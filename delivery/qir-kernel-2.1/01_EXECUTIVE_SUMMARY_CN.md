@@ -1,70 +1,88 @@
-# 给孟总的执行摘要（QIR-KERNEL-2.1）
+# 给孟总的执行摘要（QIR-KERNEL-2.1 / QIR-CLOSURE-2.2）
 
-## 1. 哪些技术已经可交付？
+## 1. 现在可以使用什么
 
-- EXACT BF16 GEMM（15 个真实 shape，W7900 参考）：**可交付**。
-- 单帧 Conv2D VAE：**可交付**（RGBA float bitwise）。
-- Runtime Guard / 安装 / 健康检查 / 复现 / 回退：**可交付**。
-- Q30 跨库竞争：15 个 TN Shape 的 hipBLASLt 候选 0 个通过 EXACT；NN 更快但非
-  bitwise，**不更新**现有 EXACT 表。
-- F0 产品集成、RX 7900 XTX、编辑工作流、OCR、16h 长窗：**未完成**（见第 7 节）。
-- Q30 BF16 Fused QKV：NOT_RUN_TIMEBOX；Epilogue：NO_OPPORTUNITY（bias=False）。
+- EXACT BF16 GEMM：15 个已测真实 Shape，W7900 48GB 参考路径，历史数值证据为
+  原始字节 bitwise；生产默认 **OFF**。
+- 单帧 Conv3D→Conv2D VAE：T=1/kernel_t=1/padding_t=0 数学等价特化；历史 VAE
+  float/RGBA（含 Alpha）bitwise。
+- 组合优化、四层 Runtime Guard、Dedicated Worker、未知 Shape stock fallback、
+  安装/健康检查/复现/回退工具。
+- Q30 修正版 GEMM Harness 已通过 L2 小尺寸 TN/NN 真实 GPU 自检；完整真实 Shape
+  重赛仍属于后续 `QIR-GPU-REQUAL-1.0`，不是本轮产品准入。
 
-## 2. 为什么不损失图像质量？
+## 2. 真实收益（W7900 冻结 BF16 参考路径）
 
-- GEMM 只用 `torch.equal` + 原始字节 Hash 筛过的 rocBLAS solution；
-  15 个 shape 和真实激活都 bitwise。
-- Conv3D→Conv2D 是 T=1、kernel_t=1、padding_t=0 的数学等价特化；
-  VAE 全 float、6 个 decoder stage、RGBA（含 Alpha）全部 bitwise。
-- 24/24 与 40/40 DiT 轨迹已按实际运行逐 step Hash；8 个分辨率 A/B/C/D
-  最终像素与 latent 全部 exact。
-- 未知 shape 回退 stock；Guard 失败回退原路径；不做精度/步数/权重/CFG 修改。
+| Resolution | Steps | Baseline | Combined | Reduction | Quality |
+|---|---:|---:|---:|---:|---|
+| 1024x1024 | 24 | 38.7566s | 32.3872s | 16.434% | 像素/latent exact |
+| 1024x1024 | 40 | 63.9391s | 53.3598s | 16.546% | 像素/latent exact |
+| 1536x1152 | 24 | 75.8565s | 66.4619s | 12.385% | 像素/latent exact |
+| 1920x1088 | 24 | 96.4021s | 86.1391s | 10.646% | 像素/latent exact |
+| 2048x1536 | 24 | 172.5267s | 161.8582s | 6.184% | 像素/latent exact |
+| 1536x2048 | 24 | 172.5312s | 159.7953s | 7.382% | 像素/latent exact |
+| 2752x1536 | 24 | 279.1725s | 265.9081s | 4.751% | 像素/latent exact |
+| 2048x2048 | 24 | 319.8335s* | 273.7837s | 14.398%* | 像素/latent exact |
 
-## 3. 实际组合收益
+\* **2048×2048 不作为产品收益**：A 有 323.2156s / 319.8335s 两份记录，存在
+顺序/allocator 敏感性；B+C−D=280.8242s 的重构 baseline 只是估计。该点状态为
+`NOT_ESTABLISHED_CONTROLLED_REMEASUREMENT_REQUIRED`，需受控复测。
 
-| Resolution | Steps | A Stock | B GEMM | C VAE | D Combined | Reduction | Interaction |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| 1024x1024 | 24 | 38.76 | 32.94 | 38.37 | 32.39 | 16.434% | 0.1678s |
-| 1024x1024 | 40 | 63.94 | 53.76 | 63.29 | 53.36 | 16.546% | -0.2466s |
-| 1536x1152 | 24 | 75.86 | 66.99 | 75.30 | 66.46 | 12.385% | -0.0356s |
-| 1920x1088 | 24 | 96.40 | 86.86 | 95.64 | 86.14 | 10.646% | -0.0368s |
-| 2048x1536 | 24 | 172.53 | 160.42 | 171.77 | 161.86 | 6.184% | -2.1917s |
-| 1536x2048 | 24 | 172.53 | 160.35 | 175.35 | 159.80 | 7.382% | 3.3698s |
-| 2048x2048 | 24 | 319.83 | 278.29 | 276.31 | 273.78 | 14.398% | -39.0093s |
-| 2752x1536 | 24 | 279.17 | 264.11 | 277.41 | 265.91 | 4.751% | -3.5586s |
+以上为 W7900 GPU pipeline（KSampler+VAE+保存）结果，不是孟总真实 F0 的端到端
+收益，也不是完整用户 E2E。交互不是所有分辨率都“近可加”：仅 4/8 配置在
+0.25s 内；逐配置见 `COMPOSITION_INTERACTION_ANALYSIS.md`。
 
-> **2048×2048 备注**：16384 tokens 不在 15-shape EXACT 表内，GEMM 走 stock；
-> measured A 受本环境顺序/allocator 影响。该点采用 factorial baseline
-> B+C−D=280.8s，D=273.8s，约 **2.5%** 收益；14.398% 不作为产品收益声明。
+## 3. 为什么可以信任
 
+- 真实 W7900 + 固定 ROCm/PyTorch 栈 + 原始字节 Hash；15 个 Shape 有历史 bitwise
+  收据，8 个组合配置像素/latent exact。
+- 当前 EXACT 表只声明“经过数值验证且有性能收益的 Solution Table”，**不声明**
+  15 个 Shape 已穷举所有候选并全局最优：6/15 有逐 Shape 枚举，其中 3 个交付 ID
+  与账本最快不同；9/15 只有后续 microbench。
+- Q30 旧 NN `1.569×`、旧 `1.68517ms`、误用 `algo_standard` 的 EXACT Timing Arm
+  已明确撤回；撤回项没有进入交付 Runtime。
+- 修正版 Harness 强制 Preflight、统一 Descriptor、Checked Size Accounting、
+  fail-closed Comparator；相关 CPU 测试与 L2 小尺寸 GPU 自检通过，但完整
+  L3/L4 真实 Shape 资格仍需后续任务。
+- 证据清单与 Hash：`reports/qir-closure-2.2/HISTORICAL_EVIDENCE_MANIFEST.json`。
 
-## 4. 显存
-
-- BF16 权重 14 GiB；1024² whole pipeline 约 20.3 GiB，1920×1088 约 24.5 GB。
-- W7900 48GB 实测；RX 7900 XTX 24GB **未实机验证**，高分辨率可能需要新的
-  数值等价显存策略，不能用 INT8 结果冒充。
-
-## 5. 如何集成
+## 4. 如何集成
 
 ```bash
+# 1) 包完整性/证据引用（无需 GPU）
+python scripts/health_check.py --mode package --out /tmp/qir21_package.json
+
+# 2) 安装（不启用）
 QIR21_PYTHON=/path/to/comfyui/python scripts/install.sh /path/to/ComfyUI
-python scripts/health_check.py --out /tmp/qir21_health.json
-QIR21_EXACT_GEMM=on QIR21_VAE_CONV2D=on python main.py --port 8188
+
+# 3) 环境 Preflight（需要 GPU，不启用）
+python scripts/health_check.py --mode preflight --out /tmp/qir21_preflight.json
+
+# 4) Stock 基线 / 启用（必须 Dedicated Worker）
+QIR21_EXACT_GEMM=off QIR21_VAE_CONV2D=off python main.py --port 8188
+QIR21_EXACT_GEMM=on  QIR21_VAE_CONV2D=on  python main.py --port 8188
+
+# 5) Runtime / Physical operator 自检
+python scripts/health_check.py --mode runtime  --out /tmp/qir21_runtime.json
+python scripts/health_check.py --mode physical --out /tmp/qir21_physical.json
+
+# 6) 回退后重启 Worker
+scripts/rollback.sh /path/to/ComfyUI
 ```
 
-专用 Worker；启用与安装分离；回退用 `scripts/rollback.sh` 后重启 Worker。
+## 5. 如何不影响现有产品
 
-## 6. 产品安全
+默认 OFF；安装与启用分离；专用 Worker；未知 Shape 回退 stock；Validator/VRAM
+不匹配拒绝；不现场 Autotune；检测到 QIR2.0 旧节点默认安全拒绝；只管理本交付包
+自有文件，用户文件/缓存/其它节点不删除；支持回退，但 TunableOp 进程状态要求
+重启 Worker 才能保证全新 stock。
 
-四层 Guard、Solution Table SHA256/Validator、未知 shape stock fallback、
-进程状态隔离、不现场 autotune、失败 TAINTED + 新 Worker 回退。
+## 6. 正式商品化还需要什么
 
-## 7. 孟总需要提供
+- 孟总真实 F0 源码与 Workflow（当前 `F0_PRODUCT_BASELINE_PENDING`）；
+- RX 7900 XTX 24GB 真机重新选型、显存与稳定性验收（`TARGET_HARDWARE_PENDING`）；
+- 2048²/24 受控复测与实际 A baseline；
+- Native Editing / 三参考图 / OCR / Human Review；
+- 16h 长窗与产品所有者验收。
 
-- F0 Commit 与 `qwen_f0.py`、私有依赖；
-- BF16 24/40 原始 Workflow、T2I Workflow、三参考图 Editing Workflow；
-- RX 7900 XTX Linux 环境与原始性能 Baseline；
-- 产品质量验收标准与人工评审。
-
-当前明确状态：W7900 参考资格通过；F0/XTX/人工评审/16h 未完成；
-`PRODUCT_ADMISSION_NOT_ESTABLISHED`；生产默认未改变。
+**当前产品准入：`PRODUCT_ADMISSION_NOT_ESTABLISHED`。生产默认未改变。**

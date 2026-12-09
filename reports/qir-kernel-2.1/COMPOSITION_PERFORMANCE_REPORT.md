@@ -1,36 +1,39 @@
-# Q24/Q25 组合性能报告
+# Q24/Q25 组合性能报告（2026-12-09 证据纠错版）
 
-所有数字来自真实 W7900 + ComfyUI BF16 + 冻结 conditioning 的独立进程配对实验。
-A=Stock，B=EXACT GEMM，C=Conv2D VAE，D=Combined。时间为同步墙钟中位数（秒），
-包含 KSampler、VAE、PNG 保存；模型加载在服务启动时单独计入 boot。
+所有数字来自真实 W7900 + ComfyUI BF16 + 冻结 conditioning 的 A/B/C/D 实验。
+A=Stock，B=EXACT GEMM，C=Conv2D VAE，D=Combined。时间为同步墙钟（秒）。
 
-## Q24 强制分辨率矩阵
+> **纠错声明**：旧版“所有分辨率交互项绝对值 < 0.25 s”的说法已撤回。
+> 逐配置交互状态见 `COMPOSITION_INTERACTION_ANALYSIS.md` 和
+> `reports/qir-closure-2.2/RECOMPUTED_COMPOSITION_SCOREBOARD.csv`。
+> 2048×2048/24 的 14.398% 是带顺序/allocator 混杂的 A/D 观测；
+> 2.507% 是用 B+C−D 重构 baseline 的估计值，不是独立测量。
+> 2048×2048/24 不作为商品化收益宣传，状态为
+> `NOT_ESTABLISHED_CONTROLLED_REMEASUREMENT_REQUIRED`。
 
-| Resolution | Steps | A Stock | B GEMM | C VAE | D Combined | Reduction | Interaction |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| 1024x1024 | 24 | 38.76 | 32.94 | 38.37 | 32.39 | 16.434% | 0.1678s |
-| 1024x1024 | 40 | 63.94 | 53.76 | 63.29 | 53.36 | 16.546% | -0.2466s |
-| 1536x1152 | 24 | 75.86 | 66.99 | 75.30 | 66.46 | 12.385% | -0.0356s |
-| 1920x1088 | 24 | 96.40 | 86.86 | 95.64 | 86.14 | 10.646% | -0.0368s |
-| 2048x1536 | 24 | 172.53 | 160.42 | 171.77 | 161.86 | 6.184% | -2.1917s |
-| 1536x2048 | 24 | 172.53 | 160.35 | 175.35 | 159.80 | 7.382% | 3.3698s |
-| 2048x2048 | 24 | 319.83 | 278.29 | 276.31 | 273.78 | 14.398% | -39.0093s |
-| 2752x1536 | 24 | 279.17 | 264.11 | 277.41 | 265.91 | 4.751% | -3.5586s |
+## Q24 分辨率矩阵
 
-- 全部 8 个分辨率组合的最终图像像素与 latent 均为 256-bit 精确一致
-  （见 `q24_composition/COMPOSITION_NUMERICAL_SCOREBOARD.csv`）。
-- 交互项 `B + C − A − D` 在噪声范围内（绝对值 < 0.25 s）；两项优化基本独立，
-  未观察到负向交互。
-- 2048×2048 的 token 数 16384 不在 15-shape EXACT 表中，B/D 的 GEMM 走 stock；
-  该分辨率只体现 VAE 收益。这是已声明的 Shape 缺口，不是质量降级。
-- 历史 QIR2.0 / QIR1.2 数字没有相加冒充组合收益；上表全部是本次 2.1 实测。
-> **2048×2048 性能说明**：该分辨率 16384 tokens 不在 15-shape EXACT 表内，
-> B/D 的 GEMM 走 stock；同时该点 measured A 对本环境的顺序/allocator 敏感
-> （C07 A=319.8s，C07c expandable=299.2s，factorial baseline B+C−D=280.8s）。
-> 因此 2048×2048 的 headline 使用 factorial estimate：D 273.8s vs 280.8s ≈ 2.5%；
-> 14.4% 的 measured-A 差异不作为产品收益声明。其余分辨率 A/B/C/D 均在
-> 稳定顺序下测得。
+| Resolution | Steps | A Stock | B GEMM | C VAE | D Combined | Reduction | Interaction | Interaction status |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| 1024x1024 | 24 | 38.7566 | 32.9395 | 38.3721 | 32.3872 | 16.434% | 0.1678 s | NEAR_ADDITIVE_OBSERVATION |
+| 1024x1024 | 40 | 63.9391 | 53.7584 | 63.2939 | 53.3598 | 16.546% | -0.2466 s | NEAR_ADDITIVE_OBSERVATION |
+| 1536x1152 | 24 | 75.8565 | 66.9872 | 75.2956 | 66.4619 | 12.385% | -0.0356 s | NEAR_ADDITIVE_OBSERVATION |
+| 1920x1088 | 24 | 96.4021 | 86.8640 | 95.6404 | 86.1391 | 10.646% | -0.0368 s | NEAR_ADDITIVE_OBSERVATION |
+| 2048x1536 | 24 | 172.5267 | 160.4204 | 171.7728 | 161.8582 | 6.184% | -2.1917 s | NEGATIVE_INTERACTION_OBSERVATION |
+| 1536x2048 | 24 | 172.5312 | 160.3480 | 175.3483 | 159.7953 | 7.382% | +3.3698 s | POSITIVE_INTERACTION_OBSERVATION |
+| 2048x2048 | 24 | 319.8335* | 278.2938 | 276.3141 | 273.7837 | 14.398%* | -39.0093 s | CONFOUNDED_MEASUREMENT_ORDER_ALLOCATOR |
+| 2752x1536 | 24 | 279.1725 | 264.1100 | 277.4120 | 265.9081 | 4.751% | -3.5586 s | NEGATIVE_INTERACTION_OBSERVATION |
 
+\* 2048×2048 的 A 有两份原始记录：C07=323.2156 s，C07b-clean=319.8335 s。
+14.398% 使用 clean A；2.507% 使用 B+C−D=280.8242 s 的重构 baseline。两者均
+受顺序/allocator 敏感性影响，不是受控商品化收益。
+
+- 8 个分辨率/步数配置的最终图像像素与 latent 均为 256-bit 精确一致
+  （历史 Q24/Q26 receipts；见 `delivery/qir-kernel-2.1/evidence/`）。
+- 这些是 W7900 冻结 BF16 SDPA 参考路径的 GPU pipeline 结果，不是孟总真实 F0
+  的端到端收益，也不是完整用户 E2E。
+- 2048×2048/24 的 GEMM 为 stock fallback（16384 tokens 不在 15-shape 表内），
+  该点主要体现 VAE 收益；不得把 14.398% 或 2.507% 作为宣传数字。
 
 ## Q25 高分辨率 40 步
 
@@ -40,9 +43,6 @@ A=Stock，B=EXACT GEMM，C=Conv2D VAE，D=Combined。时间为同步墙钟中位
 | 2048x1536 | 40 | 280.44 | 262.78 | 6.297% | 27941.3 | True | True |
 | 2048x2048 | 40 | 523.44 | 511.87 | 2.211% | 32361.2 | True | True |
 
-- P0 覆盖：1024×1024/40（Q24 C02，四臂）、1920×1088/40、2048×1536/40、
-  2048×2048/40（A/D）。
-- 40 步没有用 24 步外推；每个数字来自实际 40 步运行。
-- 2048×2048 的 GEMM 为 fallback（16384 tokens 不在表内）；组合收益主要来自 VAE。
-- 显存：W7900 采样峰值见 `q27_memory/BF16_MEMORY_PARETO_FRONTIER.csv`；
-  RX 7900 XTX 24GB 未实机验证。
+- 40 步数据为实际 40 步运行，不是 24 步外推。
+- 显存为 20 ms sysfs 采样观测峰值（SAMPLED_OBSERVED_PEAK），不是硬件精确峰值；
+  2048 级配置超过 24 GiB，因此不能据此宣称 RX 7900 XTX 24GB 准入。

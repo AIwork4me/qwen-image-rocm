@@ -1,0 +1,16 @@
+{
+ "claims_registered": 18,
+ "gate": "SC00",
+ "gate_status": "PASS_WITH_DECLARED_LIMITATIONS",
+ "historical_evidence_preserved": true,
+ "historical_files_deleted": false,
+ "limitations": [
+  "Historical correctness remains input-scoped",
+  "Q30 corrected real-shape competition not run"
+ ],
+ "manifest_entries": 27,
+ "q30_corrected_status": "PARTIAL_WITH_DECLARED_LIMITATIONS",
+ "research_tag_moved": false,
+ "retracted_claims": 4,
+ "retraction_propagation_status": "PASS_CURRENT_DOCS_CORRECTED"
+}

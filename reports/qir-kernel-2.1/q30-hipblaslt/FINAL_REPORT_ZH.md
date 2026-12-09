@@ -1,7 +1,7 @@
 # Q30 — hipBLASLt 质量约束 GEMM 与 Layout 资格（修正版）
 
 **日期：** 2026-12-08
-**最终状态：** `BLOCKED_DEPENDENCY`（W7900 compute queue 被早期 harness OOB 写死，等待 host-level GPU reset / pod reschedule）
+**最终状态：** `PARTIAL_WITH_DECLARED_LIMITATIONS`（GPU 队列已恢复，修正版 harness 通过 L2 小尺寸 TN/NN 物理自检；完整真实 Shape 重赛与受控跨库 A/B 仍需 QIR-GPU-REQUAL-1.0）
 **交付影响：** QIR2.1 EXACT GEMM 表与 Runtime Guard **不变**；Q30 没有新候选获得产品准入。
 
 **一句话回答：** 在目前可用的真实证据范围内，**没有发现任何经过本轮受控实测、比 QIR2.1 EXACT rocBLAS/Tensile 更快且 raw-byte 完全一致的 hipBLASLt 实现**；同时必须撤回上一版 Q30 的 “NN 快 36%” 结论——旧 NN descriptor 的 `opB=T` 计算了错误乘积（`max_abs` 34–70），旧 “rocBLAS EXACT” 计时臂也误用了 `rocblas_gemm_algo_standard`，忽略了 solution index。15 个 Shape 的 rocBLAS 全解重赛、正确 NN、Fused QKV 与完整 DiT 复验均因 GPU compute queue 锁死而未能执行，因此本轮是**部分完成 + 明确阻塞**，不是完整的“无收益”结论。
@@ -306,3 +306,23 @@
 7. 更新 LT09 跨库表；否则保留 QIR2.1 并记录负结果。
 
 **不得**在 GPU 未恢复、NN 未重测、9 个 Shape 未枚举的情况下宣称 Q30 完成或 hipBLASLt 全面失败。
+
+
+---
+
+## 附录：QIR-CLOSURE-2.2 证据纠错补充（2026-12-09）
+
+- 全部历史原始数据与旧报告保留，撤回项见 `Q30_RETRACTION_NOTICE.md`。
+- 修正版 `cross_library.cpp` 已改为强制 Preflight、统一 Descriptor、Checked Size
+  Accounting、fail-closed Comparator，并修复 hipBLASLt Repeatability 的 Buffer 绑定。
+- 本轮真实 GPU 自检结果：
+  - L1 CPU descriptor / mutation tests：PASS；
+  - L2 小尺寸合法 TN `128x256x64`：PASS（stock/ref 与重复性 bitwise）；
+  - L2 小尺寸合法 NN `128x256x64`：PASS；
+  - `--layout-check` `17x13x11`：PASS；
+  - 4096³ 诊断性 smoke：harness 可执行，但 ad-hoc `torch.mm` 参考与 C++ stock
+    rocBLAS default 不 bitwise（39929/16777216 elements，max_abs 0.5）。因此
+    **不能**把该 smoke 记为 L3 物理资格；真实 Shape 的 Stock Reference Identity
+    必须在 QIR-GPU-REQUAL-1.0 中先建立。
+- Q30 的正确状态是 `PARTIAL_WITH_DECLARED_LIMITATIONS`，不是完整负结果，
+  也不是完整 GPU 资格。

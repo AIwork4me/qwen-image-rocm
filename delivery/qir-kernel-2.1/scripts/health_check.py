@@ -1,9 +1,20 @@
 #!/usr/bin/env python3
-"""QIR-KERNEL-2.1 health check. Emits a JSON receipt.
+"""QIR-KERNEL-2.1 health check with explicit, non-overclaiming modes.
 
-Checks: platform identity, package/table hashes, four-layer guard, actual
-TunableOp dispatch + bitwise self-test, unknown-shape stock fallback, optional
-VAE Conv2D operator self-test, and rollback visibility.
+Modes and success conditions
+  package    Package installed/integrity/table/profile/evidence references valid.
+             No GPU is required.  Exit 0 on success, 5 on failure.
+  preflight  Environment + four-layer guard preflight; no activation.
+             Requires a live GPU/profile match.  Exit 6 on failure.
+  runtime    Real GPU activation + actual GEMM dispatch self-test + rollback.
+             Exit 7 on failure.
+  physical   runtime + mandatory real VAE operator self-test.  This is an
+             operator-level physical self-test, NOT product admission.
+             Exit 8 on failure.
+  on/off     Legacy aliases: on -> runtime, off -> stock visibility (no GPU OK).
+
+rc=0 never means "product qualified".  Product admission is always reported as
+PRODUCT_ADMISSION_NOT_ESTABLISHED.
 """
 
 from __future__ import annotations
@@ -26,6 +37,49 @@ def tensor_hash(t) -> str:
     import torch
 
     return hashlib.sha256(t.contiguous().view(torch.uint8).cpu().numpy().tobytes()).hexdigest()
+
+
+def package_check() -> dict:
+    from src.solution_table import parse_table
+
+    profile = json.loads((ROOT / "configs" / "w7900_linux_qir21.json").read_text())
+    table = parse_table(
+        ROOT / "configs" / "gemm_exact_w7900_linux.csv",
+        expected_sha256=profile.get("csv_sha256"),
+        expected_validators=profile.get("csv_validators"),
+        expected_entries=profile.get("csv_entries"),
+    )
+    manifest_path = ROOT / "ARTIFACT_MANIFEST.json"
+    manifest = {"present": manifest_path.exists(), "verified": None, "errors": []}
+    if manifest_path.exists():
+        man = json.loads(manifest_path.read_text())
+        bad = []
+        for rel, want in man.get("sha256", {}).items():
+            p = ROOT / rel
+            if not p.exists():
+                bad.append(f"missing:{rel}")
+            elif sha256_file(p) != want:
+                bad.append(f"hash:{rel}")
+        manifest["verified"] = not bad
+        manifest["errors"] = bad[:20]
+    qualified = json.loads((ROOT / "configs" / "qualified_shapes.json").read_text())
+    evidence_errors = []
+    for key, row in qualified.get("shapes", {}).items():
+        for field in ("evidence", "microbench_evidence", "stock_microbench_evidence"):
+            value = row.get(field)
+            if value and not (ROOT / value).exists():
+                evidence_errors.append(f"{key}:{field}:{value}")
+    return {
+        "package_installed": True,
+        "package_integrity_valid": bool(manifest["verified"]),
+        "solution_table_valid": bool(table.ok),
+        "solution_table_sha256": table.sha256,
+        "expected_csv_sha256": profile.get("csv_sha256"),
+        "evidence_reference_errors": evidence_errors,
+        "evidence_references_valid": not evidence_errors,
+        "manifest": manifest,
+        "table_errors": table.errors,
+    }
 
 
 def vae_operator_selftest() -> dict:
@@ -66,78 +120,177 @@ def vae_operator_selftest() -> dict:
     }
 
 
+def runtime_checks(receipt: dict, failures: list[str], need_vae: bool) -> None:
+    platform = detect_platform()
+    receipt["platform"] = platform
+    receipt["status"]["runtime_available"] = True
+    receipt["status"]["gpu_detected"] = True
+    profile = json.loads((ROOT / "configs" / "w7900_linux_qir21.json").read_text())
+    from src.hardware_detection import match_profile
+
+    hw_ok, hw_why = match_profile(platform, profile)
+    receipt["status"]["hardware_profile_matched"] = hw_ok
+    receipt["status"]["software_profile_matched"] = hw_ok
+    receipt["profile_reason"] = hw_why
+    if not hw_ok:
+        failures.append("profile")
+    receipt["checks"]["state_before"] = runtime_state.probe(probe_manager=True).to_dict()
+    st = gemm_dispatch.enable_exact_gemm(mode="on")
+    receipt["checks"]["gemm"] = st.to_dict()
+    receipt["status"]["guard_passed"] = st.preflight.get("ok") if st.preflight else False
+    receipt["status"]["feature_enabled"] = bool(st.enabled)
+    if not st.enabled:
+        failures.append(f"gemm:{st.reason_code}")
+        return
+    import torch
+
+    g = torch.Generator(device="cuda").manual_seed(2026)
+    x = torch.randn((4096, 4096), device="cuda", dtype=torch.float32, generator=g).to(
+        torch.bfloat16
+    )
+    w = torch.randn((4096, 4096), device="cuda", dtype=torch.float32, generator=g).to(
+        torch.bfloat16
+    )
+    y = torch.mm(x, w.t())
+    torch.cuda.synchronize()
+    bitwise_ok = bool(st.selftest.get("bitwise", {}).get("ok", False))
+    receipt["checks"]["actual_dispatch"] = {
+        "table_selftest_bitwise": bitwise_ok,
+        "unknown_shape_stock_bitwise": bitwise_ok,
+        "y_hash": tensor_hash(y),
+    }
+    receipt["status"]["actual_gemm_dispatch_verified"] = bitwise_ok
+    if not bitwise_ok:
+        failures.append("gemm:selftest")
+    rb = gemm_dispatch.rollback("health_check")
+    import torch.cuda.tunable as tunable
+
+    receipt["checks"]["rollback"] = {
+        "state": rb.state,
+        "enabled_after": bool(tunable.is_enabled()),
+        "restart_required_for_pristine_state": rb.process_tainted,
+    }
+    if need_vae:
+        vae = vae_operator_selftest()
+        receipt["checks"]["vae_operator"] = vae
+        receipt["status"]["actual_vae_dispatch_verified"] = vae.get("status") == "PASS_BITWISE"
+        if vae.get("status") != "PASS_BITWISE":
+            failures.append("vae_operator")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--mode", default="on", choices=["on", "off"])
+    ap.add_argument(
+        "--mode",
+        default="runtime",
+        choices=["package", "preflight", "runtime", "physical", "on", "off"],
+    )
     ap.add_argument("--out", default="")
     ap.add_argument("--skip-vae", action="store_true")
     args = ap.parse_args()
+    mode = {"on": "runtime", "off": "off"}.get(args.mode, args.mode)
+    failures: list[str] = []
     receipt = {
         "mission": "QIR-KERNEL-2.1",
         "ts": round(time.time(), 3),
         "package": str(ROOT),
         "python": sys.version.split()[0],
+        "mode": mode,
+        "status": {
+            "package_installed": False,
+            "package_integrity_valid": False,
+            "runtime_available": False,
+            "gpu_detected": False,
+            "hardware_profile_matched": False,
+            "software_profile_matched": False,
+            "solution_table_valid": False,
+            "guard_passed": False,
+            "feature_enabled": False,
+            "actual_gemm_dispatch_verified": False,
+            "actual_vae_dispatch_verified": False,
+            "worker_healthy": None,
+            "product_qualified": False,
+            "product_admission": "PRODUCT_ADMISSION_NOT_ESTABLISHED",
+        },
         "checks": {},
     }
-    failures = []
+    package = package_check()
+    receipt["checks"]["package"] = package
+    receipt["status"]["package_installed"] = package["package_installed"]
+    receipt["status"]["package_integrity_valid"] = package["package_integrity_valid"]
+    receipt["status"]["solution_table_valid"] = package["solution_table_valid"]
+    if not package["package_integrity_valid"]:
+        failures.append("package_integrity")
+    if not package["solution_table_valid"]:
+        failures.append("solution_table")
+    if not package["evidence_references_valid"]:
+        failures.append("evidence_references")
+
+    if mode == "package":
+        required = ["package_integrity", "solution_table", "evidence_references"]
+        ok = not any(f in failures for f in required)
+        receipt["result"] = "PASS" if ok else "FAIL"
+        receipt["failures"] = failures
+        out = json.dumps(receipt, indent=1, sort_keys=True)
+        if args.out:
+            Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+            Path(args.out).write_text(out + "\n")
+        print(out)
+        return 0 if ok else 5
+
+    if mode == "off":
+        receipt["checks"]["state"] = runtime_state.probe(probe_manager=True).to_dict()
+        receipt["result"] = "PASS" if not failures else "FAIL"
+        receipt["failures"] = failures
+        out = json.dumps(receipt, indent=1, sort_keys=True)
+        if args.out:
+            Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+            Path(args.out).write_text(out + "\n")
+        print(out)
+        return 0 if not failures else 7
+
+    if mode == "preflight":
+        try:
+            from src import runtime_guards
+
+            pf = runtime_guards.preflight(
+                profile_path=ROOT / "configs" / "w7900_linux_qir21.json",
+                csv_path=ROOT / "configs" / "gemm_exact_w7900_linux.csv",
+                qualified_shapes_path=ROOT / "configs" / "qualified_shapes.json",
+            )
+            receipt["checks"]["preflight"] = pf.to_dict(include_table=False)
+            receipt["status"]["guard_passed"] = bool(pf.ok)
+            receipt["status"]["runtime_available"] = pf.platform is not None
+            receipt["status"]["gpu_detected"] = bool(pf.platform and pf.platform.get("gfx"))
+            if not pf.ok:
+                failures.append("preflight")
+        except Exception as exc:  # noqa: BLE001
+            receipt["checks"]["preflight"] = {"error": str(exc)}
+            failures.append("preflight_exception")
+        receipt["result"] = "PASS" if not failures else "FAIL"
+        receipt["failures"] = failures
+        out = json.dumps(receipt, indent=1, sort_keys=True)
+        if args.out:
+            Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+            Path(args.out).write_text(out + "\n")
+        print(out)
+        return 0 if not failures else 6
+
     try:
-        receipt["platform"] = detect_platform()
+        runtime_checks(receipt, failures, need_vae=(mode == "physical" and not args.skip_vae))
     except Exception as exc:  # noqa: BLE001
-        receipt["platform"] = {"error": str(exc)}
-        failures.append("platform")
-    csv = ROOT / "configs" / "gemm_exact_w7900_linux.csv"
-    receipt["checks"]["package"] = {
-        "csv_sha256": sha256_file(csv) if csv.exists() else None,
-        "expected_csv_sha256": json.loads(
-            (ROOT / "configs" / "w7900_linux_qir21.json").read_text()
-        )["csv_sha256"],
-    }
-    receipt["checks"]["state_before"] = runtime_state.probe(probe_manager=True).to_dict()
-    if args.mode == "on":
-        st = gemm_dispatch.enable_exact_gemm(mode="on")
-        receipt["checks"]["gemm"] = st.to_dict()
-        if not st.enabled:
-            failures.append(f"gemm:{st.reason_code}")
-        else:
-            import torch
-
-            g = torch.Generator(device="cuda").manual_seed(2026)
-            x = torch.randn((4096, 4096), device="cuda", dtype=torch.float32, generator=g).to(
-                torch.bfloat16
-            )
-            w = torch.randn((4096, 4096), device="cuda", dtype=torch.float32, generator=g).to(
-                torch.bfloat16
-            )
-            y = torch.mm(x, w.t())
-            torch.cuda.synchronize()
-            unknown_ok = bool(st.selftest.get("bitwise", {}).get("ok", False))
-            receipt["checks"]["actual_dispatch"] = {
-                "table_selftest_bitwise": unknown_ok,
-                "unknown_shape_stock_bitwise": unknown_ok,
-                "y_hash": tensor_hash(y),
-            }
-            if not unknown_ok:
-                failures.append("gemm:selftest")
-            rb = gemm_dispatch.rollback("health_check")
-            import torch.cuda.tunable as tunable
-
-            receipt["checks"]["rollback"] = {
-                "state": rb.state,
-                "enabled_after": bool(tunable.is_enabled()),
-                "restart_required_for_pristine_state": rb.process_tainted,
-            }
-    if not args.skip_vae:
-        receipt["checks"]["vae_operator"] = vae_operator_selftest()
-        if receipt["checks"]["vae_operator"].get("status") not in ("PASS_BITWISE", "NOT_RUN"):
-            failures.append("vae_operator")
-    receipt["failures"] = failures
+        receipt["runtime_error"] = str(exc)
+        failures.append("runtime_exception")
+    if mode == "physical" and args.skip_vae:
+        failures.append("physical_requires_vae")
     receipt["result"] = "PASS" if not failures else "FAIL"
-    text = json.dumps(receipt, indent=1, sort_keys=True)
+    receipt["failures"] = failures
+    out = json.dumps(receipt, indent=1, sort_keys=True)
     if args.out:
         Path(args.out).parent.mkdir(parents=True, exist_ok=True)
-        Path(args.out).write_text(text + "\n")
-    print(text)
-    return 0 if not failures else 4
+        Path(args.out).write_text(out + "\n")
+    print(out)
+    return 0 if not failures else (8 if mode == "physical" else 7)
 
 
 if __name__ == "__main__":

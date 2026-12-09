@@ -1,8 +1,8 @@
 {
  "mission_id": "QIR-KERNEL-2.1-Q30",
  "parent_mission_id": "QIR-KERNEL-2.1",
- "mission_status": "BLOCKED_DEPENDENCY",
- "mission_substatus": "PARTIAL_WITH_DECLARED_LIMITATIONS",
+ "mission_status": "PARTIAL_WITH_DECLARED_LIMITATIONS",
+ "mission_substatus": "GPU_REQUALIFICATION_PENDING; OLD_Q30_NN_AND_EXACT_ARM_RETRACTED; CORRECTED_HARNESS_L2_SMALL_SAFE_PASS",
  "physical_gpu_identity": {
   "device_id": "0x744b",
   "subsystem_id": "0x0e0c",
@@ -422,13 +422,16 @@
   "mutation_old_nn_opb_t": "REJECTED",
   "gpu_compete": "NOT_RUN_GPU_WEDGE",
   "preflight_matrix": "30/30 TN+NN shapes PASS; 0 failures",
-  "dangerous_mutations_dispatched_to_gpu": false
+  "dangerous_mutations_dispatched_to_gpu": false,
+  "gpu_small_safe_tn": "PASS_L2_128x256x64",
+  "gpu_small_safe_nn": "PASS_L2_128x256x64",
+  "gpu_real_shape_smoke": "EXECUTED_BUT_NOT_QUALIFIED_STOCK_REF_NOT_BITWISE"
  },
  "q30_cross_library_table": "reports/qir-kernel-2.1/q30-hipblaslt/CROSS_LIBRARY_GEMM_SCOREBOARD.csv",
  "q30_provenance_matrix": "reports/qir-kernel-2.1/q30-hipblaslt/EXACT_SOLUTION_PROVENANCE_MATRIX.csv",
  "q30_final_report": "reports/qir-kernel-2.1/q30-hipblaslt/FINAL_REPORT_ZH.md",
  "q30_executive_summary": "reports/qir-kernel-2.1/q30-hipblaslt/EXECUTIVE_SUMMARY_EN.md",
- "q30_gpu_status": "WEDGED_COMPUTE_QUEUE_HOST_RESET_REQUIRED",
+ "q30_gpu_status": "GPU_HEALTHY_L2_SMALL_SAFE_PASS; REAL_SHAPE_STOCK_REFERENCE_IDENTITY_NOT_ESTABLISHED; FULL_REQUALIFICATION_PENDING",
  "q30_completed_scope": "SOURCE_AUDIT; SHAPE_INVENTORY; PROVENANCE_RECONCILIATION; RETROSPECTIVE_TN_SCREEN; CPU_LAYOUT_ORACLE; CPU_QKV_ALGEBRA; EPILOGUE_AUDIT; MEMORY_ACCOUNTING",
  "q30_not_completed_scope": "FRESH_ROCBLAS_REQUALIFICATION; CORRECTED_NN; FRESH_HIPBLASLT_TIMING; FUSED_QKV_GPU; WORKSPACE_SWEEP; FULL_DIT",
  "q30_links": {

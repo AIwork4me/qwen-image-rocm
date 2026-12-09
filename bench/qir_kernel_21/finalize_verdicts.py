@@ -399,7 +399,10 @@ def main() -> int:
             }
             for r in comp
         },
-        "composition_interaction_status": "NEAR_ADDITIVE_ABS_INTERACTION_UNDER_0_25S",
+        "composition_interaction_status": (
+            "PER_CONFIGURATION_DECLARED_NEAR_ADDITIVE_ONLY_4_OF_8; "
+            "2048x2048_NOT_ESTABLISHED_CONTROLLED_REMEASUREMENT_REQUIRED"
+        ),
         "full_24step_trajectory_status": "PASS" if traj24_ok else "NOT_ESTABLISHED",
         "full_40step_trajectory_status": (
             "PASS_1024_AND_1920_ONLY" if traj40_ok else "NOT_ESTABLISHED"

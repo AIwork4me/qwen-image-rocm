@@ -11,7 +11,12 @@
 | VAE 未启用 | `FLAG_OFF` / `UNQUALIFIED_DEVICE...` | 检查 `QIR21_VAE_CONV2D=on` 与设备 |
 | ComfyUI 已有原生路径 | `NATIVE_UPSTREAM_PATH_PRESENT` | 使用上游原生路径，不重复 Patch |
 | 回退后想再启用 | `PROCESS_TAINTED` | 重启 Worker |
+| 2.0 旧节点冲突 | `LEGACY_QIR20_NODE_DETECTED` | 按 `LEGACY_VERSION_MIGRATION_GUIDE_CN.md` 移除/改名；不要直接共存 |
+| 包 Hash 不匹配 | `package_integrity` | 重新解包交付包；不要改受管文件后继续使用 |
+| 健康检查 rc=0 | 仅当前模式通过 | 不要把它当成产品资格；`product_qualified` 始终 false |
 
 回退步骤：`scripts/rollback.sh /path/to/ComfyUI` → 重启 Worker → 用
-`health_check.py` 确认 stock dispatch。TunableOp 结果无法公开清除，因此**不要**
-在同一进程里反复启用/回退。
+`health_check.py --mode off` 确认 stock 可见性，或在**新 Worker** 中用
+`--mode preflight` 确认状态。TunableOp 结果无法公开清除，因此**不要**在同一
+进程里反复启用/回退。Health Check 的 `runtime/physical` 通过不代表 F0/XTX/
+16h/OCR/Human Review 通过。
