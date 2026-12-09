@@ -249,11 +249,11 @@ def enable_exact_gemm(
             _STATUS.reason_code = "ALREADY_ACTIVE_IDEMPOTENT"
             return _STATUS
         if _STATUS.process_tainted:
-            return _set_disabled(
-                mode_n,
-                "PROCESS_TAINTED",
-                "a previous activation modified process state; restart the worker",
-            )
+            _STATUS.state = STATE_TAINTED
+            _STATUS.enabled = False
+            _STATUS.reason_code = "PROCESS_TAINTED"
+            _STATUS.reason = "a previous activation modified process state; restart the worker"
+            return _STATUS
 
         _STATUS = DispatchStatus(
             state=STATE_PREFLIGHT, mode=mode_n, reason_code="PREFLIGHT_RUNNING"
@@ -377,7 +377,7 @@ def auto_activate() -> DispatchStatus:
     """Called by the ComfyUI adapter; default OFF unless env explicitly set."""
     mode = _flag()
     if mode in ("0", "off", "false", "no", "disabled", ""):
-        return _set_disabled("off", "FLAG_OFF", "QIR21_EXACT_GEMM is off")
+        return enable_exact_gemm(mode="off")
     return enable_exact_gemm(mode=mode)
 
 
