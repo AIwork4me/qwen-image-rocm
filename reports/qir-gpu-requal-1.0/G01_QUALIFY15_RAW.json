@@ -1,0 +1,739 @@
+{
+ "experiment": "G01-qualify-15",
+ "tag": "g01-15",
+ "oracle_log": "/workspace/qir-closure-ws/bench/results/qir-gpu-requal-1.0/g01_oracle_trace.jsonl",
+ "table_sha256": "f7386f47bd2f318ff4536507d4751420d7ec9c9ac60f5c409dcb9124ae0e4afb",
+ "entries": 15,
+ "warmup": 3,
+ "timed": 10,
+ "torch": "2.10.0+rocm7.2.4.git3d3aa833",
+ "hip": "7.2.53211",
+ "stock": [
+  {
+   "index": 0,
+   "key": "tn_4096_4096_4096_ld_4096_4096_4096",
+   "m": 4096,
+   "n": 4096,
+   "k": 4096,
+   "solution": "Gemm_Rocblas_-1140856068",
+   "hash": "c32e2e7dc23dbce582918ec0b472908fba66e9b563b9a73d2aedadfc62ef75fb",
+   "finite": true,
+   "input_seed": 91000,
+   "x_hash": "3fc034e05947e39aada96c8d01519c3cf5750938af0104656108a520890eda01",
+   "w_hash": "b5e8120728d4bdb6a8f1a1862e4d474cd6a1132d0b15f000eca37a0132e72d2c",
+   "time_block_s": 0.026511862000916153,
+   "time_per_call_s": 0.0026511862000916154,
+   "gflops": 51840.551020992265
+  },
+  {
+   "index": 1,
+   "key": "tn_24576_4096_4096_ld_4096_4096_24576",
+   "m": 24576,
+   "n": 4096,
+   "k": 4096,
+   "solution": "Gemm_Rocblas_-1140856061",
+   "hash": "5ab05b26e8bcf32567e47933b71bf638772e1229f5241e3d38d3c3ca35026b09",
+   "finite": true,
+   "input_seed": 91001,
+   "x_hash": "628d6d67a41597e4ef278e479e502b39b07375123653eb04da03813217ab7adb",
+   "w_hash": "7f557a1250c3c8c279d12e024f9ba2bac7f340c118b19d7d4b3284b4fc195007",
+   "time_block_s": 0.13799127598758787,
+   "time_per_call_s": 0.013799127598758787,
+   "gflops": 59759.844593811475
+  },
+  {
+   "index": 2,
+   "key": "tn_4096_4096_12288_ld_12288_12288_4096",
+   "m": 4096,
+   "n": 4096,
+   "k": 12288,
+   "solution": "Gemm_Rocblas_-1140856068",
+   "hash": "2e8564c6bd7458d6ca3ad8a9c9228aaf700a278fa0dc7eedfb185fa5bb1b22fa",
+   "finite": true,
+   "input_seed": 91002,
+   "x_hash": "8115451a786583bf1f81653e74c20f4351422fbffcee7ca9b449a30734b98722",
+   "w_hash": "5c82f9d0f28ce3e15a6e4b2aeaa2e75fcdfbbbda3885799d4bf8d98225f40c7f",
+   "time_block_s": 0.08100578398443758,
+   "time_per_call_s": 0.008100578398443758,
+   "gflops": 50899.68149622652
+  },
+  {
+   "index": 3,
+   "key": "tn_4096_6912_4096_ld_4096_4096_4096",
+   "m": 4096,
+   "n": 6912,
+   "k": 4096,
+   "solution": "Gemm_Rocblas_-1140856068",
+   "hash": "4f7b442c8dd5a924823e0741c048bb24f539bb8b987c18d206878d7741fe2587",
+   "finite": true,
+   "input_seed": 91003,
+   "x_hash": "e38c86d1bbefe01fb2d0c741d537077ea6a13d059a49ed525f86e72b1d309ad4",
+   "w_hash": "f19375384a9d991e10ff92282e9c34a00aff3fd55ba104954969be965517a8db",
+   "time_block_s": 0.04243834700901061,
+   "time_per_call_s": 0.004243834700901061,
+   "gflops": 54650.6285776768
+  },
+  {
+   "index": 4,
+   "key": "tn_24576_6912_4096_ld_4096_4096_24576",
+   "m": 24576,
+   "n": 6912,
+   "k": 4096,
+   "solution": "Gemm_Rocblas_-1140856061",
+   "hash": "df48bbab138e9861ddb99ac5215f06d6aa0386ba978afcaf1b2b2cafc929e88f",
+   "finite": true,
+   "input_seed": 91004,
+   "x_hash": "318a0794a0910152d1331024eeeb930a4e7e3cf5689255f05b383873ab7c388a",
+   "w_hash": "b10baa6e85183694e65856d71ca1136a21ac4465dd2404c7ae61409bdf9d31a4",
+   "time_block_s": 0.2507190810283646,
+   "time_per_call_s": 0.02507190810283646,
+   "gflops": 55503.13116162737
+  },
+  {
+   "index": 5,
+   "key": "tn_4096_6912_12288_ld_12288_12288_4096",
+   "m": 4096,
+   "n": 6912,
+   "k": 12288,
+   "solution": "Gemm_Rocblas_-1140856068",
+   "hash": "289b2ab5c28a496bfa6643ff833eb90a11b057145fc9205c81ff2c9a1791d09b",
+   "finite": true,
+   "input_seed": 91005,
+   "x_hash": "2afcfb542255355944ff735c42457cf52ec1ae3c51a883bf8b4bfec637c25dfc",
+   "w_hash": "4dddf0e02f88466a62abbabe29754c30c151ab219e2077d708e4c5db1ef83ffc",
+   "time_block_s": 0.13157045701518655,
+   "time_per_call_s": 0.013157045701518655,
+   "gflops": 52883.04971622078
+  },
+  {
+   "index": 6,
+   "key": "tn_4096_8160_4096_ld_4096_4096_4096",
+   "m": 4096,
+   "n": 8160,
+   "k": 4096,
+   "solution": "Gemm_Rocblas_-1140856068",
+   "hash": "97fac879ae7f32009515650c5aa064041ba00f53aee9c7149dcb7966c5b5c6ac",
+   "finite": true,
+   "input_seed": 91006,
+   "x_hash": "c7ee6bd2a9b241f45d90bbf3c2f2a07b63bb18a5f20a8289312b5d955f529904",
+   "w_hash": "5dddc8bd94f76a3b6332f371a39792bf8a4b6d663233aeb51a4fc359163cd717",
+   "time_block_s": 0.04879363701911643,
+   "time_per_call_s": 0.004879363701911643,
+   "gflops": 56114.72762580266
+  },
+  {
+   "index": 7,
+   "key": "tn_24576_8160_4096_ld_4096_4096_24576",
+   "m": 24576,
+   "n": 8160,
+   "k": 4096,
+   "solution": "Gemm_Rocblas_-1140856061",
+   "hash": "8c13452119c25b6d8fdbf5901768ab3907cfd88a551f72cd9e0e7f11f8680c93",
+   "finite": true,
+   "input_seed": 91007,
+   "x_hash": "4a7b3815abf291745d5fcf3473d2d9e348351835f343720417ebf82d3b423bd8",
+   "w_hash": "28e5164da975ec80dacda5b3617ebda4794d3e920c18f9d3ab6f63d86ebe6e46",
+   "time_block_s": 0.301234815036878,
+   "time_per_call_s": 0.0301234815036878,
+   "gflops": 54536.35863832276
+  },
+  {
+   "index": 8,
+   "key": "tn_4096_8160_12288_ld_12288_12288_4096",
+   "m": 4096,
+   "n": 8160,
+   "k": 12288,
+   "solution": "Gemm_Rocblas_-1140856068",
+   "hash": "2ef542b2a69fd24e81f752c61c13d1df7069e5b98ab3cd35bcb743f5a1284328",
+   "finite": true,
+   "input_seed": 91008,
+   "x_hash": "22f66831639f554f02002dd2a4db1c5aedfb1fcc4e5fa6e6387f7c743a37e9bc",
+   "w_hash": "02765ed237da80c6e7c8d42a700a1fa3c5050063e897a4067a8d95674545ba9b",
+   "time_block_s": 0.15975168597651646,
+   "time_per_call_s": 0.015975168597651645,
+   "gflops": 51418.07989937258
+  },
+  {
+   "index": 9,
+   "key": "tn_4096_12288_4096_ld_4096_4096_4096",
+   "m": 4096,
+   "n": 12288,
+   "k": 4096,
+   "solution": "Gemm_Rocblas_-1140856068",
+   "hash": "f8361487a60e0eed234b14baae1564090171c6b0e903a7c02229ce507639f48a",
+   "finite": true,
+   "input_seed": 91009,
+   "x_hash": "0e885ff093930351a5995d8d6d97b8f69f7a1dff82cebb5e569d5c552fb20e6c",
+   "w_hash": "898d1769bbf401d0c55facd8c655b235647dab8eeecea59f89dddc1dacf99440",
+   "time_block_s": 0.07114031200762838,
+   "time_per_call_s": 0.0071140312007628385,
+   "gflops": 57958.25865534399
+  },
+  {
+   "index": 10,
+   "key": "tn_24576_12288_4096_ld_4096_4096_24576",
+   "m": 24576,
+   "n": 12288,
+   "k": 4096,
+   "solution": "Gemm_Rocblas_-1140856061",
+   "hash": "950e587ad4f974de40f1a9433c639d3e2e74cc1e5fd000b5efa1f515d92b2879",
+   "finite": true,
+   "input_seed": 91010,
+   "x_hash": "436aebe38428df2ad732b44d9056a8ab3cb47d7a0d30f74387893ecc09c6a9d0",
+   "w_hash": "8892830f808c0935e42cfc1a049cfea1d1a8ae803b80b1ac78513fc00a47b5b2",
+   "time_block_s": 0.4609829229884781,
+   "time_per_call_s": 0.04609829229884781,
+   "gflops": 53665.78758401932
+  },
+  {
+   "index": 11,
+   "key": "tn_4096_12288_12288_ld_12288_12288_4096",
+   "m": 4096,
+   "n": 12288,
+   "k": 12288,
+   "solution": "Gemm_Rocblas_-1140856068",
+   "hash": "d4faf95d2f506748839215b694db1259e0316007a13772dff272c7bd436a0f97",
+   "finite": true,
+   "input_seed": 91011,
+   "x_hash": "b81788a87c64109252b9096ec66588e960b61aca922f92f0f0414f6d0cb48441",
+   "w_hash": "1437510fb1e59599bcc64d85c1bddd0a7850378570b119bde8eadd5beee9353c",
+   "time_block_s": 0.2603050979669206,
+   "time_per_call_s": 0.02603050979669206,
+   "gflops": 47519.260702500374
+  },
+  {
+   "index": 12,
+   "key": "tn_4096_16512_4096_ld_4096_4096_4096",
+   "m": 4096,
+   "n": 16512,
+   "k": 4096,
+   "solution": "Gemm_Rocblas_-1140856068",
+   "hash": "f3abd86c1abb7b0e7427b0b5eeda0be2f252fdd7288568df1977efdd3191c178",
+   "finite": true,
+   "input_seed": 91012,
+   "x_hash": "ac9b9f6c7d426e3fc4942ea5aed489c3e01833a784aa5825c746b0349d760a45",
+   "w_hash": "a0fb0a999d09025609436f95b5a8df9eb7bbfb96b3095c9c90d17038e94feee2",
+   "time_block_s": 0.09552806103602052,
+   "time_per_call_s": 0.009552806103602051,
+   "gflops": 57998.746669325315
+  },
+  {
+   "index": 13,
+   "key": "tn_24576_16512_4096_ld_4096_4096_24576",
+   "m": 24576,
+   "n": 16512,
+   "k": 4096,
+   "solution": "Gemm_Rocblas_-1140856061",
+   "hash": "b2c57fb34550d568ef9c072a2391f41dcc0f1f9e49836731fdadc1deae93939f",
+   "finite": true,
+   "input_seed": 91013,
+   "x_hash": "7fe14a210e68235519daedfc09ba1e6dd4887de8b6923fd3145df1b19e81afb2",
+   "w_hash": "8a30d33b65554972277f0b66379580725ace3be6f63c4e832e83e4438dad8ba3",
+   "time_block_s": 0.6170874509843998,
+   "time_per_call_s": 0.061708745098439974,
+   "gflops": 53870.88461774666
+  },
+  {
+   "index": 14,
+   "key": "tn_4096_16512_12288_ld_12288_12288_4096",
+   "m": 4096,
+   "n": 16512,
+   "k": 12288,
+   "solution": "Gemm_Rocblas_-1140856068",
+   "hash": "0086fde774742057cf7a4b5484dd12315137ceb859f8156339f19a99d7bc7d0d",
+   "finite": true,
+   "input_seed": 91014,
+   "x_hash": "9045f79e4714a529a94c253e1cfbf2180fa16a5998241b0b13fce183f00e919a",
+   "w_hash": "f73fc300eb0f6b568cdb82f2aebfe899b83ddaf6b60708b028c245af880bdb5a",
+   "time_block_s": 0.35213945899158716,
+   "time_per_call_s": 0.035213945899158716,
+   "gflops": 47201.53624112059
+  }
+ ],
+ "candidate": [
+  {
+   "index": 0,
+   "key": "tn_4096_4096_4096_ld_4096_4096_4096",
+   "m": 4096,
+   "n": 4096,
+   "k": 4096,
+   "solution": "Gemm_Rocblas_-1140856068",
+   "hash": "c32e2e7dc23dbce582918ec0b472908fba66e9b563b9a73d2aedadfc62ef75fb",
+   "stock_hash": "c32e2e7dc23dbce582918ec0b472908fba66e9b563b9a73d2aedadfc62ef75fb",
+   "raw_byte_equal": true,
+   "finite": true,
+   "x_hash_matches_stock": true,
+   "w_hash_matches_stock": true,
+   "time_block_s": 0.018640813999809325,
+   "time_per_call_s": 0.0018640813999809326,
+   "gflops": 73730.12437836987
+  },
+  {
+   "index": 1,
+   "key": "tn_24576_4096_4096_ld_4096_4096_24576",
+   "m": 24576,
+   "n": 4096,
+   "k": 4096,
+   "solution": "Gemm_Rocblas_-1140856061",
+   "hash": "5ab05b26e8bcf32567e47933b71bf638772e1229f5241e3d38d3c3ca35026b09",
+   "stock_hash": "5ab05b26e8bcf32567e47933b71bf638772e1229f5241e3d38d3c3ca35026b09",
+   "raw_byte_equal": true,
+   "finite": true,
+   "x_hash_matches_stock": true,
+   "w_hash_matches_stock": true,
+   "time_block_s": 0.11647720698965713,
+   "time_per_call_s": 0.011647720698965714,
+   "gflops": 70797.86184306645
+  },
+  {
+   "index": 2,
+   "key": "tn_4096_4096_12288_ld_12288_12288_4096",
+   "m": 4096,
+   "n": 4096,
+   "k": 12288,
+   "solution": "Gemm_Rocblas_-1140856068",
+   "hash": "2e8564c6bd7458d6ca3ad8a9c9228aaf700a278fa0dc7eedfb185fa5bb1b22fa",
+   "stock_hash": "2e8564c6bd7458d6ca3ad8a9c9228aaf700a278fa0dc7eedfb185fa5bb1b22fa",
+   "raw_byte_equal": true,
+   "finite": true,
+   "x_hash_matches_stock": true,
+   "w_hash_matches_stock": true,
+   "time_block_s": 0.05755461903754622,
+   "time_per_call_s": 0.005755461903754621,
+   "gflops": 71639.23023224631
+  },
+  {
+   "index": 3,
+   "key": "tn_4096_6912_4096_ld_4096_4096_4096",
+   "m": 4096,
+   "n": 6912,
+   "k": 4096,
+   "solution": "Gemm_Rocblas_-1140856068",
+   "hash": "4f7b442c8dd5a924823e0741c048bb24f539bb8b987c18d206878d7741fe2587",
+   "stock_hash": "4f7b442c8dd5a924823e0741c048bb24f539bb8b987c18d206878d7741fe2587",
+   "raw_byte_equal": true,
+   "finite": true,
+   "x_hash_matches_stock": true,
+   "w_hash_matches_stock": true,
+   "time_block_s": 0.04199900000821799,
+   "time_per_call_s": 0.004199900000821799,
+   "gflops": 55222.32289783527
+  },
+  {
+   "index": 4,
+   "key": "tn_24576_6912_4096_ld_4096_4096_24576",
+   "m": 24576,
+   "n": 6912,
+   "k": 4096,
+   "solution": "Gemm_Rocblas_-1140856061",
+   "hash": "df48bbab138e9861ddb99ac5215f06d6aa0386ba978afcaf1b2b2cafc929e88f",
+   "stock_hash": "df48bbab138e9861ddb99ac5215f06d6aa0386ba978afcaf1b2b2cafc929e88f",
+   "raw_byte_equal": true,
+   "finite": true,
+   "x_hash_matches_stock": true,
+   "w_hash_matches_stock": true,
+   "time_block_s": 0.19277743896236643,
+   "time_per_call_s": 0.019277743896236644,
+   "gflops": 72185.28326728415
+  },
+  {
+   "index": 5,
+   "key": "tn_4096_6912_12288_ld_12288_12288_4096",
+   "m": 4096,
+   "n": 6912,
+   "k": 12288,
+   "solution": "Gemm_Rocblas_-1140856068",
+   "hash": "289b2ab5c28a496bfa6643ff833eb90a11b057145fc9205c81ff2c9a1791d09b",
+   "stock_hash": "289b2ab5c28a496bfa6643ff833eb90a11b057145fc9205c81ff2c9a1791d09b",
+   "raw_byte_equal": true,
+   "finite": true,
+   "x_hash_matches_stock": true,
+   "w_hash_matches_stock": true,
+   "time_block_s": 0.10424804303329438,
+   "time_per_call_s": 0.010424804303329437,
+   "gflops": 66743.19073114713
+  },
+  {
+   "index": 6,
+   "key": "tn_4096_8160_4096_ld_4096_4096_4096",
+   "m": 4096,
+   "n": 8160,
+   "k": 4096,
+   "solution": "Gemm_Rocblas_-1140856068",
+   "hash": "97fac879ae7f32009515650c5aa064041ba00f53aee9c7149dcb7966c5b5c6ac",
+   "stock_hash": "97fac879ae7f32009515650c5aa064041ba00f53aee9c7149dcb7966c5b5c6ac",
+   "raw_byte_equal": true,
+   "finite": true,
+   "x_hash_matches_stock": true,
+   "w_hash_matches_stock": true,
+   "time_block_s": 0.05696150299627334,
+   "time_per_call_s": 0.005696150299627334,
+   "gflops": 48068.28308900371
+  },
+  {
+   "index": 7,
+   "key": "tn_24576_8160_4096_ld_4096_4096_24576",
+   "m": 24576,
+   "n": 8160,
+   "k": 4096,
+   "solution": "Gemm_Rocblas_-1140856061",
+   "hash": "8c13452119c25b6d8fdbf5901768ab3907cfd88a551f72cd9e0e7f11f8680c93",
+   "stock_hash": "8c13452119c25b6d8fdbf5901768ab3907cfd88a551f72cd9e0e7f11f8680c93",
+   "raw_byte_equal": true,
+   "finite": true,
+   "x_hash_matches_stock": true,
+   "w_hash_matches_stock": true,
+   "time_block_s": 0.2282966310158372,
+   "time_per_call_s": 0.02282966310158372,
+   "gflops": 71960.10661261292
+  },
+  {
+   "index": 8,
+   "key": "tn_4096_8160_12288_ld_12288_12288_4096",
+   "m": 4096,
+   "n": 8160,
+   "k": 12288,
+   "solution": "Gemm_Rocblas_-1140856068",
+   "hash": "2ef542b2a69fd24e81f752c61c13d1df7069e5b98ab3cd35bcb743f5a1284328",
+   "stock_hash": "2ef542b2a69fd24e81f752c61c13d1df7069e5b98ab3cd35bcb743f5a1284328",
+   "raw_byte_equal": true,
+   "finite": true,
+   "x_hash_matches_stock": true,
+   "w_hash_matches_stock": true,
+   "time_block_s": 0.11275330698117614,
+   "time_per_call_s": 0.011275330698117614,
+   "gflops": 72850.41275970137
+  },
+  {
+   "index": 9,
+   "key": "tn_4096_12288_4096_ld_4096_4096_4096",
+   "m": 4096,
+   "n": 12288,
+   "k": 4096,
+   "solution": "Gemm_Rocblas_-1140856068",
+   "hash": "f8361487a60e0eed234b14baae1564090171c6b0e903a7c02229ce507639f48a",
+   "stock_hash": "f8361487a60e0eed234b14baae1564090171c6b0e903a7c02229ce507639f48a",
+   "raw_byte_equal": true,
+   "finite": true,
+   "x_hash_matches_stock": true,
+   "w_hash_matches_stock": true,
+   "time_block_s": 0.18281979800667614,
+   "time_per_call_s": 0.018281979800667612,
+   "gflops": 22553.184332965036
+  },
+  {
+   "index": 10,
+   "key": "tn_24576_12288_4096_ld_4096_4096_24576",
+   "m": 24576,
+   "n": 12288,
+   "k": 4096,
+   "solution": "Gemm_Rocblas_-1140856061",
+   "hash": "950e587ad4f974de40f1a9433c639d3e2e74cc1e5fd000b5efa1f515d92b2879",
+   "stock_hash": "950e587ad4f974de40f1a9433c639d3e2e74cc1e5fd000b5efa1f515d92b2879",
+   "raw_byte_equal": true,
+   "finite": true,
+   "x_hash_matches_stock": true,
+   "w_hash_matches_stock": true,
+   "time_block_s": 0.3499721880070865,
+   "time_per_call_s": 0.03499721880070865,
+   "gflops": 70688.50746636778
+  },
+  {
+   "index": 11,
+   "key": "tn_4096_12288_12288_ld_12288_12288_4096",
+   "m": 4096,
+   "n": 12288,
+   "k": 12288,
+   "solution": "Gemm_Rocblas_-1140856068",
+   "hash": "d4faf95d2f506748839215b694db1259e0316007a13772dff272c7bd436a0f97",
+   "stock_hash": "d4faf95d2f506748839215b694db1259e0316007a13772dff272c7bd436a0f97",
+   "raw_byte_equal": true,
+   "finite": true,
+   "x_hash_matches_stock": true,
+   "w_hash_matches_stock": true,
+   "time_block_s": 0.16576787101803347,
+   "time_per_call_s": 0.016576787101803346,
+   "gflops": 74619.44064621758
+  },
+  {
+   "index": 12,
+   "key": "tn_4096_16512_4096_ld_4096_4096_4096",
+   "m": 4096,
+   "n": 16512,
+   "k": 4096,
+   "solution": "Gemm_Rocblas_-1140856068",
+   "hash": "f3abd86c1abb7b0e7427b0b5eeda0be2f252fdd7288568df1977efdd3191c178",
+   "stock_hash": "f3abd86c1abb7b0e7427b0b5eeda0be2f252fdd7288568df1977efdd3191c178",
+   "raw_byte_equal": true,
+   "finite": true,
+   "x_hash_matches_stock": true,
+   "w_hash_matches_stock": true,
+   "time_block_s": 0.07369195198407397,
+   "time_per_call_s": 0.007369195198407397,
+   "gflops": 75184.7069139571
+  },
+  {
+   "index": 13,
+   "key": "tn_24576_16512_4096_ld_4096_4096_24576",
+   "m": 24576,
+   "n": 16512,
+   "k": 4096,
+   "solution": "Gemm_Rocblas_-1140856061",
+   "hash": "b2c57fb34550d568ef9c072a2391f41dcc0f1f9e49836731fdadc1deae93939f",
+   "stock_hash": "b2c57fb34550d568ef9c072a2391f41dcc0f1f9e49836731fdadc1deae93939f",
+   "raw_byte_equal": true,
+   "finite": true,
+   "x_hash_matches_stock": true,
+   "w_hash_matches_stock": true,
+   "time_block_s": 0.4766659970046021,
+   "time_per_call_s": 0.04766659970046021,
+   "gflops": 69740.75574918563
+  },
+  {
+   "index": 14,
+   "key": "tn_4096_16512_12288_ld_12288_12288_4096",
+   "m": 4096,
+   "n": 16512,
+   "k": 12288,
+   "solution": "Gemm_Rocblas_-1140856068",
+   "hash": "0086fde774742057cf7a4b5484dd12315137ceb859f8156339f19a99d7bc7d0d",
+   "stock_hash": "0086fde774742057cf7a4b5484dd12315137ceb859f8156339f19a99d7bc7d0d",
+   "raw_byte_equal": true,
+   "finite": true,
+   "x_hash_matches_stock": true,
+   "w_hash_matches_stock": true,
+   "time_block_s": 0.22308795299613848,
+   "time_per_call_s": 0.022308795299613847,
+   "gflops": 74506.5935308829
+  }
+ ],
+ "unknown": {
+  "m": 12345,
+  "n": 37,
+  "k": 37,
+  "hash": "180840c8f54edd11e178bd576cbb4bb5a9383cdc4a8476a2894eb789f9c1de66",
+  "x_hash": "1aa02876b3573fd0625b8416dd69998a4c122529c04a57672ddb932706dcb94f",
+  "w_hash": "7efd5576afeac0d856ce2ac65314aa02ef8ea026749e894f26094d31e4263653"
+ },
+ "activation": {
+  "state": "ACTIVE",
+  "enabled": true,
+  "code": "OK_ACTIVE",
+  "csv_sha256": "f7386f47bd2f318ff4536507d4751420d7ec9c9ac60f5c409dcb9124ae0e4afb",
+  "entries": 15,
+  "selftest_ok": true,
+  "timings_s": {
+   "preflight": 0.005507,
+   "csv_load": 0.000131,
+   "selftest": 0.253239,
+   "activation": 0.312822
+  }
+ },
+ "dispatch": {
+  "stock_calls": 360,
+  "stock_all_default": true,
+  "candidate_calls": 166,
+  "per_shape": [
+   {
+    "key": "tn_4096_4096_4096_ld_4096_4096_4096",
+    "expected": -1140856068,
+    "candidate_calls": 11,
+    "explicit_hits": 11,
+    "all_explicit": true,
+    "observed": [
+     [
+      1,
+      -1140856068
+     ]
+    ]
+   },
+   {
+    "key": "tn_24576_4096_4096_ld_4096_4096_24576",
+    "expected": -1140856061,
+    "candidate_calls": 11,
+    "explicit_hits": 11,
+    "all_explicit": true,
+    "observed": [
+     [
+      1,
+      -1140856061
+     ]
+    ]
+   },
+   {
+    "key": "tn_4096_4096_12288_ld_12288_12288_4096",
+    "expected": -1140856068,
+    "candidate_calls": 11,
+    "explicit_hits": 11,
+    "all_explicit": true,
+    "observed": [
+     [
+      1,
+      -1140856068
+     ]
+    ]
+   },
+   {
+    "key": "tn_4096_6912_4096_ld_4096_4096_4096",
+    "expected": -1140856068,
+    "candidate_calls": 11,
+    "explicit_hits": 11,
+    "all_explicit": true,
+    "observed": [
+     [
+      1,
+      -1140856068
+     ]
+    ]
+   },
+   {
+    "key": "tn_24576_6912_4096_ld_4096_4096_24576",
+    "expected": -1140856061,
+    "candidate_calls": 11,
+    "explicit_hits": 11,
+    "all_explicit": true,
+    "observed": [
+     [
+      1,
+      -1140856061
+     ]
+    ]
+   },
+   {
+    "key": "tn_4096_6912_12288_ld_12288_12288_4096",
+    "expected": -1140856068,
+    "candidate_calls": 11,
+    "explicit_hits": 11,
+    "all_explicit": true,
+    "observed": [
+     [
+      1,
+      -1140856068
+     ]
+    ]
+   },
+   {
+    "key": "tn_4096_8160_4096_ld_4096_4096_4096",
+    "expected": -1140856068,
+    "candidate_calls": 11,
+    "explicit_hits": 11,
+    "all_explicit": true,
+    "observed": [
+     [
+      1,
+      -1140856068
+     ]
+    ]
+   },
+   {
+    "key": "tn_24576_8160_4096_ld_4096_4096_24576",
+    "expected": -1140856061,
+    "candidate_calls": 11,
+    "explicit_hits": 11,
+    "all_explicit": true,
+    "observed": [
+     [
+      1,
+      -1140856061
+     ]
+    ]
+   },
+   {
+    "key": "tn_4096_8160_12288_ld_12288_12288_4096",
+    "expected": -1140856068,
+    "candidate_calls": 11,
+    "explicit_hits": 11,
+    "all_explicit": true,
+    "observed": [
+     [
+      1,
+      -1140856068
+     ]
+    ]
+   },
+   {
+    "key": "tn_4096_12288_4096_ld_4096_4096_4096",
+    "expected": -1140856068,
+    "candidate_calls": 11,
+    "explicit_hits": 11,
+    "all_explicit": true,
+    "observed": [
+     [
+      1,
+      -1140856068
+     ]
+    ]
+   },
+   {
+    "key": "tn_24576_12288_4096_ld_4096_4096_24576",
+    "expected": -1140856061,
+    "candidate_calls": 11,
+    "explicit_hits": 11,
+    "all_explicit": true,
+    "observed": [
+     [
+      1,
+      -1140856061
+     ]
+    ]
+   },
+   {
+    "key": "tn_4096_12288_12288_ld_12288_12288_4096",
+    "expected": -1140856068,
+    "candidate_calls": 11,
+    "explicit_hits": 11,
+    "all_explicit": true,
+    "observed": [
+     [
+      1,
+      -1140856068
+     ]
+    ]
+   },
+   {
+    "key": "tn_4096_16512_4096_ld_4096_4096_4096",
+    "expected": -1140856068,
+    "candidate_calls": 11,
+    "explicit_hits": 11,
+    "all_explicit": true,
+    "observed": [
+     [
+      1,
+      -1140856068
+     ]
+    ]
+   },
+   {
+    "key": "tn_24576_16512_4096_ld_4096_4096_24576",
+    "expected": -1140856061,
+    "candidate_calls": 11,
+    "explicit_hits": 11,
+    "all_explicit": true,
+    "observed": [
+     [
+      1,
+      -1140856061
+     ]
+    ]
+   },
+   {
+    "key": "tn_4096_16512_12288_ld_12288_12288_4096",
+    "expected": -1140856068,
+    "candidate_calls": 11,
+    "explicit_hits": 11,
+    "all_explicit": true,
+    "observed": [
+     [
+      1,
+      -1140856068
+     ]
+    ]
+   }
+  ],
+  "unknown_calls": 1,
+  "unknown_stock": true,
+  "all_shapes_explicit": true,
+  "record_count": 535
+ },
+ "verdict": "PASS"
+}

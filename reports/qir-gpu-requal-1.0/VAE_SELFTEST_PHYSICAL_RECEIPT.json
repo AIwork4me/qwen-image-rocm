@@ -1,0 +1,69 @@
+{
+ "experiment": "G01-vae-selftest",
+ "mode": "health_check physical",
+ "status": "PASS_BITWISE",
+ "geometry": {
+  "causal_padding": 2,
+  "dtype": "torch.bfloat16",
+  "effective_padding": [
+   0,
+   1,
+   1
+  ],
+  "effective_temporal_taps_on_fast_path": 1,
+  "eval": true,
+  "inference_mode": true,
+  "input_shape": [
+   1,
+   8,
+   1,
+   16,
+   16
+  ],
+  "weight_shape": [
+   8,
+   8,
+   3,
+   3,
+   3
+  ]
+ },
+ "stock": {
+  "again_hash": "e5df0ffb11e9e60b268004d391308dc0bdad86a74ddf13b59963db0d8a8a19e7",
+  "finite": true,
+  "hash": "e5df0ffb11e9e60b268004d391308dc0bdad86a74ddf13b59963db0d8a8a19e7",
+  "repeatable": true
+ },
+ "candidate": {
+  "bitwise": true,
+  "raw_byte_equal": true,
+  "finite": true,
+  "max_abs": 0.0,
+  "mean_abs": 0.0,
+  "dispatch_hits": 1,
+  "dispatch_fallbacks": 3
+ },
+ "fallback_detail": {
+  "padding": {
+   "bitwise": true,
+   "finite": true,
+   "hash": "0622798c36778ebf532b459cb31e5c77cb42f960f2f07059b209fb2b15ef6394",
+   "ref_hash": "0622798c36778ebf532b459cb31e5c77cb42f960f2f07059b209fb2b15ef6394"
+  },
+  "padding_mode": {
+   "bitwise": true,
+   "finite": true,
+   "hash": "2d44ab78f8d155109e516de609981773a9bff1f1cb5f3619d95e7b9ddd24827a",
+   "ref_hash": "2d44ab78f8d155109e516de609981773a9bff1f1cb5f3619d95e7b9ddd24827a"
+  },
+  "t2": {
+   "bitwise": true,
+   "finite": true,
+   "hash": "bc036c6d4d9c3f602a27a2293775a7ca1f2c1905f53f378cd6030b06d2728da8",
+   "ref_hash": "bc036c6d4d9c3f602a27a2293775a7ca1f2c1905f53f378cd6030b06d2728da8"
+  }
+ },
+ "rollback_bitwise": true,
+ "receipts_sha256": "a162b669fad750125dfe1cd84e290c85d3bcba7fd3206fa5b2f4562b1be85187",
+ "note": "Initialises comfy.ops disable_weight_init parameters (the historical test used uninitialised memory)."
+}

@@ -76,7 +76,9 @@ def main():
     result["kernel_driver"] = {
         "uname_r": os.uname().release,
         "amdgpu_version": None,
-        "kfd_nodes": sorted(str(p) for p in Path("/sys/class/kfd/kfd/topology/nodes").glob("*"))[:8],
+        "kfd_nodes": sorted(
+            str(p) for p in Path("/sys/class/kfd/kfd/topology/nodes").glob("*")
+        )[:8],
     }
     modinfo = run(["modinfo", "amdgpu"], timeout=20)
     m = re.search(r"^version:\s*(\S+)", modinfo["stdout"], re.M)
@@ -284,7 +286,9 @@ def main():
         "device_id": next(iter(drm.values()), {}).get("device") if drm else None,
         "subsystem_id": next(iter(drm.values()), {}).get("subsystem_device") if drm else None,
         "gfx": (result.get("torch_device") or {}).get("gcnArchName"),
-        "runtime_multiprocessor_count": (result.get("torch_device") or {}).get("multi_processor_count"),
+        "runtime_multiprocessor_count": (result.get("torch_device") or {}).get(
+            "multi_processor_count"
+        ),
         "wgp_count": 48,
         "vram_bytes": (result.get("torch_device") or {}).get("total_memory"),
         "vbios": next(iter(drm.values()), {}).get("vbios_version") if drm else None,

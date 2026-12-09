@@ -1,5 +1,5 @@
 {
- "file_count": 103,
+ "file_count": 107,
  "mission": "QIR-KERNEL-2.1",
  "package": "delivery/qir-kernel-2.1",
  "sha256": {
@@ -84,7 +84,7 @@
   "scripts/benchmark_abcd.sh": "b9f72f3d117c2061801612a8bcb103d94c2f515e1f971d6107c86c97a20f1b2a",
   "scripts/build_manifest.py": "e6ce66a527b41f82e30b7789773928acaae3cc4288b42106e644a2a1618be136",
   "scripts/deployment.py": "2e8f1010530ea950e7b6f52828b1dd1c2ba779815c98fe5be61dcad8bc7a96f7",
-  "scripts/health_check.py": "534e19bf0ab155e1a37b5a5b67ae8b9d5c8f8fa975a41da3a860e99bf195bae6",
+  "scripts/health_check.py": "aac8b2d1756d24703134595812d3e20acfae91b38a7afb0e1d9565f7a35a0467",
   "scripts/install.sh": "b7231d4181aa62d32a39df2f97c9cc5f86fe99fc5c70c535005bdc777d5bb2bf",
   "scripts/qualify_rx7900xtx_linux.sh": "abbf5d69748978797e6f5fadb6d1002306a925feb3dc66b43d634566acb3c7ff",
   "scripts/qualify_w7900_linux.sh": "1d768b777f95c3ab6109e89b72984ab5ce18ea2b7c83d12aa44379170688c6a5",
@@ -92,6 +92,7 @@
   "scripts/rollback.sh": "b2f5e7c5d378a4c41d5b12714aada6a59ba2cb459e881960d22eec075da43159",
   "scripts/worker.py": "bc68091bfcb130228c1f68c4fa54f34c2632eb3b28b60d300d3e440324cc4902",
   "src/__init__.py": "b35d1403b992a9ef1aaac624d330bd8e642eb0884691a471d0e62279440122ed",
+  "src/dispatch_oracle.py": "b5244cc77a2dcd75f189af16c6119f82b8c94581bd73d40b33c6a834e182b105",
   "src/gemm_dispatch.py": "87cc122a5628e5a6e41b43f31dfa3adaaf34d87a9e92887dc19ca88343bbbe86",
   "src/hardware_detection.py": "93f6d447c2116f0bc0ad0dfd706b7689fac6c79cd4b58cec7efe158a85ef8cfb",
   "src/runtime_guards.py": "956372e800970ac8587df6941a155de8440afb7299d743b00eb9e9932e80d3b2",
@@ -105,7 +106,10 @@
   "tests/test_solution_table.py": "c1d41b0a91e8fcabd1cd9ce1a74c873ec54cfa05723b3d4bf36bed7eef5ee4b5",
   "tests/test_vae_geometry.py": "ae6b3f6b933f9d388da297e81dc294fafab6852e73766a2cec67f49a38263610",
   "tests/test_vae_gpu.py": "e3a7edcb77b311fef2f7a79a952fb3131e06a972daed8970dd676db55b264a9a",
-  "tests/test_worker_isolation.py": "357318924cb23548fed8e7ef56eda8f1c788e74975cddef99f627f98c7d8bf59"
+  "tests/test_worker_isolation.py": "357318924cb23548fed8e7ef56eda8f1c788e74975cddef99f627f98c7d8bf59",
+  "tools/dispatch_oracle/build.sh": "c499a6b079b87a1c76ca848e545511217e701661e841c45c89b83f64d3bafe8e",
+  "tools/dispatch_oracle/libqir_dispatch_oracle.so": "1fe5dc84007f95c2d02086c393e50cc3e9bc6bb360b5467e90d2059a480367d5",
+  "tools/dispatch_oracle/qir_dispatch_oracle.c": "77ca8966eef1d71b690c8021da20e1545506d654825122653fc4f3d643061298"
  },
  "solution_table_sha256": "f7386f47bd2f318ff4536507d4751420d7ec9c9ac60f5c409dcb9124ae0e4afb",
  "source_runtime": "torch 2.10.0+rocm7.2.4.git3d3aa833 / ComfyUI b5a432157de6b8884f81104cd02926adf4d597e4"

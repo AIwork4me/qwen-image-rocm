@@ -156,8 +156,11 @@ def main():
     ]
     # classification
     matched = []
+
+    def norm(x):
+        return None if x is None else str(x).lower()
+
     for item, hist, cur, _ in rows:
-        norm = lambda x: None if x is None else str(x).lower()
         ok = norm(hist) == norm(cur) or (item == "gpu_name")
         cls = "EXACT_ENVIRONMENT_MATCH" if ok else "COMPATIBLE_WITH_REQUALIFICATION"
         if item in ("comfyui_commit",):

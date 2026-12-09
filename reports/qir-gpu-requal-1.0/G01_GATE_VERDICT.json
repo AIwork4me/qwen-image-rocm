@@ -1,0 +1,98 @@
+{
+ "gate": "G01",
+ "status": "PASS",
+ "objective": "actual dispatch, health-check semantics and VAE physical self-test",
+ "health_check": {
+  "physical_result": "PASS",
+  "physical_rc": 0,
+  "off_forced_result": "FAIL",
+  "off_forced_failures": "runtime_tunableop_still_enabled;PYTORCH_TUNABLEOP_ENABLED_forces_stock_override",
+  "physical_skip_vae_result": "FAIL",
+  "runtime_claims_dispatch": false,
+  "modes": {
+   "package": {
+    "result": "PASS",
+    "rc": 0
+   },
+   "preflight": {
+    "result": "PASS",
+    "rc": 0
+   },
+   "runtime": {
+    "result": "PASS",
+    "rc": 0
+   },
+   "physical": {
+    "result": "PASS",
+    "rc": 0
+   },
+   "off": {
+    "result": "PASS",
+    "rc": 0
+   },
+   "off_forced": {
+    "result": "FAIL",
+    "rc": 7
+   },
+   "physical_skipvae": {
+    "result": "FAIL",
+    "rc": 8
+   }
+  }
+ },
+ "actual_gemm_dispatch_verified": true,
+ "qualified_shapes_verified": 15,
+ "qualified_shapes_total": 15,
+ "raw_byte_exact": true,
+ "input_hashes_reproduced": true,
+ "stock_default_in_control_segment": true,
+ "unknown_shape_stock_fallback": true,
+ "observed_solutions": [
+  -1140856068,
+  -1140856061
+ ],
+ "dispatch_oracle_sha256": "1fe5dc84007f95c2d02086c393e50cc3e9bc6bb360b5467e90d2059a480367d5",
+ "mutation_controls_all_rejected": true,
+ "mutation_controls": 9,
+ "actual_vae_dispatch_verified": true,
+ "vae_status": "PASS_BITWISE",
+ "vae_conv2d_hits": 1,
+ "vae_fallbacks": 3,
+ "vae_raw_byte_equal": true,
+ "vae_rollback_bitwise": true,
+ "operator_timing_synthetic": {
+  "note": "Quick single-shape operator benchmark in one process; NOT a model-level result.",
+  "shapes_with_negative_reduction": [
+   {
+    "shape": "tn_4096_8160_4096_ld_4096_4096_4096",
+    "stock_ms": 4.879,
+    "candidate_ms": 5.696,
+    "reduction_pct": -16.74
+   },
+   {
+    "shape": "tn_4096_12288_4096_ld_4096_4096_4096",
+    "stock_ms": 7.114,
+    "candidate_ms": 18.282,
+    "reduction_pct": -156.98
+   }
+  ]
+ },
+ "delivery_table_changed": false,
+ "delivered_csv_sha256": "f7386f47bd2f318ff4536507d4751420d7ec9c9ac60f5c409dcb9124ae0e4afb",
+ "evidence": [
+  "ACTUAL_GEMM_DISPATCH_RECEIPTS.jsonl",
+  "G01_QUALIFY15_RAW.json",
+  "DISPATCH_ORACLE_DESIGN.md",
+  "DISPATCH_ORACLE_MUTATION_RESULTS.json",
+  "HEALTH_CHECK_PHYSICAL_MATRIX.csv",
+  "VAE_SELFTEST_PHYSICAL_RECEIPT.json",
+  "HEALTH_CHECK_MODE_CONTRACT.md",
+  "bench/results/qir-gpu-requal-1.0/g01_oracle_trace.jsonl"
+ ],
+ "limitations": [
+  "Workspace size is NOT_OBSERVED by the oracle.",
+  "Two attention shapes show isolated synthetic timing regressions; they are not removed from the table and are handed to G07/G11.",
+  "The VAE self-test uses initialised synthetic weights, not the full VAE; full VAE composition is a G03/G07 requirement.",
+  "No product admission is claimed."
+ ]
+}

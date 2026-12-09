@@ -22,6 +22,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -29,7 +30,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from src import gemm_dispatch, runtime_state, vae_dispatch  # noqa: E402
+from src import dispatch_oracle, gemm_dispatch, runtime_state, vae_dispatch  # noqa: E402
 from src.hardware_detection import detect_platform, sha256_file  # noqa: E402
 
 
@@ -87,10 +88,33 @@ def package_check() -> dict:
     }
 
 
-def vae_operator_selftest() -> dict:
-    try:
-        import os
+def _tensor_bytes_hash(t) -> str:
+    import torch
 
+    return hashlib.sha256(
+        t.contiguous().view(torch.uint8).cpu().numpy().tobytes()
+    ).hexdigest()
+
+
+def vae_operator_selftest() -> dict:
+    """Strict physical Conv3D->Conv2D check on the real ComfyUI class.
+
+    Legal geometry: CausalConv3d with temporal kernel 3, padding (1,1,1) is
+    converted by upstream to self.padding=(0,1,1) and self._padding=2.  For an
+    input with T=1 the causal fast path truncates the weight to its last
+    temporal tap, so the effective temporal kernel is exactly 1.
+    """
+    receipt_path = os.environ.get("QIR21_VAE_SELFTEST_RECEIPT")
+    detail: dict = {
+        "status": "NOT_RUN",
+        "geometry": {},
+        "stock": {},
+        "candidate": {},
+        "rollback": {},
+        "fallbacks": {},
+        "source": "ComfyUI comfy.ldm.wan.vae.CausalConv3d at pinned commit",
+    }
+    try:
         comfy_dir = os.environ.get("QIR21_COMFYUI_DIR")
         if comfy_dir and comfy_dir not in sys.path:
             sys.path.insert(0, comfy_dir)
@@ -98,43 +122,183 @@ def vae_operator_selftest() -> dict:
         import torch
         from comfy.ldm.wan.vae import CausalConv3d
     except Exception as exc:  # noqa: BLE001
-        return {"status": "NOT_RUN", "reason": f"ComfyUI not importable: {exc}"}
+        detail.update(status="NOT_RUN", reason=f"ComfyUI not importable: {exc}")
+        if receipt_path:
+            Path(receipt_path).write_text(json.dumps(detail, indent=1) + "\n")
+        return detail
+
     torch.manual_seed(2026)
-    m = CausalConv3d(8, 8, 3, padding=1).to("cuda", torch.bfloat16).eval()
+
+    def init_module(mod):
+        # comfy.ops.disable_weight_init intentionally leaves parameters
+        # uninitialised; the old self-test used that garbage memory.
+        with torch.no_grad():
+            mod.weight.uniform_(-0.1, 0.1)
+            if mod.bias is not None:
+                mod.bias.zero_()
+        return mod
+
+    m = CausalConv3d(8, 8, (3, 3, 3), padding=(1, 1, 1))
+    m = init_module(m.to("cuda", torch.bfloat16).eval())
     x = torch.randn((1, 8, 1, 16, 16), device="cuda", dtype=torch.bfloat16)
     with torch.inference_mode():
         stock = m(x).clone()
+        stock_again = m(x).clone()
+    torch.cuda.synchronize()
+    detail["geometry"] = {
+        "input_shape": list(x.shape),
+        "weight_shape": list(m.weight.shape),
+        "effective_padding": list(m.padding),
+        "causal_padding": int(m._padding),
+        "effective_temporal_taps_on_fast_path": 1,
+        "dtype": "torch.bfloat16",
+        "eval": not m.training,
+        "inference_mode": True,
+    }
+    detail["stock"] = {
+        "hash": _tensor_bytes_hash(stock),
+        "again_hash": _tensor_bytes_hash(stock_again),
+        "repeatable": bool(torch.equal(stock, stock_again)),
+        "finite": bool(torch.isfinite(stock).all().item()),
+    }
+    if not (
+        _tensor_bytes_hash(stock) == _tensor_bytes_hash(stock_again)
+        and bool(torch.isfinite(stock).all().item())
+    ):
+        detail["status"] = "NOT_QUALIFIED"
+        detail["reason"] = "stock_not_repeatable_or_nonfinite"
+        if receipt_path:
+            Path(receipt_path).write_text(json.dumps(detail, indent=1) + "\n")
+        return detail
+
+    def run_direct(module, inp, weight, bias, autopad="causal_zero"):
+        with torch.inference_mode():
+            return module._conv_forward(inp, weight, bias, autopad=autopad)
+
+    # Build fallback fixtures and their true upstream references *before* the
+    # patch is installed.  A rejected geometry must reproduce the original
+    # Conv3D function byte for byte, not a hand-written approximation.
+    orig_conv_forward = comfy.ops.disable_weight_init.Conv3d._conv_forward
+    t2_module = init_module(comfy.ops.disable_weight_init.Conv3d(
+        8, 8, (1, 3, 3), padding=(0, 1, 1)
+    ).to("cuda", torch.bfloat16).eval())
+    pad_module = init_module(comfy.ops.disable_weight_init.Conv3d(
+        8, 8, (1, 3, 3), padding=(1, 1, 1)
+    ).to("cuda", torch.bfloat16).eval())
+    mode_module = init_module(comfy.ops.disable_weight_init.Conv3d(
+        8, 8, (1, 3, 3), padding=(0, 1, 1), padding_mode="replicate"
+    ).to("cuda", torch.bfloat16).eval())
+    x2 = torch.randn((1, 8, 2, 16, 16), device="cuda", dtype=torch.bfloat16)
+    fixtures = {}
+    with torch.inference_mode():
+        for name, module, inp in (
+            ("t2", t2_module, x2),
+            ("padding", pad_module, x),
+            ("padding_mode", mode_module, x),
+        ):
+            ref = orig_conv_forward(module, inp, module.weight, module.bias,
+                                    autopad="causal_zero").clone()
+            fixtures[name] = {
+                "module": module,
+                "input": inp,
+                "ref": ref,
+                "ref_hash": _tensor_bytes_hash(ref),
+            }
+
+    old_receipt = os.environ.get("QIR21_VAE_RECEIPT")
+    import tempfile
+
+    fd, rpath = tempfile.mkstemp(prefix="qir21-vae-receipt-", suffix=".jsonl")
+    os.close(fd)
+    os.environ["QIR21_VAE_RECEIPT"] = rpath
     st = vae_dispatch.enable_vae_conv2d("on")
     if not st.enabled:
-        return {"status": "NOT_ACTIVE", "code": st.reason_code, "reason": st.reason}
+        os.environ.pop("QIR21_VAE_RECEIPT", None)
+        if old_receipt:
+            os.environ["QIR21_VAE_RECEIPT"] = old_receipt
+        detail.update(status="NOT_ACTIVE", code=st.reason_code, reason=st.reason)
+        if receipt_path:
+            Path(receipt_path).write_text(json.dumps(detail, indent=1) + "\n")
+        return detail
     hits_before = st.conv2d_hits
+    fallback_before = st.fallback_conv3d
+    candidate = None
+    fallback_results = {}
     try:
         with torch.inference_mode():
-            cand = m(x).clone()
+            candidate = m(x).clone()
+            for name, fx in fixtures.items():
+                got = run_direct(fx["module"], fx["input"],
+                                 fx["module"].weight, fx["module"].bias)
+                fallback_results[name] = {
+                    "hash": _tensor_bytes_hash(got),
+                    "ref_hash": fx["ref_hash"],
+                    "bitwise": _tensor_bytes_hash(got) == fx["ref_hash"],
+                    "finite": bool(torch.isfinite(got).all().item()),
+                }
         torch.cuda.synchronize()
         hits = st.conv2d_hits - hits_before
+        fallbacks = st.fallback_conv3d - fallback_before
     finally:
+        with torch.inference_mode():
+            rolled = m(x).clone()
         vae_dispatch.uninstall()
-    eq = (
-        bool(torch.equal(stock, cand))
-        and tensor_hash(stock) == tensor_hash(cand)
-        and bool(torch.isfinite(cand).all().item())
+        os.environ.pop("QIR21_VAE_RECEIPT", None)
+        if old_receipt:
+            os.environ["QIR21_VAE_RECEIPT"] = old_receipt
+        try:
+            receipts = Path(rpath).read_text().splitlines()
+        except OSError:
+            receipts = []
+        try:
+            os.unlink(rpath)
+        except OSError:
+            pass
+        detail["receipts"] = [json.loads(r) for r in receipts if r.strip()][:40]
+        detail["receipts_sha256"] = hashlib.sha256(
+            "\n".join(receipts).encode()).hexdigest() if receipts else None
+
+    eq = candidate is not None and torch.equal(stock, candidate)
+    hash_eq = (
+        _tensor_bytes_hash(stock) == _tensor_bytes_hash(candidate)
+        if candidate is not None
+        else False
     )
-    qualified = eq and hits > 0
-    diff = (stock.float() - cand.float()).abs()
-    return {
-        "status": "PASS_BITWISE" if qualified else "NOT_QUALIFIED",
-        "bitwise": eq,
-        "max_abs": float(diff.max()),
-        "mean_abs": float(diff.mean()),
-        "dispatch_hits": hits,
-        "dispatch_fallbacks": st.fallback_conv3d,
-        "stock_hash": tensor_hash(stock),
-        "candidate_hash": tensor_hash(cand),
-    }
+    finite = bool(torch.isfinite(candidate).all().item()) if candidate is not None else False
+    rollback_eq = bool(torch.equal(stock, rolled))
+    fallback_t2_ok = bool(fallback_results.get("t2", {}).get("bitwise"))
+    fallback_pad_ok = bool(fallback_results.get("padding", {}).get("bitwise"))
+    fallback_mode_ok = bool(fallback_results.get("padding_mode", {}).get("bitwise"))
+    qualified = (
+        eq and hash_eq and finite and hits > 0 and fallbacks >= 3
+        and fallback_t2_ok and fallback_pad_ok and fallback_mode_ok
+        and rollback_eq and not vae_dispatch.status().enabled
+    )
+    diff = (stock.float() - candidate.float()).abs() if candidate is not None else None
+    detail.update(
+        status="PASS_BITWISE" if qualified else "NOT_QUALIFIED",
+        bitwise=eq,
+        raw_byte_equal=hash_eq,
+        finite=finite,
+        max_abs=float(diff.max()) if diff is not None else None,
+        mean_abs=float(diff.mean()) if diff is not None else None,
+        dispatch_hits=hits,
+        dispatch_fallbacks=fallbacks,
+        fallback_t2_ok=fallback_t2_ok,
+        fallback_padding_ok=fallback_pad_ok,
+        fallback_padding_mode_ok=fallback_mode_ok,
+        fallback_detail=fallback_results,
+        rollback_bitwise=rollback_eq,
+        stock_hash=_tensor_bytes_hash(stock),
+        candidate_hash=_tensor_bytes_hash(candidate) if candidate is not None else None,
+    )
+    if receipt_path:
+        Path(receipt_path).write_text(json.dumps(detail, indent=1) + "\n")
+    return detail
 
 
-def runtime_checks(receipt: dict, failures: list[str], need_vae: bool) -> None:
+def runtime_checks(receipt: dict, failures: list[str], need_vae: bool,
+                   need_dispatch: bool) -> None:
     platform = detect_platform()
     receipt["platform"] = platform
     receipt["status"]["runtime_available"] = bool(platform.get("hip"))
@@ -201,8 +365,21 @@ def runtime_checks(receipt: dict, failures: list[str], need_vae: bool) -> None:
     }
     if receipt["checks"]["rollback"]["enabled_after"]:
         failures.append("gemm:rollback_still_enabled")
+    if need_dispatch:
+        oracle = dispatch_oracle.run_physical_probe()
+        receipt["checks"]["dispatch_oracle"] = oracle
+        verified = oracle.get("status") == "ESTABLISHED"
+        receipt["status"]["actual_gemm_dispatch_verified"] = verified
+        receipt["checks"]["actual_dispatch"]["status"] = oracle.get("status")
+        receipt["checks"]["actual_dispatch"]["reason"] = oracle.get("reason")
+        if not verified:
+            failures.append("gemm:actual_dispatch_not_established")
     if need_vae:
-        vae = vae_operator_selftest()
+        try:
+            vae = vae_operator_selftest()
+        except Exception as exc:  # noqa: BLE001
+            vae = {"status": "NOT_QUALIFIED",
+                   "reason": f"{type(exc).__name__}: {exc}"}
         receipt["checks"]["vae_operator"] = vae
         receipt["status"]["actual_vae_dispatch_verified"] = (
             vae.get("status") == "PASS_BITWISE" and vae.get("dispatch_hits", 0) > 0
@@ -216,12 +393,29 @@ def main() -> int:
     ap.add_argument(
         "--mode",
         default="runtime",
-        choices=["package", "preflight", "runtime", "physical", "on", "off"],
+        choices=["package", "preflight", "runtime", "physical", "on", "off",
+                 "dispatch_probe"],
     )
     ap.add_argument("--out", default="")
     ap.add_argument("--skip-vae", action="store_true")
     args = ap.parse_args()
     mode = {"on": "runtime", "off": "off"}.get(args.mode, args.mode)
+    if mode == "dispatch_probe":
+        try:
+            payload = dispatch_oracle.probe_payload(
+                os.environ.get("QIR_ORACLE_TAG", "")
+            )
+            ok = payload.get("status") == "PROBE_COMPLETE"
+        except Exception as exc:  # noqa: BLE001
+            payload = {"status": "PROBE_EXCEPTION",
+                       "error": f"{type(exc).__name__}: {exc}"}
+            ok = False
+        out = json.dumps(payload, indent=1, sort_keys=True)
+        if args.out:
+            Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+            Path(args.out).write_text(out + "\n")
+        print(out)
+        return 0 if ok else 9
     failures: list[str] = []
     receipt = {
         "mission": "QIR-KERNEL-2.1",
@@ -281,7 +475,31 @@ def main() -> int:
         return 0 if ok else 5
 
     if mode == "off":
-        receipt["checks"]["state"] = runtime_state.probe(probe_manager=True).to_dict()
+        snap = runtime_state.probe(probe_manager=True)
+        state = snap.to_dict()
+        state["forced_stock_impossible"] = runtime_state.forced_stock_impossible(snap)
+        receipt["checks"]["state"] = state
+        if snap.enabled:
+            failures.append("runtime_tunableop_still_enabled")
+        # PyTorch's tuning flag defaults to on even when TunableOp is disabled;
+        # with TunableOp off it cannot execute. Report it, do not fail on it.
+        if state["forced_stock_impossible"]:
+            failures.append("PYTORCH_TUNABLEOP_ENABLED_forces_stock_override")
+        if snap.result_count:
+            failures.append("runtime_has_loaded_tunableop_results")
+        if snap.errors:
+            failures.append("runtime_state_probe_error")
+        receipt["status"]["runtime_available"] = bool(snap.tunable_available)
+        receipt["status"]["actual_gemm_dispatch_verified"] = None
+        receipt["checks"]["stock_semantics"] = {
+            "enabled": snap.enabled,
+            "tuning_enabled": snap.tuning_enabled,
+            "result_count": snap.result_count,
+            "forced_env": state["forced_stock_impossible"],
+            "cache_conflicts": snap.cache_conflicts,
+            "note": "OFF passes only when the live process has no active "
+                    "TunableOp state; cached files are reported as conflicts.",
+        }
         receipt["result"] = "PASS" if not failures else "FAIL"
         receipt["failures"] = failures
         out = json.dumps(receipt, indent=1, sort_keys=True)
@@ -321,7 +539,11 @@ def main() -> int:
     try:
         if failures:
             raise RuntimeError("package validation failed; activation refused")
-        runtime_checks(receipt, failures, need_vae=(mode == "physical" and not args.skip_vae))
+        runtime_checks(
+            receipt, failures,
+            need_vae=(mode == "physical" and not args.skip_vae),
+            need_dispatch=(mode == "physical"),
+        )
     except Exception as exc:  # noqa: BLE001
         receipt["runtime_error"] = str(exc)
         failures.append("runtime_exception")
