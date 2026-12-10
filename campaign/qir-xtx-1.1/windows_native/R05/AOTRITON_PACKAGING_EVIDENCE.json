@@ -1,0 +1,24 @@
+{
+ "schema": "qir-xtx-aotriton-packaging/1",
+ "generated_at": "2026-12-10T17:22:09+0800",
+ "observations": [
+  {
+   "environment": "rocm102_torch_2_14",
+   "aotriton_dll_present": true,
+   "aotriton_dll_bytes": 15310336,
+   "images_dir_present": false
+  },
+  {
+   "environment": "rocm7141_torch_2_12",
+   "aotriton_dll_present": true,
+   "aotriton_dll_bytes": 15560192,
+   "images_dir_present": true,
+   "images_arch_dirs": [
+    "amd-gfx110x"
+   ],
+   "image_file_count": 8
+  }
+ ],
+ "finding": "ROCm 10.2 torch wheel ships aotriton_v2.dll without the aotriton.images kernel payload that the ROCm 7.14.1 wheel carried; fused SDPA fails with hipErrorInvalidImage",
+ "classification": "SOURCE_CONFIRMED_PACKAGING_GAP"
+}

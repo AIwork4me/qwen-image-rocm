@@ -1,0 +1,80 @@
+{
+ "schema": "qir-xtx-wsl2-prerequisite-probe/1",
+ "generated_at": "2026-12-10T17:06:34+0800",
+ "checks": {
+  "wsl_status": {
+   "cmd": [
+    "wsl.exe",
+    "--status"
+   ],
+   "returncode": 50,
+   "stdout": "",
+   "stderr": "未安装适用于 Linux 的 Windows 子系统。可通过运行 “wsl.exe --install” 进行安装。\r\r\n有关详细信息，请访问 https://aka.ms/wslinstall\r\r\n"
+  },
+  "wsl_version": {
+   "cmd": [
+    "wsl.exe",
+    "--version"
+   ],
+   "returncode": 1,
+   "stdout": "",
+   "stderr": "未安装适用于 Linux 的 Windows 子系统。可通过运行 “wsl.exe --install” 进行安装。\r\r\n有关详细信息，请访问 https://aka.ms/wslinstall\r\r\n"
+  },
+  "wsl_list": {
+   "cmd": [
+    "wsl.exe",
+    "--list",
+    "--verbose"
+   ],
+   "returncode": 1,
+   "stdout": "",
+   "stderr": "未安装适用于 Linux 的 Windows 子系统。可通过运行 “wsl.exe --install” 进行安装。\r\r\n有关详细信息，请访问 https://aka.ms/wslinstall\r\r\n"
+  },
+  "optional_features": {
+   "Microsoft-Windows-Subsystem-Linux": {
+    "cmd": [
+     "powershell",
+     "-NoProfile",
+     "-Command",
+     "(Get-WindowsOptionalFeature -Online -FeatureName Microsoft-Windows-Subsystem-Linux).State"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "Get-WindowsOptionalFeature : The requested operation requires elevation.\r\nAt line:1 char:2\r\n+ (Get-WindowsOptionalFeature -Online -FeatureName Microsoft-Windows-Su ...\r\n+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (:) [Get-WindowsOptionalFeature], COMException\r\n    + FullyQualifiedErrorId : Microsoft.Dism.Commands.GetWindowsOptionalFeatureCommand\r\n \r\n"
+   },
+   "VirtualMachinePlatform": {
+    "cmd": [
+     "powershell",
+     "-NoProfile",
+     "-Command",
+     "(Get-WindowsOptionalFeature -Online -FeatureName VirtualMachinePlatform).State"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "Get-WindowsOptionalFeature : The requested operation requires elevation.\r\nAt line:1 char:2\r\n+ (Get-WindowsOptionalFeature -Online -FeatureName VirtualMachinePlatfo ...\r\n+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (:) [Get-WindowsOptionalFeature], COMException\r\n    + FullyQualifiedErrorId : Microsoft.Dism.Commands.GetWindowsOptionalFeatureCommand\r\n \r\n"
+   }
+  },
+  "lxss_registry": {
+   "exists": true,
+   "subkeys": 0
+  },
+  "dev_dxg": {
+   "path": "/dev/dxg",
+   "visible_from_windows": false,
+   "note": "guest-only device node; cannot exist before a WSL2 distro is installed"
+  }
+ },
+ "is_admin": false,
+ "blocker": {
+  "status": "WSL2_NOT_INSTALLED",
+  "required_actions": [
+   "enable optional feature Microsoft-Windows-Subsystem-Linux",
+   "enable optional feature VirtualMachinePlatform",
+   "install/update the WSL2 kernel package",
+   "install a ROCm-10.2-supported distro (Ubuntu 24.04 LTS is the candidate, to be confirmed against official docs)"
+  ],
+  "requires_elevation": true,
+  "requires_reboot": true,
+  "authorization": "project owner deferred WSL installation until the Windows Native ROCm 10.2 track was qualified (recorded 2026-12-10)"
+ }
+}

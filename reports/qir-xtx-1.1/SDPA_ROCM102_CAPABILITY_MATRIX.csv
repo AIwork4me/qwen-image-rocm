@@ -1,0 +1,9 @@
+shape,S,H,D,backend,status,ms_single_shot,finite,error
+minimal,128,4,64,MATH,EXECUTED,17913.8572,True,
+minimal,128,4,64,FLASH,FAILED,,,AcceleratorError: CUDA error: device kernel image is invalid Search for `hipErrorInvalidImage' in https://rocm.docs.amd.
+minimal,128,4,64,EFFICIENT,FAILED,,,AcceleratorError: CUDA error: device kernel image is invalid Search for `hipErrorInvalidImage' in https://rocm.docs.amd.
+minimal,128,4,64,DEFAULT,FAILED,,,AcceleratorError: CUDA error: device kernel image is invalid Search for `hipErrorInvalidImage' in https://rocm.docs.amd.
+s4096,4096,32,128,MATH,EXECUTED,18186.1176,True,
+s4096,4096,32,128,FLASH,FAILED,,,AcceleratorError: CUDA error: device kernel image is invalid Search for `hipErrorInvalidImage' in https://rocm.docs.amd.
+s4096,4096,32,128,EFFICIENT,FAILED,,,AcceleratorError: CUDA error: device kernel image is invalid Search for `hipErrorInvalidImage' in https://rocm.docs.amd.
+s4096,4096,32,128,DEFAULT,FAILED,,,AcceleratorError: CUDA error: device kernel image is invalid Search for `hipErrorInvalidImage' in https://rocm.docs.amd.

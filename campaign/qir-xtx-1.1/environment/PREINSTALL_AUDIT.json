@@ -1,0 +1,127 @@
+{
+ "schema": "qir-xtx-r02-preinstall-audit/1",
+ "generated_at": "2026-12-10T16:27:46+0800",
+ "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+ "os": {
+  "product_name": "Windows 10 Pro",
+  "display_version": "26H2",
+  "current_build": "26300",
+  "ubr": 9974,
+  "edition_id": "Professional",
+  "build_lab": "26100.1.amd64fre.ge_release.240331-1435",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "machine": "AMD64",
+  "processor_identifier": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "number_of_processors": "24"
+ },
+ "wmi_available": false,
+ "wmi_note": "Win32_* WMI queries return Access Denied inside the sandbox; values below come from registry/API instead",
+ "gpu": {
+  "pnp_id": null,
+  "driver_version": null,
+  "note": "read from display adapter registry keys",
+  "adapters": [
+   {
+    "name": "AMD Radeon RX 7900 XTX",
+    "driver_version": "32.0.32029.2010",
+    "matching_device_id": "PCI\\VEN_1002&DEV_744C&REV_C8"
+   },
+   {
+    "name": "Intel(R) UHD Graphics 770",
+    "driver_version": "32.0.101.6129",
+    "matching_device_id": "PCI\\VEN_8086&DEV_A780&SUBSYS_D0001458"
+   },
+   {
+    "name": "Microsoft Remote Display Adapter",
+    "driver_version": "10.0.26100.9818",
+    "matching_device_id": "RdpIdd_IndirectDisplay"
+   },
+   {
+    "name": "GameViewer Virtual Display Adapter",
+    "driver_version": "15.6.5.199",
+    "matching_device_id": "Root\\GameViewerIddDriver"
+   },
+   {
+    "name": "Microsoft Remote Display Adapter",
+    "driver_version": "10.0.26100.9818",
+    "matching_device_id": "RdpIdd_IndirectDisplay"
+   },
+   {
+    "name": "Microsoft Remote Display Adapter",
+    "driver_version": "10.0.26100.9818",
+    "matching_device_id": "RdpIdd_IndirectDisplay"
+   },
+   {
+    "name": "Microsoft Remote Display Adapter",
+    "driver_version": "10.0.26100.9818",
+    "matching_device_id": "RdpIdd_IndirectDisplay"
+   },
+   {
+    "name": "Microsoft Remote Display Adapter",
+    "driver_version": "10.0.26100.9818",
+    "matching_device_id": "RdpIdd_IndirectDisplay"
+   }
+  ]
+ },
+ "disk": {
+  "path": "C:\\",
+  "total_bytes": 998953185280,
+  "free_bytes": 185861378048,
+  "total_gib": 930.35,
+  "free_gib": 173.1
+ },
+ "memory": {
+  "total_physical_bytes": 34115710976,
+  "available_physical_bytes": 19881467904,
+  "total_physical_gib": 31.77,
+  "available_physical_gib": 18.52,
+  "memory_load_percent": 41
+ },
+ "python_environments": [
+  {
+   "path": "C:\\P19\\venv",
+   "exists": true,
+   "python": "C:\\P19\\venv\\Scripts\\python.exe",
+   "exists_python": true,
+   "version": "3.12.16",
+   "rocm_packages": [
+    "_rocm_sdk_core",
+    "_rocm_sdk_libraries",
+    "amd_torch_device_gfx1100-2.12.0+rocm7.14.1.dist-info",
+    "amd_torch_device_gfx110x-2.12.0+rocm7.14.1.dist-info",
+    "amd_torchvision_device_gfx1100-0.27.0+rocm7.14.1.dist-info",
+    "rocm-7.14.1.dist-info",
+    "rocm_bootstrap",
+    "rocm_bootstrap-0.1.0.dist-info",
+    "rocm_sdk",
+    "rocm_sdk_core",
+    "rocm_sdk_core-7.14.1.dist-info",
+    "rocm_sdk_device_gfx1100-7.14.1.dist-info",
+    "rocm_sdk_libraries",
+    "rocm_sdk_libraries-7.14.1.dist-info",
+    "torch-2.12.0+rocm7.14.1.dist-info"
+   ]
+  },
+  {
+   "path": "C:\\Users\\Rocm\\Desktop\\Meng\\envs\\qir-native-rocm102",
+   "exists": false,
+   "python": "C:\\Users\\Rocm\\Desktop\\Meng\\envs\\qir-native-rocm102\\Scripts\\python.exe",
+   "exists_python": false
+  }
+ ],
+ "rocm_paths": {
+  "HIP_PATH": null,
+  "ROCM_PATH": null,
+  "HIP_PLATFORM": null,
+  "ROCM_HOME": null,
+  "C:\\Program Files\\AMD\\ROCm": false,
+  "C:\\Program Files\\ROCm": false,
+  "C:\\ROCm": false
+ },
+ "path_env": "C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\WINDOWS\\System32\\OpenSSH\\;C:\\Program Files\\GitHub CLI\\;C:\\Program Files\\Git\\cmd;C:\\Program Files\\nodejs\\;C:\\Users\\Rocm\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\;C:\\Users\\Rocm\\AppData\\Local\\Programs\\Python\\Python312\\;C:\\Users\\Rocm\\AppData\\Local\\Programs\\Python\\Launcher\\;C:\\Users\\Rocm\\.cargo\\bin;C:\\Users\\Rocm\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\Rocm\\AppData\\Local\\Microsoft\\WinGet\\Packages\\astral-sh.uv_Microsoft.Winget.Source_8wekyb3d8bbwe;C:\\Users\\Rocm\\AppData\\Roaming\\npm",
+ "existing_stack": {
+  "torch": "2.12.0+rocm7.14.1",
+  "hip": "7.14.60850",
+  "available": true
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "schema": "qir-xtx-gpu-identity-reconciliation/1",
+ "generated_at": "2026-12-10T17:22:09+0800",
+ "physical_gpu": "AMD Radeon RX 7900 XTX",
+ "pci_id": "1002:744c",
+ "arch": "gfx1100",
+ "vram_bytes": 25753026560,
+ "runtime_multiprocessor_count": 48,
+ "physical_cu": 96,
+ "physical_wgp": 48,
+ "counter_note": "HIP multiProcessorCount reports 48 on gfx1100 (WGP basis); physical CU count is 96",
+ "native_identity_established": true,
+ "wsl2_identity_established": false,
+ "wsl2_evidence": "no distro installed; wsl --status exit 50; Lxss key has 0 subkeys",
+ "same_physical_gpu_verified": false,
+ "same_physical_gpu_status": "SINGLE_PLATFORM_ONLY"
+}
