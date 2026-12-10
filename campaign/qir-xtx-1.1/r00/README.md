@@ -38,6 +38,7 @@ Merge record (created after the merge attempt):
 | R00-C07 | VAE Conv2D = cross-stack operator-level re-verification; new contribution is the Windows ROCm 7.14.1 physical evidence; whole VAE not admitted |
 | R00-C08 | The retained VAE artifacts conflict (1.5775x vs 1.6415x) → declared range **1.58x–1.64x**, operator-level only |
 | R00-C09 | WSL2 gain is `NOT_EXECUTED`, not 0%; historical W7900-vs-XTX numbers are cross-stage observations only |
+| R00-C10 | Memory units: 22,962.3 MiB = **22.42 GiB** (not 22.46), 4,369.6 MiB = **4.27 GiB** (not 4.37); 22 GiB target still missed |
 
 ## Reproduce
 

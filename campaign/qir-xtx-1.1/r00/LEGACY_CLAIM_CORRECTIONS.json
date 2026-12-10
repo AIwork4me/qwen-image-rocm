@@ -3,7 +3,7 @@
   "mission": "QIR-XTX-1.1",
   "work_package": "R00",
   "title": "Legacy claim corrections applied to the PR #20 / QIR-XTX-1.0 baseline",
-  "generated_at": "2026-12-10T16:26:08+08:00",
+  "generated_at": "2026-12-10T16:32:32+08:00",
   "environment_scope": {
     "measured_environment_label": "WINDOWS_NATIVE_ROCM_7_14_1",
     "os": "Windows 10 Pro 26H2 build 26300.9974",
@@ -170,7 +170,7 @@
         "reports/qir-xtx-1.0/FINAL_VERDICT.json:73",
         "campaign/qir-xtx-1.0/windows_native/X07/BF16_MEMORY_SOURCE_RCA.md:19"
       ],
-      "corrected_wording": "Five distinct quantities are reported separately and never merged: (a) dedicated VRAM, per-process counter peak 22,955.9-22,962.3 MiB = 22.42-22.46 GiB (X07 timeline); (b) shared system memory, per-process counter peak 302.0-4,731.6 MiB = 0.29-4.62 GiB; (c) simultaneous occupancy of dedicated and shared memory - NOT_ESTABLISHED, because the two peaks are independent per-counter maxima from ~400 ms samples and are not proven to coincide; (d) independent per-counter peaks - established only as separate maxima, not as a combined footprint; (e) actual paging or migration events - NOT_ESTABLISHED, because no migration, eviction, page-fault or host<->device transfer event was recorded. A non-zero shared-memory counter alone does not prove paging. What remains established is that the dedicated-counter peak (22.42-22.46 GiB) already exceeds the 22 GiB (= 22,528 MiB) research target, which is missed.",
+      "corrected_wording": "Five distinct quantities are reported separately and never merged: (a) dedicated VRAM, per-process counter peak 22,955.9-22,962.3 MiB = 22.418-22.424 GiB (22.42 GiB at two decimals) on the four load-resident runs, with the cold and warm runs peaking at 16,682.3/17,138.7 MiB; (b) shared system memory, per-process counter peak 302.0-4,731.6 MiB = 0.29-4.62 GiB; (c) simultaneous occupancy of dedicated and shared memory - NOT_ESTABLISHED, because the two peaks are independent per-counter maxima from ~400 ms samples and are not proven to coincide; (d) independent per-counter peaks - established only as separate maxima, not as a combined footprint; (e) actual paging or migration events - NOT_ESTABLISHED, because no migration, eviction, page-fault or host<->device transfer event was recorded. A non-zero shared-memory counter alone does not prove paging. What remains established is that the dedicated-counter peak (22.42-22.46 GiB) already exceeds the 22 GiB (= 22,528 MiB) research target, which is missed.",
       "evidence_path": [
         "campaign/qir-xtx-1.0/windows_native/X07/NATIVE_BF16_MEMORY_TIMELINE.jsonl:1-6",
         "campaign/qir-xtx-1.1/r00/verify_baseline_counts.txt:14-22",
@@ -241,11 +241,31 @@
       "verified": true,
       "verification": "verify_baseline_counts.txt C8: wsl_status_exit_code=50, lxss_registry_key_present=false. FINAL_VERDICT.json:26 records same_physical_gpu_verified=false; :57 wsl2_nn_layout_status=NOT_EXECUTED; :70 wsl2_2048_40step_status=NOT_EXECUTED. NATIVE_VS_WSL2_FINAL_SCOREBOARD.csv:2-7 has 'NOT_EXECUTED' in every wsl2 column and an empty ratio column, so the scoreboard itself contains no 0% figure to inherit. A repository-wide search for W7900 ratio claims found no numerical W7900-vs-Windows-XTX comparison in reports/ or docs/, so none can be promoted to a fair comparison.",
       "note": "'0% gain' is a legitimate statement only for the Windows platform, where 0 admitted candidates exist; it must never be written as a two-platform result."
+    },
+    {
+      "claim_id": "R00-C10",
+      "title": "Memory unit conversion: 22,962.3 MiB is 22.42 GiB, not 22.46 GiB",
+      "correction_class": "NUMERIC_CONVERSION",
+      "previous_wording": "\"2048² | 40 | **22.46 GiB (+4.37 共享)**\" (FINAL_REPORT_ZH.md:92); \"22,962.3 MiB (22.46 GiB)\" (BF16_MEMORY_SOURCE_RCA.md:13); \"22.46 GiB + 4.37 GiB 溢出\" (FINAL_REPORT_ZH.md:18); the abstract also reports the shared peak as 4.37 GiB (FINAL_REPORT_ZH.md:3).",
+      "previous_source": [
+        "reports/qir-xtx-1.0/FINAL_REPORT_ZH.md:18",
+        "reports/qir-xtx-1.0/FINAL_REPORT_ZH.md:92",
+        "campaign/qir-xtx-1.0/windows_native/X07/BF16_MEMORY_SOURCE_RCA.md:13"
+      ],
+      "corrected_wording": "With 1 GiB = 1024 MiB, the retained 2048^2/40 record (pid_dedicated_peak_mib=22,962.3, pid_shared_peak_mib=4,369.6) converts to 22.4241 GiB dedicated and 4.2672 GiB shared, i.e. 22.42 GiB and 4.27 GiB at two decimals. Over the four load-resident runs the dedicated peak is 22,955.9-22,962.3 MiB = 22.4179-22.4241 GiB. '22.46 GiB' would require 22,999.0 MiB and '4.37 GiB' would require 4,474.9 MiB; neither value exists in the raw timeline. All R00 documents therefore state 22.42 GiB dedicated (target 22 GiB = 22,528 MiB missed) and 4.27 GiB shared, and never repeat 22.46/4.37.",
+      "evidence_path": [
+        "campaign/qir-xtx-1.1/r00/verify_baseline_counts.txt:32-38",
+        "campaign/qir-xtx-1.0/windows_native/X07/NATIVE_BF16_MEMORY_TIMELINE.jsonl:5-6",
+        "campaign/qir-xtx-1.0/windows_native/X07/BF16_MEMORY_SOURCE_RCA.md:13-19"
+      ],
+      "verified": true,
+      "verification": "verify_baseline_counts.py C10 recomputes the conversion from the raw JSONL: dedicated all-record range 16,682.3-22,962.3 MiB, load-resident range 22,955.9-22,962.3 MiB = 22.4179-22.4241 GiB, shared range 302.0-4,731.6 MiB = 0.2949-4.6207 GiB, headline 22,962.3 MiB = 22.4241 GiB and 4,369.6 MiB = 4.2672 GiB. The check also asserts that the dedicated peak lies above 22 GiB and below 22.46 GiB in MiB, which holds (22,528 < 22,962.3 < 22,999).",
+      "impact": "The 22 GiB target is still missed; only the GiB labels change."
     }
   ],
   "summary": {
-    "claims_total": 9,
-    "claims_verified": 9,
+    "claims_total": 10,
+    "claims_verified": 10,
     "correction_classes": {
       "ENVIRONMENT_SCOPE": 1,
       "COVERAGE_QUANTIFICATION": 1,
@@ -255,7 +275,8 @@
       "UNSUPPORTED_INFERENCE": 1,
       "NOVELTY_SCOPE": 1,
       "EVIDENCE_CONFLICT": 1,
-      "CROSS_PLATFORM_STATUS": 1
+      "CROSS_PLATFORM_STATUS": 1,
+      "NUMERIC_CONVERSION": 1
     },
     "measured_negative_results": [
       "NN pre-transposed GEMM layout (X03)",

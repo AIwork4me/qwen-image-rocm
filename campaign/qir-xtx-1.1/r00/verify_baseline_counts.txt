@@ -29,5 +29,12 @@ C9 campaign/qir-xtx-1.0/windows_native/X04/ATTENTION_BACKEND_RESULT.json: 4 reco
    X04-ATTN-S8160 admission=NOT_ADMITTED_EXACT speedup=1.5926
    X04-ATTN-S12288 FAIL/OOM
    X04-ATTN-S16384 FAIL/OOM
+C10 MiB -> GiB conversion of the X07 peaks (1 GiB = 1024 MiB):
+   dedicated peak, all 6 records: 16682.3 - 22962.3 MiB = 16.2913 - 22.4241 GiB
+   dedicated peak, 4 load-resident records: 22955.9 - 22962.3 MiB = 22.4179 - 22.4241 GiB
+   shared    peak range: 302.0 - 4731.6 MiB = 0.2949 - 4.6207 GiB
+   headline 2048_s40: dedicated 22962.3 MiB = 22.4241 GiB, shared 4369.6 MiB = 4.2672 GiB
+   legacy narrative says 22.46 GiB dedicated and 4.37 GiB shared; 22.46 GiB would require 22999.0 MiB and 4.37 GiB would require 4474.9 MiB - neither is present in the raw records.
+   22 GiB target = 22528 MiB; dedicated peak exceeds it -> target missed
 
 ALL STRUCTURAL CHECKS PASS

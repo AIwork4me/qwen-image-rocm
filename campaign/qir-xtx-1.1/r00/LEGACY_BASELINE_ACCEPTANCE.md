@@ -50,7 +50,7 @@ measurement**, and it is not used as a measured-environment label in any R00 doc
 | LB-06 | Fused SDPA backends are unusable on this stack (FLASH/EFFICIENT raise `hipErrorInvalidValue`, CUDNN has no kernel); only MATH executes, and neither MATH candidate is byte-exact | VERIFIED | `X04/ATTENTION_BACKEND_RESULT.json:1-44`; `X00/WINDOWS_NATIVE_CAPABILITY_MATRIX.csv:12-13` |
 | LB-07 | BF16 fused QKV rejected: not byte-exact (K/V differ), 0.97x-1.10x, +3.22 GB model memory | VERIFIED | `X08/FUSED_QKV_OPERATOR_RESULT.json:1-70` |
 | LB-08 | VAE Conv3d->Conv2D operator-level equivalence on the real `decoder.conv1` weight is bit-exact; gain is operator-level only, declared range 1.58x-1.64x | CORRECTED | `X06/VAE_CONV_OPERATOR_RESULT.json:18-32`; `X06/VAE_CONV3D_TO_CONV2D_REQUALIFICATION.md:19-25` |
-| LB-09 | BF16 24 GB feasibility: 2048² at 40 steps completes in 355.47 s; dedicated per-process peak 22.42-22.46 GiB, so the 22 GiB target is **missed** | VERIFIED | `X01/full_model_runs.jsonl:7`; `X07/NATIVE_BF16_MEMORY_TIMELINE.jsonl:5-6`; `X07/BF16_MEMORY_SOURCE_RCA.md:18-19` |
+| LB-09 | BF16 24 GB feasibility: 2048² at 40 steps completes in 355.47 s; dedicated per-process peak 22.42 GiB (22,955.9-22,962.3 MiB), so the 22 GiB target is **missed** | VERIFIED | `X01/full_model_runs.jsonl:7`; `X07/NATIVE_BF16_MEMORY_TIMELINE.jsonl:5-6`; `X07/BF16_MEMORY_SOURCE_RCA.md:18-19` |
 | LB-10 | Whole-model wall times are retained for 7 generations (2 x 1024²/24, 1 x 1920x1088/40, 1 x 2048²/24, 1 x 2048²/40, plus cold 46.67 s and initial 61.08 s runs) and 1 cached repeat | VERIFIED | `X01/full_model_runs.jsonl:1-8` |
 | LB-11 | Origami is **NOT_VERIFIABLE** — never executed, identity not established, no X05 artifact exists | CORRECTED | `campaign/qir-xtx-1.1/r00/verify_baseline_counts.txt:10` |
 | LB-12 | No acceleration of any kind is admitted; `admitted_incremental_optimizations` is empty | VERIFIED | `reports/qir-xtx-1.0/FINAL_VERDICT.json:66` |
@@ -104,6 +104,7 @@ corrected wording, evidence path and verification. Summary:
 | VAE novelty | R00-C07 | Cross-stack operator-level re-verification, not a new algorithm; new contribution is the Windows ROCm 7.14.1 physical evidence; whole VAE not admitted |
 | VAE figures | R00-C08 | Retained artifacts conflict (1.5775x vs 1.6415x); declared range 1.58x-1.64x, operator-level only, `RECONCILIATION_REQUIRED` |
 | Cross-platform status | R00-C09 | WSL2 gain is `NOT_EXECUTED`, not 0%; historical W7900-vs-XTX numbers are cross-stage observations only |
+| Memory units | R00-C10 | 22,962.3 MiB = **22.42 GiB** (not 22.46) and 4,369.6 MiB = **4.27 GiB** (not 4.37); the target is still missed |
 
 ---
 
@@ -139,7 +140,7 @@ migration, eviction, fault or copy event field at all
 
 | Quantity | Value | Status |
 |---|---|---|
-| Dedicated VRAM, per-process counter peak | 22,955.9-22,962.3 MiB = 22.42-22.46 GiB | ESTABLISHED |
+| Dedicated VRAM, per-process counter peak (4 load-resident runs) | 22,955.9-22,962.3 MiB = 22.418-22.424 GiB (22.42 GiB) | ESTABLISHED |
 | Shared system memory, per-process counter peak | 302.0-4,731.6 MiB = 0.29-4.62 GiB | ESTABLISHED |
 | Simultaneous dedicated + shared occupancy | — | NOT_ESTABLISHED (independent maxima, ~400 ms samples) |
 | Combined footprint | — | NOT_ESTABLISHED |
@@ -148,6 +149,13 @@ migration, eviction, fault or copy event field at all
 A non-zero shared-memory counter alone does not prove paging. What *is* established is
 that the dedicated-counter peak already exceeds the 22 GiB (= 22,528 MiB) research
 target, so the target is **not met** (`X07/BF16_MEMORY_SOURCE_RCA.md:19`).
+
+The legacy narrative also mis-converted the units: it reports 22.46 GiB for the 2048²/40
+dedicated peak and 4.37 GiB for its shared peak, but 22,962.3 MiB = **22.4241 GiB** and
+4,369.6 MiB = **4.2672 GiB**. 22.46 GiB would require 22,999.0 MiB and 4.37 GiB would
+require 4,474.9 MiB, neither of which exists in the raw timeline
+(`verify_baseline_counts.txt:32-38`). The baseline therefore states **22.42 GiB**
+dedicated and **4.27 GiB** shared; the 22 GiB target remains missed either way.
 
 ### C08 — declared VAE figure conflict
 
@@ -184,7 +192,7 @@ neither endpoint may be extended to the whole VAE.
 | Check | Result | Artifact |
 |---|---|---|
 | NN statistics recomputed from raw JSONL | 18 records, all `speedup_B_vs_A` reproduced to 1e-9, geomean 0.751287 | `nn_speedup_recompute.txt` |
-| Structural baseline counts | C1-C9 all pass (18/18 executed, 0 exact, 18 fallback, 0 WSL2, no X05, no paging fields) | `verify_baseline_counts.txt` |
+| Structural baseline counts | C1-C10 all pass (18/18 executed, 0 exact, 18 fallback, 0 WSL2, no X05, no paging fields) | `verify_baseline_counts.txt` |
 | Local pytest at `38c45aa` | collection interrupted: **`1 skipped, 7 errors in 1.38s`**; extended run **`25 failed, 55 passed, 3 skipped, 26 errors in 6.23s`** — all pre-existing environment/checkout conditions, detailed in §7 | command output quoted in §7 |
 | Exact-head CI on `38c45aa` | **PASS** (CPU test gate) | PR #20 `statusCheckRollup`, run 48464097359 |
 | JSON validity of R00 artifacts | parsed with `python -c "import json;json.load(...)"` | see `README.md` |

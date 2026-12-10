@@ -3,7 +3,7 @@
   "mission": "QIR-XTX-1.1",
   "work_package": "R00",
   "title": "R00 gate verdict — seal PR #20 as the WINDOWS_NATIVE_ROCM_7_14_1 legacy baseline",
-  "generated_at": "2026-12-10T16:27:57+08:00",
+  "generated_at": "2026-12-10T16:32:32+08:00",
   "environment_scope": "WINDOWS_NATIVE_ROCM_7_14_1",
   "repository": {
     "slug": "AIwork4me/qwen-image-rocm",
@@ -20,43 +20,51 @@
       "id": "R00-01",
       "title": "All conclusions labelled WINDOWS_NATIVE_ROCM_7_14_1; ROCM102 never a measured-environment label",
       "status": "CORRECTED",
-      "claim_ids": ["R00-C01"],
+      "claim_ids": [
+        "R00-C01"
+      ],
       "verification": "The label and its component versions come from the retained identity records; ROCM102_LIBRARY_IDENTITY.json:18-19 records that ROCm 10.2 is not installed and that results are qualified as ROCM7141. New R00 documents use ROCM102 only as a historical file name or as the absent requested stack.",
       "evidence": [
         "campaign/qir-xtx-1.0/windows_native/X00/ROCM102_LIBRARY_IDENTITY.json:18-19",
         "campaign/qir-xtx-1.0/windows_native/X00/X00_GATE_VERDICT.json:8-9",
-        "campaign/qir-xtx-1.1/r00/LEGACY_BASELINE_ACCEPTANCE.md:32-39"
+        "campaign/qir-xtx-1.1/r00/LEGACY_BASELINE_ACCEPTANCE.md §1 Environment scope"
       ]
     },
     {
       "id": "R00-02",
       "title": "GEMM coverage stated exactly: 18/18 Windows executed, 0/18 admitted, 18/18 stock retained, WSL2 0/18, ROCm 10.2 0/36",
       "status": "CORRECTED",
-      "claim_ids": ["R00-C02"],
+      "claim_ids": [
+        "R00-C02"
+      ],
       "verification": "Counted from the raw JSONL, the 18-row scoreboard and the 36-row qualification matrix. verify_baseline_counts.txt C1/C2/C3.",
       "evidence": [
         "campaign/qir-xtx-1.1/r00/verify_baseline_counts.txt:5-9",
         "reports/qir-xtx-1.0/GEMM_36_SLOT_QUALIFICATION_MATRIX.csv:2-37",
-        "campaign/qir-xtx-1.1/r00/LEGACY_BASELINE_ACCEPTANCE.md:45-56"
+        "campaign/qir-xtx-1.1/r00/LEGACY_BASELINE_ACCEPTANCE.md §2 Accepted legacy baseline items"
       ]
     },
     {
       "id": "R00-03",
       "title": "NN-layout statistics recomputed from per-shape raw data; throughput reduction and wall-time increase separated",
       "status": "CORRECTED",
-      "claim_ids": ["R00-C03"],
+      "claim_ids": [
+        "R00-C03"
+      ],
       "verification": "nn_speedup_recompute.py reads the 18 raw records, reproduces speedup_B_vs_A to 1e-9, and yields geomean 0.751287, throughput -24.8713%, wall time +33.1050%. The two derived percentages are computed with separate formulas and asserted against each other.",
       "evidence": [
         "campaign/qir-xtx-1.1/r00/nn_speedup_recompute.py",
         "campaign/qir-xtx-1.1/r00/nn_speedup_recompute.txt:8-40",
-        "campaign/qir-xtx-1.1/r00/LEGACY_BASELINE_ACCEPTANCE.md:110-123"
+        "campaign/qir-xtx-1.1/r00/LEGACY_BASELINE_ACCEPTANCE.md §4 C03 NN statistics"
       ]
     },
     {
       "id": "R00-04",
       "title": "Origami classified NOT_VERIFIABLE and separated from measured NEGATIVE_RESULT items",
       "status": "CORRECTED",
-      "claim_ids": ["R00-C04"],
+      "claim_ids": [
+        "R00-C04"
+      ],
       "verification": "No X05 artefact is tracked in git (0 of 29 tracked paths under campaign/qir-xtx-1.0); no Origami execution record exists; the rocBLAS BF16 GEMM path that would expose a selection is not_implemented. Measured negatives are exactly three.",
       "evidence": [
         "campaign/qir-xtx-1.1/r00/verify_baseline_counts.txt:10",
@@ -68,24 +76,28 @@
       "id": "R00-05",
       "title": "Hardware identity: 48 is the WGP-basis runtime counter, 96 physical CUs",
       "status": "CORRECTED",
-      "claim_ids": ["R00-C05"],
+      "claim_ids": [
+        "R00-C05"
+      ],
       "verification": "The retained runtime field hip.compute_units=48 (DUAL_TRACK_GPU_IDENTITY.json:17) is the HIP multiProcessorCount; gfx1100 has 96 CUs in 48 WGPs. The R00 documents state both and never equate the runtime 48 with physical CUs.",
       "evidence": [
         "campaign/qir-xtx-1.0/windows_native/X00/DUAL_TRACK_GPU_IDENTITY.json:12-17",
         "campaign/qir-xtx-1.1/r00/verify_baseline_counts.txt:12-13",
-        "campaign/qir-xtx-1.1/r00/LEGACY_BASELINE_ACCEPTANCE.md:125-131"
+        "campaign/qir-xtx-1.1/r00/LEGACY_BASELINE_ACCEPTANCE.md §4 C05 Hardware identity"
       ]
     },
     {
       "id": "R00-06",
       "title": "Shared memory: dedicated VRAM, shared system memory, simultaneous occupancy, per-counter peaks and paging distinguished",
       "status": "CORRECTED",
-      "claim_ids": ["R00-C06"],
+      "claim_ids": [
+        "R00-C06"
+      ],
       "verification": "The X07 timeline contains peak/median counters only and no migration, eviction, fault or copy event field. Simultaneous occupancy and paging are therefore NOT_ESTABLISHED, and the baseline says so explicitly instead of claiming a spill.",
       "evidence": [
         "campaign/qir-xtx-1.0/windows_native/X07/NATIVE_BF16_MEMORY_TIMELINE.jsonl:1-6",
         "campaign/qir-xtx-1.1/r00/verify_baseline_counts.txt:14-22",
-        "campaign/qir-xtx-1.1/r00/LEGACY_BASELINE_ACCEPTANCE.md:133-150"
+        "campaign/qir-xtx-1.1/r00/LEGACY_BASELINE_ACCEPTANCE.md §4 C06 Shared memory"
       ],
       "residual_not_established": [
         "simultaneous dedicated+shared occupancy",
@@ -97,7 +109,9 @@
       "id": "R00-07",
       "title": "VAE novelty scoped: cross-stack operator-level re-verification, Windows ROCm 7.14.1 evidence is the new contribution, whole VAE not admitted",
       "status": "CORRECTED",
-      "claim_ids": ["R00-C07"],
+      "claim_ids": [
+        "R00-C07"
+      ],
       "verification": "X06 states the operator-level equivalence and explicitly denies a VAE-level gain; the R00 acceptance document repeats the scope and never claims a VAE gain.",
       "evidence": [
         "campaign/qir-xtx-1.0/windows_native/X06/VAE_CONV3D_TO_CONV2D_REQUALIFICATION.md:25",
@@ -109,19 +123,23 @@
       "id": "R00-08",
       "title": "Conflicting VAE operator speedups declared as a range instead of silently resolved",
       "status": "CORRECTED",
-      "claim_ids": ["R00-C08"],
+      "claim_ids": [
+        "R00-C08"
+      ],
       "verification": "Two internally consistent artifacts give 1.577527x and 1.641523x. No further raw timing record is retained, so the R00 documents quote 1.58x-1.64x, operator-level only, and mark RECONCILIATION_REQUIRED.",
       "evidence": [
         "campaign/qir-xtx-1.1/r00/verify_baseline_counts.txt:23-24",
         "reports/qir-xtx-1.0/NATIVE_VS_WSL2_FINAL_SCOREBOARD.csv:4",
-        "campaign/qir-xtx-1.1/r00/LEGACY_BASELINE_ACCEPTANCE.md:152-164"
+        "campaign/qir-xtx-1.1/r00/LEGACY_BASELINE_ACCEPTANCE.md §4 C08 VAE figure conflict"
       ]
     },
     {
       "id": "R00-09",
       "title": "Cross-platform status: WSL2 NOT_EXECUTED, never 0%; historical W7900-vs-XTX numbers are cross-stage only",
       "status": "CORRECTED",
-      "claim_ids": ["R00-C09"],
+      "claim_ids": [
+        "R00-C09"
+      ],
       "verification": "WSL2 blocker records exit code 50 and no Lxss key; the scoreboard's wsl2 column is NOT_EXECUTED in every row with an empty ratio column; no numerical W7900-vs-Windows-XTX comparison exists in reports/ or docs/.",
       "evidence": [
         "campaign/qir-xtx-1.0/wsl2/X00/WSL2_TRACK_BLOCKER.json:8-11",
@@ -133,7 +151,17 @@
       "id": "R00-10",
       "title": "Machine-readable corrections ledger complete and valid",
       "status": "VERIFIED",
-      "claim_ids": ["R00-C01", "R00-C02", "R00-C03", "R00-C04", "R00-C05", "R00-C06", "R00-C07", "R00-C08", "R00-C09"],
+      "claim_ids": [
+        "R00-C01",
+        "R00-C02",
+        "R00-C03",
+        "R00-C04",
+        "R00-C05",
+        "R00-C06",
+        "R00-C07",
+        "R00-C08",
+        "R00-C09"
+      ],
       "verification": "LEGACY_CLAIM_CORRECTIONS.json parses with json.load; 9 claims, each with claim_id, previous_wording, corrected_wording, evidence_path, correction_class, verified=true. Schema and generated_at (+08:00) present.",
       "evidence": [
         "campaign/qir-xtx-1.1/r00/LEGACY_CLAIM_CORRECTIONS.json"
@@ -143,7 +171,17 @@
       "id": "R00-11",
       "title": "Legacy baseline acceptance document with evidence paths",
       "status": "VERIFIED",
-      "claim_ids": ["R00-C01", "R00-C02", "R00-C03", "R00-C04", "R00-C05", "R00-C06", "R00-C07", "R00-C08", "R00-C09"],
+      "claim_ids": [
+        "R00-C01",
+        "R00-C02",
+        "R00-C03",
+        "R00-C04",
+        "R00-C05",
+        "R00-C06",
+        "R00-C07",
+        "R00-C08",
+        "R00-C09"
+      ],
       "verification": "LEGACY_BASELINE_ACCEPTANCE.md states accepted items LB-01..LB-12 with evidence paths and line numbers, explicit non-accepted items, use rules and reproduction commands.",
       "evidence": [
         "campaign/qir-xtx-1.1/r00/LEGACY_BASELINE_ACCEPTANCE.md"
@@ -153,7 +191,9 @@
       "id": "R00-12",
       "title": "NN recomputation script retained with stdout",
       "status": "VERIFIED",
-      "claim_ids": ["R00-C03"],
+      "claim_ids": [
+        "R00-C03"
+      ],
       "verification": "campaign/qir-xtx-1.1/r00/nn_speedup_recompute.py exists and runs to exit code 0; its stdout is retained in nn_speedup_recompute.txt (52 lines, UTF-8) and contains every per-shape value, the geomean, both derived percentages and the cross-check against NATIVE_GEMM_SUMMARY.json.",
       "evidence": [
         "campaign/qir-xtx-1.1/r00/nn_speedup_recompute.py",
@@ -164,11 +204,19 @@
       "id": "R00-13",
       "title": "Structural baseline counts recomputed and retained",
       "status": "VERIFIED",
-      "claim_ids": ["R00-C02", "R00-C04", "R00-C05", "R00-C06", "R00-C07", "R00-C08", "R00-C09"],
-      "verification": "verify_baseline_counts.py exits 0 with 'ALL STRUCTURAL CHECKS PASS' over checks C1-C9; stdout retained in verify_baseline_counts.txt.",
+      "claim_ids": [
+        "R00-C02",
+        "R00-C04",
+        "R00-C05",
+        "R00-C06",
+        "R00-C07",
+        "R00-C08",
+        "R00-C09"
+      ],
+      "verification": "verify_baseline_counts.py exits 0 with 'ALL STRUCTURAL CHECKS PASS' over checks C1-C10; stdout retained in verify_baseline_counts.txt.",
       "evidence": [
         "campaign/qir-xtx-1.1/r00/verify_baseline_counts.py",
-        "campaign/qir-xtx-1.1/r00/verify_baseline_counts.txt:1-33"
+        "campaign/qir-xtx-1.1/r00/verify_baseline_counts.txt:1-40"
       ]
     },
     {
@@ -189,13 +237,27 @@
       "status": "VERIFIED",
       "verification": "Command C:\\P19\\venv\\Scripts\\python.exe -m pytest tests -q at 38c45aa: collection interrupted with '1 skipped, 7 errors in 1.38s'; extended run with --continue-on-collection-errors: '25 failed, 55 passed, 3 skipped, 26 errors in 6.23s'. Causes: 6 missing-jsonschema collection errors + 1 missing sparse-checkout file, 3 jsonschema import failures, sparse-checkout FileNotFoundErrors, and confined-tempdir PermissionErrors. All predate R00 (no file outside campaign/qir-xtx-1.1 was touched). Authoritative merge gate is the exact-head CI check on 38c45aa: PASS.",
       "evidence": [
-        "campaign/qir-xtx-1.1/r00/LEGACY_BASELINE_ACCEPTANCE.md:194-225"
+        "campaign/qir-xtx-1.1/r00/LEGACY_BASELINE_ACCEPTANCE.md §7 Pre-existing test conditions"
       ],
       "test_summary_lines": {
         "as_invoked": "1 skipped, 7 errors in 1.38s",
         "extended_run": "25 failed, 55 passed, 3 skipped, 26 errors in 6.23s",
         "ci_exact_head": "PASS"
       }
+    },
+    {
+      "id": "R00-16",
+      "title": "Memory unit conversions recomputed (22,962.3 MiB = 22.42 GiB, not 22.46 GiB)",
+      "status": "CORRECTED",
+      "claim_ids": [
+        "R00-C10"
+      ],
+      "verification": "verify_baseline_counts.py C10 converts the raw MiB peaks with 1 GiB = 1024 MiB: load-resident dedicated 22,955.9-22,962.3 MiB = 22.4179-22.4241 GiB, shared 302.0-4,731.6 MiB = 0.2949-4.6207 GiB, headline 22,962.3 MiB = 22.4241 GiB and 4,369.6 MiB = 4.2672 GiB. It asserts 22.46 GiB (22,999.0 MiB) and 4.37 GiB (4,474.9 MiB) are not present in the raw records. The 22 GiB target is still missed.",
+      "evidence": [
+        "campaign/qir-xtx-1.1/r00/verify_baseline_counts.txt:32-38",
+        "campaign/qir-xtx-1.0/windows_native/X07/NATIVE_BF16_MEMORY_TIMELINE.jsonl:1-6",
+        "campaign/qir-xtx-1.1/r00/LEGACY_BASELINE_ACCEPTANCE.md §4 C06 Shared memory"
+      ]
     }
   ],
   "not_established_items": [
@@ -232,5 +294,5 @@
     "reason": "Created only after a verified merge; see reports/qir-xtx-1.1/r00/PR20_MERGE_RECEIPT.json."
   },
   "gate": "SCIENTIFIC_GATE_PASS_MERGE_PENDING",
-  "gate_rationale": "All eight required scientific corrections are applied and independently recomputed from retained artifacts, and every R00 requirement except the merge itself is VERIFIED. The gate remains conditional on the PR #20 squash merge and the immutable tag, which are recorded in merge/tag above and in the merge receipt."
+  "gate_rationale": "All eight required scientific corrections are applied and independently recomputed from retained artifacts, together with two evidence defects found during verification (R00-C08 conflicting VAE figures, R00-C10 memory unit conversion), and every R00 requirement except the merge itself is VERIFIED. The gate remains conditional on the PR #20 squash merge and the immutable tag, which are recorded in merge/tag above and in the merge receipt."
 }
