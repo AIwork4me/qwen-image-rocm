@@ -66,7 +66,7 @@
  },
  "is_admin": false,
  "blocker": {
-  "status": "WSL2_NOT_INSTALLED",
+  "status": "WSL2_BLOCKED_ELEVATION_REFUSED",
   "required_actions": [
    "enable optional feature Microsoft-Windows-Subsystem-Linux",
    "enable optional feature VirtualMachinePlatform",
@@ -76,5 +76,20 @@
   "requires_elevation": true,
   "requires_reboot": true,
   "authorization": "project owner deferred WSL installation until the Windows Native ROCm 10.2 track was qualified (recorded 2026-12-10)"
+ },
+ "elevation_attempt": {
+  "attempted_at": "2026-12-10T17:25:02+0800",
+  "command": "wsl.exe --install --no-distribution",
+  "spawn_result": "Access is denied (Win32Exception from Start-Process); wsl.exe itself reports the operation requires elevation",
+  "outcome": "BLOCKED_BY_OS_ELEVATION_POLICY",
+  "manual_steps_for_owner": [
+   "Open an elevated PowerShell (Run as Administrator)",
+   "wsl --install --no-distribution",
+   "Reboot when prompted",
+   "wsl --install -d Ubuntu-24.04   (confirm this distro against the official ROCm 10.2 support matrix first)",
+   "Inside WSL: install ROCm 10.2 per the AMD WSL guide, then verify /dev/dxg exists"
+  ],
+  "impact_if_not_done": "no second research platform; no cross-platform RCA; 36-slot matrix remains 18/36",
+  "authorization_state": "owner approved attempting the elevated install after R02; the host refused elevation, so it remains pending owner action"
  }
 }
