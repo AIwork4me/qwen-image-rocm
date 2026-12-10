@@ -1,0 +1,19 @@
+M,N,K,role,stock_TN_ms,candidate_NN_ms,stock_tflops,candidate_tflops,speedup_candidate_vs_stock,raw_bytes_equal,differing_elements,max_abs_err,repeatability_run_to_run,admission_status,reason
+4096,4096,4096,attention_projection,1.5403,1.8621,89.23,73.81,0.8272,False,37807,1.0,TRUE(separate 3x confirmation),NOT_ADMITTED_EXACT,NN layout changes reduction order; not byte-identical; also slower
+4096,24576,4096,gate_up,8.9934,12.1569,91.69,67.83,0.7398,False,277590,1.0,TRUE(separate 3x confirmation),NOT_ADMITTED_EXACT,NN layout changes reduction order; not byte-identical; also slower
+4096,4096,12288,down,4.6799,6.0107,88.1,68.6,0.7786,False,93454,2.0,TRUE(separate 3x confirmation),NOT_ADMITTED_EXACT,NN layout changes reduction order; not byte-identical; also slower
+6912,4096,4096,attention_projection,2.5311,3.1296,91.63,74.11,0.8088,False,76997,2.0,TRUE(separate 3x confirmation),NOT_ADMITTED_EXACT,NN layout changes reduction order; not byte-identical; also slower
+6912,24576,4096,gate_up,15.1565,20.3691,91.81,68.32,0.7441,False,467466,2.0,TRUE(separate 3x confirmation),NOT_ADMITTED_EXACT,NN layout changes reduction order; not byte-identical; also slower
+6912,4096,12288,down,7.4471,10.263,93.43,67.8,0.7256,False,203746,2.0,TRUE(separate 3x confirmation),NOT_ADMITTED_EXACT,NN layout changes reduction order; not byte-identical; also slower
+8160,4096,4096,attention_projection,3.0477,3.8358,89.84,71.38,0.7945,False,92179,2.0,TRUE(separate 3x confirmation),NOT_ADMITTED_EXACT,NN layout changes reduction order; not byte-identical; also slower
+8160,24576,4096,gate_up,17.4483,24.1836,94.15,67.93,0.7215,False,551874,2.0,TRUE(separate 3x confirmation),NOT_ADMITTED_EXACT,NN layout changes reduction order; not byte-identical; also slower
+8160,4096,12288,down,8.9257,12.0617,92.03,68.1,0.74,False,234977,2.0,TRUE(separate 3x confirmation),NOT_ADMITTED_EXACT,NN layout changes reduction order; not byte-identical; also slower
+12288,4096,4096,attention_projection,4.4715,5.9846,92.21,68.9,0.7472,False,139075,2.0,TRUE(separate 3x confirmation),NOT_ADMITTED_EXACT,NN layout changes reduction order; not byte-identical; also slower
+12288,24576,4096,gate_up,26.3094,36.1729,94.03,68.39,0.7273,False,830063,2.0,TRUE(separate 3x confirmation),NOT_ADMITTED_EXACT,NN layout changes reduction order; not byte-identical; also slower
+12288,4096,12288,down,13.4757,18.3557,91.79,67.39,0.7341,False,357433,2.0,TRUE(separate 3x confirmation),NOT_ADMITTED_EXACT,NN layout changes reduction order; not byte-identical; also slower
+16384,4096,4096,attention_projection,5.915,7.955,92.94,69.11,0.7436,False,183290,2.0,TRUE(separate 3x confirmation),NOT_ADMITTED_EXACT,NN layout changes reduction order; not byte-identical; also slower
+16384,24576,4096,gate_up,35.9744,49.3579,91.69,66.83,0.7288,False,1108557,2.0,TRUE(separate 3x confirmation),NOT_ADMITTED_EXACT,NN layout changes reduction order; not byte-identical; also slower
+16384,4096,12288,down,17.9886,24.5937,91.68,67.06,0.7314,False,477745,2.0,TRUE(separate 3x confirmation),NOT_ADMITTED_EXACT,NN layout changes reduction order; not byte-identical; also slower
+16512,4096,4096,attention_projection,6.125,7.947,90.46,69.72,0.7707,False,185960,2.0,TRUE(separate 3x confirmation),NOT_ADMITTED_EXACT,NN layout changes reduction order; not byte-identical; also slower
+16512,24576,4096,gate_up,36.7036,49.5229,90.57,67.13,0.7411,False,1117360,2.0,TRUE(separate 3x confirmation),NOT_ADMITTED_EXACT,NN layout changes reduction order; not byte-identical; also slower
+16512,4096,12288,down,18.1063,24.8263,91.8,66.95,0.7293,False,481157,2.0,TRUE(separate 3x confirmation),NOT_ADMITTED_EXACT,NN layout changes reduction order; not byte-identical; also slower

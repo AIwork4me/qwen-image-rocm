@@ -1,0 +1,10 @@
+{
+ "shapes": 18,
+ "stock_median_ms_total": 234.839,
+ "nn_median_ms_total": 318.589,
+ "nn_speedup_geomean": 0.7513,
+ "raw_equal_count": 0,
+ "max_tflops_stock": 94.1540733729269,
+ "min_tflops_stock": 88.10462603739774,
+ "rocm": "7.14.1"
+}
