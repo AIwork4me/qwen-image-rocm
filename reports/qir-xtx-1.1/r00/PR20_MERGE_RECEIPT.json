@@ -1,0 +1,167 @@
+{
+  "schema": "qir-xtx-1.1/pr20-merge-receipt/1",
+  "mission": "QIR-XTX-1.1",
+  "work_package": "R00",
+  "title": "PR #20 squash-merge receipt — QIR-XTX-1.0 sealed as the WINDOWS_NATIVE_ROCM_7_14_1 legacy baseline",
+  "generated_at": "2026-12-10T16:36:10+08:00",
+  "environment_scope": "WINDOWS_NATIVE_ROCM_7_14_1",
+  "repository": "AIwork4me/qwen-image-rocm",
+  "pr": {
+    "number": 20,
+    "url": "https://github.com/AIwork4me/qwen-image-rocm/pull/20",
+    "title": "QIR-XTX-1.0: Windows-native ROCm 7.14.1 evidence, declared blockers, no admitted acceleration",
+    "base_branch": "main",
+    "head_branch": "mission/qir-xtx-1.0-dual-track-rocm102",
+    "state_before_merge": "OPEN",
+    "mergeable_before_merge": "MERGEABLE",
+    "merge_state_status_before_merge": "CLEAN",
+    "head_sha_at_r00_start": "38c45aa9738c83520a7c3247279149da62998a9c",
+    "head_sha_at_merge": "0130460c150d65a8e700e41ddc6cd3df24c9f753",
+    "state_after_merge": "MERGED",
+    "merged_at": "2026-12-10T08:34:38Z",
+    "merged_at_local": "2026-12-10T16:34:38+08:00",
+    "merged_by": "AIwork4me"
+  },
+  "r00_commits": [
+    {
+      "sha": "652f8243492ea524512c67dc09edf678cae0794a",
+      "message": "docs(qir-xtx-1.1/r00): legacy baseline corrections, acceptance, gate verdict and recomputation for WINDOWS_NATIVE_ROCM_7_14_1",
+      "parent": "38c45aa9738c83520a7c3247279149da62998a9c",
+      "readback": "OK"
+    },
+    {
+      "sha": "3cea471d5d93e43aeaa8f81d6bd3c3abd4491466",
+      "message": "docs(qir-xtx-1.1/r00): correct memory unit conversions (22,962.3 MiB = 22.42 GiB) and make R00 scripts pass ruff",
+      "parent": "652f8243492ea524512c67dc09edf678cae0794a",
+      "readback": "OK after GitHub read-after-write lag (first read returned the parent; immediate re-read returned this commit)"
+    },
+    {
+      "sha": "0130460c150d65a8e700e41ddc6cd3df24c9f753",
+      "message": "docs(qir-xtx-1.1/r00): make sandbox error attribution exact and carry the tenth correction through all R00 artifacts",
+      "parent": "3cea471d5d93e43aeaa8f81d6bd3c3abd4491466",
+      "readback": "OK"
+    }
+  ],
+  "checks": {
+    "head_sha": "0130460c150d65a8e700e41ddc6cd3df24c9f753",
+    "workflow": "CI",
+    "job_name": "CPU test gate (lint + unit + schema, no GPU claims)",
+    "conclusion": "SUCCESS",
+    "status": "COMPLETED",
+    "started_at": "2026-12-10T08:34:00Z",
+    "completed_at": "2026-12-10T08:34:21Z",
+    "run_id": 48505801013,
+    "run_url": "https://github.com/AIwork4me/qwen-image-rocm/actions/runs/48505801013",
+    "job_url": "https://github.com/AIwork4me/qwen-image-rocm/actions/runs/48505801013/job/149011242601",
+    "intermediate_heads": [
+      {
+        "sha": "652f8243492ea524512c67dc09edf678cae0794a",
+        "conclusion": "FAILURE",
+        "run_id": 48505072859,
+        "failing_step": "Lint",
+        "cause": "ruff E501/E741 in the two new R00 scripts (the 'Run tests' step itself passed); fixed in 3cea471d"
+      },
+      {
+        "sha": "3cea471d5d93e43aeaa8f81d6bd3c3abd4491466",
+        "conclusion": "SUCCESS",
+        "run_id": 48505652131
+      }
+    ]
+  },
+  "merge": {
+    "method": "squash",
+    "delete_branch": false,
+    "branch_deleted": false,
+    "merge_commit_sha": "7f04bbf4977986c2f4447198bb5eb6b51ea7e9b5",
+    "merge_commit_parents": [
+      "ddaf4b7c8332038a69f182f922b1d704f9202b7b"
+    ],
+    "merge_commit_parents_note": "single parent because the merge is a squash; the parent ddaf4b7c is the previous main head and the branch's fork point",
+    "merge_commit_tree": "8d71e98a38d55354cac30525f93f64c9370a41f9",
+    "merge_commit_tree_note": "equals the tree of head 0130460c, i.e. the squash contains exactly the R00 branch tree",
+    "main_head_after_merge": "7f04bbf4977986c2f4447198bb5eb6b51ea7e9b5",
+    "main_readback_status": "OK (repos/AIwork4me/qwen-image-rocm/git/ref/heads/main returned the merge commit)",
+    "force_push": false,
+    "history_rewritten": false
+  },
+  "tag": {
+    "name": "qir-xtx-rocm7141-baseline-1.0",
+    "created": true,
+    "ref": "refs/tags/qir-xtx-rocm7141-baseline-1.0",
+    "sha": "7f04bbf4977986c2f4447198bb5eb6b51ea7e9b5",
+    "target_type": "commit",
+    "readback_status": "OK (git/ref/tags/qir-xtx-rocm7141-baseline-1.0 and git/matching-refs/tags/qir-xtx both returned 7f04bbf4977986c2f4447198bb5eb6b51ea7e9b5)",
+    "web_url": "https://github.com/AIwork4me/qwen-image-rocm/tree/qir-xtx-rocm7141-baseline-1.0",
+    "immutability_note": "Tag refs are not updated by this work package; the tag points at the squash merge commit whose tree contains the R00 corrections."
+  },
+  "artifacts_at_merge_head": [
+    {
+      "path": "campaign/qir-xtx-1.1/r00/LEGACY_BASELINE_ACCEPTANCE.md",
+      "git_blob_sha": "e1164389354f131388a3eaa2b3629ab059dbbee3",
+      "bytes": 16901
+    },
+    {
+      "path": "campaign/qir-xtx-1.1/r00/LEGACY_CLAIM_CORRECTIONS.json",
+      "git_blob_sha": "39cde366250f737ea87ba9814a812253c8868813",
+      "bytes": 25707
+    },
+    {
+      "path": "campaign/qir-xtx-1.1/r00/R00_GATE_VERDICT.json",
+      "git_blob_sha": "c3aa67dfa24c0e239fdd7d7e7f4b72481a775bc0",
+      "bytes": 14714
+    },
+    {
+      "path": "campaign/qir-xtx-1.1/r00/README.md",
+      "git_blob_sha": "3b519c2192050dad247b8b0a47848ba2d66684ae",
+      "bytes": 3692
+    },
+    {
+      "path": "campaign/qir-xtx-1.1/r00/nn_speedup_recompute.py",
+      "git_blob_sha": "444071fc8bdca4a054591930f5ee4851e521795c",
+      "bytes": 7047
+    },
+    {
+      "path": "campaign/qir-xtx-1.1/r00/nn_speedup_recompute.txt",
+      "git_blob_sha": "d48df69f82c928c579d7c2579ceeee89829b41fe",
+      "bytes": 3783
+    },
+    {
+      "path": "campaign/qir-xtx-1.1/r00/verify_baseline_counts.py",
+      "git_blob_sha": "0a3d5a2119e518b01db1e7cebcf4ac0533de0768",
+      "bytes": 10783
+    },
+    {
+      "path": "campaign/qir-xtx-1.1/r00/verify_baseline_counts.txt",
+      "git_blob_sha": "dfa890c9a048ab3a253989dabd73aee6acf0ad8d",
+      "bytes": 3401
+    }
+  ],
+  "verification": {
+    "pr_state_after_merge": "MERGED (gh pr view 20 --json state,mergedAt,mergeCommit)",
+    "main_equals_merge_commit": true,
+    "tag_equals_merge_commit": true,
+    "branch_preserved": true,
+    "head_sha_at_merge_equals_last_r00_commit": true,
+    "checks_green_on_head": true,
+    "receipt_json_valid": true,
+    "receipt_validation_method": "python -c \"import json; json.load(open('reports/qir-xtx-1.1/r00/PR20_MERGE_RECEIPT.json', encoding='utf-8'))\" plus field assertions against gh api readbacks"
+  },
+  "baseline_admission": {
+    "label": "WINDOWS_NATIVE_ROCM_7_14_1",
+    "admitted_acceleration": 0,
+    "gemm_slots_executed_windows": 18,
+    "gemm_slots_total": 36,
+    "wsl2_slots_executed": 0,
+    "rocm102_slots_executed": 0,
+    "corrections_applied": 10,
+    "origami_status": "NOT_VERIFIABLE",
+    "paging_status": "NOT_ESTABLISHED",
+    "wsl2_gain_status": "NOT_EXECUTED"
+  },
+  "notes": [
+    "The squash commit message (7f04bbf497) still carries the original PR #20 wording, including '22.46 GiB dedicated + 4.37 GiB shared spill' and '1.64x'. That wording is historical and was not rewritten; the R00 artifacts merged in the same commit correct it (R00-C08 declared VAE range 1.58x-1.64x; R00-C10 recomputed memory units 22.42 GiB / 4.27 GiB).",
+    "The branch mission/qir-xtx-1.0-dual-track-rocm102 was NOT deleted, as required.",
+    "The gate verdict inside the merge commit (0130460c, and therefore inside main and inside the tag) records the pre-merge state (PENDING_AT_PUSH), because it had to be committed before the merge could run. This receipt is the authoritative post-merge record; the branch tip additionally carries a post-merge update of R00_GATE_VERDICT.json that is not part of the merged main tree.",
+    "No history was rewritten and no force-push was used: all three R00 commits are ordinary fast-forward commits created through the GitHub Git Data API."
+  ]
+}

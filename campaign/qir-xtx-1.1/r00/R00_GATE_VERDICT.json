@@ -3,7 +3,7 @@
   "mission": "QIR-XTX-1.1",
   "work_package": "R00",
   "title": "R00 gate verdict — seal PR #20 as the WINDOWS_NATIVE_ROCM_7_14_1 legacy baseline",
-  "generated_at": "2026-12-10T16:32:32+08:00",
+  "generated_at": "2026-12-10T16:36:10+08:00",
   "environment_scope": "WINDOWS_NATIVE_ROCM_7_14_1",
   "repository": {
     "slug": "AIwork4me/qwen-image-rocm",
@@ -261,6 +261,26 @@
         "campaign/qir-xtx-1.0/windows_native/X07/NATIVE_BF16_MEMORY_TIMELINE.jsonl:1-6",
         "campaign/qir-xtx-1.1/r00/LEGACY_BASELINE_ACCEPTANCE.md §4 C06 Shared memory"
       ]
+    },
+    {
+      "id": "R00-17",
+      "title": "PR #20 squash-merged into main with green exact-head checks",
+      "status": "VERIFIED",
+      "claim_ids": [],
+      "verification": "gh pr merge 20 --squash --delete-branch=false exited 0; gh pr view 20 reports state MERGED, mergeCommit 7f04bbf4977986c2f4447198bb5eb6b51ea7e9b5, mergedAt 2026-12-10T08:34:38Z; main ref readback equals the merge commit; branch preserved.",
+      "evidence": [
+        "reports/qir-xtx-1.1/r00/PR20_MERGE_RECEIPT.json"
+      ]
+    },
+    {
+      "id": "R00-18",
+      "title": "Immutable baseline tag created on the merge commit",
+      "status": "VERIFIED",
+      "claim_ids": [],
+      "verification": "gh api .../git/refs -X POST created refs/tags/qir-xtx-rocm7141-baseline-1.0 at 7f04bbf4977986c2f4447198bb5eb6b51ea7e9b5; git/ref/tags and matching-refs readbacks both return that commit.",
+      "evidence": [
+        "reports/qir-xtx-1.1/r00/PR20_MERGE_RECEIPT.json"
+      ]
     }
   ],
   "not_established_items": [
@@ -283,19 +303,33 @@
     "merge_method": "squash",
     "delete_branch": false,
     "head_sha_before_merge": "38c45aa9738c83520a7c3247279149da62998a9c",
-    "r00_commit_shas": [],
-    "merge_status": "PENDING_AT_PUSH",
-    "merge_commit_sha": null,
-    "merged_at": null,
-    "checks": null,
-    "receipt_validation": "PENDING"
+    "head_sha_at_merge": "0130460c150d65a8e700e41ddc6cd3df24c9f753",
+    "r00_commit_shas": [
+      "652f8243492ea524512c67dc09edf678cae0794a",
+      "3cea471d5d93e43aeaa8f81d6bd3c3abd4491466",
+      "0130460c150d65a8e700e41ddc6cd3df24c9f753"
+    ],
+    "merge_status": "MERGED",
+    "merge_commit_sha": "7f04bbf4977986c2f4447198bb5eb6b51ea7e9b5",
+    "merged_at": "2026-12-10T08:34:38Z",
+    "merged_at_local": "2026-12-10T16:34:38+08:00",
+    "checks": {
+      "workflow": "CI",
+      "job_name": "CPU test gate (lint + unit + schema, no GPU claims)",
+      "conclusion": "SUCCESS",
+      "run_id": 48505801013,
+      "run_url": "https://github.com/AIwork4me/qwen-image-rocm/actions/runs/48505801013"
+    },
+    "receipt_path": "reports/qir-xtx-1.1/r00/PR20_MERGE_RECEIPT.json",
+    "receipt_validation": "VALID - receipt parses and its state/main/tag readbacks agree with gh api"
   },
   "tag": {
     "name": "qir-xtx-rocm7141-baseline-1.0",
-    "status": "NOT_CREATED",
-    "sha": null,
-    "reason": "Created only after a verified merge; see reports/qir-xtx-1.1/r00/PR20_MERGE_RECEIPT.json."
+    "status": "CREATED",
+    "sha": "7f04bbf4977986c2f4447198bb5eb6b51ea7e9b5",
+    "ref": "refs/tags/qir-xtx-rocm7141-baseline-1.0",
+    "readback_status": "OK"
   },
-  "gate": "SCIENTIFIC_GATE_PASS_MERGE_PENDING",
-  "gate_rationale": "All eight required scientific corrections are applied and independently recomputed from retained artifacts, together with two evidence defects found during verification (R00-C08 conflicting VAE figures, R00-C10 memory unit conversion), and every R00 requirement except the merge itself is VERIFIED. The gate remains conditional on the PR #20 squash merge and the immutable tag, which are recorded in merge/tag above and in the merge receipt."
+  "gate": "PASS",
+  "gate_rationale": "All eight required scientific corrections are applied and independently recomputed from retained artifacts, together with two evidence defects found during verification (R00-C08 conflicting VAE figures, R00-C10 memory unit conversion). Every R00 requirement is VERIFIED or CORRECTED, and the merge (R00-17) plus the immutable tag (R00-18) are recorded in reports/qir-xtx-1.1/r00/PR20_MERGE_RECEIPT.json."
 }
