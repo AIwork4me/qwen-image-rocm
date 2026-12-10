@@ -1,0 +1,10 @@
+arm,te,dit,vae,status,peak_gib,note
+M0,GPU native,IQ8R,stock,NOT_EXECUTED,,no gfx1100 image kernels; no Linux
+M1,external frozen,IQ8R,stock,NOT_EXECUTED,,no injection path
+M2,CPU OpenVINO,IQ8R,stock,NOT_EXECUTED,,OpenVINO absent
+M3,CPU OpenVINO,IQ8R,optimized,NOT_EXECUTED,,VAE already 2D
+M4,CPU OpenVINO,IQ8R,exclusive VAE,NOT_EXECUTED,,not attempted
+static_1024,GPU native,IQ8R,stock,ESTIMATE_ONLY,~22-25,16.13 GiB weights + ~6.8 GiB cache (engine's 8192-token grant is 29.7 GiB); marginal on 24 GB
+static_1024_te_removed,external,IQ8R,stock,ESTIMATE_ONLY,~15-17,minus 7.66 GiB TE residency; requires engine patch
+static_2048,GPU native,IQ8R,stock,ESTIMATE_ONLY,~43-45,16.13 GiB weights + ~27 GiB cache at 16384 tokens; not feasible on 24 GB
+static_2048_te_removed,external,IQ8R,stock,ESTIMATE_ONLY,~35-37,minus 7.66 GiB TE residency; still above 24 GB

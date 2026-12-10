@@ -1,0 +1,41 @@
+{
+ "schema": "qir-radiance-environment-blocker/1",
+ "actual_platform": "Windows 11 Pro 10.0.26300 x64",
+ "actual_gpu": "AMD Radeon RX 7900 XTX 24 GB (gfx1100), driver 32.0.32029.2010",
+ "cpu": "Intel Core i7-13700K, 16C/24T, 31.77 GiB RAM, 168.4 GiB free on C:",
+ "is_admin": false,
+ "wsl2_installed": false,
+ "docker_installed": false,
+ "radiance_requires_linux": "README.md:182-183",
+ "blockers": [
+  {
+   "id": "NO_LINUX_RUNTIME",
+   "detail": "Radiance builds and serves on Linux only; WSL2 is not installed, the session is not elevated, Docker is absent and the disk holds only one Windows partition. wsl --status returns 'Windows Subsystem for Linux has no installed distributions' and wsl --install requires elevation.",
+   "minimal_repro": "bench/results/qir-radiance-0.1/ENVIRONMENT_PROBE.json; campaign/qir-xtx-1.1/wsl2/WSL2_PREREQUISITE_PROBE.json",
+   "unblock": [
+    "elevated PowerShell",
+    "wsl --install --no-distribution",
+    "reboot",
+    "wsl --install -d Ubuntu-24.04",
+    "install ROCm 10.1/7.2 per AMD's WSL guide",
+    "verify /dev/dxg and a gfx1100 HIP device"
+   ]
+  },
+  {
+   "id": "NO_GFX1100_IMAGE_KERNELS",
+   "detail": "Even on Linux, libr3d declares none of the 17 generator ops the qwenimage21 plugin needs. libr4d (gfx12) and libhalo (gfx1151) do. This is a source-level capability gap, not a runtime fault.",
+   "minimal_repro": "campaign/qir-radiance-0.1/rd00/RDNA3_KERNEL_COVERAGE.csv",
+   "unblock": [
+    "port 17 ops from libr4d/libhalo to libr3d (major project, out of this PoC)",
+    "or use a gfx1201/gfx1151 Linux host"
+   ]
+  },
+  {
+   "id": "ROCM102_STANDALONE_HIP_BROKEN",
+   "detail": "The ROCm 10.2.0 SDK (HIP 7.17.26434) enumerates gfx1100 but its standalone HIP allocation path fails: PAL cannot create its blit kernels ('Couldn't create BlitManager'), and torch 2.14.0+rocm10.2.0 hangs at the first device allocation. The ROCm 7.14.1 runtime used by the local ComfyUI allocates normally and was the runtime used for the kernel-level i8a8 probe.",
+   "minimal_repro": "bench/results/qir-radiance-0.1/hip_blit_failure.txt",
+   "unblock": "not required for Radiance (it needs Linux ROCm 10.1/7.2); recorded so no Windows number is mistaken for a Radiance number"
+  }
+ ],
+ "environment_verdict": "BLOCKED_FOR_RADIANCE_EXECUTION"
+}

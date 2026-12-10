@@ -1,0 +1,2 @@
+fixture,bf16_ref,iq8r,psnr,ssim,lpips,ocr_cer,artifact,alpha,status
+vendor_claim_1024_20step,radiance bf16,radiance iq8r,32.6,,,,,,VENDOR_UNVERIFIED

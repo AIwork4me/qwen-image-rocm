@@ -1,0 +1,12 @@
+{
+ "schema": "qir-radiance-rd05-verdict/1",
+ "stock_1024_performance": "46.67-61.08 s E2E (ComfyUI BF16, 24 steps, cold, includes load)",
+ "radiance_1024_performance": "NOT_EXECUTED",
+ "hybrid_1024_performance": "NOT_EXECUTED",
+ "stock_2048_performance": "355.47 s E2E (ComfyUI BF16, 40 steps, cold)",
+ "radiance_2048_performance": "NOT_EXECUTED",
+ "hybrid_2048_performance": "NOT_EXECUTED",
+ "gpu_pipeline_speedup": null,
+ "full_e2e_speedup": null,
+ "conclusion": "No same-device Radiance comparison exists. The only fair statement is that the ComfyUI BF16 baseline is 46.7-61.1 s at 1024x1024/24 steps and 355.5 s at 2048x2048/40 steps on this RX 7900 XTX, cold. No 1.5x claim can be made."
+}

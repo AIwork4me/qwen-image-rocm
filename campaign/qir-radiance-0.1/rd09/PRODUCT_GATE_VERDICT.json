@@ -1,0 +1,16 @@
+{
+ "schema": "qir-radiance-product-gate/1",
+ "product_admission": "NOT_ADMITTED",
+ "native_linux_status": "NOT_ESTABLISHED",
+ "commercial_license_status": "COMMERCIAL_LICENSE_PENDING",
+ "f0_integration_status": "NOT_STARTED",
+ "reasons": [
+  "gfx1100 image op set missing",
+  "no Linux runtime on this host",
+  "2048^2 exceeds 24 GB by static estimate",
+  "Qwen research license (non-commercial)",
+  "no external conditioning API"
+ ],
+ "do_not_replace_existing_bf16_path": true,
+ "qir_exact_delivery_unchanged": true
+}

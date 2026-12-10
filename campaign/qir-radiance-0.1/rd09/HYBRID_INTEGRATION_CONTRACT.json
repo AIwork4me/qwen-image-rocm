@@ -1,0 +1,57 @@
+{
+ "schema": "qir-radiance-integration-contract/1",
+ "status": "UNBOUND",
+ "prompt_input": {
+  "kind": "text + optional reference images",
+  "api": "OpenAI images API",
+  "bound": true
+ },
+ "openvino_te_output": {
+  "kind": "hidden_states",
+  "shape": "[T_text, 4096]",
+  "dtype": "bf16",
+  "bound": false,
+  "note": "not produced; OpenVINO absent"
+ },
+ "conditioning_schema": {
+  "kind": "TE hidden rows before final norm, minus system turn",
+  "shape": "[T_text, 4096]",
+  "dtype": "bf16",
+  "layout": "row-major",
+  "mask": "attention mask over text rows",
+  "bound": false
+ },
+ "radiance_denoise_input": {
+  "kind": "prefix KV (32 layers, K/V 4096) + image latent rows",
+  "bound": false,
+  "note": "prefix is computed inside the graph, not accept-able"
+ },
+ "latent": {
+  "channels": 64,
+  "scale": 16,
+  "tokens_1024": 4096,
+  "tokens_2048": 16384
+ },
+ "vae": {
+  "kind": "2-D RGBA VAE",
+  "bound": false,
+  "gfx1100_kernel": "missing"
+ },
+ "image_output": {
+  "kind": "RGBA PNG",
+  "bound": true,
+  "note": "server side exists; never reached on gfx1100"
+ },
+ "error_handling": {
+  "missing_op": "RAD_E_UNSUPPORTED at declare",
+  "missing_conditioning": "no path"
+ },
+ "memory_policy": {
+  "weights": "16.13 GiB",
+  "kv": "0.5 MiB/token",
+  "te_offload": "not supported"
+ },
+ "verified_endpoints": [
+  "/v1/images/generations (API shape only, not executed)"
+ ]
+}

@@ -1,0 +1,11 @@
+ROCm 10.2.0 standalone HIP allocation failure on gfx1100 (Windows)
+source: vec.exe, hipMalloc after hipGetDeviceCount/hipGetDeviceProperties
+
+:1:paldevice.cpp            :1121: 619984737797 us:  Couldn't register debug state from the loader!
+:1:devprogram.cpp           :1357: 619984753142 us:  Error: Creating the executable from ISA assembly text failed.
+
+:1:devprogram.cpp           :1357: 619984755879 us:  Error: Failed to compile source (from CL or HIP source to LLVM IR).
+
+:1:paldevice.cpp            :2920: 619984758384 us:  Couldn't create blit kernels!
+:1:palvirtual.cpp           :1056: 619984760285 us:  Could not create BlitManager!
+:1:paldevice.cpp            :1165: 619984764629 us:  Couldn't create the device transfer manager!

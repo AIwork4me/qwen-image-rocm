@@ -1,0 +1,61 @@
+{
+ "schema": "qir-radiance-evidence-manifest/1",
+ "root": "bench/results/qir-radiance-0.1",
+ "files": [
+  {
+   "path": "coverage_audit.json",
+   "bytes": 3238,
+   "sha256": "37f7b9fc515575017842ea024fdba1483a60ef7fd51d7caf61862edf3c1b1cfe"
+  },
+  {
+   "path": "ENVIRONMENT_PROBE.json",
+   "bytes": 2935,
+   "sha256": "954b8a2198253c013c0f1bb97e5f149788c84a5df5153624071f14633326993b"
+  },
+  {
+   "path": "hip_blit_failure.txt",
+   "bytes": 755,
+   "sha256": "6da9aa54cd9bcdc29edfc505024ef23293fda9680d5d638cfb686dc03ae20938"
+  },
+  {
+   "path": "i8a8_probe.r714.out",
+   "bytes": 2728,
+   "sha256": "9f7699c2929b28771ceefbfe4f9d7746b3abd6c522d7de0f15ba08ef80261828"
+  },
+  {
+   "path": "i8a8_probe_runner.hip",
+   "bytes": 7819,
+   "sha256": "da669a5c0f18d39c806629d1a5fe6546562f8356940f9a185d4ff1da17b2410e"
+  },
+  {
+   "path": "r3d_gemm_i8a8.gfx1100.disasm.txt",
+   "bytes": 697680,
+   "sha256": "70c8f530c61fbd20c8fc1872562f8273743f43f9f4a08870904993e2ef6b19b4"
+  },
+  {
+   "path": "r3d_gemm_i8a8.gfx1100.o",
+   "bytes": 57152,
+   "sha256": "b63bd1bd5050c90b58a61a78fd81e4c142cab28ea8914218c0b62b79bd44329b"
+  },
+  {
+   "path": "rad_container_header.json",
+   "bytes": 15787,
+   "sha256": "5488ddcaa1a6eaf71b430ab0d4c70142daf3cbb556da12e576fdce356b04808c"
+  },
+  {
+   "path": "wmma_intrinsic.gfx1100.disasm.txt",
+   "bytes": 3024,
+   "sha256": "893023de1ffeec17d91fb38d944a603ba8e2dd91bba5fd70892580935793d2e3"
+  },
+  {
+   "path": "wmma_intrinsic.gfx1100.o",
+   "bytes": 3744,
+   "sha256": "c35efa6556e9bea746081d112a0b4b3c46964c2698a04e7a8b29d668110f7a6c"
+  },
+  {
+   "path": "wmma_intrinsic_probe.hip",
+   "bytes": 520,
+   "sha256": "3daa7c26b96111132b51a0ff3a448990845b0c6959e52426501c35911d0ef6fb"
+  }
+ ]
+}

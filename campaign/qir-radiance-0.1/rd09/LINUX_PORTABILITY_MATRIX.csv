@@ -1,0 +1,10 @@
+component,linux_ready,gfx1100_ready,evidence,blocker
+radiance engine build,yes (upstream),n/a,README.md:182-183,
+libr3d (LLM rows),yes,yes,libr3d/README.md,
+libr3d (Qwen-Image ops),yes,no,RDNA3_KERNEL_COVERAGE.csv,17/17 missing
+qwenimage21 plugin,yes,no,qwenimage21.cpp:1355,needs missing ops
+IQ8R container load,yes (format),no,rad_container_header.json,graph cannot build
+VAE conv2d_nhwc,yes (libr4d),no,r4d_rows.cpp:10990,no libr3d row
+external conditioning,no,no,RD02,engine patch required
+CPU OpenVINO TE,not installed,n/a,RD03,artifact absent
+Windows host,no,no,ENVIRONMENT_PROBE.json,Radiance is Linux-only

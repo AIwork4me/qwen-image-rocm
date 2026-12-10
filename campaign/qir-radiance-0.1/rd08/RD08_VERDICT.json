@@ -1,0 +1,8 @@
+{
+ "schema": "qir-radiance-rd08-verdict/1",
+ "engine_profiling": "NOT_EXECUTED",
+ "kernel_level_hotspot": "i8a8 GEMM is reuse-limited at 43.7-61.3 TOPS (1024) / 49.8-57.0 TOPS (2048)",
+ "legacy_kernel_reuse": "intrinsic and exact-i32 group law yes; layout/rotation/scale no",
+ "optimization_performed": false,
+ "conclusion": "No Radiance kernel was modified. The dominant blocker is the missing gfx1100 image op set, not a tuneable kernel; a GEMM tile/reuse project should wait until the model can execute."
+}

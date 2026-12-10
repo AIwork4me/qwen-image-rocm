@@ -1,0 +1,8 @@
+{
+ "schema": "qir-radiance-rd04-verdict/1",
+ "whole_vae_status": "ALREADY_OPTIMIZED_UPSTREAM",
+ "vae_exact_status": "NOT_EXECUTED",
+ "vae_speedup": null,
+ "gfx1100_vae_executable": false,
+ "conclusion": "Radiance's Qwen-Image 2.1 VAE is already a Conv2D graph, so the prior Conv3D->Conv2D opportunity has no target. The gfx1100 kernel library cannot dispatch its convolutions at all, so no decoder A/B is possible here."
+}

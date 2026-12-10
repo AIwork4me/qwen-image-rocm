@@ -1,0 +1,7 @@
+{
+ "schema": "qir-radiance-rd09-verdict/1",
+ "transfer_poc_status": "IMPLEMENTED_AS_EVIDENCE_AND_BLOCKER_REPORT",
+ "runnable_hybrid_entrypoint": false,
+ "linux_quickstart_provided": true,
+ "conclusion": "A precise, reproducible transfer package exists: source/model locks, the real gfx1100 INT8 WMMA measurement, the missing-op inventory and a Linux quickstart. No runnable hybrid entry point is claimed because the engine cannot execute this model on gfx1100."
+}

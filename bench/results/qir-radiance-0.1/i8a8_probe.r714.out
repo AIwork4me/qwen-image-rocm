@@ -1,0 +1,16 @@
+{"device":"AMD Radeon RX 7900 XTX","gcnArchName":"gfx1100","cu":48,"clock_khz":2304000,"mem_GiB":23.98}
+{"tag":"smoke_m1","M":1,"N":128,"K":256,"ms":0.0107,"tops":0.01,"check":true,"checked":8,"bad":0,"max_abs":0.000e+00,"max_rel":0.000e+00,"ref_abs_max":2.393e-01,"hip_err":0}
+{"tag":"smoke_m16","M":16,"N":256,"K":512,"ms":0.0169,"tops":0.25,"check":true,"checked":64,"bad":0,"max_abs":0.000e+00,"max_rel":0.000e+00,"ref_abs_max":3.320e-01,"hip_err":0}
+{"tag":"smoke_m17","M":17,"N":256,"K":512,"ms":0.0254,"tops":0.18,"check":true,"checked":64,"bad":0,"max_abs":0.000e+00,"max_rel":0.000e+00,"ref_abs_max":4.141e-01,"hip_err":0}
+{"tag":"smoke_m128","M":128,"N":256,"K":512,"ms":0.0485,"tops":0.69,"check":true,"checked":64,"bad":0,"max_abs":0.000e+00,"max_rel":0.000e+00,"ref_abs_max":3.340e-01,"hip_err":0}
+{"tag":"smoke_m512","M":512,"N":1024,"K":1024,"ms":0.0879,"tops":12.22,"check":false,"checked":0,"bad":0,"max_abs":0.000e+00,"max_rel":0.000e+00,"ref_abs_max":0.000e+00,"hip_err":0}
+{"tag":"te_qkv_1024","M":1024,"N":6144,"K":4096,"ms":1.1047,"tops":46.66,"check":false,"checked":0,"bad":0,"max_abs":0.000e+00,"max_rel":0.000e+00,"ref_abs_max":0.000e+00,"hip_err":0}
+{"tag":"dit_qkv_1024","M":4096,"N":12288,"K":4096,"ms":9.4461,"tops":43.65,"check":false,"checked":0,"bad":0,"max_abs":0.000e+00,"max_rel":0.000e+00,"ref_abs_max":0.000e+00,"hip_err":0}
+{"tag":"dit_gateup_1024","M":4096,"N":24576,"K":4096,"ms":15.0400,"tops":54.83,"check":false,"checked":0,"bad":0,"max_abs":0.000e+00,"max_rel":0.000e+00,"ref_abs_max":0.000e+00,"hip_err":0}
+{"tag":"dit_down_1024","M":4096,"N":4096,"K":12288,"ms":8.6754,"tops":47.53,"check":false,"checked":0,"bad":0,"max_abs":0.000e+00,"max_rel":0.000e+00,"ref_abs_max":0.000e+00,"hip_err":0}
+{"tag":"dit_attnout_1024","M":4096,"N":4096,"K":4096,"ms":2.2437,"tops":61.25,"check":false,"checked":0,"bad":0,"max_abs":0.000e+00,"max_rel":0.000e+00,"ref_abs_max":0.000e+00,"hip_err":0}
+{"tag":"dit_qkv_2048","M":16384,"N":12288,"K":4096,"ms":30.8620,"tops":53.44,"check":false,"checked":0,"bad":0,"max_abs":0.000e+00,"max_rel":0.000e+00,"ref_abs_max":0.000e+00,"hip_err":0}
+{"tag":"dit_gateup_2048","M":16384,"N":24576,"K":4096,"ms":57.8301,"tops":57.04,"check":false,"checked":0,"bad":0,"max_abs":0.000e+00,"max_rel":0.000e+00,"ref_abs_max":0.000e+00,"hip_err":0}
+{"tag":"dit_down_2048","M":16384,"N":4096,"K":12288,"ms":31.2208,"tops":52.83,"check":false,"checked":0,"bad":0,"max_abs":0.000e+00,"max_rel":0.000e+00,"ref_abs_max":0.000e+00,"hip_err":0}
+{"tag":"dit_attnout_2048","M":16384,"N":4096,"K":4096,"ms":11.0345,"tops":49.82,"check":false,"checked":0,"bad":0,"max_abs":0.000e+00,"max_rel":0.000e+00,"ref_abs_max":0.000e+00,"hip_err":0}
+{"done":true,"fails":0}

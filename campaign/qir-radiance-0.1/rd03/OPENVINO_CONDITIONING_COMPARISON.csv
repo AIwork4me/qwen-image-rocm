@@ -1,0 +1,4 @@
+source,shape,dtype,max_abs,rmse,cosine,nonfinite,mask_identity,status
+radiance_native_te,,,,,,,,NOT_EXECUTED
+reference_te,,,,,,,,NOT_EXECUTED
+openvino_cpu_te,,,,,,,,NOT_AVAILABLE

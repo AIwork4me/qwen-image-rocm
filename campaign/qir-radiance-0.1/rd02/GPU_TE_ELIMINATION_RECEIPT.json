@@ -1,0 +1,11 @@
+{
+ "schema": "qir-radiance-gpu-te-elimination/1",
+ "status": "NOT_EXECUTED",
+ "gpu_te_eliminated": false,
+ "reason": "no external conditioning path and no placement option; the engine cannot run here",
+ "te_weight_groups": {
+  "kGrpTxtIn": 1000,
+  "note": "TE layers 0.. are movement units; no text-encoder-placement option exists"
+ },
+ "static_savings_if_te_never_loaded_gib": 7.66
+}

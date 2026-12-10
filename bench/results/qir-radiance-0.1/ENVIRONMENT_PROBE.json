@@ -1,0 +1,16 @@
+﻿{
+    "generated_at":  "2026-12-10T17:48:07+08:00",
+    "host":  "{\"Manufacturer\":\"Gigabyte Technology Co., Ltd.\",\"Model\":\"B760M AORUS ELITE\",\"TotalPhysicalMemory\":34115710976}",
+    "os":  "{\"Caption\":\"Microsoft Windows 11 Pro\",\"Version\":\"10.0.26300\",\"BuildNumber\":\"26300\"}",
+    "gpu":  "{\"Name\":\"AMD Radeon RX 7900 XTX\",\"DriverVersion\":\"32.0.32029.2010\",\"AdapterRAM\":4293918720,\"PNPDeviceID\":\"PCI\\\\VEN_1002\\u0026DEV_744C\\u0026SUBSYS_0E3B1002\\u0026REV_C8\\\\6\\u002613FD3BF3\\u00260\\u002600000008\"}",
+    "is_admin":  false,
+    "wsl_status":  "wsl : *g�[ň\u0002�(u�N \u0000L\u0000i\u0000n\u0000u\u0000x\u0000 \u0000�v \u0000W\u0000i\u0000n\u0000d\u0000o\u0000w\u0000s\u0000 \u0000P[�|�~\u00020�S\u001a�ǏЏL� \u0000\u001c w\u0000s\u0000l\u0000.\u0000e\u0000x\u0000e\u0000 \u0000-\u0000-\u0000i\u0000n\u0000s\u0000t\u0000a\u0000l\u0000l\u0000\u001d  \u0000ۏL��[ň\u00020\r\n所在位置 行:24 字符: 21\r\n+ $probe.wsl_status=((wsl --status 2\u003e\u00261 | Out-String).Trim())\r\n+                     ~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (*g�[ň\u0002�(u�N \u0000L\u0000...\u0000l\u0000\u001d  \u0000ۏL��[ň\u00020:String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError\r\n \r\n\u0000\r\n\u0000\r\n\u0000\tgsQ��~�Oo`\f������ \u0000h\u0000t\u0000t\u0000p\u0000s\u0000:\u0000/\u0000/\u0000a\u0000k\u0000a\u0000.\u0000m\u0000s\u0000/\u0000w\u0000s\u0000l\u0000i\u0000n\u0000s\u0000t\u0000a\u0000l\u0000l\u0000\r\n\u0000\r\n\u0000\r\n\u0000",
+    "wsl_list":  "wsl : *g�[ň\u0002�(u�N \u0000L\u0000i\u0000n\u0000u\u0000x\u0000 \u0000�v \u0000W\u0000i\u0000n\u0000d\u0000o\u0000w\u0000s\u0000 \u0000P[�|�~\u00020�S\u001a�ǏЏL� \u0000\u001c w\u0000s\u0000l\u0000.\u0000e\u0000x\u0000e\u0000 \u0000-\u0000-\u0000i\u0000n\u0000s\u0000t\u0000a\u0000l\u0000l\u0000\u001d  \u0000ۏL��[ň\u00020\r\n所在位置 行:25 字符: 19\r\n+ $probe.wsl_list=((wsl -l -v 2\u003e\u00261 | Out-String).Trim())\r\n+                   ~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (*g�[ň\u0002�(u�N \u0000L\u0000...\u0000l\u0000\u001d  \u0000ۏL��[ň\u00020:String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError\r\n \r\n\u0000\r\n\u0000\r\n\u0000\tgsQ��~�Oo`\f������ \u0000h\u0000t\u0000t\u0000p\u0000s\u0000:\u0000/\u0000/\u0000a\u0000k\u0000a\u0000.\u0000m\u0000s\u0000/\u0000w\u0000s\u0000l\u0000i\u0000n\u0000s\u0000t\u0000a\u0000l\u0000l\u0000\r\n\u0000\r\n\u0000\r\n\u0000",
+    "wsl_exit":  1,
+    "docker":  null,
+    "hypervisor_present":  true,
+    "cpu":  "{\"Name\":\"13th Gen Intel(R) Core(TM) i7-13700K\",\"NumberOfCores\":16,\"NumberOfLogicalProcessors\":24}",
+    "ram_gib":  31.77,
+    "free_disk_gib":  168.42,
+    "python_torch_102":  "2.14.0+rocm10.2.0 7.17.26434 True"
+}

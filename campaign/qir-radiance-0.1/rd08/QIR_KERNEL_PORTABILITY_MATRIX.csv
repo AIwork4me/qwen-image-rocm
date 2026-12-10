@@ -1,0 +1,9 @@
+dimension,QIR-KERNEL-1.1 (prior),Radiance IQ8R (be9bcf82),portable,note
+matrix instruction,v_wmma_i32_16x16x16_iu8,v_wmma_i32_16x16x16_iu8,yes,same gfx11 builtin
+LDS layout,XOR swizzle,pitch 33 dwords (33 mod 32 = 1),no,different bank-free scheme
+weight rotation,ConvRot (prior),FWHT128 (unnormalised Hadamard),no,different transform and scale fold
+scale group,per-group (prior registry),"u8 per 128 + bf16 scale2, recipe group 256",no,"layout/semantics must be re-derived, not copied"
+activation quantiser,INT8 fused,had_quant_act_i8g / gated_had_quant_i8g,partial,"same dtype, different rotation and scale"
+accumulator,i32 exact group sub-sum,i32 exact group sub-sum,yes,same exactness law
+epilogue,prior fused QKV/gate,"f32 group term, bf16 store",no,different fusion boundary
+target GPU,gfx1100 research kernels,gfx1100 libr3d LLM rows only,no,the image-generation op set is absent

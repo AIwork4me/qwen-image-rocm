@@ -1,0 +1,37 @@
+﻿
+C:\Users\Rocm\Desktop\Meng\work\hip_probe\wmma_probe.o.0.hip-amdgcn-amd-amdhsa--gfx1100:	file format elf64-amdgpu
+	.amdgcn_target "amdgpu-amd-amdhsa-unknown-gfx1100"
+
+Disassembly of section .text:
+
+0000000000001700 <_Z5probePKiS0_Pi>:
+	s_clause 0x1                                               // 000000001700: BF850001
+	s_load_b128 s[4:7], s[0:1], null                           // 000000001704: F4080100 F8000000
+	s_load_b64 s[8:9], s[0:1], 0x10                            // 00000000170C: F4040200 F8000010
+	s_waitcnt lgkmcnt(0)                                       // 000000001714: BF89FC07
+	s_load_b128 s[0:3], s[4:5], null                           // 000000001718: F4080002 F8000000
+	s_load_b128 s[4:7], s[6:7], null                           // 000000001720: F4080103 F8000000
+	s_waitcnt lgkmcnt(0)                                       // 000000001728: BF89FC07
+	v_dual_mov_b32 v0, 0 :: v_dual_mov_b32 v11, s2             // 00000000172C: CA100080 000A0002
+	s_delay_alu instid0(VALU_DEP_1)                            // 000000001734: BF870001
+	v_dual_mov_b32 v1, v0 :: v_dual_mov_b32 v12, s3            // 000000001738: CA100100 010C0003
+	v_dual_mov_b32 v2, v0 :: v_dual_mov_b32 v9, s0             // 000000001740: CA100100 02080000
+	v_dual_mov_b32 v3, v0 :: v_dual_mov_b32 v10, s1            // 000000001748: CA100100 030A0001
+	v_dual_mov_b32 v4, v0 :: v_dual_mov_b32 v15, s6            // 000000001750: CA100100 040E0006
+	v_dual_mov_b32 v5, v0 :: v_dual_mov_b32 v16, s7            // 000000001758: CA100100 05100007
+	v_dual_mov_b32 v6, v0 :: v_dual_mov_b32 v13, s4            // 000000001760: CA100100 060C0004
+	v_dual_mov_b32 v7, v0 :: v_dual_mov_b32 v14, s5            // 000000001768: CA100100 070E0005
+	s_delay_alu instid0(VALU_DEP_1) | instskip(NEXT) | instid1(VALU_DEP_4)// 000000001770: BF870211
+	v_dual_mov_b32 v8, v7 :: v_dual_mov_b32 v7, v6             // 000000001774: CA100107 08060106
+	v_mov_b32_e32 v6, v5                                       // 00000000177C: 7E0C0305
+	v_mov_b32_e32 v5, v4                                       // 000000001780: 7E0A0304
+	v_mov_b32_e32 v4, v3                                       // 000000001784: 7E080303
+	v_mov_b32_e32 v3, v2                                       // 000000001788: 7E060302
+	v_mov_b32_e32 v2, v1                                       // 00000000178C: 7E040301
+	v_mov_b32_e32 v1, v0                                       // 000000001790: 7E020300
+	s_delay_alu instid0(VALU_DEP_1)                            // 000000001794: BF870001
+	v_wmma_i32_16x16x16_iu8 v[1:8], v[9:12], v[13:16], v[1:8] neg_lo:[1,1,0]// 000000001798: CC444001 7C061B09
+	s_clause 0x1                                               // 0000000017A0: BF850001
+	global_store_b128 v0, v[5:8], s[8:9] offset:16             // 0000000017A4: DC760010 00080500
+	global_store_b128 v0, v[1:4], s[8:9]                       // 0000000017AC: DC760000 00080100
+	s_endpgm                                                   // 0000000017B4: BFB00000

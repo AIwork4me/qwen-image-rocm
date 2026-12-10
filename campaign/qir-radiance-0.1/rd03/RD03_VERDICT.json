@@ -1,0 +1,7 @@
+{
+ "schema": "qir-radiance-rd03-verdict/1",
+ "openvino_cpu_te_status": "NOT_AVAILABLE",
+ "real_hybrid_e2e_status": "NOT_EXECUTED",
+ "marker": "OPENVINO_HYBRID_INTEGRATION_PENDING",
+ "conclusion": "No hybrid path is claimed; the frozen-conditioning GPU pipeline was not run either (RD02)."
+}

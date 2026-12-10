@@ -1,0 +1,13 @@
+arm,engine,precision,resolution,steps,e2e_s,dit_s,vae_s,note,src_evidence
+A,ComfyUI Stock BF16,bf16,1024x1024,24,46.67,,,cold E2E incl. model load; --cache-none,2
+A,ComfyUI Stock BF16,bf16,1024x1024,24,58.94,,,cold E2E incl. model load; --cache-none,2
+A,ComfyUI Stock BF16,bf16,1024x1024,24,60.31,,,cold E2E incl. model load; --cache-none,2
+A,ComfyUI Stock BF16,bf16,1024x1024,24,61.08,,,cold E2E incl. model load; --cache-none,2
+A,ComfyUI Stock BF16,bf16,2048x2048,24,223.17,,,cold E2E incl. model load,2
+A,ComfyUI Stock BF16,bf16,2048x2048,40,355.47,,,cold E2E incl. model load,2
+A,ComfyUI Stock BF16,bf16,1920x1088,40,135.43,,,cold E2E incl. model load,2
+C,Radiance Stock IQ8R,iq8r,1024x1024,20,,,,NOT_EXECUTED: no Linux runtime; no gfx1100 image kernels,
+D,Radiance external conditioning,iq8r,1024x1024,20,,,,NOT_EXECUTED: no injection path,
+E,Radiance + CPU OpenVINO,iq8r,1024x1024,20,,,,NOT_EXECUTED: OpenVINO absent,
+C,Radiance Stock IQ8R,iq8r,2048x2048,40,,,,NOT_EXECUTED,
+D,Radiance external conditioning,iq8r,2048x2048,40,,,,NOT_EXECUTED,

@@ -1,0 +1,15 @@
+{
+ "schema": "qir-radiance-first-image/1",
+ "status": "NOT_GENERATED",
+ "image_sha256": null,
+ "blocking_reasons": [
+  "NO_LINUX_RUNTIME: the Radiance server cannot execute on this Windows host",
+  "NO_GFX1100_IMAGE_KERNELS: libr3d has 0/17 generator ops for qwenimage21"
+ ],
+ "not_a_model_failure": true,
+ "kernel_level_int8_wmma_proven": true,
+ "evidence": [
+  "rd00/RD00_VERDICT.json",
+  "rd01/INT8_WMMA_ISA_EVIDENCE.md"
+ ]
+}

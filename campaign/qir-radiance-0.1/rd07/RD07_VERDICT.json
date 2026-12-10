@@ -1,0 +1,16 @@
+{
+ "schema": "qir-radiance-rd07-verdict/1",
+ "dedicated_peak_bytes": null,
+ "shared_peak_bytes": null,
+ "memory_22g_status": "NOT_ACHIEVABLE_AT_2048_BY_STATIC_ESTIMATE",
+ "continuous_request_status": "NOT_EXECUTED",
+ "static_estimate": {
+  "weights_gib": 16.13,
+  "engine_8192_token_grant_gib": 29.7,
+  "1024_gib": "24.4-25.4 (marginal)",
+  "1024_with_te_removed_gib": "16.8-17.8",
+  "2048_gib": "45.3-46.3",
+  "2048_with_te_removed_gib": "37.7-38.7 (still no)"
+ },
+ "conclusion": "The engine's own README states a 8192-token Qwen-Image grant of 29.7 GiB on one card; 1024x1024 (4096 tokens) lands at ~24-25 GiB with this container, i.e. at or over the 24 GB limit, and 2048x2048 (16384 tokens) needs ~45 GiB. Removing the TE (7.66 GiB) makes 1024x1024 comfortable but still leaves 2048x2048 at ~38 GiB. This is a static estimate from the engine's published budget, not a measured peak; the engine never ran."
+}

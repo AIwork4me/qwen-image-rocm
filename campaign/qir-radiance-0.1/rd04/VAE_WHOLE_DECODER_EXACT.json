@@ -1,0 +1,6 @@
+{
+ "schema": "qir-radiance-vae-exact/1",
+ "status": "NOT_EXECUTED",
+ "reason": "no gfx1100 conv2d_nhwc/group_norm/attn_dense rows; no engine run",
+ "upstream_form": "VAE_CONV_2D (already Conv2D)"
+}

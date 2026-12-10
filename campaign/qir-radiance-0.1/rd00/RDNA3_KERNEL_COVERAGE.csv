@@ -1,0 +1,32 @@
+op,role,libr3d_refs,libr4d_refs,libhalo_refs,libavx_refs,rdna3_status,blocks_qwen_image
+attn_prefix_self,conditioning prefix attention (COND + DENOISE),0,2,2,8,MISSING_IN_LIBR3D,blocking
+attn_dense,dense self-attention,0,21,19,9,MISSING_IN_LIBR3D,blocking
+conv2d_nhwc,VAE convolution,0,2,2,8,MISSING_IN_LIBR3D,blocking
+group_norm,VAE GroupNorm,0,6,6,7,MISSING_IN_LIBR3D,blocking
+gate_add,DiT gated residual,0,2,2,6,MISSING_IN_LIBR3D,blocking
+ln_mod,DiT LayerNorm + modulation,0,2,2,5,MISSING_IN_LIBR3D,blocking
+qk_norm_rope,QK RMSNorm + 3-axis RoPE,0,2,2,16,MISSING_IN_LIBR3D,blocking
+timestep_embed,timestep MLP,0,3,3,4,MISSING_IN_LIBR3D,blocking
+to_rgba8,RGBA8 conversion,0,2,2,4,MISSING_IN_LIBR3D,blocking
+flow_euler,flow-matching Euler step,0,2,2,4,MISSING_IN_LIBR3D,blocking
+chan_affine,per-channel affine,0,3,3,3,MISSING_IN_LIBR3D,blocking
+l2norm_chan,VAE channel L2 norm,0,2,2,4,MISSING_IN_LIBR3D,blocking
+gemm_nt_bias,VAE 1x1 linear with bias,0,3,3,6,MISSING_IN_LIBR3D,blocking
+lane_gather,latent lane gather,0,2,2,3,MISSING_IN_LIBR3D,blocking
+lane_store,latent lane store,0,2,2,4,MISSING_IN_LIBR3D,blocking
+randn_lanes,Philox latent noise,0,3,3,4,MISSING_IN_LIBR3D,blocking
+scatter_add_rows,vision deepstack scatter-add,0,2,2,5,MISSING_IN_LIBR3D,blocking
+add,elementwise,4,23,22,21,PRESENT,
+mul,elementwise,4,17,16,16,PRESENT,
+rmsnorm,normalisation,4,5,4,9,PRESENT,
+gemm_nt,linear (bf16),6,10,6,16,PRESENT,
+gemm_nt_q,quantised linear (i8a8/i8a8h),16,29,34,32,PRESENT,
+quant_act_i8g,activation quantiser (i8a8),3,10,9,5,PRESENT,
+embed_lookup,embedding,3,3,3,4,PRESENT,
+rope,rotation,3,3,3,15,PRESENT,
+kv_store,KV cache store,5,6,8,5,PRESENT,
+gather_rows,row gather,4,3,3,4,PRESENT,
+scatter_rows,row scatter,3,3,3,4,PRESENT,
+softmax,attention,3,0,0,6,PRESENT,
+cast,dtype cast,9,6,6,13,PRESENT,
+silu,activation,15,49,49,32,PRESENT,

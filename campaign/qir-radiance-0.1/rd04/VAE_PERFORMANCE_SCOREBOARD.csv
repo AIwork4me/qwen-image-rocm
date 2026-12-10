@@ -1,0 +1,4 @@
+arm,latency_ms,peak_mib,float_exact,rgba_exact,status
+stock_radiance_vae_gfx1201,,,,,NOT_EXECUTED
+optimized_radiance_vae,,,,,NOT_APPLICABLE_ALREADY_2D
+gfx1100_radiance_vae,,,,,NOT_EXECUTABLE_MISSING_KERNELS

@@ -1,0 +1,6 @@
+configuration,weights_gib,kv_gib,workspace_gib,total_gib,fits_24gb,basis
+1024x1024 (4096 tok),16.13,6.8,1.5-2.5,24.4-25.4,marginal,engine README: 8192-token grant is 29.7 GiB incl. weights
+"1024x1024, TE not resident",8.47,6.8,1.5-2.5,16.8-17.8,yes (estimate),requires RD02 engine patch
+2048x2048 (16384 tok),16.13,27.2,2-3,45.3-46.3,no,4x the 4096-token cache
+"2048x2048, TE not resident",8.47,27.2,2-3,37.7-38.7,no,TE removal alone does not make 2048^2 fit
+default max-model-len 33600,16.13,55.8,2-3,74-75,no,README: 55.8 GiB on one card

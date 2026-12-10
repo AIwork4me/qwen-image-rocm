@@ -1,0 +1,13 @@
+{
+ "schema": "qir-radiance-internal-vs-external/1",
+ "status": "NOT_EXECUTED",
+ "reason": "the engine cannot run on this host and has no external conditioning input",
+ "A_internal": {
+  "status": "NOT_EXECUTED"
+ },
+ "B_external": {
+  "status": "NOT_EXECUTED"
+ },
+ "compared": [],
+ "exact_target": "bit-identical A/B (Contract E for the VAE/data-layout subset; Contract R for IQ8R)"
+}

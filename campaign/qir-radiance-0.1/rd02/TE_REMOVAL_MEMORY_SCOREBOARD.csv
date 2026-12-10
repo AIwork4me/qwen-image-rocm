@@ -1,0 +1,7 @@
+component,tensors,bytes,gib,removable_in_t2i,measured
+TE IQ8R linears,144,6975700992,6.5,True,False
+TE bf16 (embedding etc.),145,1245267968,1.16,True,False
+vision tower bf16,351,1152776672,1.07,True,False
+DiT IQ8R,128,7009468416,6.53,False,False
+DiT bf16 (txt_in/img_in/t_mlp/...),70,204488704,0.19,False,False
+VAE bf16,226,661974376,0.62,False,False

@@ -1,0 +1,18 @@
+{
+ "schema": "qir-radiance-rd00-verdict/1",
+ "verdict": "GFX1100_IMAGE_GENERATION_UNSUPPORTED",
+ "source_locked": true,
+ "model_format_recognized": true,
+ "model_container_arch_id": "qwenimage21",
+ "engine_supports_arch_plugin": true,
+ "gfx1100_kernel_rows_for_qwen_image": "0 of 17 required generator ops",
+ "libr3d_declares_conv2d_nhwc": false,
+ "libr3d_declares_attn_prefix_self": false,
+ "libr3d_declares_group_norm": false,
+ "kernel_selection_refusal": "core/build/rad_builder.cpp:556",
+ "conclusion": "Radiance at be9bcf82 can load the container format and knows the qwenimage21 architecture, but cannot build the Qwen-Image graph on gfx1100: libr3d has no rows for the 17 image-generation ops the plugin declares. The model is served by libr4d on RDNA4 and libhalo on gfx1151 only. No image can be generated on a 7900 XTX without porting that op set.",
+ "next": [
+  "port the 17 generator ops to libr3d, or",
+  "target RDNA4 (gfx1201, 32 GB) on Linux"
+ ]
+}

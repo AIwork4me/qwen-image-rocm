@@ -1,0 +1,9 @@
+kernel_row,case,M,N,K,ms,tops,bottleneck_class,note
+gemm_nt_q_i8a8,dit_qkv_1024,4096,12288,4096,9.4461,43.65,memory/reuse-limited,kernel-level; no engine trace
+gemm_nt_q_i8a8,dit_gateup_1024,4096,24576,4096,15.0400,54.83,memory/reuse-limited,kernel-level; no engine trace
+gemm_nt_q_i8a8,dit_down_1024,4096,4096,12288,8.6754,47.53,memory/reuse-limited,kernel-level; no engine trace
+gemm_nt_q_i8a8,dit_attnout_1024,4096,4096,4096,2.2437,61.25,compute,kernel-level; no engine trace
+gemm_nt_q_i8a8,dit_qkv_2048,16384,12288,4096,30.8620,53.44,memory/reuse-limited,kernel-level; no engine trace
+gemm_nt_q_i8a8,dit_gateup_2048,16384,24576,4096,57.8301,57.04,memory/reuse-limited,kernel-level; no engine trace
+gemm_nt_q_i8a8,dit_down_2048,16384,4096,12288,31.2208,52.83,memory/reuse-limited,kernel-level; no engine trace
+gemm_nt_q_i8a8,dit_attnout_2048,16384,4096,4096,11.0345,49.82,memory/reuse-limited,kernel-level; no engine trace

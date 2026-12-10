@@ -1,0 +1,10 @@
+{
+ "schema": "qir-radiance-rd02-verdict/1",
+ "conditioning_contract_derived": true,
+ "external_conditioning_supported": false,
+ "external_conditioning_exact_status": "NOT_EXECUTED",
+ "gpu_text_encoder_eliminated": false,
+ "te_static_memory_saving_gib": 7.66,
+ "te_plus_vision_gib": 8.73,
+ "conclusion": "External conditioning is the architecturally correct way to remove ~7.66 GiB of TE residency (8.73 GiB with the vision tower) and make 1024x1024 comfortable in 24 GB, but Radiance has no injection path: the conditioning is produced inside the graph and the prefix KV is computed by the DiT. An engine patch is required before any A/B can be attempted."
+}

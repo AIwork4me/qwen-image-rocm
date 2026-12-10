@@ -1,0 +1,36 @@
+{
+ "schema": "qir-radiance-source-lock/1",
+ "mission": "QIR-RADIANCE-0.1",
+ "repo": "https://github.com/elestril/radiance",
+ "upstream": "https://codeberg.org/StillDeadcode/radiance",
+ "fork_description": "Fork of codeberg.org/StillDeadcode/radiance: gfx1100 (RDNA3) kernel work",
+ "branch": "main",
+ "commit": "be9bcf820d64efac4bb60975dd13c68537d2da58",
+ "commit_date": "2026-11-24T03:52:52Z",
+ "commit_subject": "libr3d: validate reversible expert rows in the self-test",
+ "source_tarball_url": "https://codeload.github.com/elestril/radiance/tar.gz/refs/heads/main",
+ "source_tarball_sha256": "3112ab0c91abb4946da9bf1814ee28d8fc7ea603994a723ed92b6cb31bb6bf3c",
+ "license": "Apache-2.0",
+ "plugin_abi": 43,
+ "build_requirements": {
+  "os": "Linux",
+  "compiler": "C++20 (clang from ROCm 10.1 tested)",
+  "cmake": ">=3.21",
+  "ninja": true,
+  "rocm": [
+   "10.1",
+   "7.2"
+  ],
+  "source": "README.md:182-183"
+ },
+ "device_libraries": {
+  "libr3d": "gfx1100/gfx1101/gfx1102/gfx1103/gfx1150/gfx1151/gfx11-generic (^gfx11)",
+  "libr4d": "gfx1200/gfx1201 (^gfx12)",
+  "libhalo": "gfx1151 only"
+ },
+ "image_model": {
+  "arch_id": "qwenimage21",
+  "plugin": "arch/qwenimage21/qwenimage21.cpp",
+  "declared_generator": true
+ }
+}

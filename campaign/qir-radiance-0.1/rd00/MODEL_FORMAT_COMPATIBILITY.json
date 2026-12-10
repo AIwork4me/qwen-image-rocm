@@ -1,0 +1,71 @@
+{
+ "schema": "qir-radiance-model-format/1",
+ "model_repo": "StillDeadcode/radiance-qwen-image-2.1-iq8r",
+ "revision": "6f3ec954c804fa20a43c7219e4db83e66dd1cb77",
+ "file": "qwen-image-2.1-iq8r.rad",
+ "file_bytes": 17324531712,
+ "file_sha256": "17408d66e20d814576360d1935e442339a249a6066767588549b12f299d3f866",
+ "container": {
+  "magic": "RAD1 (0x31444152)",
+  "format_version": 2,
+  "header_bytes": 248,
+  "directory_entry_bytes": 136,
+  "max_rank": 6,
+  "arch_id": "qwenimage21",
+  "model_name": "qwenimage21",
+  "quant": "",
+  "created_by": "rad-convert Nov  9 2026 from Qwen/Qwen-Image-2.1",
+  "dir_count": 1067,
+  "plane_count": 1611,
+  "enc_count": 2,
+  "vocab_bytes": 2576376,
+  "data_bytes": 17318240256
+ },
+ "recipe": "te.blk.*.attn_qkv.weight rtn codes=i8 group=256 scale=u8 scale2=bf16 block2=1x* transform=fwht128 clamp=sym rule=search\nte.blk.*.attn_output.weight rtn codes=i8 group=256 scale=u8 scale2=bf16 block2=1x* transform=fwht128 clamp=sym rule=search\nte.blk.*.ffn_gate_up.weight rtn codes=i8 group=256 scale=u8 scale2=bf16 block2=1x* transform=fwht128 clamp=sym rule=search\nte.blk.*.ffn_down.weight rtn codes=i8 group=256 scale=u8 scale2=bf16 block2=1x* transform=fwht128 clamp=sym rule=search\ndit.blk.*.attn_qkv.weight rtn codes=i8 group=256 scale=u8 scale2=bf16 block2=1x* transform=fwht128 clamp=sym rule=search\ndit.blk.*.attn_output.weight rtn codes=i8 group=256 scale=u8 scale2=bf16 block2=1x* transform=fwht128 clamp=sym rule=search\ndit.blk.*.ffn_gate_up.weight rtn codes=i8 group=256 scale=u8 scale2=bf16 block2=1x* transform=fwht128 clamp=sym rule=search\ndit.blk.*.ffn_down.weight rtn codes=i8 group=256 scale=u8 scale2=bf16 block2=1x* transform=fwht128 clamp=sym rule=search\nvae.* cast dtype=bf16\n",
+ "tensor_classes": {
+  "te_iq8r": {
+   "tensors": 144,
+   "bytes": 6975700992
+  },
+  "dit_iq8r": {
+   "tensors": 128,
+   "bytes": 7009468416
+  },
+  "te_bf16": {
+   "tensors": 145,
+   "bytes": 1245267968
+  },
+  "dit_bf16": {
+   "tensors": 70,
+   "bytes": 204488704
+  },
+  "vision_bf16": {
+   "tensors": 351,
+   "bytes": 1152776672
+  },
+  "vae_bf16": {
+   "tensors": 226,
+   "bytes": 661974376
+  },
+  "txt_bf16": {
+   "tensors": 3,
+   "bytes": 67117056
+  }
+ },
+ "iq8r_tensors_total": {
+  "tensors": 272,
+  "bytes": 13985169408
+ },
+ "compatibility": {
+  "container_recognized_by_engine": true,
+  "arch_plugin_present": true,
+  "loadable_on_gfx1100": false,
+  "reason": "the qwenimage21 graph needs 17 generator ops that libr3d does not declare"
+ },
+ "model_card_requirements": {
+  "engine": "radiance built from main after 1.17.0",
+  "steps": 40,
+  "cards_documented": "1 or 2 Radeon AI PRO R9700 (gfx1201, 32 GB)",
+  "license": "Qwen RESEARCH LICENSE (non-commercial)"
+ }
+}

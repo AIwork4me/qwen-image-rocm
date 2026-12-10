@@ -1,0 +1,8 @@
+op,role,libr3d,libr4d,libhalo,libavx,gfx1100_status
+conv2d_nhwc,VAE convolution,0,2,2,8,MISSING
+group_norm,VAE GroupNorm,0,6,6,7,MISSING
+l2norm_chan,mid-block channel norm,0,2,2,4,MISSING
+attn_dense,mid-block single-head attention,0,21,19,9,MISSING
+gemm_nt_bias,1x1 linear with bias,0,3,3,6,MISSING
+add,residual add,4,23,22,21,PRESENT
+mul,elementwise,4,17,16,16,PRESENT

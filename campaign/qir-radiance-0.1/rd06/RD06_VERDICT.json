@@ -1,0 +1,12 @@
+{
+ "schema": "qir-radiance-rd06-verdict/1",
+ "quantized_quality_status": "INCONCLUSIVE",
+ "allowed_label": "QUANTIZED_QUALITY_INCONCLUSIVE",
+ "vendor_psnr_db": {
+  "one_card": 32.6,
+  "two_cards": 34.1
+ },
+ "local_measurements": 0,
+ "contract_e_applies": false,
+ "conclusion": "No local IQ8R quality measurement is possible. The vendor's 32.6 dB is a cross-device claim against its own BF16 build, not a Contract-E or product qualification."
+}

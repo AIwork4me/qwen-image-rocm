@@ -1,0 +1,21 @@
+{
+ "schema": "qir-radiance-rd01-verdict/1",
+ "first_image_generated": false,
+ "first_image_status": "BLOCKED_BY_PLATFORM_AND_KERNEL_COVERAGE",
+ "actual_int8_wmma_verified": "KERNEL_LEVEL_ONLY",
+ "int8_wmma_instruction_count_in_object": 176,
+ "int8_wmma_dispatch_count_kernel_probe": 196,
+ "numerics_bit_exact_vs_reference": "200/200 outputs",
+ "int8_gemm_tops_range_1024": [
+  43.65,
+  61.25
+ ],
+ "int8_gemm_tops_range_2048": [
+  49.82,
+  57.04
+ ],
+ "int8_vs_prior_bf16_stock": "slower per operation (57 TOPS vs ~94.7 TFLOPS)",
+ "bf16_fallback_status": "not applicable: the i8a8 row has no bf16 fallback; the graph itself cannot be built",
+ "engine_level_dispatch": "NOT_EXECUTED",
+ "conclusion": "Native INT8 WMMA is real on gfx1100 and Radiance's i8a8 kernel is numerically exact, but it cannot be reached by Qwen-Image on this GPU, and it does not beat the prior BF16 stock GEMM per operation."
+}

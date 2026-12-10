@@ -1,0 +1,11 @@
+{
+ "schema": "qir-radiance-hybrid-image/1",
+ "status": "NOT_GENERATED",
+ "pipeline": "prompt -> CPU OpenVINO TE -> external conditioning -> Radiance IQ8R DiT -> VAE",
+ "blockers": [
+  "no OpenVINO",
+  "no external conditioning",
+  "no gfx1100 image kernels",
+  "no Linux runtime"
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "schema": "qir-radiance-quality-fixtures/1",
+ "status": "NOT_EXECUTED",
+ "planned_fixtures": 12,
+ "coverage": [
+  "portrait",
+  "product",
+  "architecture",
+  "complex scene",
+  "Chinese poster",
+  "English poster",
+  "detail texture",
+  "RGBA/alpha"
+ ],
+ "executed": 0,
+ "reference": "none (no IQ8R image can be generated on gfx1100)",
+ "vendor_reference": {
+  "source": "HF model card / docs/ARCHITECTURES.md:2230-2231",
+  "psnr_vs_bf16_one_card_db": 32.6,
+  "psnr_vs_bf16_two_cards_db": 34.1,
+  "fp8_db": [
+   28.1,
+   28.6
+  ]
+ }
+}

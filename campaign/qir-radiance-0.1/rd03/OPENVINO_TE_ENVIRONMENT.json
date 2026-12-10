@@ -1,0 +1,14 @@
+{
+ "schema": "qir-radiance-openvino-env/1",
+ "status": "NOT_AVAILABLE",
+ "openvino_installed": false,
+ "checked_interpreters": [
+  "C:\\Users\\Rocm\\Desktop\\Meng\\envs\\qir-native-rocm102\\Scripts\\python.exe",
+  "C:\\Users\\Rocm\\Desktop\\image\\phase2-comfyui\\.venv\\Scripts\\python.exe"
+ ],
+ "f0_private_adapter_accessible": false,
+ "model_revision": "UNKNOWN",
+ "tokenizer": "container BPE (Qwen template)",
+ "cpu_device": "Intel Core i7-13700K",
+ "reason": "no OpenVINO runtime and no authorised F0 adapter in this environment"
+}

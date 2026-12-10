@@ -1,0 +1,52 @@
+{
+ "schema": "qir-radiance-delivery-manifest/1",
+ "commit": "be9bcf820d64efac4bb60975dd13c68537d2da58",
+ "model_revision": "6f3ec954c804fa20a43c7219e4db83e66dd1cb77",
+ "files": [
+  {
+   "path": "bench/results/qir-radiance-0.1/ENVIRONMENT_PROBE.json",
+   "bytes": 2935
+  },
+  {
+   "path": "bench/results/qir-radiance-0.1/hip_blit_failure.txt",
+   "bytes": 755
+  },
+  {
+   "path": "bench/results/qir-radiance-0.1/i8a8_probe.r714.out",
+   "bytes": 2728
+  },
+  {
+   "path": "bench/results/qir-radiance-0.1/i8a8_probe_runner.hip",
+   "bytes": 7819
+  },
+  {
+   "path": "bench/results/qir-radiance-0.1/r3d_gemm_i8a8.gfx1100.disasm.txt",
+   "bytes": 697680
+  },
+  {
+   "path": "bench/results/qir-radiance-0.1/r3d_gemm_i8a8.gfx1100.o",
+   "bytes": 57152
+  },
+  {
+   "path": "bench/results/qir-radiance-0.1/rad_container_header.json",
+   "bytes": 15787
+  },
+  {
+   "path": "bench/results/qir-radiance-0.1/wmma_intrinsic.gfx1100.disasm.txt",
+   "bytes": 3024
+  },
+  {
+   "path": "bench/results/qir-radiance-0.1/wmma_intrinsic.gfx1100.o",
+   "bytes": 3744
+  },
+  {
+   "path": "bench/results/qir-radiance-0.1/wmma_intrinsic_probe.hip",
+   "bytes": 520
+  }
+ ],
+ "excluded": [
+  "model weights",
+  "customer images",
+  "private F0 source"
+ ]
+}
