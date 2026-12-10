@@ -1,0 +1,3 @@
+capability,status,evidence,note
+C01_gpu_enumeration,BLOCKED_NOT_INSTALLED,WSL2_TRACK_BLOCKER.json,WSL not installed
+C02..C18,BLOCKED_NOT_INSTALLED,WSL2_TRACK_BLOCKER.json,no WSL2 environment exists; no capability inferred from Windows

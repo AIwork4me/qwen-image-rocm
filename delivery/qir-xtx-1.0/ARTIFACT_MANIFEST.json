@@ -1,0 +1,104 @@
+{
+ "schema": "qir-xtx-artifact-manifest/1",
+ "package": "qir-xtx-1.0",
+ "generated_at": "2026-12-10T11:02:24+0800",
+ "product_admission": "PRODUCT_ADMISSION_NOT_ESTABLISHED",
+ "files": {
+  "00_README_CN.md": {
+   "sha256": "a2436ac7e31505f21ff26184774b95e9c6d4ba5fefac1bff782474de6be21383",
+   "bytes": 4879
+  },
+  "01_EXECUTIVE_SUMMARY_CN.md": {
+   "sha256": "c16d9ea8e87a300be9f9968c6ee5bcb0a5dffe5f01ba7827fccd1df2a4d0afa8",
+   "bytes": 2083
+  },
+  "02_QUICKSTART_CN.md": {
+   "sha256": "fad73bc5345bd7ed6ea1f6f3a7d7573537a0795fe7605060ba3379f342b8dd61",
+   "bytes": 1109
+  },
+  "03_F0_INTEGRATION_CN.md": {
+   "sha256": "cd8fb3b2c08bfa134c7a54bb237116407f98338a479dba69381bb425c9691624",
+   "bytes": 1100
+  },
+  "04_PERFORMANCE_REPORT_CN.md": {
+   "sha256": "c3bb9538a99d5e24775f4ecb89c432e702362317bd33aa12b99e63ba3dbd0c5a",
+   "bytes": 1187
+  },
+  "05_QUALITY_ASSURANCE_CN.md": {
+   "sha256": "603ffc277ece4fa0be3b03fad3e289a65b3f4151af6bb6e8ee10e557172d3539",
+   "bytes": 1073
+  },
+  "06_MEMORY_PROFILES_CN.md": {
+   "sha256": "63a37dbcdae94f440e3c84a208728be91dc1a6a3239b2ae37125360270a495b4",
+   "bytes": 874
+  },
+  "07_RUNTIME_GUARD_CN.md": {
+   "sha256": "0b3433dd6ef9c57eb4ff11193b2a39ac718bd88fec608997b93fb0fecf5dd798",
+   "bytes": 1128
+  },
+  "08_NATIVE_LINUX_QUALIFICATION_CN.md": {
+   "sha256": "17e44e730f1c9b642d28c356fa2c243121e7d05f34d1b3fd78c3911d5771a4e8",
+   "bytes": 1792
+  },
+  "09_TROUBLESHOOTING_ROLLBACK_CN.md": {
+   "sha256": "1fb7437001e6bf97d77c55fcd15a888954012090d5d5aa5224ecfa46726ee210",
+   "bytes": 940
+  },
+  "configs/gemm_shapes.json": {
+   "sha256": "742ad5a40c5157d703a125cdbc7cc21e01a116ab53668e6d8f1731c02cbb47bb",
+   "bytes": 1017
+  },
+  "configs/gemm_solutions.csv": {
+   "sha256": "089a653fddc33dd3458f6802b8f3f61a41c5c3f13021ee225d31ffd9fe1c6264",
+   "bytes": 133
+  },
+  "configs/profiles.json": {
+   "sha256": "ee602da3e1efbae35ecef611cd5a4ab0e4a4cc2dc0c996b3135bf27dd375dc3a",
+   "bytes": 779
+  },
+  "evidence/README.md": {
+   "sha256": "f63f0f5b80ca787bbd0857d8ae470d1b0f94e1eee6958e3b14648831e8f0169a",
+   "bytes": 1098
+  },
+  "PRODUCT_GATE_VERDICT.json": {
+   "sha256": "d625b469decc2a0fa8516bba29deec41d5587ce56aa70b3b9df6944f3ef360b9",
+   "bytes": 1294
+  },
+  "scripts/activate_profile.py": {
+   "sha256": "5bbecd7eb7467648ee920620ac4de05f8c913d944cef647aacab96cfb2335f53",
+   "bytes": 2689
+  },
+  "scripts/benchmark_ab.py": {
+   "sha256": "5b950a3d477acf09513ad7fd06eb676f5e5cc67b405f73f216698435e40aa5bf",
+   "bytes": 1809
+  },
+  "scripts/health_check.py": {
+   "sha256": "7d1941cd79ddca7760bffa658e09cc60765ab3a52fa837914f8a2f0eca13f86c",
+   "bytes": 752
+  },
+  "scripts/preflight.py": {
+   "sha256": "42111228d0b42b419061b43bdf6189ed30247af31769dcd5adcd0ad85fa7cc05",
+   "bytes": 1187
+  },
+  "scripts/validate_quality.py": {
+   "sha256": "ef9fade346ba42df535c148af41b09806750f47f5469e54c1b77a83ff85de4b5",
+   "bytes": 764
+  },
+  "src/qir_xtx/__init__.py": {
+   "sha256": "16565bf8334feea715acbc35bd631c7d63dcbb99c2be3c30574b0f0d90d5288c",
+   "bytes": 85
+  },
+  "src/qir_xtx/guard.py": {
+   "sha256": "de0c8593a0f0a7e134ba9af43587a1dda4d3075d02a0b15fa016711d71f3ce4a",
+   "bytes": 6648
+  },
+  "TECHNOLOGY_TRANSFER_ACCEPTANCE_CN.md": {
+   "sha256": "4a5bffd2f17298d4ebc7c4008346492ed81ba7e8a1e4ec9e687bc4907390bf22",
+   "bytes": 3204
+  },
+  "tests/test_guard.py": {
+   "sha256": "98dbe1792ace3fd4fdf16c5c0ad1c6397e928250b2ac76127f2af07f0aa74da4",
+   "bytes": 1832
+  }
+ }
+}

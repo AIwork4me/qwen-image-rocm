@@ -1,0 +1,44 @@
+[
+ {
+  "experiment_id": "X04-ATTN-S4096",
+  "S": 4096,
+  "H": 32,
+  "D": 128,
+  "dtype": "bf16",
+  "raw_bytes_equal": false,
+  "differing_elements": 11571,
+  "max_abs_err": 0.00048828125,
+  "einsum_ms": 79.33383178710938,
+  "sdpa_math_ms": 88.53966674804687,
+  "speedup": 0.8960258684151805,
+  "peak_alloc_basic_bytes": 4676648960,
+  "admission": "NOT_ADMITTED_EXACT"
+ },
+ {
+  "experiment_id": "X04-ATTN-S8160",
+  "S": 8160,
+  "H": 32,
+  "D": 128,
+  "dtype": "bf16",
+  "raw_bytes_equal": false,
+  "differing_elements": 25250,
+  "max_abs_err": 0.00048828125,
+  "einsum_ms": 2185.653125,
+  "sdpa_math_ms": 1372.36455078125,
+  "speedup": 1.5926184655205256,
+  "peak_alloc_basic_bytes": 17729585152,
+  "admission": "NOT_ADMITTED_EXACT"
+ },
+ {
+  "experiment_id": "X04-ATTN-S12288",
+  "S": 12288,
+  "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate 18.00 GiB. GPU 0 has a total capacity of 23.98 GiB of which 0 bytes is free. Of the allocated memory 18.95 GiB is allocated by PyTorch, and 0 bytes is reserved by",
+  "status": "FAIL"
+ },
+ {
+  "experiment_id": "X04-ATTN-S16384",
+  "S": 16384,
+  "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate 32.00 GiB. GPU 0 has a total capacity of 23.98 GiB of which 0 bytes is free. Of the allocated memory 33.23 GiB is allocated by PyTorch, and 192.00 MiB is reserved",
+  "status": "FAIL"
+ }
+]

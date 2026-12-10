@@ -1,5 +1,5 @@
 
-import json, csv, pathlib, statistics as st, sys
+import json, csv, pathlib, statistics as st
 base = pathlib.Path(r"C:\Users\Rocm\Desktop\Meng\repo\campaign\qir-xtx-1.0")
 src = base / "windows_native" / "X03" / "gemm_runs.jsonl"
 rows = [json.loads(l) for l in src.read_text(encoding="utf-8").splitlines() if l.strip()]

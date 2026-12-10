@@ -1,6 +1,6 @@
 
 """Minimal ComfyUI HTTP client + VRAM sampler for QIR-XTX full-model runs (stdlib only)."""
-import json, time, urllib.request, urllib.error, uuid, hashlib, threading, os, sys
+import json, time, urllib.request, urllib.parse, urllib.error, uuid, hashlib, threading
 
 def http_json(base, path, payload=None, timeout=60):
     url = base.rstrip("/") + path

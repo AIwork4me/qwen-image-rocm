@@ -1,0 +1,19 @@
+capability,status,evidence,note
+C01_gpu_enumeration,PASS,x00_env.json,torch sees 1 gfx1100 device
+C02_small_memory_allocation,PASS,x00_caps.jsonl,512MiB alloc/free
+C03_h2d_d2h,PASS,x00_dispatch_transfer.json,pinned 24.3/26.2 GB/s; pageable 8.7/11.6 GB/s @64MiB
+C04_legal_hip_kernel,PASS,x00_caps.jsonl,int add exact on 1M elements
+C05_synchronization,PASS,x00_caps.jsonl,event/sync path
+C06_bf16_torch_gemm,PASS,gemm_runs.jsonl,88.1-94.2 TFLOPS on 18 shapes
+C07_rocblas_api,PASS,x00_caps.jsonl,handle + gemm_ex export present; f32 gemm_ex rc=0
+C08_rocblas_bf16_explicit_solution,UNSUPPORTED,x00_caps.jsonl,"bf16 rocblas_gemm_ex rc=2 not_implemented; get_solutions/set_solution_finder not exported"
+C09_hipblaslt,PASS,gemm_runs.jsonl,"default torch backend on Windows; preferred_blas_library switch is ignored (warning: not supported on Windows)"
+C10_tunableop,PASS,x00_caps.jsonl,enable/tune API works; results file written
+C11_bf16_sdpa_math,PASS,ATTENTION_BACKEND_RESULT.json,SDPA math executes
+C12_fused_sdpa_backends,FAIL,ATTENTION_BACKEND_RESULT.json,"FLASH/EFFICIENT raise hipErrorInvalidValue; CUDNN no kernel"
+C13_flash_attention_pkg,UNSUPPORTED,x00_caps.jsonl,flash_attn not installed
+C14_conv3d,PASS,VAE_CONV_OPERATOR_RESULT.json,real VAE conv1 weights
+C15_conv2d,PASS,VAE_CONV_OPERATOR_RESULT.json,byte-identical to conv3d for tk=1
+C16_gpu_telemetry,PASS,x00_dispatch_transfer.json,"per-process dedicated/shared VRAM via Windows GPU counters; clocks/power NOT_ESTABLISHED"
+C17_actual_dispatch_observation,PASS,ATTENTION_BACKEND_RESULT.json,"API-level evidence only (hipBLASLt fallback warning); kernel names not exposed by profiler -> ISA identity NOT_ESTABLISHED"
+C18_comfyui_bf16_inference,PASS,full_model_runs.jsonl,"7 successful BF16 runs incl. 2048^2/40"

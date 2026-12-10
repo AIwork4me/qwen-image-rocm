@@ -1,5 +1,5 @@
 
-import sys, os, json, time, argparse, pathlib
+import sys, json, time, argparse, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import comfy_client as C
 

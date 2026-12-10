@@ -1,0 +1,98 @@
+{
+ "schema": "qir-xtx-factorial/1",
+ "platform": "windows_native_rocm7141",
+ "arms": [
+  {
+   "arm": "A",
+   "gemm": "stock",
+   "vae": "stock",
+   "attention": "stock",
+   "memory": "stock",
+   "qkv": "stock",
+   "status": "MEASURED"
+  },
+  {
+   "arm": "B",
+   "gemm": "EXACT",
+   "status": "NOT_EXECUTED",
+   "reason": "0/18 shapes produced an exact accelerated candidate (X03)"
+  },
+  {
+   "arm": "C",
+   "vae": "Conv2D",
+   "status": "NOT_EXECUTED_FULL_MODEL",
+   "reason": "operator is byte-exact and 1.64x faster, but not integrated into the decoder"
+  },
+  {
+   "arm": "D",
+   "status": "NOT_EXECUTED",
+   "reason": "depends on B and C"
+  },
+  {
+   "arm": "E",
+   "status": "NOT_EXECUTED",
+   "reason": "no qualified attention backend (X04)"
+  },
+  {
+   "arm": "F",
+   "status": "NOT_EXECUTED",
+   "reason": "depends on E"
+  },
+  {
+   "arm": "G",
+   "status": "NOT_EXECUTED",
+   "reason": "no qualified fused QKV (X08)"
+  },
+  {
+   "arm": "BEST",
+   "status": "IDENTICAL_TO_A",
+   "reason": "no admitted incremental optimization"
+  }
+ ],
+ "stock_runs": [
+  {
+   "width": 1024,
+   "height": 1024,
+   "steps": 24,
+   "wall_s": 58.9,
+   "image_sha256": "ca82d7cf41a0..."
+  },
+  {
+   "width": 1024,
+   "height": 1024,
+   "steps": 24,
+   "wall_s": 60.3,
+   "image_sha256": "fb5ff2ed7a03..."
+  },
+  {
+   "width": 1920,
+   "height": 1088,
+   "steps": 40,
+   "wall_s": 135.4,
+   "image_sha256": "68cf3a2a68ab..."
+  },
+  {
+   "width": 2048,
+   "height": 2048,
+   "steps": 24,
+   "wall_s": 223.2,
+   "image_sha256": "d5abaf905efd..."
+  },
+  {
+   "width": 2048,
+   "height": 2048,
+   "steps": 40,
+   "wall_s": 355.5,
+   "image_sha256": "19325143adaf..."
+  }
+ ],
+ "interaction": "NOT_ESTIMABLE (no B/C/D arms)",
+ "stability": {
+  "full_model_requests": 7,
+  "failures": 0,
+  "identical_config_pixel_identical": true,
+  "residency_change_changes_pixels": true,
+  "long_window_16h": "NOT_EXECUTED"
+ },
+ "verdict": "STOCK_ONLY_PRODUCT_PROFILE"
+}

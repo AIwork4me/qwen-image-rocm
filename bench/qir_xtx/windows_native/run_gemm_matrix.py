@@ -1,5 +1,5 @@
 
-import sys, os, json, time, argparse, pathlib
+import sys, json, time, argparse, pathlib
 import torch
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "common"))
 import gemm_core as G

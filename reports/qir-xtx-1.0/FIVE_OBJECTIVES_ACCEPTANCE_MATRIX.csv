@@ -1,0 +1,6 @@
+objective,native_status,wsl2_status,final_verdict,evidence
+O1_36_GEMM_slots,18/18 executed 0 exact,0/18 BLOCKED,18/36 executed 0 accelerated,campaign/qir-xtx-1.0/windows_native/X03
+O2_new_opportunities,"Origami NOT_VERIFIABLE; NN negative; attention broken; QKV rejected; VAE operator exact",NOT_EXECUTED,4 negative + 1 operator positive,campaign/qir-xtx-1.0/windows_native/X04-X08
+O3_24GB_BF16,2048^2/40 355.5s 22.46 GiB + 4.37 GiB spill,NOT_EXECUTED,run-capable but 22 GiB target missed,campaign/qir-xtx-1.0/windows_native/X07
+O4_cross_platform,BLOCKED,BLOCKED,no comparison,campaign/qir-xtx-1.0/cross_platform
+O5_linux_transfer,package built not Linux-run,BLOCKED,PRODUCT_ADMISSION_NOT_ESTABLISHED,delivery/qir-xtx-1.0

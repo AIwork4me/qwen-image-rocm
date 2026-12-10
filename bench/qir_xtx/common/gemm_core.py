@@ -6,8 +6,8 @@ rocBLAS is column-major, so the equivalent call uses
   m=N, n=M, k=K, transa=T (A=W viewed as KxN), transb=N (B=X viewed as KxM),
   C=Y viewed as NxM column-major, lda=ldb=ldc=K/N as appropriate.
 """
-import ctypes, hashlib, json, time
-from dataclasses import dataclass, asdict
+import ctypes, hashlib
+from dataclasses import dataclass
 
 DATATYPE = {"f16": 150, "f32": 151, "f64": 152, "bf16": 160}
 OP = {"none": 111, "transpose": 112}
