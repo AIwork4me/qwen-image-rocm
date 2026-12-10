@@ -1,3 +1,0 @@
-{"res": 1024, "guard_calls": 378, "eligible": 378, "rejected": 0, "reasons": {}, "actual_fast_path_calls": 378, "fallback_calls": 0, "baseline_conv3d": 0}
-{"res": 1536, "guard_calls": 804, "eligible": 804, "rejected": 0, "reasons": {}, "actual_fast_path_calls": 804, "fallback_calls": 0, "baseline_conv3d": 0}
-{"res": 2048, "guard_calls": 1360, "eligible": 1360, "rejected": 0, "reasons": {}, "actual_fast_path_calls": 1360, "fallback_calls": 0, "baseline_conv3d": 0}

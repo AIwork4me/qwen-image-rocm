@@ -1,8 +1,0 @@
-{
-  "nfs_root": "/workspace/qir-kernel-2.0",
-  "verified_at": "2026-12-08T02:30:18.313043+00:00",
-  "artifacts": 194,
-  "total_bytes": 89597365,
-  "readback_mismatches": [],
-  "status": "NFS_EVIDENCE_VERIFIED"
-}

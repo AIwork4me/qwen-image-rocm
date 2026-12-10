@@ -1,6 +1,0 @@
-rank,component,calls,ms,pct_step,evidence
-1,Blocks 1-31 INT8 transposed online-softmax attention,31,1782.36,35.59,torch profiler call=1
-2,Block 0 BF16 AOTriton flash attention,1,279.21,5.58,torch profiler call=1
-3,INT8 Q/K/V quantization (ConvRot Hadamard),31,108.0,2.16,quant_q/k/v kernels
-4,K/V prefix concat + copies (aten::cat + CatArray),74,50.7,1.01,profile
-5,Q/K RMSNorm+RoPE (rms_rope kernel),32,36.4,0.73,profile

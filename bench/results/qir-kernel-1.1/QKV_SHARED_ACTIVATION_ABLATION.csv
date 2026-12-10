@@ -1,4 +1,0 @@
-arm,cached_step_ms,dit_s,dit_improvement_pct,cached_improvement_pct,vram_peak_mb
-base,917.5,7.4,0.0,0.0,13593.3
-fusedqkv,905.0,7.2935,1.44,1.36,13541.3
-fusedqkv_gemm,873.5,7.05,4.73,4.8,13539.3

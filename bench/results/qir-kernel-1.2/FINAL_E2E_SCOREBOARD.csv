@@ -1,4 +1,0 @@
-contract,profile,status,reason,value_s,client_observed_s
-C,,NOT_ESTABLISHED,no OpenVINO runtime; frozen conditioning cannot masquerade as fresh-prompt E2E,,
-B,QIR12-SAFE 2048,MEASURED,,42.229,43.378
-B,QIR12-MEMORY-22G 2048,MEASURED_WITH_RELOAD,,43.24,46.076

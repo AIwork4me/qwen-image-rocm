@@ -1,8 +1,0 @@
-profile,resolution,conv_path,residency,stage_empty,decode_gpu_ms,peak_vram_mb,torch_peak_alloc_mb,torch_peak_reserved_mb,image_sha256
-untiled2048,2048,3d_production,exclusive,1,13415.085,5452.6,3572.2,4182.0,e94ff80e942f895d3bbec1ce6aef4fed65d9c11686aae84e66d30268e20fc28f
-tiled1536,1024,3d_production,exclusive,1,11328.52,10150.6,7183.7,9134.0,bb9bbf2e1f438ea89f3a4c1ecc615667ee006bafe349bad2f2a88b18ce0f841b
-tiled1024,1024,3d_production,exclusive,1,26021.914,2836.6,1405.8,2082.0,361509edc03fcb1dde1726ecbd0b8cd09fcc9c58adc139134c1af5aef99b5e35
-tiled512,1024,3d_production,exclusive,1,999.137,5148.6,3572.2,4178.0,a87e7d52a7b6b42cd1159b2bc3e38ee1c057a128b2736459f55015b21b207168
-untiled1024,1024,3d_production,exclusive,1,3895.555,16401.6,12239.5,14552.0,6a1d0ac964f0190f30cb0b54b71556fa1698ef8a8dd21fc030a3f02bac4d5804
-untiled2048_conv2d,2048,conv2d_T1,exclusive,1,2210.031,18956.7,13780.3,16100.0,6a1d0ac964f0190f30cb0b54b71556fa1698ef8a8dd21fc030a3f02bac4d5804
-untiled1024_conv2d,1024,conv2d_T1,exclusive,1,548.457,4844.4,3572.2,4178.0,a87e7d52a7b6b42cd1159b2bc3e38ee1c057a128b2736459f55015b21b207168

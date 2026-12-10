@@ -1,5 +1,0 @@
-profile,resolution,attention_ms,int8_blocks_ms,block0_ms,tier,verdict
-QIR11-SAFE 1.1,1024,130.7,116.8,13.9,S,reference
-QIR11-SAFE 1.1,2048,2061.6,1782.4,279.2,S,reference
-QIR12 ck64 (kernel-only),2048,2043.6,1764.4,279.2,S,-0.87% attention kernel; step wall NOT_ESTABLISHED
-forced CK block0,2048,,,,R,step 4839ms (-3.4%) but image changes (historical LPIPS 0.0255)

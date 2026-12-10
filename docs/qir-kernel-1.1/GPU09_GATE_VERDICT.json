@@ -1,9 +1,0 @@
-{
- "work_package": "GPU09",
- "status": "PASS_WITH_PENDING_ITEMS",
- "caveats": [
-  "human review pending",
-  "24/72 image set NOT_RUN",
-  "exact-head CI pending"
- ]
-}

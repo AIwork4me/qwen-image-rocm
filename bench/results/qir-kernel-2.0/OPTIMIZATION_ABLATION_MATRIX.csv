@@ -1,5 +1,0 @@
-arm,dit_s,delta_vs_best_s,note
-best_exact_gemm,259.793,0.0,qualified product candidate
-layout_only_research,270.323,10.53,NO_ESTABLISHED_GAIN_IN_MODEL
-exact+layout_research,254.624,-5.169,NOT ADMITTED: fresh exact-only 254.672 matches it
-baseline,276.626,16.833,no optimization

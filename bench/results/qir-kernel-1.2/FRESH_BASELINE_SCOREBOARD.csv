@@ -1,5 +1,0 @@
-resolution,arm,dit_s_median,cached_step_ms_median,cached_step_min_ms,cached_step_max_ms,vae_s_median,client_wall_s_median,vram_peak_mb_max,n_seeds
-1024,base,7.401,918.0,918.0,918.0,0.911,8.528,13593.4,3
-1024,safe,7.054,874.0,874.0,875.0,0.912,8.235,13539.4,3
-2048,base,41.377,5158.0,5154.0,5158.0,3.416,45.66,27193.0,3
-2048,safe,40.193,5008.0,5007.0,5009.0,3.417,44.633,26685.6,3

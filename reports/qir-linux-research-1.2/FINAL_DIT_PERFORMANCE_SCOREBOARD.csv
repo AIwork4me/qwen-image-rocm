@@ -1,5 +1,0 @@
-resolution,arm,seeds,ksampler_mean_s,step_mean_ms,step_p50_ms
-1024,base,3,7.462,932.5,926.0
-1024,safe,3,7.122,890.0,882.0
-2048,base,3,41.718,5213.7,5229.5
-2048,safe,3,40.649,5079.9,5080.5

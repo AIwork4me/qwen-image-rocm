@@ -1,3 +1,0 @@
-layout,ds_load_b128,ds_load_2addr_b64,ds_store_b128,ds_store_2addr_b64,tops_gate_up,bitwise
-xor_g16,48,0,16,0,90.3,True
-pad_g4,0,48,0,16,86.0,True

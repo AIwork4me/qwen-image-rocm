@@ -1,9 +1,0 @@
-comparison,bitwise,pixel_equal,max_abs,tier
-INT8 XOR vs baseline 1024,True,True,0.0,S
-INT8 FusedQKV+XOR vs baseline 1024,True,True,0.0,S
-INT8 XOR 2048,True,True,0.0,S
-INT8 XOR 512/768/1536/non-square,True,True,0.0,S
-BF16 TunableOp 8-step,False,False,2.0703125,R
-BF16 TunableOp 40-step image,False,False,,R
-Forced CK 2048,False,False,,R
-Tiled VAE 1536,False,False,,N/Memory

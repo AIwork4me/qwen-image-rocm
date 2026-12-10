@@ -1,4 +1,0 @@
-config,gemm_kernels_per_step,gemm_ms_per_step,quant_rotation_kernels,quant_rotation_ms,attention_kernels,attention_ms,total_kernels,total_gpu_ms,wall_ms
-REF-TURBO-INT8-8,192,673.58,285,62.75,32,130.63,892,915.81,925.7
-QIR-S1-FUSED-QKV,128,666.75,221,52.51,32,130.68,764,902.30,910.2
-delta,-64,-6.83,-64,-10.24,0,+0.05,-128,-13.51,-15.5

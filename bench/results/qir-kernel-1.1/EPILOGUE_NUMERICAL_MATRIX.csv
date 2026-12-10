@@ -1,5 +1,0 @@
-epilogue,scale_order,bias,dtype,bitwise_vs_baseline,maxdiff,verdict
-EpiRowwise,acc*sa[row]*sb[col] left-to-right,none,bf16,True,0.0,ADMITTED
-EpiRowwiseNoBias 256-row,acc*sa[sb],none,bf16,True,0.0,NO_GAIN
-mut_wrong_scale,acc*sa only,none,bf16,False,nonzero,REJECTED
-tensorwise,acc*sa*sb,none,bf16,n/a,n/a,NOT_USED

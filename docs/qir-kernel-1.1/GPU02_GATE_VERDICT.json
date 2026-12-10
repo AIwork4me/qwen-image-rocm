@@ -1,8 +1,0 @@
-{
- "work_package": "GPU02",
- "status": "PASS",
- "caveats": [
-  "Triton B06 pending",
-  "PR380 N/A"
- ]
-}

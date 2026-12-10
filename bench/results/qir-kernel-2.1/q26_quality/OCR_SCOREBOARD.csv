@@ -1,6 +1,0 @@
-scope,baseline_ocr,candidate_ocr,candidate_equals_baseline_image,note
-C01-1024x1024-s24,NOT_RUN_NO_OCR_ENGINE,NOT_RUN_NO_OCR_ENGINE,True,pixel-exact A/D means OCR text is necessarily identical; engine score pending
-QUAL-p2-en-scene-1024-s24,NOT_RUN_NO_OCR_ENGINE,NOT_RUN_NO_OCR_ENGINE,True,pixel-exact A/D means OCR text is necessarily identical; engine score pending
-QUAL-p2-en-scene-1024-s24.log,NOT_RUN_NO_OCR_ENGINE,NOT_RUN_NO_OCR_ENGINE,True,pixel-exact A/D means OCR text is necessarily identical; engine score pending
-QUAL-p3-poster-text-1024-s24,NOT_RUN_NO_OCR_ENGINE,NOT_RUN_NO_OCR_ENGINE,True,pixel-exact A/D means OCR text is necessarily identical; engine score pending
-QUAL-p3-poster-text-1024-s24.log,NOT_RUN_NO_OCR_ENGINE,NOT_RUN_NO_OCR_ENGINE,True,pixel-exact A/D means OCR text is necessarily identical; engine score pending

@@ -1,4 +1,0 @@
-res,raw_bitwise,sha_off,sha_on,max_abs,mean_abs,rel_l2,nan,inf,shape,dtype,pixel_exact,pixel_mae,psnr_db,ssim,alpha_exact
-1024,True,b43d67dd6f79275ec3c5ee20c92e2cdd327dda3289accb043dd96dd1a26c3080,b43d67dd6f79275ec3c5ee20c92e2cdd327dda3289accb043dd96dd1a26c3080,0.0,0.0,0.0,0,0,"[1, 1024, 1024, 4]",torch.float32,True,0.0,inf,1.0,True
-1536,True,6ec82dea221509d47845503c25b5dfd8235aeac0807042b1a3388e9fc18d6ed2,6ec82dea221509d47845503c25b5dfd8235aeac0807042b1a3388e9fc18d6ed2,0.0,0.0,0.0,0,0,"[1, 1536, 1536, 4]",torch.float32,True,0.0,inf,1.0,True
-2048,True,49f5fbe410999890b0d90eb83c561ad218649365248a79bd7610f582f39c5f6e,49f5fbe410999890b0d90eb83c561ad218649365248a79bd7610f582f39c5f6e,0.0,0.0,0.0,0,0,"[1, 2048, 2048, 4]",torch.float32,True,0.0,inf,1.0,True

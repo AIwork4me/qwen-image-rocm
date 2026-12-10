@@ -1,8 +1,0 @@
-{
- "work_package": "GPU08",
- "status": "PARTIAL",
- "caveats": [
-  "Graph/compile/test NOT_RUN",
-  "exploratory NOT_RUN/CAPABILITY_ONLY"
- ]
-}

@@ -1,5 +1,0 @@
-variant,pipeline,lds_kb,occupancy,tops_gate_up,verdict
-XOR g16,2-stage reg prefetch,32,2,90.3,PASS
-pad g4,2-stage reg prefetch,34.8,1,86.0,REFERENCE
-double buffer,1 barrier/tile,64,1,82.2,NEGATIVE
-BK64 XOR,2-stage,16,4,82.3,NEGATIVE

@@ -1,6 +1,0 @@
-kernel,shape,tops,bitwise,notes
-comfy-kitchen WMMA 128 pad,gate_up 4096x24576x4096,86.0,True,baseline
-QIR XOR 128 g16,gate_up 4096x24576x4096,90.3,True,ADMITTED
-QIR dual-M,gate_up 4096x24576x4096,87.4,True,negative
-QIR 256-row,gate_up 4096x24576x4096,87.8,True,negative
-torch._int_mm,gate_up 4096x24576x4096,85.8,,same ceiling (1.0)

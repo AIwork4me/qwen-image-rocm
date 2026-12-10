@@ -1,8 +1,0 @@
-{
- "work_package": "GPU03",
- "status": "PASS",
- "caveats": [
-  "2048 below 2% gate",
-  "split-K NOT_RUN"
- ]
-}

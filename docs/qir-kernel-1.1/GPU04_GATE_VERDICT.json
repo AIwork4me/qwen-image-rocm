@@ -1,8 +1,0 @@
-{
- "work_package": "GPU04",
- "status": "PASS",
- "caveats": [
-  "split-K NOT_RUN",
-  "staged register commit NOT_RUN"
- ]
-}

@@ -1,8 +1,0 @@
-{"oracle":"cpu_fp64","M":17,"N":13,"K":11,
-"tn_rocblas":{"pass":true,"max_rel_err":0.00366263},
-"nn_rocblas":{"pass":true,"max_rel_err":0.00366263},
-"tn_hipblaslt":{"pass":true,"max_rel_err":0.00366263},
-"nn_hipblaslt":{"pass":true,"max_rel_err":0.00366263},
-"mutation_wrong_tn_flags":{"detected_by_cpu_oracle":true,"gpu_dispatched":false},
-"mutation_old_nn_opb_t":{"detected_by_cpu_oracle":true,"gpu_dispatched":false},
-"nonfinite_propagation":{"pass":true}}

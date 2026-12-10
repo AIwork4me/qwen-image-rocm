@@ -1,9 +1,0 @@
-profile,resolution,vae_s,pixel_exact,tier
-original untiled 3D,1024,0.911,1,S
-original untiled 3D,2048,3.417,1,S
-T=1 conv2d,1024,0.548,1,S
-T=1 conv2d,2048,2.21,1,S
-tiled 1536,2048,11.33,0,R
-tiled 1024,2048,13.42,0,R
-tiled 512,2048,26.02,0,R
-fp16 untiled,2048,3.389,0,N

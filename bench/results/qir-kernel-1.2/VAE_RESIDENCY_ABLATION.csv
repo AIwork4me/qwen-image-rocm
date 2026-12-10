@@ -1,7 +1,0 @@
-arm,peak_gb,vae_s,vae_pixel_exact,source
-VR01 DiT+VAE resident baseline,27.19,3.42,1,H00 run_ab safe 2048 (3 seeds)
-"VR06 exclusive residency (untiled, 3D conv)",20.72,3.425,1,excl2048 r1
-"VR06 + VS01 stage empty_cache (untiled, 3D conv, fused)",18.96,3.436,1,excl2048_se2 r1
-"VR06 + VS01 + no fused weights (untiled, 3D conv)",16.58,3.447,1,mem16_nofuse r1
-VR06 + VS01 + VC-T1 conv2d (fused),18.96,2.215,1,conv2d_fast r1
-VR06 + VS01 + VC-T1 conv2d (no fusion),16.25,2.215,1,mem16_final r1

@@ -1,7 +1,0 @@
-config,vgpr,lds_bytes,blocks_per_wgp,spill,tops_gate_up
-xor g16,176,32768,2,0,90.3
-pad g4,180,34816,1,0,86.0
-256x128 w16,188,49152,1,0,87.8
-dual-M,170,49152,1,0,87.4
-BK64 xor,161,16384,4,0,82.3
-BK256 xor,252,65536,1,0,79.9

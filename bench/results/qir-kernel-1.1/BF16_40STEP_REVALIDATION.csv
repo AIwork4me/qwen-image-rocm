@@ -1,5 +1,0 @@
-profile,dit_s,total_s,cached_step_ms,deltas
-fresh baseline,62.341,63.663,1559,ref
-TunableOp,52.385,53.682,1309,-15.97% DiT / -15.68% total
-historical 1.0,62.413,63.854,1558,ref
-historical target,,55.21,,performance recovered

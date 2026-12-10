@@ -1,9 +1,0 @@
-{
-  "gate":"F06","status":"PASS_WITH_DECLARED_LIMITATIONS",
-  "historical_research_preserved": true,
-  "independent_recompute":"SAME_AGENT_SELF_CHECK (CPU recompute from raw JSONL; no independent human)",
-  "admission_semantics":["RESEARCH_ARCHIVED","HISTORICAL_MEASUREMENT","PHYSICALLY_REVERIFIED","NUMERICALLY_QUALIFIED","ADMITTED_OPT_IN","RESEARCH_ONLY","PRODUCTION_NOT_ADMITTED"],
-  "production_default_changed":false,
-  "evidence_retention_status":"reports/qir-linux-research-1.2/EVIDENCE_RETENTION_STATUS.json",
-  "limitations":["human review not run","72-pair expanded quality not run","Contract C not established","full 100/20 soak not completed","NFS is not a merge gate by owner directive"]
-}
