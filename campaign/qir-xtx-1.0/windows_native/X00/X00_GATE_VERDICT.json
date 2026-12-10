@@ -1,0 +1,37 @@
+{
+ "schema": "qir-xtx-gate-verdict/1",
+ "work_package": "X00",
+ "mission": "QIR-XTX-1.0",
+ "sampled_at": "2026-12-10T02:43:55.096Z",
+ "windows_native": {
+  "status": "QUALIFIED_WITH_VERSION_DEVIATION",
+  "requested_stack": "ROCM102_GFX1100_XTX",
+  "actual_stack": "ROCM7141_GFX1100_XTX",
+  "physical_gpu_verified": true,
+  "gpu_identity": {
+   "name": "AMD Radeon RX 7900 XTX",
+   "pci": "1002:744c",
+   "arch": "gfx1100",
+   "vram_bytes": 25753026560,
+   "dxgi_luid_primary": "00000000-0001285c"
+  },
+  "blockers": [
+   "ROCm 10.2 not installed; 7.14.1 is the physical stack",
+   "rocBLAS BF16 GEMM not_implemented (rc=2) on this build",
+   "PyTorch preferred_blas_library unsupported on Windows",
+   "fused SDPA backends raise hipErrorInvalidValue"
+  ],
+  "consequence": "Windows results are valid for ROCm 7.14.1 only and cannot be promoted to ROCm 10.2 or Linux claims"
+ },
+ "wsl2": {
+  "status": "BLOCKED_NOT_INSTALLED",
+  "evidence": "campaign/qir-xtx-1.0/wsl2/X00/WSL2_TRACK_BLOCKER.json",
+  "consequence": "18 WSL2 slots NOT_EXECUTED; no cross-platform comparison"
+ },
+ "native_linux": {
+  "status": "NOT_AVAILABLE",
+  "consequence": "no Linux qualification in this campaign"
+ },
+ "gate": "PARTIAL_ENVIRONMENT_GATE",
+ "notes": "X00 does not PASS the ROCm 10.2 dual-track contract. It passes physical GPU identity and Windows capability qualification at ROCm 7.14.1."
+}

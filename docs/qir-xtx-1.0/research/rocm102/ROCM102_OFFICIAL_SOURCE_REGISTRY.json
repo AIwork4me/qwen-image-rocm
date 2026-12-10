@@ -1,0 +1,674 @@
+[
+  {
+    "claim_id": "ROCM102-REL-001",
+    "claim": "ROCm 10.2.0 exists as an official AMD release; the release notes page is titled 'ROCm Core SDK 10.2.0 release notes', dated 2026-11-18, and states 'Applies to Linux and Windows'.",
+    "component": "ROCm Core SDK",
+    "version": "10.2.0",
+    "source_url": "https://rocm.docs.amd.com/en/docs-10.2.0/about/release-notes.html",
+    "doc_version": "docs-10.2.0",
+    "published_or_updated": "2026-11-18",
+    "relevant_source_commit": null,
+    "supported_architectures": [
+      "AMD Instinct",
+      "AMD Radeon",
+      "AMD Ryzen"
+    ],
+    "supported_platforms": [
+      "Linux",
+      "Windows"
+    ],
+    "verification_level": "OFFICIAL_DOC",
+    "notes": "Page banner reads 'AMD ROCm 10.2.0'. The same page under /en/latest/ is identical in content."
+  },
+  {
+    "claim_id": "ROCM102-REL-002",
+    "claim": "A versioned documentation set for 10.2 exists at /en/docs-10.2.0/, whose landing page states 'ROCm 10.2.0 compatibility'.",
+    "component": "ROCm documentation",
+    "version": "docs-10.2.0",
+    "source_url": "https://rocm.docs.amd.com/en/docs-10.2.0/",
+    "doc_version": "docs-10.2.0",
+    "published_or_updated": "NOT_VERIFIED - landing page shows no publication date",
+    "relevant_source_commit": null,
+    "supported_architectures": [
+      "N/A"
+    ],
+    "supported_platforms": [
+      "N/A"
+    ],
+    "verification_level": "OFFICIAL_DOC",
+    "notes": "HTTP 200 verified on 2026-12-10; release-notes.html under the same version prefix is 517985 bytes."
+  },
+  {
+    "claim_id": "ROCM102-REL-003",
+    "claim": "TheRock release tag therock-10.2 (release v10.2) is published 2026-11-18T10:12:48Z and resolves to commit 9a27442c51d1857d642a0990bdd5de19a55226aa.",
+    "component": "TheRock build/release system",
+    "version": "10.2",
+    "source_url": "https://github.com/ROCm/TheRock/releases/tag/therock-10.2",
+    "doc_version": "GitHub release tag",
+    "published_or_updated": "2026-11-18T10:12:48Z",
+    "relevant_source_commit": "9a27442c51d1857d642a0990bdd5de19a55226aa",
+    "supported_architectures": [
+      "N/A"
+    ],
+    "supported_platforms": [
+      "Linux",
+      "Windows"
+    ],
+    "verification_level": "OFFICIAL_SOURCE_CODE",
+    "notes": "GitHub API: tag commit date 2026-11-06T15:02:05Z. Submodule rocm-libraries pinned at 8faffed0f978198ccf6fcfbd57e8db6afc83f35f; rocm-systems at 43fa692e568e65a1fb84f2d1c74415b042839f10."
+  },
+  {
+    "claim_id": "ROCM102-REL-004",
+    "claim": "AMD blog post 'ROCm 10.2.0: Advancing Performance, Stability, and Developer Experience' is dated November 18, 2026.",
+    "component": "ROCm Core SDK",
+    "version": "10.2.0",
+    "source_url": "https://rocm.blogs.amd.com/ecosystems-and-partners/rocm-10.2-blog/README.html",
+    "doc_version": "rocm.blogs.amd.com (current)",
+    "published_or_updated": "2026-11-18",
+    "relevant_source_commit": null,
+    "supported_architectures": [
+      "N/A"
+    ],
+    "supported_platforms": [
+      "N/A"
+    ],
+    "verification_level": "OFFICIAL_DOC",
+    "notes": "Corroborates the release date. The blog states PyTorch 2.15 wheels arrive with this release."
+  },
+  {
+    "claim_id": "ROCM102-REL-005",
+    "claim": "Release lineage: ROCm 10.0.0 release notes are dated 2026-08-26 and ROCm 10.1.0 release notes are dated 2026-10-05.",
+    "component": "ROCm Core SDK",
+    "version": "10.0.0 / 10.1.0",
+    "source_url": "https://rocm.docs.amd.com/en/docs-10.1.0/about/release-notes.html",
+    "doc_version": "docs-10.1.0 / docs-10.0.0",
+    "published_or_updated": "2026-10-05 (10.1.0); 2026-08-26 (10.0.0)",
+    "relevant_source_commit": null,
+    "supported_architectures": [
+      "N/A"
+    ],
+    "supported_platforms": [
+      "Linux",
+      "Windows"
+    ],
+    "verification_level": "OFFICIAL_DOC",
+    "notes": "Used only to bound the 10.x lineage; not itself a 10.2 fact."
+  },
+  {
+    "claim_id": "ROCM102-CMP-001",
+    "claim": "The ROCm 10.2.0 component table lists HIP (runtime) 7.17.0 (previous 7.16.0), Linux/Windows, Instinct/Radeon/Ryzen.",
+    "component": "HIP runtime",
+    "version": "7.17.0",
+    "source_url": "https://rocm.docs.amd.com/en/docs-10.2.0/about/release-notes.html#rocm-core-sdk-components",
+    "doc_version": "docs-10.2.0",
+    "published_or_updated": "2026-11-18",
+    "relevant_source_commit": null,
+    "supported_architectures": [
+      "gfx950",
+      "gfx942",
+      "gfx90a",
+      "gfx908",
+      "gfx1201",
+      "gfx1200",
+      "gfx1100",
+      "gfx1101",
+      "gfx1102",
+      "gfx1103",
+      "gfx1150-gfx1153"
+    ],
+    "supported_platforms": [
+      "Linux",
+      "Windows"
+    ],
+    "verification_level": "OFFICIAL_DOC",
+    "notes": "Table format is 'old => new'. Per-GPU variance is governed by the compatibility matrix."
+  },
+  {
+    "claim_id": "ROCM102-CMP-002",
+    "claim": "rocBLAS 5.8.0 (previous 5.7.0), Linux/Windows, Instinct/Radeon/Ryzen.",
+    "component": "rocBLAS",
+    "version": "5.8.0",
+    "source_url": "https://rocm.docs.amd.com/en/docs-10.2.0/about/release-notes.html#rocm-core-sdk-components",
+    "doc_version": "docs-10.2.0",
+    "published_or_updated": "2026-11-18",
+    "relevant_source_commit": null,
+    "supported_architectures": [
+      "Instinct",
+      "Radeon",
+      "Ryzen"
+    ],
+    "supported_platforms": [
+      "Linux",
+      "Windows"
+    ],
+    "verification_level": "OFFICIAL_DOC",
+    "notes": "Changelog section #rocblas-5-8-0."
+  },
+  {
+    "claim_id": "ROCM102-CMP-003",
+    "claim": "hipBLASLt 1.5.0 (previous 1.4.1), Linux/Windows, Instinct/Radeon/Ryzen.",
+    "component": "hipBLASLt",
+    "version": "1.5.0",
+    "source_url": "https://rocm.docs.amd.com/en/docs-10.2.0/about/release-notes.html#rocm-core-sdk-components",
+    "doc_version": "docs-10.2.0",
+    "published_or_updated": "2026-11-18",
+    "relevant_source_commit": null,
+    "supported_architectures": [
+      "Instinct",
+      "Radeon",
+      "Ryzen"
+    ],
+    "supported_platforms": [
+      "Linux",
+      "Windows"
+    ],
+    "verification_level": "OFFICIAL_DOC",
+    "notes": "Changelog section #hipblaslt-1-5-0 holds the gfx1100 Origami claim (ROCM102-PERF-001)."
+  },
+  {
+    "claim_id": "ROCM102-CMP-004",
+    "claim": "MIOpen 3.6.2 (previous 3.6.1), Linux/Windows, Instinct/Radeon/Ryzen.",
+    "component": "MIOpen",
+    "version": "3.6.2",
+    "source_url": "https://rocm.docs.amd.com/en/docs-10.2.0/about/release-notes.html#rocm-core-sdk-components",
+    "doc_version": "docs-10.2.0",
+    "published_or_updated": "2026-11-18",
+    "relevant_source_commit": null,
+    "supported_architectures": [
+      "Instinct",
+      "Radeon",
+      "Ryzen"
+    ],
+    "supported_platforms": [
+      "Linux",
+      "Windows"
+    ],
+    "verification_level": "OFFICIAL_DOC",
+    "notes": "Changelog #miopen-3-6-2 lists gfx950/gfx1250 convolution kernels and LightGBM heuristics; no gfx1100-specific entry."
+  },
+  {
+    "claim_id": "ROCM102-CMP-005",
+    "claim": "TensileLite (hipBLASLt GEMM kernel generator) declares version 5.0.0, distribution name 'tensile', at the rocm-libraries commit pinned by therock-10.2.",
+    "component": "TensileLite",
+    "version": "5.0.0",
+    "source_url": "https://github.com/ROCm/rocm-libraries/blob/8faffed0f978198ccf6fcfbd57e8db6afc83f35f/projects/hipblaslt/tensilelite/pyproject.toml",
+    "doc_version": "source @ therock-10.2 pin",
+    "published_or_updated": "NOT_VERIFIED - file carries no date; commit pinned by therock-10.2 tag",
+    "relevant_source_commit": "8faffed0f978198ccf6fcfbd57e8db6afc83f35f",
+    "supported_architectures": [
+      "N/A"
+    ],
+    "supported_platforms": [
+      "Linux",
+      "Windows"
+    ],
+    "verification_level": "OFFICIAL_SOURCE_CODE",
+    "notes": "pyproject.toml has name='tensile', version='5.0.0'. The 10.2.0 release notes name TensileLite but publish no version number."
+  },
+  {
+    "claim_id": "ROCM102-CMP-006",
+    "claim": "Tensile (the rocBLAS GEMM generator) reports __version__ 4.49.0 at the rocm-libraries commit pinned by therock-10.2.",
+    "component": "Tensile (rocBLAS backend)",
+    "version": "4.49.0",
+    "source_url": "https://github.com/ROCm/rocm-libraries/blob/8faffed0f978198ccf6fcfbd57e8db6afc83f35f/shared/tensile/Tensile/__init__.py",
+    "doc_version": "source @ therock-10.2 pin",
+    "published_or_updated": "NOT_VERIFIED - file carries no date; commit pinned by therock-10.2 tag",
+    "relevant_source_commit": "8faffed0f978198ccf6fcfbd57e8db6afc83f35f",
+    "supported_architectures": [
+      "N/A"
+    ],
+    "supported_platforms": [
+      "Linux",
+      "Windows"
+    ],
+    "verification_level": "OFFICIAL_SOURCE_CODE",
+    "notes": "In-file comment: 'hardcoded tensile version; also in Tensile/Source/TensileConfigVersion.cmake'. No ROCm document states this number."
+  },
+  {
+    "claim_id": "ROCM102-CMP-007",
+    "claim": "Origami (hipBLASLt solution-selection library) declares CMake project version 1.0.0 at the rocm-libraries commit pinned by therock-10.2.",
+    "component": "Origami",
+    "version": "1.0.0",
+    "source_url": "https://github.com/ROCm/rocm-libraries/blob/8faffed0f978198ccf6fcfbd57e8db6afc83f35f/shared/origami/CMakeLists.txt",
+    "doc_version": "source @ therock-10.2 pin",
+    "published_or_updated": "NOT_VERIFIED - file carries no date; commit pinned by therock-10.2 tag",
+    "relevant_source_commit": "8faffed0f978198ccf6fcfbd57e8db6afc83f35f",
+    "supported_architectures": [
+      "N/A"
+    ],
+    "supported_platforms": [
+      "Linux",
+      "Windows"
+    ],
+    "verification_level": "OFFICIAL_SOURCE_CODE",
+    "notes": "CMakeLists contains a WIN32 branch that embeds version resources into origami.dll, i.e. Origami is built for Windows."
+  },
+  {
+    "claim_id": "ROCM102-CMP-008",
+    "claim": "The AOTriton version shipped or validated with ROCm 10.2.0 (including its PyTorch wheels) is NOT_VERIFIED.",
+    "component": "AOTriton",
+    "version": "NOT_VERIFIED",
+    "source_url": "https://rocm.docs.amd.com/en/docs-10.2.0/about/release-notes.html",
+    "doc_version": "docs-10.2.0",
+    "published_or_updated": "2026-11-18",
+    "relevant_source_commit": null,
+    "supported_architectures": [
+      "N/A"
+    ],
+    "supported_platforms": [
+      "N/A"
+    ],
+    "verification_level": "UNVERIFIED",
+    "notes": "Reason: no ROCm 10.2.0 page, component table entry, or TheRock submodule pin states an AOTriton version. AOTriton appears in the 10.2.0 notes only as the backend named in two known issues; versions 0.11.2b and 0.13b appear only in ROCm 10.0/10.1 gfx950 regression text. TheRock lists 11 submodules and none is AOTriton."
+  },
+  {
+    "claim_id": "ROCM102-CMP-009",
+    "claim": "ROCm 10.2.0 enables PyTorch 2.15.0 (replacing 2.12.0); the AI-ecosystem compatibility table lists supported PyTorch versions 2.15.0, 2.14.0 and 2.13.0.",
+    "component": "PyTorch",
+    "version": "2.15.0 (also 2.14.0, 2.13.0)",
+    "source_url": "https://rocm.docs.amd.com/en/docs-10.2.0/about/release-notes.html",
+    "doc_version": "docs-10.2.0",
+    "published_or_updated": "2026-11-18",
+    "relevant_source_commit": null,
+    "supported_architectures": [
+      "Instinct",
+      "Radeon",
+      "Ryzen"
+    ],
+    "supported_platforms": [
+      "Linux",
+      "Windows"
+    ],
+    "verification_level": "OFFICIAL_DOC",
+    "notes": "Release notes 'AI inference and frameworks': PyTorch 2.15.0, JAX 0.11.2, vLLM 0.32.0, SGLang 0.5.21. Python 3.14/3.13/3.12/3.11 per the AI ecosystem table."
+  },
+  {
+    "claim_id": "ROCM102-CMP-010",
+    "claim": "The HIP SDK for Windows documentation is at version 7.2.0 (2026-07-31) and its joint-release table ends at ROCm 7.2.0; no HIP SDK release for ROCm 10.2 is documented.",
+    "component": "HIP SDK for Windows",
+    "version": "7.2.0 (latest documented)",
+    "source_url": "https://rocm.docs.amd.com/projects/install-on-windows/en/latest/about/release-versioning.html",
+    "doc_version": "install-on-windows latest",
+    "published_or_updated": "2026-07-31",
+    "relevant_source_commit": null,
+    "supported_architectures": [
+      "Radeon RX 9000 series (per ROCgdb limitation note)"
+    ],
+    "supported_platforms": [
+      "Windows"
+    ],
+    "verification_level": "UNVERIFIED",
+    "notes": "Reason: absence cannot be proven from one page. Evidence: HIP SDK release notes are titled 'AMD HIP SDK for Windows 7.2.0' and the joint-release table stops at 7.2.0; the ROCm 10.2.0 install page offers only pip and Tarball for Windows."
+  },
+  {
+    "claim_id": "ROCM102-PLAT-001",
+    "claim": "AMD Radeon RX 7900 XTX / XT / GRE are listed as gfx1100 (RDNA 3) in the ROCm 10.2.0 AMD hardware support table.",
+    "component": "Supported hardware",
+    "version": "10.2.0",
+    "source_url": "https://rocm.docs.amd.com/en/docs-10.2.0/about/release-notes.html#amd-hardware-support",
+    "doc_version": "docs-10.2.0",
+    "published_or_updated": "2026-11-18",
+    "relevant_source_commit": null,
+    "supported_architectures": [
+      "gfx1100",
+      "gfx1101",
+      "gfx1102",
+      "gfx1030"
+    ],
+    "supported_platforms": [
+      "Linux",
+      "Windows"
+    ],
+    "verification_level": "OFFICIAL_DOC",
+    "notes": "The same table lists Radeon PRO W7900 / W7900D / W7800 as gfx1100."
+  },
+  {
+    "claim_id": "ROCM102-PLAT-002",
+    "claim": "For Radeon GPUs the ROCm 10.2.0 compatibility matrix gives the supported Windows version as Windows 11 25H2, with AMD Software: Adrenalin Edition 26.11.2 as the Windows driver.",
+    "component": "Platform support",
+    "version": "10.2.0",
+    "source_url": "https://rocm.docs.amd.com/en/latest/compatibility/compatibility-matrix.html",
+    "doc_version": "latest (10.2.0)",
+    "published_or_updated": "2026-08-26",
+    "relevant_source_commit": null,
+    "supported_architectures": [
+      "gfx1201",
+      "gfx1200",
+      "gfx1100",
+      "gfx1101",
+      "gfx1102",
+      "gfx1030"
+    ],
+    "supported_platforms": [
+      "Windows 11 25H2"
+    ],
+    "verification_level": "OFFICIAL_DOC",
+    "notes": "The page-printed date (2026-08-26) predates the 10.2.0 release notes date; it is reported as printed."
+  },
+  {
+    "claim_id": "ROCM102-PLAT-003",
+    "claim": "The ROCm 10.2.0 compatibility matrix offers WSL2 as a selectable operating system for the Radeon GPU group containing RX 7900 XTX (gfx1100), with WSL2 distros Ubuntu 26.04.1, 24.04.5 and 22.04.5.",
+    "component": "Platform support",
+    "version": "10.2.0",
+    "source_url": "https://rocm.docs.amd.com/en/latest/compatibility/compatibility-matrix.html",
+    "doc_version": "latest (10.2.0)",
+    "published_or_updated": "2026-08-26",
+    "relevant_source_commit": null,
+    "supported_architectures": [
+      "gfx1100 (RX 7900 XTX group)"
+    ],
+    "supported_platforms": [
+      "WSL2 on Windows 11 25H2"
+    ],
+    "verification_level": "OFFICIAL_DOC",
+    "notes": "Selector markup: the OS radio group whose device list includes amd-radeon-rx-7900-xtx exposes ubuntu/rhel/windows/wsl. WSL2 is labelled a Technology Preview on the install page (ROCM102-PLAT-004)."
+  },
+  {
+    "claim_id": "ROCM102-PLAT-004",
+    "claim": "AMD states: 'WSL2 support in ROCm 10.2.0 is a Technology Preview and has known issues that will be addressed in future releases.'",
+    "component": "Platform support",
+    "version": "10.2.0",
+    "source_url": "https://rocm.docs.amd.com/en/latest/install/rocm.html",
+    "doc_version": "latest (10.2.0)",
+    "published_or_updated": "NOT_VERIFIED - install page shows no publication date",
+    "relevant_source_commit": null,
+    "supported_architectures": [
+      "Radeon",
+      "Ryzen"
+    ],
+    "supported_platforms": [
+      "WSL2"
+    ],
+    "verification_level": "OFFICIAL_DOC",
+    "notes": "Verbatim from the WSL2 preparation section (three variants: Ubuntu 26.04, 24.04, 22.04). The sentence continues with the Ryzen APU illegal-memory-access known issue and the ROCm 10.1.0 / 10.3.0-nightly workaround."
+  },
+  {
+    "claim_id": "ROCM102-PLAT-005",
+    "claim": "For Radeon on Linux, ROCm 10.2.0 validates Ubuntu 26.04.1 (GA 7.0), 24.04.5 (HWE 7.0), 22.04.5 (HWE 6.8), RHEL 10.3 (6.12.0-264) and RHEL 9.9 (5.14.0-741).",
+    "component": "Platform support",
+    "version": "10.2.0",
+    "source_url": "https://rocm.docs.amd.com/en/latest/compatibility/compatibility-matrix.html",
+    "doc_version": "latest (10.2.0)",
+    "published_or_updated": "2026-08-26",
+    "relevant_source_commit": null,
+    "supported_architectures": [
+      "gfx1100",
+      "gfx1101",
+      "gfx1102",
+      "gfx1200",
+      "gfx1201",
+      "gfx1030"
+    ],
+    "supported_platforms": [
+      "Linux"
+    ],
+    "verification_level": "OFFICIAL_DOC",
+    "notes": "amdgpu driver versions listed for Radeon: 31.70.0 and 31.60.0."
+  },
+  {
+    "claim_id": "ROCM102-INST-001",
+    "claim": "For ROCm 10.2.0 the installation-method table offers five methods; on Windows the only documented native methods are pip and Tarball (amdgpu-install and Runfile are Linux-only).",
+    "component": "Installation",
+    "version": "10.2.0",
+    "source_url": "https://rocm.docs.amd.com/en/latest/install/rocm.html",
+    "doc_version": "latest (10.2.0)",
+    "published_or_updated": "NOT_VERIFIED - install page shows no publication date",
+    "relevant_source_commit": null,
+    "supported_architectures": [
+      "All supported"
+    ],
+    "supported_platforms": [
+      "Linux",
+      "Windows"
+    ],
+    "verification_level": "OFFICIAL_DOC",
+    "notes": "Method/platform matrix: package manager=Linux; amdgpu-install=Linux (Radeon/Ryzen only); pip=Linux+Windows; Tarball=Linux+Windows; Runfile=Linux. The Windows selector lists 'Installation method: pip, Tarball'."
+  },
+  {
+    "claim_id": "ROCM102-INST-002",
+    "claim": "The documented pip install command for gfx1100 on ROCm 10.2.0 is: python -m pip install --index-url https://stable.repo.amd.com/rocm/whl-next/ rocm[libraries,device-gfx1100]==10.2.0 (the extra string is quoted on the page).",
+    "component": "Installation (pip)",
+    "version": "10.2.0",
+    "source_url": "https://rocm.docs.amd.com/en/latest/install/rocm.html",
+    "doc_version": "latest (10.2.0)",
+    "published_or_updated": "NOT_VERIFIED - install page shows no publication date",
+    "relevant_source_commit": null,
+    "supported_architectures": [
+      "gfx1100"
+    ],
+    "supported_platforms": [
+      "Linux",
+      "Windows"
+    ],
+    "verification_level": "OFFICIAL_DOC",
+    "notes": "Extras documented: rocm (core SDK), rocm[libraries], rocm[devel], rocm[device-<arch>], rocm[profiler]. The index root returns rocm-10.2.0.tar.gz (HTTP 200)."
+  },
+  {
+    "claim_id": "ROCM102-INST-003",
+    "claim": "The documented Windows tarball for gfx110X is https://stable.repo.amd.com/rocm/core/tarball/therock-dist-windows-gfx110X-all-10.2.0.tar.gz and it exists (HTTP 200, Content-Length 2879630240 bytes).",
+    "component": "Installation (tarball)",
+    "version": "10.2.0",
+    "source_url": "https://rocm.docs.amd.com/en/latest/install/rocm.html",
+    "doc_version": "latest (10.2.0)",
+    "published_or_updated": "NOT_VERIFIED - install page shows no publication date",
+    "relevant_source_commit": null,
+    "supported_architectures": [
+      "gfx110X (gfx1100/1101/1102/1103)"
+    ],
+    "supported_platforms": [
+      "Windows"
+    ],
+    "verification_level": "OFFICIAL_DOC",
+    "notes": "URL taken from the install page; existence and size confirmed by HTTP HEAD on 2026-12-10. The therock-dist name prefix confirms it is a TheRock-built distribution, not a HIP SDK installer."
+  },
+  {
+    "claim_id": "ROCM102-INST-004",
+    "claim": "The Linux Runfile for ROCm 10.2.0 is https://stable.repo.amd.com/rocm/core/linux-installers/rocm-installer-10.2.0-5.run (HTTP 200, Content-Length 7240050832 bytes).",
+    "component": "Installation (runfile)",
+    "version": "10.2.0-5",
+    "source_url": "https://rocm.docs.amd.com/en/latest/install/rocm.html",
+    "doc_version": "latest (10.2.0)",
+    "published_or_updated": "NOT_VERIFIED - install page shows no publication date",
+    "relevant_source_commit": null,
+    "supported_architectures": [
+      "All GFX architectures (single installer)"
+    ],
+    "supported_platforms": [
+      "Linux"
+    ],
+    "verification_level": "OFFICIAL_DOC",
+    "notes": "Existence and size confirmed by HTTP HEAD on 2026-12-10."
+  },
+  {
+    "claim_id": "ROCM102-INST-005",
+    "claim": "WSL2 installation uses the amdgpu-install script with --usecase=rocm,graphics (or --usecase=rocm --no-dkms for Ryzen APUs) plus --gfxversion; ROCm 10.2.0 explicitly does not support profiling, GPU debugging (rocgdb / rocm-debug-agent) or KFD-dependent tooling on WSL2.",
+    "component": "Installation (WSL2)",
+    "version": "10.2.0",
+    "source_url": "https://rocm.docs.amd.com/en/latest/install/rocm.html",
+    "doc_version": "latest (10.2.0)",
+    "published_or_updated": "NOT_VERIFIED - install page shows no publication date",
+    "relevant_source_commit": null,
+    "supported_architectures": [
+      "gfx1100 and other Radeon"
+    ],
+    "supported_platforms": [
+      "WSL2"
+    ],
+    "verification_level": "OFFICIAL_DOC",
+    "notes": "Quoted limitation list: 'The following are not supported on WSL2 in ROCm 10.2.0: Profiling ... GPU debugging - rocgdb and rocm-debug-agent require the KFD debug interface, which WSL2 does not provide ... KFD-dependent tooling'. Package names follow the amdrocm-core-sdk10.2-gfx1100 pattern."
+  },
+  {
+    "claim_id": "ROCM102-INST-006",
+    "claim": "An official AMD wheel for PyTorch 2.15.0 on Windows/gfx1100 exists: amd_torch_device_gfx1100-2.15.0+rocm10.2.0-cp312-cp312-win_amd64.whl (cp311/cp313/cp314 win_amd64 and linux_x86_64 variants also listed).",
+    "component": "PyTorch wheels",
+    "version": "2.15.0+rocm10.2.0",
+    "source_url": "https://stable.repo.amd.com/rocm/whl-next/amd-torch-device-gfx1100/",
+    "doc_version": "AMD wheel index referenced by the ROCm 10.2.0 install docs",
+    "published_or_updated": "NOT_VERIFIED - index listing carries no timestamps",
+    "relevant_source_commit": null,
+    "supported_architectures": [
+      "gfx1100"
+    ],
+    "supported_platforms": [
+      "Windows (win_amd64)",
+      "Linux (linux_x86_64)"
+    ],
+    "verification_level": "OFFICIAL_DOC",
+    "notes": "Directory listing verified 2026-12-10; the same index also holds 2.14.0+rocm10.2.0 and 2.15.0+rocm10.1.0 builds. Files were listed only; nothing was downloaded, installed or executed."
+  },
+  {
+    "claim_id": "ROCM102-PERF-001",
+    "claim": "ROCm 10.2.0 hipBLASLt 1.5.0 release note (Optimized): 'Improved fp16 and bf16 NN GEMM performance on gfx1100 and fp8, bf8, and int8 TN GEMM performance on gfx1201 with Origami libraries.'",
+    "component": "hipBLASLt",
+    "version": "1.5.0",
+    "source_url": "https://rocm.docs.amd.com/en/docs-10.2.0/about/release-notes.html#hipblaslt-1-5-0",
+    "doc_version": "docs-10.2.0",
+    "published_or_updated": "2026-11-18",
+    "relevant_source_commit": "8faffed0f978198ccf6fcfbd57e8db6afc83f35f",
+    "supported_architectures": [
+      "gfx1100",
+      "gfx1201"
+    ],
+    "supported_platforms": [
+      "Linux",
+      "Windows"
+    ],
+    "verification_level": "OFFICIAL_DOC",
+    "notes": "The only gfx1100 performance claim and the only Origami mention in the 10.2.0 notes. It claims a performance improvement; it gives no absolute throughput, no Origami version, no measurement method and no test result."
+  },
+  {
+    "claim_id": "ROCM102-PERF-002",
+    "claim": "ROCm 10.2.0 hipBLASLt adds a Gemm-From-Anywhere (GFA) framework so kernels written outside TensileLite (AITER, Composable Kernel, rocRoller, Wave, Triton) dispatch through the existing solution-selection path, with Tensile.AddCustomConfig and Tensile.ValidateMetadata tooling.",
+    "component": "hipBLASLt / TensileLite",
+    "version": "1.5.0",
+    "source_url": "https://rocm.docs.amd.com/en/docs-10.2.0/about/release-notes.html#hipblaslt-1-5-0",
+    "doc_version": "docs-10.2.0",
+    "published_or_updated": "2026-11-18",
+    "relevant_source_commit": null,
+    "supported_architectures": [
+      "N/A (framework feature)"
+    ],
+    "supported_platforms": [
+      "Linux",
+      "Windows"
+    ],
+    "verification_level": "OFFICIAL_DOC",
+    "notes": "Confirms TensileLite is the current product name in 10.2.0; no version number is published."
+  },
+  {
+    "claim_id": "ROCM102-PERF-003",
+    "claim": "In ROCm 10.2.0 hipBLASLt becomes the default rocBLAS GEMM backend on gfx950 (all types except real f32_r) and on gfx942; the release notes document no such default change for gfx1100.",
+    "component": "rocBLAS",
+    "version": "5.8.0",
+    "source_url": "https://rocm.docs.amd.com/en/docs-10.2.0/about/release-notes.html#rocblas-5-8-0",
+    "doc_version": "docs-10.2.0",
+    "published_or_updated": "2026-11-18",
+    "relevant_source_commit": null,
+    "supported_architectures": [
+      "gfx950",
+      "gfx942"
+    ],
+    "supported_platforms": [
+      "Linux",
+      "Windows"
+    ],
+    "verification_level": "OFFICIAL_DOC",
+    "notes": "Statement is about what the document contains. The consequence for gfx1100 (rocBLAS still defaulting to Tensile unless ROCBLAS_USE_HIPBLASLT is set) is an inference and is NOT an explicit AMD statement."
+  },
+  {
+    "claim_id": "ROCM102-ISSUE-001",
+    "claim": "ROCm 10.2.0 known issue: 'ComfyUI-based AI workloads using the AOTriton backend might show lower performance on some AMD Radeon GPUs and Ryzen APUs, such as AMD Radeon RX 7900 series GPUs and Ryzen AI Max 300 Series (gfx1151) APUs.' Workaround: an alternative attention backend, for example --use-flash-attention.",
+    "component": "AOTriton / PyTorch SDPA",
+    "version": "10.2.0",
+    "source_url": "https://rocm.docs.amd.com/en/docs-10.2.0/about/release-notes.html#comfyui-workloads-might-show-lower-performance-on-some-amd-radeon-gpus-and-ryzen-apus",
+    "doc_version": "docs-10.2.0",
+    "published_or_updated": "2026-11-18",
+    "relevant_source_commit": null,
+    "supported_architectures": [
+      "gfx1100 (RX 7900 series)",
+      "gfx1151"
+    ],
+    "supported_platforms": [
+      "Linux",
+      "Windows"
+    ],
+    "verification_level": "OFFICIAL_DOC",
+    "notes": "Tracks https://github.com/ROCm/TheRock/issues/10098 (OPEN, created 2026-11-18T22:08:47Z). This is the only RX 7900-specific AOTriton statement in the 10.2.0 notes, and it is a performance issue, not a correctness issue."
+  },
+  {
+    "claim_id": "ROCM102-ISSUE-002",
+    "claim": "ROCm 10.2.0 known issue: 'AI workloads running under WSL2 with ROCm 10.2.0 on AMD Ryzen APUs (gfx1150, gfx1151, gfx1152, gfx1103, and gfx1153) might fail with an illegal memory access error.' Workaround: use ROCm 10.1.0 or the latest ROCm 10.3.0 nightly build.",
+    "component": "HIP runtime / WSL2",
+    "version": "10.2.0",
+    "source_url": "https://rocm.docs.amd.com/en/docs-10.2.0/about/release-notes.html#ai-workloads-might-fail-with-an-illegal-memory-access-error-on-amd-ryzen-apus-under-wsl2",
+    "doc_version": "docs-10.2.0",
+    "published_or_updated": "2026-11-18",
+    "relevant_source_commit": null,
+    "supported_architectures": [
+      "gfx1150",
+      "gfx1151",
+      "gfx1152",
+      "gfx1103",
+      "gfx1153"
+    ],
+    "supported_platforms": [
+      "WSL2"
+    ],
+    "verification_level": "OFFICIAL_DOC",
+    "notes": "gfx1100 is NOT in the affected list. Tracks https://github.com/ROCm/TheRock/issues/10097 (OPEN, created 2026-11-18T22:04:45Z). Documented messages include HSA_STATUS_ERROR_MEMORY_APERTURE_VIOLATION and 'GPU fence timeout after 30000ms'."
+  },
+  {
+    "claim_id": "ROCM102-ISSUE-003",
+    "claim": "ROCm 10.1.0 resolved issue: 'The regression was caused by AOTriton 0.13b selecting a suboptimal flash-attention backward kernel instead of the faster 3-kernel split implementation used in AOTriton 0.11.2b.' (AMD Instinct MI350X, gfx950).",
+    "component": "AOTriton",
+    "version": "10.1.0 (refers to AOTriton 0.13b / 0.11.2b)",
+    "source_url": "https://rocm.docs.amd.com/en/docs-10.1.0/about/release-notes.html",
+    "doc_version": "docs-10.1.0",
+    "published_or_updated": "2026-10-05",
+    "relevant_source_commit": null,
+    "supported_architectures": [
+      "gfx950"
+    ],
+    "supported_platforms": [
+      "Linux"
+    ],
+    "verification_level": "OFFICIAL_DOC",
+    "notes": "Establishes AOTriton 0.13b as the generation used in the ROCm 10.x line, but does not state which version ships with 10.2.0, and is not a gfx1100 claim."
+  },
+  {
+    "claim_id": "ROCM102-ISSUE-004",
+    "claim": "ROCm 10.0.0 known issue: 'This occurs because AOTriton 0.13b selects a suboptimal flash-attention backward kernel instead of the faster 3-kernel split used in AOTriton 0.11.2b.' (9-25% training throughput regression on MI350X, gfx950).",
+    "component": "AOTriton",
+    "version": "10.0.0 (refers to AOTriton 0.13b / 0.11.2b)",
+    "source_url": "https://rocm.docs.amd.com/en/docs-10.0.0/about/release-notes.html",
+    "doc_version": "docs-10.0.0",
+    "published_or_updated": "2026-08-26",
+    "relevant_source_commit": null,
+    "supported_architectures": [
+      "gfx950"
+    ],
+    "supported_platforms": [
+      "Linux"
+    ],
+    "verification_level": "OFFICIAL_DOC",
+    "notes": "Earliest 10.x statement found that names an AOTriton version. Still not a gfx1100 claim."
+  },
+  {
+    "claim_id": "ROCM102-ISSUE-005",
+    "claim": "AMD blog (official): PyTorch SDPA flash-attention and memory-efficient paths 'dispatch to the same ROCm kernel library, which is AOTriton by default', and 'Currently, CK PyTorch cross attention is not supported for RDNA architectures.'",
+    "component": "AOTriton / SDPA",
+    "version": "blog dated 2026-07-20 (ROCm 10.x era)",
+    "source_url": "https://rocm.blogs.amd.com/software-tools-optimization/comfyui-fa-backends/README.html",
+    "doc_version": "rocm.blogs.amd.com",
+    "published_or_updated": "2026-07-20",
+    "relevant_source_commit": null,
+    "supported_architectures": [
+      "RDNA (Navi31/gfx1100, Navi48, Strix-Halo/gfx1151)"
+    ],
+    "supported_platforms": [
+      "Linux"
+    ],
+    "verification_level": "OFFICIAL_DOC",
+    "notes": "The blog also states the authors used 'an internal experimental build of PyTorch 2.10 with CK-enabled SDPA on Navi31, Navi48, and Strix-Halo', that CK-backed SDPA is 'not officially supported on RDNA architectures', and that they evaluated 'AOTriton (0.11.1b)' with Triton taken from AOTriton 0.12. Not a ROCm 10.2 statement."
+  }
+]

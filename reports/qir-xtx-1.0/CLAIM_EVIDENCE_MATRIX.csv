@@ -1,0 +1,13 @@
+claim,value,evidence_path,verification_level
+stock BF16 GEMM 88.1-94.2 TFLOPS,measured,campaign/qir-xtx-1.0/windows_native/X03/gemm_runs.jsonl,GPU_MEASURED
+NN layout 0.751x and 0/18 exact,measured,campaign/qir-xtx-1.0/windows_native/X03/NATIVE_GEMM_EXACT_SCOREBOARD.csv,GPU_MEASURED
+rocBLAS BF16 not_implemented rc=2,measured,campaign/qir-xtx-1.0/windows_native/X00/WINDOWS_NATIVE_CAPABILITY_MATRIX.csv,GPU_MEASURED
+fused SDPA hipErrorInvalidValue,measured,campaign/qir-xtx-1.0/windows_native/X04/AOTRITON_ROCM102_RCA.md,GPU_MEASURED
+VAE conv1 byte-exact 1.64x,measured,campaign/qir-xtx-1.0/windows_native/X06/VAE_CONV_OPERATOR_RESULT.json,GPU_MEASURED
+fused QKV not exact +3.22GB,measured,campaign/qir-xtx-1.0/windows_native/X08/FUSED_QKV_OPERATOR_RESULT.json,GPU_MEASURED
+2048^2/40 355.5s 22.46GiB,measured,campaign/qir-xtx-1.0/windows_native/X01/full_model_runs.jsonl,GPU_MEASURED
+WSL2 absent exit 50,measured,campaign/qir-xtx-1.0/wsl2/X00/WSL2_TRACK_BLOCKER.json,OS_MEASURED
+ROCm 10.2 exists officially,official doc,docs/qir-xtx-1.0/research/rocm102/ROCM102_SOURCE_AUDIT.md,OFFICIAL_DOC
+AOTriton RX7900 official issue is perf not correctness,official doc,docs/qir-xtx-1.0/research/rocm102/ROCM102_SOURCE_AUDIT.md,OFFICIAL_DOC
+full-model EXACT trajectory,NOT_ESTABLISHED,,NOT_ESTABLISHED
+cross-platform RCA,NOT_EXECUTED,,NOT_EXECUTED

@@ -1,0 +1,7 @@
+# Stand-alone research package: lint scope is pyflakes-level correctness.
+# Style (line length) and import sorting are reviewed manually for this tree.
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["F"]

@@ -1,0 +1,51 @@
+{
+ "schema": "qir-xtx-image-hashes/1",
+ "generated_at": "2026-12-10T11:05:08+0800",
+ "note": "PNG binary artefacts above 3 MB are not committed to git (slow link); their SHA-256 and byte size are recorded here. Regeneration recipe: bench/qir_xtx/windows_native/run_full_model.py with the tag in the filename.",
+ "retained_in_git": [
+  "bf16_1024_s24_1024x1024_s24.png",
+  "bf16_1024_s24_a_1024x1024_s24.png",
+  "bf16_1024_s24_b_1024x1024_s24.png",
+  "bf16_1024_s24_cold_1024x1024_s24.png",
+  "bf16_1024_s24_warm_1024x1024_s24.png"
+ ],
+ "not_retained_raw_artifact": [
+  "bf16_1920x1088_s40_1920x1088_s40.png",
+  "bf16_2048_s24_2048x2048_s24.png",
+  "bf16_2048_s40_2048x2048_s40.png"
+ ],
+ "images": {
+  "bf16_1024_s24_1024x1024_s24.png": {
+   "sha256": "b7f1b73db6bbcfdfd486cc5e652493f0d3e15e13dd18ab9583ca2bcd8d0e6bbc",
+   "bytes": 1735038
+  },
+  "bf16_1024_s24_a_1024x1024_s24.png": {
+   "sha256": "ca82d7cf41a0221e2cc1058240d6e3c44f31f7d85854cbb3ff16232702a8a774",
+   "bytes": 1735040
+  },
+  "bf16_1024_s24_b_1024x1024_s24.png": {
+   "sha256": "fb5ff2ed7a03e5fd82a8dd548646cd86517f6fb5ad6d7905df30012c41c91732",
+   "bytes": 1735040
+  },
+  "bf16_1024_s24_cold_1024x1024_s24.png": {
+   "sha256": "68b796cb41ebe1fb3b069dae08c075e676ec756a9dc9c13e98c8f562ece82b36",
+   "bytes": 1735737
+  },
+  "bf16_1024_s24_warm_1024x1024_s24.png": {
+   "sha256": "21ed31e2aab094f3b9bf5ecec20b5312ebab710463bcbcb97fb7df1c0cabf13e",
+   "bytes": 1735043
+  },
+  "bf16_1920x1088_s40_1920x1088_s40.png": {
+   "sha256": "68cf3a2a68ab4a51e20a9eebf3848c90c526f8557b3b8e9589acab195a4144c4",
+   "bytes": 3612410
+  },
+  "bf16_2048_s24_2048x2048_s24.png": {
+   "sha256": "d5abaf905efd12224fc1e6cdf11abbbcc3be03b1866a87e2bbfb0c507a9e1c37",
+   "bytes": 6296787
+  },
+  "bf16_2048_s40_2048x2048_s40.png": {
+   "sha256": "19325143adaf21362add229e9c7dfacbd539bc12cb97d8b5189079c0c3872dcd",
+   "bytes": 6533880
+  }
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "schema": "qir-xtx-gpu-identity/1",
+ "sampled_at": "2026-12-10T10:26:38+0800",
+ "physical_gpu": "AMD Radeon RX 7900 XTX",
+ "pnp_id": "PCI\\VEN_1002&DEV_744C&SUBSYS_0E3B1002&REV_C8",
+ "pci_vendor_device": "1002:744c",
+ "driver_version": "32.0.32029.2010",
+ "amd_software": "26.11.2",
+ "hip": {
+  "name": "AMD Radeon RX 7900 XTX",
+  "gcnArchName": "gfx1100",
+  "total_memory_bytes": 25753026560,
+  "pci_bus_id": "3",
+  "pci_device_id": "0",
+  "uuid_reported": "30303030-3030-3033-3030-303030303030",
+  "uuid_note": "value is a placeholder (all 0x30); not usable as a unique identifier",
+  "compute_units": 48,
+  "l2_cache_bytes": 6291456,
+  "clock_khz": 2304000,
+  "memory_clock_khz": 1250000
+ },
+ "dxgi": {
+  "dedicated_video_bytes": 25728102400,
+  "shared_system_bytes": 17057855488,
+  "adapters_named_xtx": [
+   {
+    "index": 0,
+    "luid": "00000000-0001285c"
+   },
+   {
+    "index": 1,
+    "luid": "00000000-0001d9a4"
+   },
+   {
+    "index": 3,
+    "luid": "00000001-5d1a6c72"
+   }
+  ],
+  "note": "three DXGI adapters carry the same PCI identity; LUID 0x0001285c is the adapter observed by the Windows GPU performance counters during the runs"
+ },
+ "physical_identity_verified": true,
+ "identity_scope": "one physical card; multi-adapter entries are display/virtualization projections of the same PCI device"
+}

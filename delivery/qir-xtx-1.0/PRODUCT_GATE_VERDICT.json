@@ -1,0 +1,31 @@
+{
+ "schema": "qir-xtx-product-gate/1",
+ "product": "QIR-XTX-1.0 Linux acceleration package",
+ "generated_at": "2026-12-10T03:02:17.814Z",
+ "product_admission": "PRODUCT_ADMISSION_NOT_ESTABLISHED",
+ "reasons": [
+  "ROCm 10.2 not installed on any qualified host (physical stack is 7.14.1 on Windows only)",
+  "Native Linux XTX qualification has not been executed",
+  "0/18 GEMM shapes produced a byte-exact accelerated candidate",
+  "No fused attention backend executes on the verified stack",
+  "Fused QKV rejected on exactness and memory",
+  "2048^2/40 peak 22.46 GiB exceeds the 22 GiB target and spills 4.37 GiB to shared memory",
+  "Full-model per-tensor trajectory equality NOT_ESTABLISHED",
+  "F0/Editing/OpenVINO-TE/OCR/human review/16h stability not executed"
+ ],
+ "admitted_assets": [
+  "strict numerical evaluator (9/9 mutation tests)",
+  "18-shape BF16 GEMM baseline and harness",
+  "per-process VRAM attribution method",
+  "VAE Conv3d->Conv2d operator specialization (byte-exact, 1.64x, guard required)",
+  "runtime guard, profile state machine, rollback, layered health check"
+ ],
+ "disabled_assets": [
+  "PERFORMANCE profile",
+  "BALANCED-24G profile",
+  "LOW-MEMORY profile",
+  "fused QKV",
+  "attention fused backends"
+ ],
+ "next_gate": "NATIVE_LINUX_ROCM102_XTX_QUALIFICATION"
+}
