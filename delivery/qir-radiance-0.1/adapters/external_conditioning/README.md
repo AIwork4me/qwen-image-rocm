@@ -1,7 +1,8 @@
 # External conditioning adapter — specification only
 
-No adapter is shipped: Radiance has no external conditioning entry point and the model cannot run
-on gfx1100. The minimum interface an engine patch would expose:
+No adapter is shipped: Radiance has no external conditioning entry point, and on gfx1100 the model
+has no native image path (17 ops would run on libavx/CPU). The minimum interface an engine patch
+would expose:
 
 ```
 POST /v1/images/generations

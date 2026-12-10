@@ -9,8 +9,10 @@
  "rocm_version": "10.2.0 SDK (HIP 7.17.26434; standalone HIP allocation broken); 7.14.1 runtime used for the kernel probe",
  "radiance_commit": "be9bcf820d64efac4bb60975dd13c68537d2da58",
  "model_revision": "6f3ec954c804fa20a43c7219e4db83e66dd1cb77",
- "iq8r_model_load": "CONTAINER_RECOGNIZED_NOT_LOADED (graph cannot be built on gfx1100)",
- "gfx1100_kernel_coverage": "0/17 Qwen-Image generator ops in libr3d",
+ "iq8r_model_load": "CONTAINER_RECOGNIZED; NATIVE GFX1100 PATH ABSENT; HOST FALLBACK (libavx) POSSIBLE, UNTESTED",
+ "gfx1100_kernel_coverage": "0/17 native device rows; 17/17 host fallback rows in libavx",
+ "native_gpu_image_path": false,
+ "host_fallback_possible": true,
  "actual_int8_wmma_verified": "KERNEL_LEVEL_ONLY",
  "int8_wmma_dispatch_count": 196,
  "bf16_fallback_status": "NOT_APPLICABLE_GRAPH_UNBUILDABLE",
@@ -56,7 +58,7 @@
  "f0_integration_status": "NOT_STARTED",
  "product_admission": "NOT_ADMITTED",
  "remaining_blockers": [
-  "libr3d has no rows for 17 Qwen-Image generator ops (attn_prefix_self, conv2d_nhwc, group_norm, ...)",
+  "libr3d has no native rows for 17 Qwen-Image generator ops; the engine would place them on libavx (CPU)",
   "no Linux/WSL2 runtime on the target host; Radiance is Linux-only",
   "no external conditioning entry point; TE cannot be excluded from GPU residency",
   "2048x2048 needs ~45 GiB by the engine's own per-token budget; 1024x1024 lands at ~24-25 GiB, at the 24 GB limit",
@@ -64,9 +66,9 @@
   "IQ8R quality is an unverified vendor claim (PSNR 32.6 dB on gfx1201)"
  ],
  "remote_readback_status": "PASS",
- "evidence_root": "campaign/qir-radiance-0.1/",
- "notes": "NEGATIVE_RESULT is about gfx1100/24GB as specified. Radiance on RDNA4 32GB is a different, unverified route; this campaign did not test it.",
- "remote_readback_note": "git ls-remote matched; GitHub contents API returned the evidence files; only CRLF/LF normalization differs",
  "remote_readback_commit": "c50baeb0330644850c8c0f6ac8efc097879f3a86",
- "remote_readback_at": "2026-12-10T18:12:00+08:00"
+ "remote_readback_at": "2026-12-10T18:12:00+08:00",
+ "remote_readback_note": "git ls-remote matched; GitHub contents API returned the evidence files; only CRLF/LF normalization differs",
+ "evidence_root": "campaign/qir-radiance-0.1/",
+ "notes": "NEGATIVE_RESULT is about the native gfx1100/24GB architecture as specified: 17 image ops have no gfx1100 kernel and would run on libavx (CPU). The engine can build such a mixed program, but it was not run here. Radiance on RDNA4 32GB is a different, unverified route; this campaign did not test it."
 }

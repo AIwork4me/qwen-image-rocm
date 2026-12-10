@@ -1,12 +1,15 @@
 {
  "schema": "qir-radiance-first-image/1",
- "status": "NOT_GENERATED",
+ "status": "NOT_ATTEMPTED_NO_LINUX",
  "image_sha256": null,
  "blocking_reasons": [
   "NO_LINUX_RUNTIME: the Radiance server cannot execute on this Windows host",
-  "NO_GFX1100_IMAGE_KERNELS: libr3d has 0/17 generator ops for qwenimage21"
+  "NATIVE_GFX1100_IMAGE_KERNELS: 0/17; the engine would place those ops on libavx (CPU)",
+  "host fallback is unmeasured and expected to be far too slow for a product path"
  ],
  "not_a_model_failure": true,
+ "native_gpu_path": false,
+ "host_fallback_available": true,
  "kernel_level_int8_wmma_proven": true,
  "evidence": [
   "rd00/RD00_VERDICT.json",

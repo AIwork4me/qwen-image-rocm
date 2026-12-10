@@ -59,6 +59,19 @@ Locked source: `https://github.com/elestril/radiance` @ `be9bcf820d64efac4bb6097
 - `libr4d/r4d_rows.cpp`, `libhalo/halo_rows.cpp`, `libavx/avx_registry.cpp` — these libraries do
   declare them (libr4d = gfx12, libhalo = gfx1151, libavx = host).
 
+### The host fallback is real, and it is not the target architecture
+- `core/plugin/bands.cpp:120-124` — every band resolves **both** domains; a missing device row
+  leaves the host site available.
+- `core/place/planner.cpp:134-157` — a weight whose ops have no device kernel is host-only; the
+  planner reads `Band::dom[RAD_DOMAIN_HOST]`.
+- `docs/GUIDE.md:296` — libavx serves every op placed on the host.
+- Consequence: on gfx1100 the engine would build the Qwen-Image graph by placing `attn_prefix_self`,
+  `conv2d_nhwc`, `group_norm` and the other 14 ops on **libavx (CPU)**, with the int8 linears on
+  libr3d. That is a mixed host/device program, not a native gfx1100 image path. Its performance is
+  unmeasured and expected to be poor; it has not been run here (no Linux).
+- `core/build/rad_builder.cpp:556` ("no kernel implements this op in this domain") fires only when
+  **neither** domain resolves, so it does not apply while libavx is loaded.
+
 ## 7. Attention and the conditioning prefix KV
 - `arch/qwenimage21/qwenimage21.cpp:715` — `attn_prefix_self` op.
 - `:925-940` — the conditioning KV group (prefix keys/values, every DiT block).

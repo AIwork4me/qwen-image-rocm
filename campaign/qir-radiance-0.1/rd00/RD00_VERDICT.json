@@ -1,18 +1,26 @@
 {
  "schema": "qir-radiance-rd00-verdict/1",
- "verdict": "GFX1100_IMAGE_GENERATION_UNSUPPORTED",
+ "verdict": "GFX1100_NATIVE_IMAGE_KERNELS_MISSING",
  "source_locked": true,
  "model_format_recognized": true,
  "model_container_arch_id": "qwenimage21",
  "engine_supports_arch_plugin": true,
- "gfx1100_kernel_rows_for_qwen_image": "0 of 17 required generator ops",
+ "gfx1100_kernel_rows_for_qwen_image": "0 of 17 native device rows; 17/17 host rows exist in libavx",
+ "native_gpu_image_path": false,
+ "host_fallback_available": true,
+ "host_fallback_plugin": "libavx",
  "libr3d_declares_conv2d_nhwc": false,
  "libr3d_declares_attn_prefix_self": false,
  "libr3d_declares_group_norm": false,
- "kernel_selection_refusal": "core/build/rad_builder.cpp:556",
- "conclusion": "Radiance at be9bcf82 can load the container format and knows the qwenimage21 architecture, but cannot build the Qwen-Image graph on gfx1100: libr3d has no rows for the 17 image-generation ops the plugin declares. The model is served by libr4d on RDNA4 and libhalo on gfx1151 only. No image can be generated on a 7900 XTX without porting that op set.",
+ "kernel_selection_refusal": "core/build/rad_builder.cpp:556 (only if neither domain resolves)",
+ "host_fallback_evidence": [
+  "core/plugin/bands.cpp:120-124: every band resolves both domains; a missing device row leaves the host site",
+  "core/place/planner.cpp:134-157: a weight with no device kernel is host-only",
+  "docs/GUIDE.md:296: libavx serves every op placed on the host"
+ ],
+ "conclusion": "Radiance at be9bcf82 recognizes the container and the qwenimage21 plugin, but on gfx1100 it has no native device rows for the 17 image-generation ops: attention, the VAE and the modulation ops would be placed on the host (libavx, CPU), while the int8 linears can use libr3d. That is not the GPU architecture this mission targets, its performance is unmeasured and expected to be poor, and it has not been run here (no Linux).",
  "next": [
-  "port the 17 generator ops to libr3d, or",
+  "port the 17 generator ops to libr3d for a native gfx1100 path, or",
   "target RDNA4 (gfx1201, 32 GB) on Linux"
  ]
 }

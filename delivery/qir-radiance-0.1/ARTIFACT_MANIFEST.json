@@ -4,8 +4,16 @@
  "model_revision": "6f3ec954c804fa20a43c7219e4db83e66dd1cb77",
  "files": [
   {
+   "path": "bench/results/qir-radiance-0.1/coverage_audit.json",
+   "bytes": 3410
+  },
+  {
    "path": "bench/results/qir-radiance-0.1/ENVIRONMENT_PROBE.json",
    "bytes": 2935
+  },
+  {
+   "path": "bench/results/qir-radiance-0.1/EVIDENCE_MANIFEST.json",
+   "bytes": 1775
   },
   {
    "path": "bench/results/qir-radiance-0.1/hip_blit_failure.txt",

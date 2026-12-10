@@ -42,7 +42,9 @@ def main():
         "missing_image_generation_ops": missing_image,
         "missing_count_total": len(missing),
         "missing_image_generation_count": len(missing_image),
-        "verdict": "GFX1100_IMAGE_GENERATION_UNSUPPORTED" if missing_image else "COVERAGE_OK",
+        "host_fallback_note": ("the engine resolves both domains; these 17 ops can be placed on libavx "
+                               "(host/CPU), so the graph is buildable without a native gfx1100 image path"),
+        "verdict": "GFX1100_NATIVE_IMAGE_KERNELS_MISSING" if missing_image else "COVERAGE_OK",
     }
     text = json.dumps(report, indent=1)
     print(text)

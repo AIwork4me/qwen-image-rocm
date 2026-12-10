@@ -12,7 +12,8 @@ move the kernel toward 90–120 TOPS. That is a bounded, high-ROI kernel project
 model can run on gfx1100 at all.
 
 ## Why it is not this round's work
-The Qwen-Image graph cannot be built on gfx1100: 17 generator ops have no libr3d row. Optimising
-the i8a8 GEMM would produce a faster kernel for a model that still cannot load. The correct order
+The Qwen-Image graph has no native gfx1100 image path: 17 generator ops have no libr3d row and
+would be placed on libavx (CPU). Optimising the i8a8 GEMM would produce a faster kernel for a model
+whose attention and VAE still run on the host. The correct order
 is: port the image-generation op set (or move to gfx1201), then profile the engine, then tune the
 GEMM. No libr3d code was changed in this campaign.

@@ -22,8 +22,8 @@
    ]
   },
   {
-   "id": "NO_GFX1100_IMAGE_KERNELS",
-   "detail": "Even on Linux, libr3d declares none of the 17 generator ops the qwenimage21 plugin needs. libr4d (gfx12) and libhalo (gfx1151) do. This is a source-level capability gap, not a runtime fault.",
+   "id": "NO_NATIVE_GFX1100_IMAGE_KERNELS",
+   "detail": "libr3d declares none of the 17 generator ops the qwenimage21 plugin needs; libr4d (gfx12) and libhalo (gfx1151) do. The engine resolves both domains, so those ops can be placed on libavx (CPU) instead: the graph is buildable, but the native GPU image path does not exist and the host fallback is unmeasured.",
    "minimal_repro": "campaign/qir-radiance-0.1/rd00/RDNA3_KERNEL_COVERAGE.csv",
    "unblock": [
     "port 17 ops from libr4d/libhalo to libr3d (major project, out of this PoC)",

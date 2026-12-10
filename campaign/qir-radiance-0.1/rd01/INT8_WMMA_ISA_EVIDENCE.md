@@ -2,8 +2,9 @@
 
 **Scope.** Radiance's own `libr3d/r3d_gemm_i8a8.hip` (the production `gemm_nt_q` i8a8/i8a8h
 kernel at commit `be9bcf820d64efac4bb60975dd13c68537d2da58`) was compiled for `gfx1100` and executed on the physical RX 7900 XTX.
-This is **not** an engine run: the Radiance server cannot run on this Windows host and cannot
-build the Qwen-Image graph on gfx1100 (RD00). It proves the ISA and the kernel, not the model.
+This is **not** an engine run: the Radiance server cannot run on this Windows host, and on gfx1100
+the Qwen-Image graph has no native device rows for 17 of its ops (RD00), so it would place them on
+libavx (host). It proves the ISA and the kernel, not the model.
 
 ## 1. Compiled code object
 - Compiler: AMD clang 23.0.0 (ROCm 7.14.1 SDK), `--offload-arch=gfx1100 -O3`.

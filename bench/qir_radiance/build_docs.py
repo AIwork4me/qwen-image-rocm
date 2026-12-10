@@ -269,9 +269,10 @@ gfx12 and in `libavx` for the host. A gfx1100 VAE decode therefore cannot be dis
 
     w("campaign/qir-radiance-0.1/rd05/PERFORMANCE_ATTRIBUTION.md", f"""# Performance attribution — what can and cannot be claimed
 
-**No engine-level Radiance number exists for this GPU.** Radiance cannot run on this host and its
-gfx1100 kernel library cannot build the Qwen-Image graph. The only same-device measurements are
-the ComfyUI BF16 baseline (prior QIR-XTX-1.0 X01) and the kernel-level libr3d i8a8 probe.
+**No engine-level Radiance number exists for this GPU.** Radiance cannot run on this host, and its
+gfx1100 library has no native rows for 17 Qwen-Image ops (they would fall back to libavx/CPU). The
+only same-device measurements are the ComfyUI BF16 baseline (prior QIR-XTX-1.0 X01) and the
+kernel-level libr3d i8a8 probe.
 
 ## Baseline (same GPU, same host)
 ComfyUI BF16, `--cache-none`, E2E including model load:
@@ -364,8 +365,9 @@ cross-engine, cross-GPU and cross-load-state; it is not computed.
          [["chinese_poster", "", "", "", "NOT_EXECUTED"], ["english_poster", "", "", "", "NOT_EXECUTED"]])
     w("campaign/qir-radiance-0.1/rd06/QUALITATIVE_GALLERY.md", """# Qualitative gallery — none produced
 
-No IQ8R image exists for this campaign: Radiance cannot build the Qwen-Image graph on gfx1100
-(RD00) and cannot run on this Windows host. The only image-quality evidence available is the
+No IQ8R image exists for this campaign: Radiance cannot run on this Windows host, and on gfx1100
+17 of its ops have no native device row (they would run on libavx/CPU; RD00). The only image-quality
+evidence available is the
 vendor's claim on a different GPU (Radeon AI PRO R9700, gfx1201): PSNR 32.6 dB on one card and
 34.1 dB on two against Radiance's own BF16 container, from the same seeds, four 1024x1024 pictures
 at 20 steps. It is recorded as a claim, not as this campaign's measurement.
@@ -428,7 +430,9 @@ No `BF16_LOSSLESS` statement is made. IQ8R is W8A8 with a Hadamard rotation and 
                        "over the 24 GB limit, and 2048x2048 (16384 tokens) needs ~45 GiB. Removing the TE "
                        "(7.66 GiB) makes 1024x1024 comfortable but still leaves 2048x2048 at ~38 GiB. "
                        "This is a static estimate from the engine's published budget, not a measured peak; "
-                       "the engine never ran."),
+                       "the engine never ran. These figures assume the native GPU-resident layout; if the 17 "
+                       "missing ops force attention and its KV cache onto libavx (host), VRAM could be lower, "
+                       "but that mixed program is untested and is not the target GPU architecture."),
     })
 
 

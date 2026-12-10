@@ -43,7 +43,7 @@
   "note": "server side exists; never reached on gfx1100"
  },
  "error_handling": {
-  "missing_op": "RAD_E_UNSUPPORTED at declare",
+  "missing_op": "host fallback (libavx); RAD_E_UNSUPPORTED only if neither domain resolves",
   "missing_conditioning": "no path"
  },
  "memory_policy": {

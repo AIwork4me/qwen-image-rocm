@@ -59,8 +59,10 @@
  "compatibility": {
   "container_recognized_by_engine": true,
   "arch_plugin_present": true,
-  "loadable_on_gfx1100": false,
-  "reason": "the qwenimage21 graph needs 17 generator ops that libr3d does not declare"
+  "loadable_on_gfx1100": true,
+  "loadable_note": "only with the 17 missing device ops placed on the host (libavx); not a native GPU path",
+  "native_gpu_path": false,
+  "reason": "libr3d does not declare 17 generator ops; the engine resolves them to libavx (host) instead"
  },
  "model_card_requirements": {
   "engine": "radiance built from main after 1.17.0",

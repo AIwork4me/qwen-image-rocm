@@ -198,8 +198,10 @@ def main():
         "compatibility": {
             "container_recognized_by_engine": True,
             "arch_plugin_present": True,
-            "loadable_on_gfx1100": False,
-            "reason": "the qwenimage21 graph needs 17 generator ops that libr3d does not declare",
+            "loadable_on_gfx1100": True,
+            "loadable_note": "only with the 17 missing device ops placed on the host (libavx); not a native GPU path",
+            "native_gpu_path": False,
+            "reason": "libr3d does not declare 17 generator ops; the engine resolves them to libavx (host) instead",
         },
         "model_card_requirements": {
             "engine": "radiance built from main after 1.17.0",
@@ -281,6 +283,19 @@ Locked source: `{REPO}` @ `{COMMIT}` ({COMMIT_DATE}), Apache-2.0, tarball SHA-25
 - `libr4d/r4d_rows.cpp`, `libhalo/halo_rows.cpp`, `libavx/avx_registry.cpp` — these libraries do
   declare them (libr4d = gfx12, libhalo = gfx1151, libavx = host).
 
+### The host fallback is real, and it is not the target architecture
+- `core/plugin/bands.cpp:120-124` — every band resolves **both** domains; a missing device row
+  leaves the host site available.
+- `core/place/planner.cpp:134-157` — a weight whose ops have no device kernel is host-only; the
+  planner reads `Band::dom[RAD_DOMAIN_HOST]`.
+- `docs/GUIDE.md:296` — libavx serves every op placed on the host.
+- Consequence: on gfx1100 the engine would build the Qwen-Image graph by placing `attn_prefix_self`,
+  `conv2d_nhwc`, `group_norm` and the other 14 ops on **libavx (CPU)**, with the int8 linears on
+  libr3d. That is a mixed host/device program, not a native gfx1100 image path. Its performance is
+  unmeasured and expected to be poor; it has not been run here (no Linux).
+- `core/build/rad_builder.cpp:556` ("no kernel implements this op in this domain") fires only when
+  **neither** domain resolves, so it does not apply while libavx is loaded.
+
 ## 7. Attention and the conditioning prefix KV
 - `arch/qwenimage21/qwenimage21.cpp:715` — `attn_prefix_self` op.
 - `:925-940` — the conditioning KV group (prefix keys/values, every DiT block).
@@ -352,22 +367,31 @@ No model weights, customer images or private F0 source are committed to the repo
 
     j("campaign/qir-radiance-0.1/rd00/RD00_VERDICT.json", {
         "schema": "qir-radiance-rd00-verdict/1",
-        "verdict": "GFX1100_IMAGE_GENERATION_UNSUPPORTED",
+        "verdict": "GFX1100_NATIVE_IMAGE_KERNELS_MISSING",
         "source_locked": True,
         "model_format_recognized": True,
         "model_container_arch_id": "qwenimage21",
         "engine_supports_arch_plugin": True,
-        "gfx1100_kernel_rows_for_qwen_image": "0 of 17 required generator ops",
+        "gfx1100_kernel_rows_for_qwen_image": "0 of 17 native device rows; 17/17 host rows exist in libavx",
+        "native_gpu_image_path": False,
+        "host_fallback_available": True,
+        "host_fallback_plugin": "libavx",
         "libr3d_declares_conv2d_nhwc": False,
         "libr3d_declares_attn_prefix_self": False,
         "libr3d_declares_group_norm": False,
-        "kernel_selection_refusal": "core/build/rad_builder.cpp:556",
-        "conclusion": ("Radiance at be9bcf82 can load the container format and knows the qwenimage21 "
-                       "architecture, but cannot build the Qwen-Image graph on gfx1100: libr3d has no "
-                       "rows for the 17 image-generation ops the plugin declares. The model is served by "
-                       "libr4d on RDNA4 and libhalo on gfx1151 only. No image can be generated on a "
-                       "7900 XTX without porting that op set."),
-        "next": ["port the 17 generator ops to libr3d, or", "target RDNA4 (gfx1201, 32 GB) on Linux"],
+        "kernel_selection_refusal": "core/build/rad_builder.cpp:556 (only if neither domain resolves)",
+        "host_fallback_evidence": [
+            "core/plugin/bands.cpp:120-124: every band resolves both domains; a missing device row leaves the host site",
+            "core/place/planner.cpp:134-157: a weight with no device kernel is host-only",
+            "docs/GUIDE.md:296: libavx serves every op placed on the host",
+        ],
+        "conclusion": ("Radiance at be9bcf82 recognizes the container and the qwenimage21 plugin, but on gfx1100 "
+                       "it has no native device rows for the 17 image-generation ops: attention, the VAE and the "
+                       "modulation ops would be placed on the host (libavx, CPU), while the int8 linears can use "
+                       "libr3d. That is not the GPU architecture this mission targets, its performance is "
+                       "unmeasured and expected to be poor, and it has not been run here (no Linux)."),
+        "next": ["port the 17 generator ops to libr3d for a native gfx1100 path, or",
+                 "target RDNA4 (gfx1201, 32 GB) on Linux"],
     })
 
     # ---------------------------------------------------------------- environment blocker
@@ -393,10 +417,11 @@ No model weights, customer images or private F0 source are committed to the repo
                             "verify /dev/dxg and a gfx1100 HIP device"],
             },
             {
-                "id": "NO_GFX1100_IMAGE_KERNELS",
-                "detail": ("Even on Linux, libr3d declares none of the 17 generator ops the qwenimage21 "
-                           "plugin needs. libr4d (gfx12) and libhalo (gfx1151) do. This is a source-level "
-                           "capability gap, not a runtime fault."),
+                "id": "NO_NATIVE_GFX1100_IMAGE_KERNELS",
+                "detail": ("libr3d declares none of the 17 generator ops the qwenimage21 plugin needs; "
+                           "libr4d (gfx12) and libhalo (gfx1151) do. The engine resolves both domains, so "
+                           "those ops can be placed on libavx (CPU) instead: the graph is buildable, but "
+                           "the native GPU image path does not exist and the host fallback is unmeasured."),
                 "minimal_repro": "campaign/qir-radiance-0.1/rd00/RDNA3_KERNEL_COVERAGE.csv",
                 "unblock": ["port 17 ops from libr4d/libhalo to libr3d (major project, out of this PoC)",
                             "or use a gfx1201/gfx1151 Linux host"],
@@ -420,8 +445,9 @@ No model weights, customer images or private F0 source are committed to the repo
 
 **Scope.** Radiance's own `libr3d/r3d_gemm_i8a8.hip` (the production `gemm_nt_q` i8a8/i8a8h
 kernel at commit `{COMMIT}`) was compiled for `gfx1100` and executed on the physical RX 7900 XTX.
-This is **not** an engine run: the Radiance server cannot run on this Windows host and cannot
-build the Qwen-Image graph on gfx1100 (RD00). It proves the ISA and the kernel, not the model.
+This is **not** an engine run: the Radiance server cannot run on this Windows host, and on gfx1100
+the Qwen-Image graph has no native device rows for 17 of its ops (RD00), so it would place them on
+libavx (host). It proves the ISA and the kernel, not the model.
 
 ## 1. Compiled code object
 - Compiler: AMD clang 23.0.0 (ROCm 7.14.1 SDK), `--offload-arch=gfx1100 -O3`.
@@ -495,13 +521,16 @@ and `nt=1`. `nt=1` was slower on three of four 1024² GEMMs (qkv 35.6 vs 43.7 TO
 
     j("campaign/qir-radiance-0.1/rd01/FIRST_IMAGE_RECEIPT.json", {
         "schema": "qir-radiance-first-image/1",
-        "status": "NOT_GENERATED",
+        "status": "NOT_ATTEMPTED_NO_LINUX",
         "image_sha256": None,
         "blocking_reasons": [
             "NO_LINUX_RUNTIME: the Radiance server cannot execute on this Windows host",
-            "NO_GFX1100_IMAGE_KERNELS: libr3d has 0/17 generator ops for qwenimage21",
+            "NATIVE_GFX1100_IMAGE_KERNELS: 0/17; the engine would place those ops on libavx (CPU)",
+            "host fallback is unmeasured and expected to be far too slow for a product path",
         ],
         "not_a_model_failure": True,
+        "native_gpu_path": False,
+        "host_fallback_available": True,
         "kernel_level_int8_wmma_proven": True,
         "evidence": ["rd00/RD00_VERDICT.json", "rd01/INT8_WMMA_ISA_EVIDENCE.md"],
     })
@@ -509,7 +538,9 @@ and `nt=1`. `nt=1` was slower on three of four 1024² GEMMs (qkv 35.6 vs 43.7 TO
     j("campaign/qir-radiance-0.1/rd01/RD01_VERDICT.json", {
         "schema": "qir-radiance-rd01-verdict/1",
         "first_image_generated": False,
-        "first_image_status": "BLOCKED_BY_PLATFORM_AND_KERNEL_COVERAGE",
+        "first_image_status": "NOT_ATTEMPTED_NO_LINUX_HOST_FALLBACK_ONLY",
+        "native_gfx1100_image_kernels": "0/17",
+        "host_fallback": "libavx (CPU) for the 17 ops; unmeasured",
         "actual_int8_wmma_verified": "KERNEL_LEVEL_ONLY",
         "int8_wmma_instruction_count_in_object": 176,
         "int8_wmma_dispatch_count_kernel_probe": 196,
@@ -517,11 +548,11 @@ and `nt=1`. `nt=1` was slower on three of four 1024² GEMMs (qkv 35.6 vs 43.7 TO
         "int8_gemm_tops_range_1024": [43.65, 61.25],
         "int8_gemm_tops_range_2048": [49.82, 57.04],
         "int8_vs_prior_bf16_stock": "slower per operation (57 TOPS vs ~94.7 TFLOPS)",
-        "bf16_fallback_status": "not applicable: the i8a8 row has no bf16 fallback; the graph itself cannot be built",
+        "bf16_fallback_status": "not applicable: the i8a8 row has no bf16 fallback; the generator's missing ops fall back to libavx (host), not to a gfx1100 bf16 kernel",
         "engine_level_dispatch": "NOT_EXECUTED",
         "conclusion": ("Native INT8 WMMA is real on gfx1100 and Radiance's i8a8 kernel is numerically exact, "
-                       "but it cannot be reached by Qwen-Image on this GPU, and it does not beat the prior BF16 "
-                       "stock GEMM per operation."),
+                       "but Qwen-Image has no native gfx1100 path: 17 ops would run on libavx (CPU), and the "
+                       "i8a8 kernel does not beat the prior BF16 stock GEMM per operation."),
     })
 
 

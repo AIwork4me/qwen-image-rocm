@@ -11,7 +11,7 @@
 
 ## Radiance IQ8R
 
-**无可比引擎成绩。** gfx1100 无法构建图像图；本机无 Linux。
+**无可比引擎成绩。** gfx1100 没有原生图像图（17 个算子会走 CPU libavx）；本机无 Linux。
 
 ## 内核级真实数据（libr3d i8a8，gfx1100）
 

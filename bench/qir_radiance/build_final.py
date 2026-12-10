@@ -79,8 +79,9 @@ move the kernel toward 90–120 TOPS. That is a bounded, high-ROI kernel project
 model can run on gfx1100 at all.
 
 ## Why it is not this round's work
-The Qwen-Image graph cannot be built on gfx1100: 17 generator ops have no libr3d row. Optimising
-the i8a8 GEMM would produce a faster kernel for a model that still cannot load. The correct order
+The Qwen-Image graph has no native gfx1100 image path: 17 generator ops have no libr3d row and
+would be placed on libavx (CPU). Optimising the i8a8 GEMM would produce a faster kernel for a model
+whose attention and VAE still run on the host. The correct order
 is: port the image-generation op set (or move to gfx1201), then profile the engine, then tune the
 GEMM. No libr3d code was changed in this campaign.
 """)
@@ -144,7 +145,7 @@ Qwen-Image 2.1 及其 IQ8R 衍生容器均为 Qwen 研究许可（非商用）�
           ["libr3d (LLM rows)", "yes", "yes", "libr3d/README.md", ""],
           ["libr3d (Qwen-Image ops)", "yes", "no", "RDNA3_KERNEL_COVERAGE.csv", "17/17 missing"],
           ["qwenimage21 plugin", "yes", "no", "qwenimage21.cpp:1355", "needs missing ops"],
-          ["IQ8R container load", "yes (format)", "no", "rad_container_header.json", "graph cannot build"],
+          ["IQ8R container load", "yes (format)", "host fallback only", "rad_container_header.json", "0/17 native image rows"],
           ["VAE conv2d_nhwc", "yes (libr4d)", "no", "r4d_rows.cpp:10990", "no libr3d row"],
           ["external conditioning", "no", "no", "RD02", "engine patch required"],
           ["CPU OpenVINO TE", "not installed", "n/a", "RD03", "artifact absent"],
@@ -164,7 +165,8 @@ Qwen-Image 2.1 及其 IQ8R 衍生容器均为 Qwen 研究许可（非商用）�
         "latent": {"channels": 64, "scale": 16, "tokens_1024": 4096, "tokens_2048": 16384},
         "vae": {"kind": "2-D RGBA VAE", "bound": False, "gfx1100_kernel": "missing"},
         "image_output": {"kind": "RGBA PNG", "bound": True, "note": "server side exists; never reached on gfx1100"},
-        "error_handling": {"missing_op": "RAD_E_UNSUPPORTED at declare", "missing_conditioning": "no path"},
+        "error_handling": {"missing_op": "host fallback (libavx); RAD_E_UNSUPPORTED only if neither domain resolves",
+                           "missing_conditioning": "no path"},
         "memory_policy": {"weights": "16.13 GiB", "kv": "0.5 MiB/token", "te_offload": "not supported"},
         "verified_endpoints": ["/v1/images/generations (API shape only, not executed)"],
     })
@@ -220,8 +222,8 @@ Qwen-Image 2.1 及其 IQ8R 衍生容器均为 Qwen 研究许可（非商用）�
 """)
     w("delivery/qir-radiance-0.1/02_QUICKSTART_CN.md", """# Linux Quickstart（仅 RDNA4 或已移植 gfx1100 的构建）
 
-> 在 gfx1100 上按本文件启动会得到一个明确的 `RAD_E_UNSUPPORTED`（缺少图像生成算子），
-> 这是预期结果，不是配置错误。
+> 在 gfx1100 上按本文件启动时，17 个图像算子会被放到 libavx（CPU），不会报错，但没有原生
+> gfx1100 图像路径；性能未测，预期不可用。
 
 ```bash
 # 1. 固定源码
@@ -290,7 +292,7 @@ curl -s localhost:8000/v1/images/generations -H 'Content-Type: application/json'
 
 ## Radiance IQ8R
 
-**无可比引擎成绩。** gfx1100 无法构建图像图；本机无 Linux。
+**无可比引擎成绩。** gfx1100 没有原生图像图（17 个算子会走 CPU libavx）；本机无 Linux。
 
 ## 内核级真实数据（libr3d i8a8，gfx1100）
 
@@ -350,8 +352,9 @@ models:
 """)
     w("delivery/qir-radiance-0.1/adapters/external_conditioning/README.md", """# External conditioning adapter — specification only
 
-No adapter is shipped: Radiance has no external conditioning entry point and the model cannot run
-on gfx1100. The minimum interface an engine patch would expose:
+No adapter is shipped: Radiance has no external conditioning entry point, and on gfx1100 the model
+has no native image path (17 ops would run on libavx/CPU). The minimum interface an engine patch
+would expose:
 
 ```
 POST /v1/images/generations
@@ -383,8 +386,7 @@ cd "$REPO"
 git checkout be9bcf820d64efac4bb60975dd13c68537d2da58
 ./build.sh
 build/bin/radiance --version || true
-echo "gfx1100 note: qwenimage21 needs 17 ops that libr3d does not declare."
-echo "Expect RAD_E_UNSUPPORTED at declare on gfx1100; use gfx1201 or a ported libr3d."
+echo "gfx1100 note: qwenimage21 needs 17 ops that libr3d does not declare; they resolve to libavx (CPU)."
 """)
     w("delivery/qir-radiance-0.1/evidence/README.md", """# Evidence index
 
@@ -423,8 +425,10 @@ Hashes are in `ARTIFACT_MANIFEST.json`.
         "rocm_version": "10.2.0 SDK (HIP 7.17.26434; standalone HIP allocation broken); 7.14.1 runtime used for the kernel probe",
         "radiance_commit": COMMIT,
         "model_revision": MODEL_REV,
-        "iq8r_model_load": "CONTAINER_RECOGNIZED_NOT_LOADED (graph cannot be built on gfx1100)",
-        "gfx1100_kernel_coverage": "0/17 Qwen-Image generator ops in libr3d",
+        "iq8r_model_load": "CONTAINER_RECOGNIZED; NATIVE GFX1100 PATH ABSENT; HOST FALLBACK (libavx) POSSIBLE, UNTESTED",
+        "gfx1100_kernel_coverage": "0/17 native device rows; 17/17 host fallback rows in libavx",
+        "native_gpu_image_path": False,
+        "host_fallback_possible": True,
         "actual_int8_wmma_verified": "KERNEL_LEVEL_ONLY",
         "int8_wmma_dispatch_count": 196,
         "bf16_fallback_status": "NOT_APPLICABLE_GRAPH_UNBUILDABLE",
@@ -455,7 +459,7 @@ Hashes are in `ARTIFACT_MANIFEST.json`.
         "f0_integration_status": "NOT_STARTED",
         "product_admission": "NOT_ADMITTED",
         "remaining_blockers": [
-            "libr3d has no rows for 17 Qwen-Image generator ops (attn_prefix_self, conv2d_nhwc, group_norm, ...)",
+            "libr3d has no native rows for 17 Qwen-Image generator ops; the engine would place them on libavx (CPU)",
             "no Linux/WSL2 runtime on the target host; Radiance is Linux-only",
             "no external conditioning entry point; TE cannot be excluded from GPU residency",
             "2048x2048 needs ~45 GiB by the engine's own per-token budget; 1024x1024 lands at ~24-25 GiB, at the 24 GB limit",
@@ -467,17 +471,20 @@ Hashes are in `ARTIFACT_MANIFEST.json`.
         "remote_readback_at": "2026-12-10T18:12:00+08:00",
         "remote_readback_note": "git ls-remote matched; GitHub contents API returned the evidence files; only CRLF/LF normalization differs",
         "evidence_root": "campaign/qir-radiance-0.1/",
-        "notes": ("NEGATIVE_RESULT is about gfx1100/24GB as specified. Radiance on RDNA4 32GB is a "
-                  "different, unverified route; this campaign did not test it."),
+        "notes": ("NEGATIVE_RESULT is about the native gfx1100/24GB architecture as specified: 17 image ops "
+                  "have no gfx1100 kernel and would run on libavx (CPU). The engine can build such a mixed "
+                  "program, but it was not run here. Radiance on RDNA4 32GB is a different, unverified route; "
+                  "this campaign did not test it."),
     })
 
     w("reports/qir-radiance-0.1/FINAL_REPORT_ZH.md", """# QIR-RADIANCE-0.1 最终报告（面向孟总）
 
-**不成立——CPU OpenVINO + Radiance IQ8R + INT8 WMMA + 优化 VAE 这条路径，在当前 Radiance 版本
-（`be9bcf82`）和 RX 7900 XTX / gfx1100 上无法真实跑通：`libr3d` 对 Qwen-Image 2.1 所需的 17 个
-图像生成算子一个都没有，本机又没有可运行 Radiance 的 Linux/WSL2，因此第一张图、1024²/2048²
-的真实秒数、相对 ComfyUI 的加速比和 IQ8R 品质都无法取得；按引擎自己的单卡预算折算，2048² 在
-24 GB 单卡上约需 45 GiB，1024² 也已到 24–25 GiB 的临界，原方案不可行。**
+**不成立——CPU OpenVINO + Radiance IQ8R + INT8 WMMA + 优化 VAE 这条目标架构，在当前 Radiance
+版本（`be9bcf82`）和 RX 7900 XTX / gfx1100 上无法按 GPU 原生方式跑通：Qwen-Image 2.1 所需的 17 个
+图像生成算子在 `libr3d` 中一个都没有，只能退回 `libavx`（CPU）执行；本机又没有可运行 Radiance 的
+Linux/WSL2，因此第一张图、1024²/2048² 的真实秒数、相对 ComfyUI 的加速比和 IQ8R 品质都无法取得；
+按引擎自己的单卡预算折算，2048² 在 24 GB 单卡上约需 45 GiB，1024² 也已到 24–25 GiB 的临界，
+原方案不可行。**
 
 ---
 
@@ -487,7 +494,7 @@ Hashes are in `ARTIFACT_MANIFEST.json`.
 |---|---|---|---|
 | RD00 源码/格式/许可 | 完成（静态） | Radiance `be9bcf82` 锁定；真实 IQ8R 容器可解析；`libr3d` 缺 17 个图像算子；Apache-2.0 + Qwen 研究许可 | `campaign/qir-radiance-0.1/rd00/` |
 | RD00 环境 | 阻塞 | Windows 11、无 WSL2、无管理员、无 Docker；Radiance 仅 Linux | `rd00/ENVIRONMENT_PROBE.json` |
-| RD01 第一张图 | 未生成 | 无 Linux 运行环境；gfx1100 图像图无法构建 | `rd01/FIRST_IMAGE_RECEIPT.json` |
+| RD01 第一张图 | 未尝试 | 无 Linux 运行环境；gfx1100 无原生图像算子（17 个走 CPU libavx），未测 | `rd01/FIRST_IMAGE_RECEIPT.json` |
 | RD01 INT8 WMMA | **真实（内核级）** | 176 条 `v_wmma_i32_16x16x16_iu8`；196 次 dispatch；200/200 输出逐位一致；43.7–61.3 TOPS | `rd01/INT8_WMMA_ISA_EVIDENCE.md` |
 | RD02 外部 Conditioning | 未执行 | 无注入入口；TE 在图中，prefix KV 由 DiT 计算；需引擎补丁 | `rd02/` |
 | RD03 OpenVINO 混合 | 未执行 | OpenVINO 未安装；无 F0 适配器 | `rd03/` |
@@ -526,7 +533,8 @@ IQ8R 是 W8A8 + Hadamard 旋转，不属于 Contract E；不得称“BF16 无损
 ## D. 实际 Kernel
 
 - **是否实际执行 INT8 WMMA？** 内核级是：Radiance 自己的 `r3d_gemm_i8a8.hip` 在 gfx1100 上发出
-  176 条 `v_wmma_i32_16x16x16_iu8`，200/200 输出与参考逐位一致。引擎级不是：图像图无法构建。
+  176 条 `v_wmma_i32_16x16x16_iu8`，200/200 输出与参考逐位一致。引擎级不是：gfx1100 没有原生
+  图像图，17 个算子只能走 CPU libavx。
 - **哪些算子用 INT8？** 容器中 TE/DiT 的线性层（272 个 IQ8R 张量，13.985 GB）；VAE、vision、
   embedding、`txt_in`/`img_in` 等仍为 bf16。
 - **哪些仍是 BF16？** 上述小线性、VAE、vision tower、norm、采样器。
@@ -540,7 +548,8 @@ IQ8R 是 W8A8 + Hadamard 旋转，不属于 Contract E；不得称“BF16 无损
 - 去掉 GPU TE 可省约 **7.66 GiB**（TE IQ8R 6.50 + TE bf16 1.16）；含 vision 共 8.73 GiB。
 - IQ8R 容器实际驻留：**16.13 GiB**（其中 IQ8R 13.02 GiB + bf16 3.11 GiB）。
 - 2048² 单卡 24 GB：**不可行**（静态约 45 GiB）；TE 不驻留后仍约 38 GiB。1024² 约 24–25 GiB，
-  处于临界；TE 不驻留后可降到约 17 GiB。
+  处于临界；TE 不驻留后可降到约 17 GiB。以上是 GPU 原生布局；若 17 个算子退回 CPU 导致
+  attention/KV 也驻留主机内存，显存可能下降，但这不是目标架构且未实测。
   但 Radiance 没有该接口。
 - 是否用 shared memory、VAE 是否成为新峰值、是否有 reload：**未测**（没有引擎运行）。
 

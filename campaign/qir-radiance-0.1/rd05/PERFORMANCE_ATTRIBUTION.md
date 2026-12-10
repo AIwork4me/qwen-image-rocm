@@ -1,8 +1,9 @@
 # Performance attribution — what can and cannot be claimed
 
-**No engine-level Radiance number exists for this GPU.** Radiance cannot run on this host and its
-gfx1100 kernel library cannot build the Qwen-Image graph. The only same-device measurements are
-the ComfyUI BF16 baseline (prior QIR-XTX-1.0 X01) and the kernel-level libr3d i8a8 probe.
+**No engine-level Radiance number exists for this GPU.** Radiance cannot run on this host, and its
+gfx1100 library has no native rows for 17 Qwen-Image ops (they would fall back to libavx/CPU). The
+only same-device measurements are the ComfyUI BF16 baseline (prior QIR-XTX-1.0 X01) and the
+kernel-level libr3d i8a8 probe.
 
 ## Baseline (same GPU, same host)
 ComfyUI BF16, `--cache-none`, E2E including model load:
