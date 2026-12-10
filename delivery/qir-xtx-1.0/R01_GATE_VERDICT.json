@@ -1,0 +1,145 @@
+{
+ "schema": "qir-xtx-r01-gate-verdict/1",
+ "mission": "QIR-XTX-1.1",
+ "work_package": "R01",
+ "package": "qir-xtx-1.1.0",
+ "branch": "mission/qir-xtx-1.0-linux-delivery-r2",
+ "pr": "PR #21 (not merged; draft state unchanged)",
+ "generated_at": "2026-12-10T16:35:13+08:00",
+ "product_admission": "PRODUCT_ADMISSION_NOT_ESTABLISHED",
+ "package_label": "RESEARCH_ENGINEERING_CANDIDATE",
+ "gpu_linux_qualification_performed": false,
+ "qualification_statement": "No Linux GPU physical qualification was performed. No ROCm 10.2 host was used. All verification in this package is CPU-stage plus a stock numerical check on the Windows development host.",
+ "requirements": [
+  {
+   "requirement": "R01.1",
+   "title": "SDK identity must be an explicit record, not the HIP major version",
+   "status": "FIXED",
+   "evidence": [
+    "src/qir_xtx/identity.py: SDKIdentity with rocm_sdk_version/hip_runtime_version/torch_build/rocblas_version/hipblaslt_version/miopen_version/loaded_library_hashes/platform_identity",
+    "src/qir_xtx/identity.py::evaluate_identity returns SDK_IDENTITY_ESTABLISHED or SDK_IDENTITY_NOT_ESTABLISHED; SDK_VERSION_DERIVED_FROM_HIP rejects hip_runtime/torch_version_hip sources",
+    "src/qir_xtx/guard.py::check_hardware raises SDK_IDENTITY_NOT_ESTABLISHED / SDK_VERSION_NOT_TARGET",
+    "SDK_IDENTITY_CONTRACT.json (generated from identity.sdk_identity_contract and compared by tests)",
+    "tests/test_identity.py: 18 tests, including test_sdk_10_2_with_hip_7_is_accepted_not_rejected and test_matching_hip_does_not_approve_an_unknown_sdk",
+    "evidence/R01_HEALTH_CHECK.json: live probe reports rocm_sdk_version=7.14.1 separately from hip_runtime_version=7.14.60850 and returns SDK_IDENTITY_NOT_ESTABLISHED because hipBLASLt/MIOpen versions are not exposed"
+   ],
+   "residual": "No Linux 10.2 host was available to demonstrate an established identity from real libraries; the positive 10.2+HIP7 case is proven with a complete synthetic record."
+  },
+  {
+   "requirement": "R01.2",
+   "title": "Activation must not claim more than it validated",
+   "status": "FIXED",
+   "evidence": [
+    "src/qir_xtx/state.py: OFF/CANDIDATE/CONFIG_VALIDATED/ACTIVE/ACTUAL_DISPATCH_VERIFIED/RESTART_REQUIRED/TAINTED + allowed transitions + claims recomputed on load",
+    "src/qir_xtx/state.py::transition raises ACTIVATION_NOT_IMPLEMENTED for ACTIVE while RUNTIME_IMPLEMENTATION_AVAILABLE is false",
+    "src/qir_xtx/activation.py: identity -> admitted signature -> runtime gate; returns ACTIVATION_NOT_IMPLEMENTED (exit 10) and writes CONFIG_VALIDATED at most",
+    "RUNTIME_STATE_CONTRACT.md",
+    "tests/test_activation.py: 27 tests, including test_enable_with_admitted_solution_reports_not_implemented_and_never_active, test_active_is_unreachable_without_a_runtime, test_legacy_enabled_state_is_loaded_as_tainted, test_rollback_sets_off_but_does_not_claim_stock_restored"
+   ],
+   "residual": "ACTIVE and ACTUAL_DISPATCH_VERIFIED are intentionally unreachable in this build; a real runtime is NOT_IMPLEMENTED."
+  },
+  {
+   "requirement": "R01.3",
+   "title": "Numerical self-test must verify repeatability, finiteness, raw-byte hash and element count; numerical PASS must not imply dispatch PASS",
+   "status": "FIXED",
+   "evidence": [
+    "src/qir_xtx/numerics.py: compare()/selftest() check shape, dtype, byte alignment, element count, NaN/Inf from raw bytes, byte repeatability, sha256 equality, signed-zero classification",
+    "src/qir_xtx/dispatch.py: STOCK_FALLBACK_MASQUERADE for claimed optimization observed as stock",
+    "src/qir_xtx/guard.py::health keeps numerical_selftest and gemm_dispatch as separate layers",
+    "HEALTH_CHECK_MUTATION_RESULTS.json: 8/8 mutations with expected vs actual verdict",
+    "tests/test_numerics.py: 19 tests, including test_shipped_mutation_results_match_a_live_run",
+    "tests/test_guard.py::test_numerical_pass_does_not_imply_dispatch_pass",
+    "evidence/R01_HEALTH_CHECK.json: live GPU numerical PASS while gemm_dispatch remains NOT_VERIFIED"
+   ],
+   "residual": "The live self-test covers one stock bf16 operator, not the model or any optimization."
+  },
+  {
+   "requirement": "R01.4",
+   "title": "Manifest verification must fail closed",
+   "status": "FIXED",
+   "evidence": [
+    "src/qir_xtx/manifest.py: empty manifest, missing/invalid hash, absolute path, .. traversal, symlink/reparse escape, file-count mismatch, evidence mismatch/missing, duplicate keys, unlisted file",
+    "ARTIFACT_MANIFEST.json regenerated with schema qir-xtx-artifact-manifest/2 (file_count + evidence section)",
+    "scripts/verify_manifest.py --scan",
+    "tests/test_manifest.py: 19 tests, including a real Windows junction escape test"
+   ],
+   "residual": "None for the listed classes; the manifest cannot attest to code that runs after verification."
+  },
+  {
+   "requirement": "R01.5",
+   "title": "GEMM registry key must cover the full signature",
+   "status": "FIXED",
+   "evidence": [
+    "src/qir_xtx/solutions.py: GemmSignature (device, backend, compute, accumulation, transposes, layout, ld, strides, batch, bias, epilogue, workspace, library identity), key = sha256 of canonical signature",
+    "entry_admission requires a complete signature, derived key, EXACT_ADMITTED, exact_sha256 and dispatch evidence",
+    "configs/gemm_solutions.csv carries the full signature header (empty table)",
+    "tests/test_solutions.py: 17 tests, including test_same_problem_size_different_device_changes_the_key and test_legacy_mnk_only_row_is_not_admitted"
+   ],
+   "residual": "The registry is empty: no algorithm is admitted, so every real lookup falls back to stock."
+  },
+  {
+   "requirement": "R01.6",
+   "title": "Memory status must separate capacity, budget, model qualification, sampled peak and workload result",
+   "status": "FIXED",
+   "evidence": [
+    "src/qir_xtx/memory.py: five separate components; MEMORY_PROFILE_PASS requires all five plus no spill and a completed workload; capacity_alone_is_not_a_profile = true",
+    "src/qir_xtx/guard.py: the vram>=23 GiB => PASS logic is deleted; health reports MEMORY_PROFILE_NOT_ESTABLISHED without a model run",
+    "tests/test_memory.py: 10 tests",
+    "tests/test_guard.py::test_memory_capacity_alone_never_yields_a_memory_pass"
+   ],
+   "residual": "No model-memory run evidence is shipped, so the memory verdict is NOT_ESTABLISHED (correct, not a pass)."
+  },
+  {
+   "requirement": "R01.7",
+   "title": "Runbook must be executable; CPU-stage acceptance recorded",
+   "status": "FIXED",
+   "evidence": [
+    "src/qir_xtx/qualify.py: real argparse CLI with --help, shape-file schema validation, profile validation, --device auto|cpu, --out, explicit refusal without a GPU, exit codes 2/3/4/5/10",
+    "scripts/preflight.py --require-sdk 10.2 (replaces --require-rocm-major)",
+    "08_NATIVE_LINUX_QUALIFICATION_CN.md rewritten to commands that exist",
+    "tests/test_qualify_cli.py: 16 tests",
+    "DELIVERY_CPU_ACCEPTANCE.json and evidence/R01_QUALIFY_CLI.json: real exit codes from this host"
+   ],
+   "residual": "The qualification runtime (GPU path) is NOT_IMPLEMENTED: with all preconditions met the CLI returns QUALIFICATION_NOT_IMPLEMENTED (exit 10). No Linux GPU stage was executed."
+  },
+  {
+   "requirement": "R01.8",
+   "title": "PR governance: research engineering candidate, profile default OFF, PRODUCT_ADMISSION_NOT_ESTABLISHED",
+   "status": "FIXED",
+   "evidence": [
+    "configs/profiles.json: schema qir-xtx-profiles/2, package_label RESEARCH_ENGINEERING_CANDIDATE, product_admission PRODUCT_ADMISSION_NOT_ESTABLISHED, default_state OFF, every profile state OFF / admission NOT_ADMITTED / enabled false",
+    "src/qir_xtx/__init__.py: PACKAGE_LABEL and PRODUCT_ADMISSION constants",
+    "00_README_CN.md and 02_QUICKSTART_CN.md state the governance position",
+    "tests/test_governance.py: 10 tests, including runbook module/script existence and state-contract coverage",
+    "PRODUCT_GATE_VERDICT.json unchanged: product_admission PRODUCT_ADMISSION_NOT_ESTABLISHED"
+   ],
+   "residual": "PR #21 remains unmerged and its draft/ready state was not modified by this work package."
+  }
+ ],
+ "not_implemented": [
+  {
+   "item": "runtime activation and dispatch",
+   "status": "NOT_IMPLEMENTED",
+   "reason": "No runtime implementation exists in this build. The state machine refuses ACTIVE (ACTIVATION_NOT_IMPLEMENTED); the best reachable state is CONFIG_VALIDATED.",
+   "evidence": "tests/test_activation.py::test_enable_with_admitted_solution_reports_not_implemented_and_never_active"
+  },
+  {
+   "item": "qualification runtime (GPU path of qir_xtx.qualify)",
+   "status": "NOT_IMPLEMENTED",
+   "reason": "The CLI validates parameters and preconditions only; with every precondition satisfied it returns QUALIFICATION_NOT_IMPLEMENTED (exit 10) instead of pretending to qualify.",
+   "evidence": "tests/test_qualify_cli.py::test_preconditions_pass_but_qualification_is_not_implemented"
+  },
+  {
+   "item": "Linux GPU physical qualification",
+   "status": "BLOCKED",
+   "reason": "No Linux host and no ROCm 10.2 installation were available. Windows host: RX 7900 XTX, ROCm 7.14.1, hipBLASLt/MIOpen versions not exposed, so even its SDK identity is not established.",
+   "evidence": "DELIVERY_CPU_ACCEPTANCE.json; evidence/R01_HEALTH_CHECK.json"
+  }
+ ],
+ "verification": {
+  "pytest_command": "C:\\P19\\venv\\Scripts\\python.exe -m pytest delivery/qir-xtx-1.0/tests -q",
+  "pytest_evidence": "evidence/R01_PYTEST.txt",
+  "lint": "pyflakes 4.1.0 clean on src/scripts/tests; ruff is not installed on this host",
+  "manifest_verification": "scripts/verify_manifest.py --manifest ARTIFACT_MANIFEST.json --scan"
+ }
+}

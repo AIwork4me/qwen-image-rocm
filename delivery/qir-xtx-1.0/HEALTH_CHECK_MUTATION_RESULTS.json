@@ -1,0 +1,279 @@
+{
+ "schema": "qir-xtx-health-mutation-results/1",
+ "generated_at": "2026-12-10T16:32:39+08:00",
+ "baseline": {
+  "shape": [
+   4,
+   4
+  ],
+  "dtype": "bf16",
+  "sha256": "e059f45e777a6559465cd4bd5a25a25474d6b274e76e76598bfb706b2b06813f",
+  "elements": 16
+ },
+ "entries": [
+  {
+   "id": "nan",
+   "requirement": "R01.3",
+   "mutation": "one element replaced by the bf16 NaN pattern (0x7FC0)",
+   "expected_verdict": "FAIL",
+   "expected_reason": "NONFINITE_OUTPUT",
+   "actual_verdict": "FAIL",
+   "actual_reason": "NONFINITE_OUTPUT",
+   "passed": true,
+   "checks": {
+    "dtype_matches": true,
+    "shape_matches": true,
+    "byte_length_aligned": true,
+    "element_count_matches": true,
+    "finite": false,
+    "repeatable": false,
+    "hash_equal": false
+   },
+   "nonfinite": {
+    "reference": {
+     "decodable": true,
+     "nan": 0,
+     "inf": 0,
+     "kind": null
+    },
+    "candidate": {
+     "decodable": true,
+     "nan": 1,
+     "inf": 0,
+     "kind": "NaN"
+    }
+   },
+   "observed_elements": 16,
+   "expected_nonfinite_kind": "NaN",
+   "actual_nonfinite_kind": "NaN"
+  },
+  {
+   "id": "inf",
+   "requirement": "R01.3",
+   "mutation": "one element replaced by the bf16 +Inf pattern (0x7F80)",
+   "expected_verdict": "FAIL",
+   "expected_reason": "NONFINITE_OUTPUT",
+   "actual_verdict": "FAIL",
+   "actual_reason": "NONFINITE_OUTPUT",
+   "passed": true,
+   "checks": {
+    "dtype_matches": true,
+    "shape_matches": true,
+    "byte_length_aligned": true,
+    "element_count_matches": true,
+    "finite": false,
+    "repeatable": false,
+    "hash_equal": false
+   },
+   "nonfinite": {
+    "reference": {
+     "decodable": true,
+     "nan": 0,
+     "inf": 0,
+     "kind": null
+    },
+    "candidate": {
+     "decodable": true,
+     "nan": 0,
+     "inf": 1,
+     "kind": "Inf"
+    }
+   },
+   "observed_elements": 16,
+   "expected_nonfinite_kind": "Inf",
+   "actual_nonfinite_kind": "Inf"
+  },
+  {
+   "id": "signed_zero",
+   "requirement": "R01.3",
+   "mutation": "the +0.0 element is replaced by -0.0 (only the sign bit changes)",
+   "expected_verdict": "FAIL",
+   "expected_reason": "SIGNED_ZERO_MISMATCH",
+   "actual_verdict": "FAIL",
+   "actual_reason": "SIGNED_ZERO_MISMATCH",
+   "passed": true,
+   "checks": {
+    "dtype_matches": true,
+    "shape_matches": true,
+    "byte_length_aligned": true,
+    "element_count_matches": true,
+    "finite": true,
+    "repeatable": false,
+    "hash_equal": false
+   },
+   "nonfinite": {
+    "reference": {
+     "decodable": true,
+     "nan": 0,
+     "inf": 0,
+     "kind": null
+    },
+    "candidate": {
+     "decodable": true,
+     "nan": 0,
+     "inf": 0,
+     "kind": null
+    }
+   },
+   "observed_elements": 16,
+   "signed_zero_elements": 1,
+   "other_differences": 0
+  },
+  {
+   "id": "different_output",
+   "requirement": "R01.3",
+   "mutation": "one element is one bf16 ulp away from the reference",
+   "expected_verdict": "FAIL",
+   "expected_reason": "HASH_MISMATCH",
+   "actual_verdict": "FAIL",
+   "actual_reason": "HASH_MISMATCH",
+   "passed": true,
+   "checks": {
+    "dtype_matches": true,
+    "shape_matches": true,
+    "byte_length_aligned": true,
+    "element_count_matches": true,
+    "finite": true,
+    "repeatable": false,
+    "hash_equal": false
+   },
+   "nonfinite": {
+    "reference": {
+     "decodable": true,
+     "nan": 0,
+     "inf": 0,
+     "kind": null
+    },
+    "candidate": {
+     "decodable": true,
+     "nan": 0,
+     "inf": 0,
+     "kind": null
+    }
+   },
+   "observed_elements": 16
+  },
+  {
+   "id": "truncated_output",
+   "requirement": "R01.3",
+   "mutation": "the last element is dropped from the raw output",
+   "expected_verdict": "FAIL",
+   "expected_reason": "TRUNCATED_OUTPUT",
+   "actual_verdict": "FAIL",
+   "actual_reason": "TRUNCATED_OUTPUT",
+   "passed": true,
+   "checks": {
+    "dtype_matches": true,
+    "shape_matches": true,
+    "byte_length_aligned": true,
+    "element_count_matches": false,
+    "finite": true,
+    "repeatable": false,
+    "hash_equal": false
+   },
+   "nonfinite": {
+    "reference": {
+     "decodable": true,
+     "nan": 0,
+     "inf": 0,
+     "kind": null
+    },
+    "candidate": {
+     "decodable": true,
+     "nan": 0,
+     "inf": 0,
+     "kind": null
+    }
+   },
+   "observed_elements": 15
+  },
+  {
+   "id": "wrong_dtype",
+   "requirement": "R01.3",
+   "mutation": "the candidate declares fp16 while bf16 was expected",
+   "expected_verdict": "FAIL",
+   "expected_reason": "DTYPE_MISMATCH",
+   "actual_verdict": "FAIL",
+   "actual_reason": "DTYPE_MISMATCH",
+   "passed": true,
+   "checks": {
+    "dtype_matches": false,
+    "shape_matches": true,
+    "byte_length_aligned": true,
+    "element_count_matches": true,
+    "finite": true,
+    "repeatable": false,
+    "hash_equal": true
+   },
+   "nonfinite": {
+    "reference": {
+     "decodable": true,
+     "nan": 0,
+     "inf": 0,
+     "kind": null
+    },
+    "candidate": {
+     "decodable": true,
+     "nan": 0,
+     "inf": 0,
+     "kind": null
+    }
+   },
+   "observed_elements": 16
+  },
+  {
+   "id": "wrong_shape",
+   "requirement": "R01.3",
+   "mutation": "the candidate declares shape (2, 8) instead of (4, 4)",
+   "expected_verdict": "FAIL",
+   "expected_reason": "SHAPE_MISMATCH",
+   "actual_verdict": "FAIL",
+   "actual_reason": "SHAPE_MISMATCH",
+   "passed": true,
+   "checks": {
+    "dtype_matches": true,
+    "shape_matches": false,
+    "byte_length_aligned": true,
+    "element_count_matches": true,
+    "finite": true,
+    "repeatable": false,
+    "hash_equal": true
+   },
+   "nonfinite": {
+    "reference": {
+     "decodable": true,
+     "nan": 0,
+     "inf": 0,
+     "kind": null
+    },
+    "candidate": {
+     "decodable": true,
+     "nan": 0,
+     "inf": 0,
+     "kind": null
+    }
+   },
+   "observed_elements": 16
+  },
+  {
+   "id": "stock_fallback_masquerade",
+   "requirement": "R01.3",
+   "mutation": "an optimization is claimed while the runtime observed the stock backend",
+   "expected_verdict": "FAIL",
+   "expected_reason": "STOCK_FALLBACK_MASQUERADE",
+   "actual_verdict": "FAIL",
+   "actual_reason": "STOCK_FALLBACK_MASQUERADE",
+   "passed": true,
+   "checks": null,
+   "nonfinite": null,
+   "observed_elements": null,
+   "may_claim_optimization": false
+  }
+ ],
+ "summary": {
+  "total": 8,
+  "passed": 8,
+  "failed": 0
+ },
+ "note": "Every expected/actual pair is produced by executing the shipped comparison and dispatch verifiers; the suite fails if a mutation is no longer detected."
+}

@@ -1,0 +1,135 @@
+{
+ "schema": "qir-xtx-r01-cpu-cli-evidence/1",
+ "generated_at": "2026-12-10T16:50:22+08:00",
+ "package_root": "C:\\Users\\Rocm\\Desktop\\Meng\\work\\r01\\delivery\\qir-xtx-1.0",
+ "python": "3.12.16",
+ "platform": "win32",
+ "gpu_linux_qualification_performed": false,
+ "note": "Commands were executed on the Windows development host. The host has an RX 7900 XTX, but no admitted profile and no established SDK identity; no Linux GPU qualification is claimed.",
+ "qualify_runs": [
+  {
+   "argv": [
+    "-m",
+    "qir_xtx.qualify",
+    "--help"
+   ],
+   "command": "python -m qir_xtx.qualify --help",
+   "exit_code": 0,
+   "stdout": "usage: python -m qir_xtx.qualify [-h] [--shapes SHAPES] [--profile PROFILE]\n                                 [--solutions SOLUTIONS] [--device {auto,cpu}]\n                                 [--out OUT]\n\nQIR-XTX qualification planner (research engineering candidate, v1.1.0).\nValidates shapes, profile, GPU presence, ROCm SDK identity and solution\nadmission. It does NOT execute a Linux GPU qualification in this build.\n\noptions:\n  -h, --help            show this help message and exit\n  --shapes SHAPES       JSON shape file (default: configs/gemm_shapes.json)\n  --profile PROFILE     profile name from configs/profiles.json\n  --solutions SOLUTIONS\n                        solution registry CSV (signature-keyed)\n  --device {auto,cpu}   auto refuses without a HIP device; cpu always refuses\n  --out OUT             write the JSON result to this path\n\nexit codes: 0 reserved (no successful qualification exists in this build); 2\nusage/parameter error; 3 profile or solution table not admitted; 4 GPU\nunavailable or --device cpu; 5 SDK identity not established or not the target;\n6 numerical/dispatch not exact (reserved); 10 qualification runtime not\nimplemented. Product admission: PRODUCT_ADMISSION_NOT_ESTABLISHED.\n",
+   "stdout_truncated": false,
+   "stderr": "",
+   "id": "qualify_help"
+  },
+  {
+   "argv": [
+    "-m",
+    "qir_xtx.qualify",
+    "--profile",
+    "x"
+   ],
+   "command": "python -m qir_xtx.qualify --profile x",
+   "exit_code": 2,
+   "stdout": "{\n \"schema\": \"qir-xtx-qualification/2\",\n \"status\": \"PROFILE_UNKNOWN\",\n \"exit_code\": 2,\n \"claim\": \"NO_LINUX_GPU_QUALIFICATION_CLAIMED\",\n \"linux_gpu_qualified\": false,\n \"product_admission\": \"PRODUCT_ADMISSION_NOT_ESTABLISHED\",\n \"note\": \"This CLI runs a CPU-stage qualification plan. It contains no runtime implementation and does not qualify a Linux GPU stack.\",\n \"profile\": \"x\",\n \"known_profiles\": [\n  \"BALANCED-24G\",\n  \"LOW-MEMORY\",\n  \"PERFORMANCE\"\n ],\n \"detail\": {\n  \"reason\": \"profile is not declared in configs/profiles.json\"\n }\n}\n",
+   "stdout_truncated": false,
+   "stderr": "",
+   "id": "qualify_unknown_profile"
+  },
+  {
+   "argv": [
+    "-m",
+    "qir_xtx.qualify",
+    "--profile",
+    "PERFORMANCE"
+   ],
+   "command": "python -m qir_xtx.qualify --profile PERFORMANCE",
+   "exit_code": 5,
+   "stdout": "{\n \"schema\": \"qir-xtx-qualification/2\",\n \"status\": \"SDK_IDENTITY_NOT_ESTABLISHED\",\n \"exit_code\": 5,\n \"claim\": \"NO_LINUX_GPU_QUALIFICATION_CLAIMED\",\n \"linux_gpu_qualified\": false,\n \"product_admission\": \"PRODUCT_ADMISSION_NOT_ESTABLISHED\",\n \"note\": \"This CLI runs a CPU-stage qualification plan. It contains no runtime implementation and does not qualify a Linux GPU stack.\",\n \"profile\": \"PERFORMANCE\",\n \"shapes\": {\n  \"path\": \"C:\\\\Users\\\\Rocm\\\\Desktop\\\\Meng\\\\work\\\\r01\\\\delivery\\\\qir-xtx-1.0\\\\configs\\\\gemm_shapes.json\",\n  \"count\": 18,\n  \"roles\": [\n   \"attention_projection\",\n   \"down\",\n   \"gate_up\"\n  ]\n },\n \"gpu\": {\n  \"available\": true,\n  \"name\": \"AMD Radeon RX 7900 XTX\",\n  \"arch\": \"gfx1100\",\n  \"vram_gib\": 23.98,\n  \"torch\": \"2.12.0+rocm7.14.1\",\n  \"hip\": \"7.14.60850\"\n },\n \"sdk_identity\": {\n  \"status\": \"SDK_IDENTITY_NOT_ESTABLISHED\",\n  \"accepted\": false,\n  \"rejections\": [\n   \"REQUIRED_LIBRARY_VERSION_MISSING\",\n   \"REQUIRED_LIBRARY_VERSION_MISSING\",\n   \"SDK_VERSION_NOT_TARGET\"\n  ],\n  \"target\": {\n   \"sdk\": \"10.2\",\n   \"matched\": false\n  },\n  \"observed_sdk\": \"7.14.1\",\n  \"observed_hip\": \"7.14.60850\"\n },\n \"detail\": {\n  \"reason\": \"an established ROCm SDK identity is required for qualification\"\n }\n}\n",
+   "stdout_truncated": false,
+   "stderr": "",
+   "id": "qualify_known_profile_not_admitted"
+  },
+  {
+   "argv": [
+    "-m",
+    "qir_xtx.qualify",
+    "--device",
+    "cpu"
+   ],
+   "command": "python -m qir_xtx.qualify --device cpu",
+   "exit_code": 4,
+   "stdout": "{\n \"schema\": \"qir-xtx-qualification/2\",\n \"status\": \"GPU_UNAVAILABLE\",\n \"exit_code\": 4,\n \"claim\": \"NO_LINUX_GPU_QUALIFICATION_CLAIMED\",\n \"linux_gpu_qualified\": false,\n \"product_admission\": \"PRODUCT_ADMISSION_NOT_ESTABLISHED\",\n \"note\": \"This CLI runs a CPU-stage qualification plan. It contains no runtime implementation and does not qualify a Linux GPU stack.\",\n \"profile\": null,\n \"shapes\": {\n  \"path\": \"C:\\\\Users\\\\Rocm\\\\Desktop\\\\Meng\\\\work\\\\r01\\\\delivery\\\\qir-xtx-1.0\\\\configs\\\\gemm_shapes.json\",\n  \"count\": 18,\n  \"roles\": [\n   \"attention_projection\",\n   \"down\",\n   \"gate_up\"\n  ]\n },\n \"detail\": {\n  \"reason\": \"--device cpu was requested; qualification requires a HIP device\"\n }\n}\n",
+   "stdout_truncated": false,
+   "stderr": "",
+   "id": "qualify_cpu_device_refused"
+  }
+ ],
+ "activation_runs": [
+  {
+   "argv": [
+    "scripts/activate_profile.py",
+    "--profile",
+    "PERFORMANCE",
+    "--enable",
+    "--solutions",
+    "configs/gemm_solutions.csv",
+    "--state-dir",
+    "C:\\Users\\Rocm\\Desktop\\Meng\\work\\r01\\.r01-state"
+   ],
+   "command": "python scripts/activate_profile.py --profile PERFORMANCE --enable --solutions configs/gemm_solutions.csv --state-dir C:\\Users\\Rocm\\Desktop\\Meng\\work\\r01\\.r01-state",
+   "exit_code": 3,
+   "stdout": "{\n \"schema\": \"qir-xtx-activation/2\",\n \"status\": \"NO_ADMITTED_SOLUTION\",\n \"exit_code\": 3,\n \"profile\": \"PERFORMANCE\",\n \"product_admission\": \"PRODUCT_ADMISSION_NOT_ESTABLISHED\",\n \"state_before\": \"OFF\",\n \"state_after\": \"OFF\",\n \"state_written\": false,\n \"activation_implemented\": false,\n \"claims\": {\n  \"optimization_live\": false,\n  \"dispatch_verified\": false,\n  \"config_validated\": false,\n  \"stock_restored\": false,\n  \"activation_implemented\": false\n },\n \"reasons\": [\n  {\n   \"code\": \"NO_ADMITTED_SOLUTION\"\n  }\n ],\n \"note\": \"The solution table contains no admitted algorithm for a full GEMM signature; a non-empty table is not an admission. Stock remains active. No optimization is live. A state file records validated configuration only; it does not prove that any kernel was dispatched.\",\n \"solution_table\": {\n  \"status\": \"EMPTY\",\n  \"entries\": 0,\n  \"admitted_entries\": 0\n },\n \"state_path\": \"C:\\\\Users\\\\Rocm\\\\Desktop\\\\Meng\\\\work\\\\r01\\\\.r01-state\\\\state.json\"\n}\n",
+   "stdout_truncated": false,
+   "stderr": "",
+   "id": "activate_without_admitted_solution"
+  },
+  {
+   "argv": [
+    "scripts/activate_profile.py",
+    "--rollback",
+    "--state-dir",
+    "C:\\Users\\Rocm\\Desktop\\Meng\\work\\r01\\.r01-state"
+   ],
+   "command": "python scripts/activate_profile.py --rollback --state-dir C:\\Users\\Rocm\\Desktop\\Meng\\work\\r01\\.r01-state",
+   "exit_code": 0,
+   "stdout": "{\n \"schema\": \"qir-xtx-activation/2\",\n \"status\": \"ROLLED_BACK\",\n \"exit_code\": 0,\n \"state_before\": \"OFF\",\n \"state_after\": \"OFF\",\n \"state_written\": true,\n \"state_path\": \"C:\\\\Users\\\\Rocm\\\\Desktop\\\\Meng\\\\work\\\\r01\\\\.r01-state\\\\state.json\",\n \"stock_restore_verified\": false,\n \"claims\": {\n  \"optimization_live\": false,\n  \"dispatch_verified\": false,\n  \"config_validated\": false,\n  \"stock_restored\": false,\n  \"activation_implemented\": false\n },\n \"stock_restored\": false,\n \"note\": \"Rollback changed the recorded state to OFF. That is not proof that the underlying stock library path was restored: pass --stock-restore-evidence with a verified comparison artefact to claim stock_restored.\",\n \"already_off\": true\n}\n",
+   "stdout_truncated": false,
+   "stderr": "",
+   "id": "rollback"
+  },
+  {
+   "argv": [
+    "scripts/activate_profile.py",
+    "--status",
+    "--state-dir",
+    "C:\\Users\\Rocm\\Desktop\\Meng\\work\\r01\\.r01-state"
+   ],
+   "command": "python scripts/activate_profile.py --status --state-dir C:\\Users\\Rocm\\Desktop\\Meng\\work\\r01\\.r01-state",
+   "exit_code": 0,
+   "stdout": "{\n \"schema\": \"qir-xtx-activation/2\",\n \"status\": \"STATE_READ\",\n \"exit_code\": 0,\n \"state\": \"OFF\",\n \"profile\": null,\n \"claims\": {\n  \"optimization_live\": false,\n  \"dispatch_verified\": false,\n  \"config_validated\": false,\n  \"stock_restored\": false,\n  \"activation_implemented\": false\n },\n \"claim_meanings\": {\n  \"optimization_live\": \"the current process is executing an admitted optimized kernel\",\n  \"dispatch_verified\": \"an observed dispatch receipt matches the claimed solution\",\n  \"config_validated\": \"signature table admission and SDK identity were checked\",\n  \"stock_restored\": \"the underlying stock library path was re-verified after rollback\",\n  \"activation_implemented\": \"a runtime implementation performed the activation\"\n },\n \"state_path\": \"C:\\\\Users\\\\Rocm\\\\Desktop\\\\Meng\\\\work\\\\r01\\\\.r01-state\\\\state.json\",\n \"product_admission\": \"PRODUCT_ADMISSION_NOT_ESTABLISHED\",\n \"note\": \"No optimization is live. A state file records validated configuration only; it does not prove that any kernel was dispatched.\"\n}\n",
+   "stdout_truncated": false,
+   "stderr": "",
+   "id": "status"
+  }
+ ],
+ "preflight": {
+  "argv": [
+   "scripts/preflight.py",
+   "--json"
+  ],
+  "command": "python scripts/preflight.py --json",
+  "exit_code": 2,
+  "stdout": "{\n \"schema\": \"qir-xtx-preflight/2\",\n \"status\": \"FAIL\",\n \"layer\": \"sdk_identity\",\n \"code\": \"SDK_IDENTITY_NOT_ESTABLISHED\",\n \"message\": \"ROCm SDK identity cannot be established from the observed evidence\",\n \"detail\": {\n  \"rejections\": [\n   \"REQUIRED_LIBRARY_VERSION_MISSING\",\n   \"REQUIRED_LIBRARY_VERSION_MISSING\"\n  ],\n  \"identity_sha256\": \"d4fdcccbdcdbc67afb40962799f5c4c5b7e49ca44d9b8d044a20fe0bbfc14325\",\n  \"hip_runtime_version\": \"7.14.60850\",\n  \"rocm_sdk_version\": \"7.14.1\"\n },\n \"runtime\": {\n  \"python\": \"3.12.16\",\n  \"platform\": \"Windows\",\n  \"platform_release\": \"11\",\n  \"torch\": \"2.12.0+rocm7.14.1\",\n  \"hip\": \"7.14.60850\",\n  \"cuda_available\": true,\n  \"rocm_sdk\": \"7.14.1\",\n  \"sdk_version_source\": \"rocm_sdk_core_info_version\",\n  \"rocm_root\": \"C:\\\\P19\\\\venv\\\\Lib\\\\site-packages\\\\_rocm_sdk_core\"\n }\n}\n",
+  "stdout_truncated": false,
+  "stderr": ""
+ },
+ "exit_codes": {
+  "qualify_help": 0,
+  "qualify_unknown_profile": 2,
+  "qualify_known_profile_not_admitted": 5,
+  "qualify_cpu_device_refused": 4,
+  "activate_without_admitted_solution": 3,
+  "rollback": 0,
+  "status": 0,
+  "preflight": 2
+ }
+}

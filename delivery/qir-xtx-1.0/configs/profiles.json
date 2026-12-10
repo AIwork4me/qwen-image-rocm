@@ -1,21 +1,41 @@
 {
- "schema": "qir-xtx-profiles/1",
- "note": "All profiles are disabled. No candidate passed the EXACT + performance gate on any physically verified platform. Activation is refused while the solution table is empty.",
+ "schema": "qir-xtx-profiles/2",
+ "package_label": "RESEARCH_ENGINEERING_CANDIDATE",
+ "product_admission": "PRODUCT_ADMISSION_NOT_ESTABLISHED",
+ "default_state": "OFF",
+ "activation_policy": {
+  "implicit_activation": false,
+  "requires_enable_flag": true,
+  "requires_established_sdk_identity": true,
+  "requires_admitted_signature": true,
+  "runtime_implementation_available": false,
+  "notes": [
+   "All profiles default to OFF. A non-empty solution table is not an admission.",
+   "Writing state.json is not activation; activation is not implemented in this build.",
+   "Rollback sets the recorded state to OFF; it does not prove the stock library path was restored."
+  ]
+ },
  "profiles": {
   "PERFORMANCE": {
-   "state": "RESEARCH_CANDIDATE_DISABLED",
+   "state": "OFF",
+   "admission": "NOT_ADMITTED",
+   "enabled": false,
    "solutions": [],
    "measured_platform": null,
    "reason": "0/18 exact accelerated GEMM candidates"
   },
   "BALANCED-24G": {
-   "state": "RESEARCH_CANDIDATE_DISABLED",
+   "state": "OFF",
+   "admission": "NOT_ADMITTED",
+   "enabled": false,
    "solutions": [],
    "measured_platform": null,
    "reason": "22 GiB target not achieved; 4.4-4.7 GiB shared spill"
   },
   "LOW-MEMORY": {
-   "state": "RESEARCH_CANDIDATE_DISABLED",
+   "state": "OFF",
+   "admission": "NOT_ADMITTED",
+   "enabled": false,
    "solutions": [],
    "measured_platform": null,
    "reason": "no memory optimization reached full-model qualification"

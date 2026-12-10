@@ -1,0 +1,131 @@
+{
+ "schema": "qir-xtx-r01-cpu-acceptance/1",
+ "mission": "QIR-XTX-1.1",
+ "work_package": "R01",
+ "package": "qir-xtx-1.1.0",
+ "timestamp": "2026-12-10T16:47:42+08:00",
+ "platform_scope": "CPU stage on the Windows development host",
+ "gpu_linux_qualification_performed": false,
+ "statement": "No GPU/Linux physical qualification was performed. This acceptance covers CPU-stage commands only: CLI help, parameter validation, no-GPU refusal, failure statuses, unit tests, lint and manifest verification. The host has an RX 7900 XTX, but it was used solely for a stock numerical self-test and stock baseline; no Linux host and no ROCm 10.2 installation were available.",
+ "environment": {
+  "os": "Windows 11 (10.0.26300)",
+  "shell": "PowerShell 5.1",
+  "python": "3.12.16 (C:\\P19\\venv\\Scripts\\python.exe)",
+  "pytest": "9.2.0",
+  "pyflakes": "4.1.0",
+  "ruff": "UNAVAILABLE (not installed on this host)",
+  "torch": "2.12.0+rocm7.14.1",
+  "hip": "7.14.60850",
+  "rocm_sdk": "7.14.1",
+  "gpu": "AMD Radeon RX 7900 XTX (gfx1100), 23.98 GiB",
+  "admitted_profile": "none (all profiles OFF / NOT_ADMITTED)",
+  "workspace": "C:\\Users\\Rocm\\Desktop\\Meng\\work\\r01",
+  "pytest_note": "tests/conftest.py redirects tmp_path into the workspace because the sandbox shared temp directory contained an inaccessible pytest basetemp; assertions are unchanged. pytest cache is disabled in pyproject.toml so the package tree stays integrity-verifiable."
+ },
+ "pytest": {
+  "command": "C:\\P19\\venv\\Scripts\\python.exe -m pytest delivery/qir-xtx-1.0/tests -q",
+  "working_directory": "C:\\Users\\Rocm\\Desktop\\Meng\\work\\r01",
+  "environment": {"PYTHONPATH": "delivery/qir-xtx-1.0/src"},
+  "raw_output": "evidence/R01_PYTEST.txt",
+  "summary": "154 passed in 4.72s",
+  "passed": 154,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "duration_seconds": 4.72,
+  "exit_code": 0,
+  "test_files": [
+   "tests/test_guard.py",
+   "tests/test_identity.py",
+   "tests/test_manifest.py",
+   "tests/test_solutions.py",
+   "tests/test_numerics.py",
+   "tests/test_memory.py",
+   "tests/test_activation.py",
+   "tests/test_qualify_cli.py",
+   "tests/test_governance.py"
+  ]
+ },
+ "commands": [
+  {"id": "qualify_help", "command": "python -m qir_xtx.qualify --help", "exit_code": 0,
+   "purpose": "CLI exists and documents its refusal scope", "expected": 0},
+  {"id": "qualify_unknown_profile", "command": "python -m qir_xtx.qualify --profile x", "exit_code": 2,
+   "purpose": "unknown profile is a parameter-validation failure", "expected": 2},
+  {"id": "qualify_known_profile_not_admitted", "command": "python -m qir_xtx.qualify --profile PERFORMANCE", "exit_code": 5,
+   "purpose": "GPU present but SDK identity not established: explicit refusal", "expected": 5},
+  {"id": "qualify_cpu_device_refused", "command": "python -m qir_xtx.qualify --device cpu", "exit_code": 4,
+   "purpose": "no-GPU refusal path (CPU device requested)", "expected": 4},
+  {"id": "activate_without_admitted_solution", "command": "python scripts/activate_profile.py --profile PERFORMANCE --enable --solutions configs/gemm_solutions.csv --state-dir <state>", "exit_code": 3,
+   "purpose": "empty signature table is refused; no state is written", "expected": 3},
+  {"id": "rollback", "command": "python scripts/activate_profile.py --rollback --state-dir <state>", "exit_code": 0,
+   "purpose": "rollback to OFF, stock_restored stays false", "expected": 0},
+  {"id": "status", "command": "python scripts/activate_profile.py --status --state-dir <state>", "exit_code": 0,
+   "purpose": "state and claims are readable", "expected": 0},
+  {"id": "preflight", "command": "python scripts/preflight.py --json", "exit_code": 2,
+   "purpose": "SDK identity gate fails closed", "expected": 2},
+  {"id": "health_check", "command": "python scripts/health_check.py --solutions configs/gemm_solutions.csv --manifest ARTIFACT_MANIFEST.json", "exit_code": 2,
+   "purpose": "package integrity PASS; no layer FAIL; several layers not established", "expected": 2},
+  {"id": "pyflakes", "command": "python -m pyflakes src scripts tests", "exit_code": 0,
+   "purpose": "F-level lint (ruff is not installed)", "expected": 0},
+  {"id": "mutation_suite", "command": "python scripts/run_mutation_suite.py", "exit_code": 0,
+   "purpose": "8/8 health mutations detected", "expected": 0},
+  {"id": "verify_manifest", "command": "python scripts/verify_manifest.py --manifest ARTIFACT_MANIFEST.json --scan", "exit_code": 0,
+   "purpose": "artifact integrity, fail closed, including unlisted-file scan", "expected": 0}
+ ],
+ "health_layer_status": {
+  "package_integrity": "PASS",
+  "runtime_detected": "PASS",
+  "gpu_identity": "PASS",
+  "sdk_identity": "SDK_IDENTITY_NOT_ESTABLISHED",
+  "compatibility": "NOT_ESTABLISHED",
+  "solution_table": "EMPTY",
+  "numerical_selftest": "PASS",
+  "gemm_dispatch": "NOT_VERIFIED",
+  "conv_dispatch": "NOT_IMPLEMENTED",
+  "attention_backend": "NOT_IMPLEMENTED",
+  "worker": "NOT_IMPLEMENTED",
+  "memory_profile": "MEMORY_PROFILE_NOT_ESTABLISHED",
+  "product_qualified": "NOT_ESTABLISHED"
+ },
+ "evidence_files": [
+  "evidence/R01_PYTEST.txt",
+  "evidence/R01_QUALIFY_CLI.json",
+  "evidence/R01_HEALTH_CHECK.json",
+  "evidence/README.md"
+ ],
+ "mutation_suite": {
+  "command": "python scripts/run_mutation_suite.py",
+  "results": "HEALTH_CHECK_MUTATION_RESULTS.json",
+  "total": 8,
+  "passed": 8,
+  "failed": 0
+ },
+ "manifest": {
+  "path": "ARTIFACT_MANIFEST.json",
+  "schema": "qir-xtx-artifact-manifest/2",
+  "verification_command": "python scripts/verify_manifest.py --manifest ARTIFACT_MANIFEST.json --scan",
+  "verification_exit_code": 0,
+  "verified_files": 60,
+  "declared_file_count": 60,
+  "scanned_extra_files": true,
+  "status": "MANIFEST_VERIFIED",
+  "note": "Verified after the final manifest regeneration of this tree; the same command was re-run after this file was updated and exited 0 again."
+ },
+ "not_claimed": [
+  "any Linux GPU qualification",
+  "any ROCm 10.2 execution",
+  "any end-to-end model run on Linux",
+  "any optimization being active or faster",
+  "any profile being admitted"
+ ],
+ "blocked": [
+  {
+   "item": "Linux GPU physical qualification",
+   "reason": "No Linux host and no ROCm 10.2 installation were available on this delivery host."
+  },
+  {
+   "item": "runtime activation",
+   "reason": "No runtime implementation exists; activation returns ACTIVATION_NOT_IMPLEMENTED (exit 10), covered by unit tests rather than a successful run."
+  }
+ ]
+}

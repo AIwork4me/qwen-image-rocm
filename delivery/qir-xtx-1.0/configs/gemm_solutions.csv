@@ -1,1 +1,1 @@
-M,N,K,dtype,platform,rocm,solution_id,backend,workspace_bytes,exact_sha256,median_ms,baseline_ms,speedup,dispatch_evidence,admission
+signature_key,device,backend,compute_type,accumulation_type,transpose_a,transpose_b,layout,lda,ldb,ldc,stride_a,stride_b,stride_c,batch,bias,epilogue,workspace_bytes,library_name,library_version,library_sha256,M,N,K,dtype,solution_id,exact_sha256,median_ms,baseline_ms,speedup,dispatch_evidence,admission

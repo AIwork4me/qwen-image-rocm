@@ -1,0 +1,204 @@
+{
+ "schema": "qir-xtx-sdk-identity-contract/1",
+ "package": "qir-xtx-1.1.0",
+ "purpose": "Establish, from independent evidence, which ROCm SDK and which GPU libraries a host actually runs, and decide whether that stack is the delivery target. HIP is an independent version namespace.",
+ "target": {
+  "rocm_sdk": "10.2",
+  "hip_runtime": "any parseable HIP 7.x line; HIP is not compared to the SDK target"
+ },
+ "record_fields": {
+  "rocm_sdk_version": {
+   "type": "string|null",
+   "required": true,
+   "meaning": "ROCm SDK version from SDK metadata (.info/version, dist metadata)",
+   "must_not_be_sourced_from": [
+    "torch.version.hip"
+   ]
+  },
+  "hip_runtime_version": {
+   "type": "string|null",
+   "required": true,
+   "meaning": "HIP runtime version from bin/.hipVersion or torch.version.hip"
+  },
+  "torch_build": {
+   "type": "string|null",
+   "required": true,
+   "meaning": "torch.__version__; must carry a +rocmMAJOR.MINOR tag consistent with HIP"
+  },
+  "rocblas_version": {
+   "type": "string|null",
+   "required": true
+  },
+  "hipblaslt_version": {
+   "type": "string|null",
+   "required": true
+  },
+  "miopen_version": {
+   "type": "string|null",
+   "required": true
+  },
+  "loaded_library_hashes": {
+   "type": "object",
+   "required": true,
+   "keys": [
+    "amdhip64",
+    "rocblas",
+    "hipblaslt",
+    "miopen"
+   ],
+   "meaning": "sha256 of each required library resolved from the SDK root"
+  },
+  "platform_identity": {
+   "type": "object",
+   "required": true,
+   "keys": [
+    "os",
+    "machine",
+    "python",
+    "rocm_path",
+    "gpu_arch"
+   ]
+  }
+ },
+ "allowed_sdk_version_sources": [
+  "rocm_path_info_version",
+  "rocm_sdk_core_info_version",
+  "rocm_dist_info_metadata"
+ ],
+ "acceptance_rules": [
+  {
+   "id": "A1",
+   "rule": "all eight identity fields are present and parseable",
+   "else": "SDK_IDENTITY_NOT_ESTABLISHED"
+  },
+  {
+   "id": "A2",
+   "rule": "rocm_sdk_version comes from an allowed SDK evidence source",
+   "else": "SDK_IDENTITY_NOT_ESTABLISHED"
+  },
+  {
+   "id": "A3",
+   "rule": "torch_build carries +rocmX.Y and X.Y matches hip_runtime_version X.Y",
+   "else": "SDK_IDENTITY_NOT_ESTABLISHED"
+  },
+  {
+   "id": "A4",
+   "rule": "all four required libraries have a sha256 and a version",
+   "else": "SDK_IDENTITY_NOT_ESTABLISHED"
+  },
+  {
+   "id": "A5",
+   "rule": "rocm_sdk_version major.minor equals 10.2",
+   "else": "SDK_VERSION_NOT_TARGET (identity established, profile still disabled)"
+  },
+  {
+   "id": "A6",
+   "rule": "activation and health may only treat the stack as compatible when A1-A5 hold",
+   "else": "profile stays OFF"
+  }
+ ],
+ "rejection_cases": [
+  {
+   "code": "SDK_VERSION_MISSING",
+   "condition": "rocm_sdk_version is null",
+   "verdict": "SDK_IDENTITY_NOT_ESTABLISHED"
+  },
+  {
+   "code": "SDK_VERSION_DERIVED_FROM_HIP",
+   "condition": "sdk_version_source is hip_runtime/torch_version_hip/inferred",
+   "verdict": "SDK_IDENTITY_NOT_ESTABLISHED",
+   "note": "a matching HIP must never auto-approve an SDK"
+  },
+  {
+   "code": "SDK_VERSION_SOURCE_MISSING",
+   "condition": "sdk_version_source is null",
+   "verdict": "SDK_IDENTITY_NOT_ESTABLISHED"
+  },
+  {
+   "code": "SDK_VERSION_SOURCE_UNKNOWN",
+   "condition": "source outside the allowed list",
+   "verdict": "SDK_IDENTITY_NOT_ESTABLISHED"
+  },
+  {
+   "code": "SDK_VERSION_UNPARSEABLE",
+   "condition": "rocm_sdk_version is not MAJOR.MINOR[.PATCH]",
+   "verdict": "SDK_IDENTITY_NOT_ESTABLISHED"
+  },
+  {
+   "code": "HIP_RUNTIME_MISSING",
+   "condition": "hip_runtime_version is null",
+   "verdict": "SDK_IDENTITY_NOT_ESTABLISHED"
+  },
+  {
+   "code": "HIP_RUNTIME_UNPARSEABLE",
+   "condition": "HIP version is not numeric",
+   "verdict": "SDK_IDENTITY_NOT_ESTABLISHED"
+  },
+  {
+   "code": "TORCH_BUILD_MISSING",
+   "condition": "torch_build is null",
+   "verdict": "SDK_IDENTITY_NOT_ESTABLISHED"
+  },
+  {
+   "code": "TORCH_BUILD_NOT_ROCM",
+   "condition": "torch_build has no +rocmX.Y tag",
+   "verdict": "SDK_IDENTITY_NOT_ESTABLISHED"
+  },
+  {
+   "code": "HIP_RUNTIME_TORCH_MISMATCH",
+   "condition": "torch +rocmX.Y differs from HIP X.Y",
+   "verdict": "SDK_IDENTITY_NOT_ESTABLISHED"
+  },
+  {
+   "code": "REQUIRED_LIBRARY_VERSION_MISSING",
+   "condition": "rocblas/hipblaslt/miopen version is null",
+   "verdict": "SDK_IDENTITY_NOT_ESTABLISHED"
+  },
+  {
+   "code": "LIBRARY_VERSION_UNPARSEABLE",
+   "condition": "library version is not numeric",
+   "verdict": "SDK_IDENTITY_NOT_ESTABLISHED"
+  },
+  {
+   "code": "LOADED_LIBRARY_HASH_MISSING",
+   "condition": "required library hash absent",
+   "verdict": "SDK_IDENTITY_NOT_ESTABLISHED"
+  },
+  {
+   "code": "LOADED_LIBRARY_HASH_INVALID",
+   "condition": "hash is not 64 lowercase hex characters",
+   "verdict": "SDK_IDENTITY_NOT_ESTABLISHED"
+  },
+  {
+   "code": "PLATFORM_IDENTITY_INCOMPLETE",
+   "condition": "os/machine/python/rocm_path/gpu_arch missing or UNKNOWN",
+   "verdict": "SDK_IDENTITY_NOT_ESTABLISHED"
+  },
+  {
+   "code": "HIP_VERSION_EVIDENCE_CONFLICT",
+   "condition": ".hipVersion and torch.version.hip disagree",
+   "verdict": "SDK_IDENTITY_NOT_ESTABLISHED"
+  },
+  {
+   "code": "SDK_VERSION_NOT_TARGET",
+   "condition": "SDK major.minor != 10.2 while identity is established",
+   "verdict": "identity established, accepted=false, profile disabled"
+  }
+ ],
+ "explicit_non_rules": [
+  "HIP major version is not the ROCm SDK major version",
+  "a HIP version matching the torch build does not identify the SDK",
+  "a non-empty solution table does not admit an algorithm",
+  "writing state.json does not activate a runtime"
+ ],
+ "verdicts": [
+  "SDK_IDENTITY_ESTABLISHED",
+  "SDK_IDENTITY_NOT_ESTABLISHED"
+ ],
+ "evaluation_output": {
+  "status": "SDK_IDENTITY_ESTABLISHED | SDK_IDENTITY_NOT_ESTABLISHED",
+  "accepted": "boolean; true only for an established target SDK identity",
+  "profile_must_stay_disabled": "boolean; true whenever accepted is false",
+  "identity_sha256": "sha256 of the canonical identity record"
+ }
+}

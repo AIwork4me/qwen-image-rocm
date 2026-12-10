@@ -1,7 +1,15 @@
-# Stand-alone research package: lint scope is pyflakes-level correctness.
-# Style (line length) and import sorting are reviewed manually for this tree.
+# Stand-alone research package.
+#
+# Ruff scope is pyflakes-level correctness (F).  Style (line length) and import
+# sorting are reviewed manually for this tree; no ruff binary is installed on
+# the delivery host.
 [tool.ruff]
 line-length = 120
 
 [tool.ruff.lint]
 select = ["F"]
+
+# Tests are hermetic: they must not write a pytest cache into the package tree
+# (the package tree is integrity-verified by ARTIFACT_MANIFEST.json).
+[tool.pytest.ini_options]
+addopts = "-p no:cacheprovider"
