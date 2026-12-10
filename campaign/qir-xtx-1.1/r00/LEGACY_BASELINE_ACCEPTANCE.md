@@ -1,4 +1,4 @@
-﻿# Legacy Baseline Acceptance — QIR-XTX-1.0 / PR #20
+# Legacy Baseline Acceptance — QIR-XTX-1.0 / PR #20
 
 - Mission: **QIR-XTX-1.1**, work package **R00** (legacy baseline sealing)
 - Baseline object: PR #20 head `38c45aa9738c83520a7c3247279149da62998a9c` on branch `mission/qir-xtx-1.0-dual-track-rocm102`
@@ -193,7 +193,7 @@ neither endpoint may be extended to the whole VAE.
 |---|---|---|
 | NN statistics recomputed from raw JSONL | 18 records, all `speedup_B_vs_A` reproduced to 1e-9, geomean 0.751287 | `nn_speedup_recompute.txt` |
 | Structural baseline counts | C1-C10 all pass (18/18 executed, 0 exact, 18 fallback, 0 WSL2, no X05, no paging fields) | `verify_baseline_counts.txt` |
-| Local pytest at `38c45aa` | collection interrupted: **`1 skipped, 7 errors in 1.38s`**; extended run **`25 failed, 55 passed, 3 skipped, 26 errors in 6.23s`** — all pre-existing environment/checkout conditions, detailed in §7 | command output quoted in §7 |
+| Local pytest at `38c45aa` | exact command `C:\P19\venv\Scripts\python.exe -m pytest tests -q` (exit code 2): **`1 skipped, 2 warnings, 7 errors in 1.33s`**; with `-p no:cacheprovider`: `1 skipped, 7 errors in 1.38s`; extended run: **`25 failed, 55 passed, 3 skipped, 26 errors in 6.23s`** — all pre-existing environment/checkout conditions, detailed in §7 | command output quoted in §7 |
 | Exact-head CI on `38c45aa` | **PASS** (CPU test gate) | PR #20 `statusCheckRollup`, run 48464097359 |
 | JSON validity of R00 artifacts | parsed with `python -c "import json;json.load(...)"` | see `README.md` |
 

@@ -3,7 +3,7 @@
   "mission": "QIR-XTX-1.1",
   "work_package": "R00",
   "title": "R00 gate verdict — seal PR #20 as the WINDOWS_NATIVE_ROCM_7_14_1 legacy baseline",
-  "generated_at": "2026-12-10T16:36:10+08:00",
+  "generated_at": "2026-12-10T16:40:00+08:00",
   "environment_scope": "WINDOWS_NATIVE_ROCM_7_14_1",
   "repository": {
     "slug": "AIwork4me/qwen-image-rocm",
@@ -238,12 +238,13 @@
       "id": "R00-15",
       "title": "Local pytest at the untouched baseline commit recorded, pre-existing failures not hidden",
       "status": "VERIFIED",
-      "verification": "Command C:\\P19\\venv\\Scripts\\python.exe -m pytest tests -q at 38c45aa: collection interrupted with '1 skipped, 7 errors in 1.38s'; extended run with --continue-on-collection-errors: '25 failed, 55 passed, 3 skipped, 26 errors in 6.23s'. Causes: 6 missing-jsonschema collection errors + 1 missing sparse-checkout file, 3 jsonschema import failures, sparse-checkout FileNotFoundErrors, and confined-tempdir PermissionErrors. All predate R00 (no file outside campaign/qir-xtx-1.1 was touched). Authoritative merge gate is the exact-head CI check on 38c45aa: PASS.",
+      "verification": "Command C:\\P19\\venv\\Scripts\\python.exe -m pytest tests -q at 38c45aa: collection interrupted with '1 skipped, 2 warnings, 7 errors in 1.33s' (exit code 2; the same run with -p no:cacheprovider reports '1 skipped, 7 errors in 1.38s'); extended run with --continue-on-collection-errors: '25 failed, 55 passed, 3 skipped, 26 errors in 6.23s'. Causes: 6 missing-jsonschema collection errors + 1 missing sparse-checkout file, 3 jsonschema import failures, sparse-checkout FileNotFoundErrors, and confined-tempdir PermissionErrors. All predate R00 (no file outside campaign/qir-xtx-1.1 was touched). Authoritative merge gate is the exact-head CI check on 38c45aa: PASS.",
       "evidence": [
         "campaign/qir-xtx-1.1/r00/LEGACY_BASELINE_ACCEPTANCE.md §7 Pre-existing test conditions"
       ],
       "test_summary_lines": {
-        "as_invoked": "1 skipped, 7 errors in 1.38s",
+        "as_invoked": "1 skipped, 2 warnings, 7 errors in 1.33s (exit code 2)",
+        "variant_no_cacheprovider": "1 skipped, 7 errors in 1.38s",
         "extended_run": "25 failed, 55 passed, 3 skipped, 26 errors in 6.23s",
         "ci_exact_head": "PASS"
       }

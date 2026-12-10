@@ -3,7 +3,7 @@
   "mission": "QIR-XTX-1.1",
   "work_package": "R00",
   "title": "PR #20 squash-merge receipt — QIR-XTX-1.0 sealed as the WINDOWS_NATIVE_ROCM_7_14_1 legacy baseline",
-  "generated_at": "2026-12-10T16:36:10+08:00",
+  "generated_at": "2026-12-10T16:40:00+08:00",
   "environment_scope": "WINDOWS_NATIVE_ROCM_7_14_1",
   "repository": "AIwork4me/qwen-image-rocm",
   "pr": {
@@ -144,7 +144,17 @@
     "head_sha_at_merge_equals_last_r00_commit": true,
     "checks_green_on_head": true,
     "receipt_json_valid": true,
-    "receipt_validation_method": "python -c \"import json; json.load(open('reports/qir-xtx-1.1/r00/PR20_MERGE_RECEIPT.json', encoding='utf-8'))\" plus field assertions against gh api readbacks"
+    "receipt_validation_method": "python -c \"import json; json.load(open('reports/qir-xtx-1.1/r00/PR20_MERGE_RECEIPT.json', encoding='utf-8'))\" plus field assertions against gh api readbacks",
+    "local_pytest": {
+      "command": "C:\\P19\\venv\\Scripts\\python.exe -m pytest tests -q",
+      "working_directory": "C:\\Users\\Rocm\\Desktop\\Meng\\repo",
+      "exit_code": 2,
+      "summary_line": "1 skipped, 2 warnings, 7 errors in 1.33s",
+      "interruption": "7 collection errors (6 x missing jsonschema in C:\\P19\\venv, 1 x sparse-checkout file integrations/comfyui/qir12_lab/guards.py)",
+      "variant_no_cacheprovider": "1 skipped, 7 errors in 1.38s (-p no:cacheprovider suppresses the two .pytest_cache warnings)",
+      "extended_run": "25 failed, 55 passed, 3 skipped, 26 errors in 6.23s (--continue-on-collection-errors)",
+      "authoritative_gate": "exact-head CI on 0130460c: SUCCESS"
+    }
   },
   "baseline_admission": {
     "label": "WINDOWS_NATIVE_ROCM_7_14_1",
