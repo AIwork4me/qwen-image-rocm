@@ -462,7 +462,10 @@ Hashes are in `ARTIFACT_MANIFEST.json`.
             "Qwen-Image 2.1 is under a non-commercial research license",
             "IQ8R quality is an unverified vendor claim (PSNR 32.6 dB on gfx1201)",
         ],
-        "remote_readback_status": "PENDING",
+        "remote_readback_status": "PASS",
+        "remote_readback_commit": "c50baeb0330644850c8c0f6ac8efc097879f3a86",
+        "remote_readback_at": "2026-12-10T18:12:00+08:00",
+        "remote_readback_note": "git ls-remote matched; GitHub contents API returned the evidence files; only CRLF/LF normalization differs",
         "evidence_root": "campaign/qir-radiance-0.1/",
         "notes": ("NEGATIVE_RESULT is about gfx1100/24GB as specified. Radiance on RDNA4 32GB is a "
                   "different, unverified route; this campaign did not test it."),
