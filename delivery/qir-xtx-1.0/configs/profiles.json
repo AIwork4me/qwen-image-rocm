@@ -1,0 +1,24 @@
+{
+ "schema": "qir-xtx-profiles/1",
+ "note": "All profiles are disabled. No candidate passed the EXACT + performance gate on any physically verified platform. Activation is refused while the solution table is empty.",
+ "profiles": {
+  "PERFORMANCE": {
+   "state": "RESEARCH_CANDIDATE_DISABLED",
+   "solutions": [],
+   "measured_platform": null,
+   "reason": "0/18 exact accelerated GEMM candidates"
+  },
+  "BALANCED-24G": {
+   "state": "RESEARCH_CANDIDATE_DISABLED",
+   "solutions": [],
+   "measured_platform": null,
+   "reason": "22 GiB target not achieved; 4.4-4.7 GiB shared spill"
+  },
+  "LOW-MEMORY": {
+   "state": "RESEARCH_CANDIDATE_DISABLED",
+   "solutions": [],
+   "measured_platform": null,
+   "reason": "no memory optimization reached full-model qualification"
+  }
+ }
+}
