@@ -1,4 +1,5 @@
-"""Assemble the R02 deliverables from raw gate output and the preinstall audit."""
+﻿"""Assemble the R02 deliverables from raw gate output and the preinstall audit."""
+
 import json
 import os
 import shutil
@@ -30,17 +31,17 @@ def load_jsonl(path):
 
 
 def main():
-    outdir = sys.argv[1]           # campaign/qir-xtx-1.1/environment
-    gate_dir = sys.argv[2]         # gate output dir
+    outdir = sys.argv[1]  # campaign/qir-xtx-1.1/environment
+    gate_dir = sys.argv[2]  # gate output dir
     audit = load_json(os.path.join(outdir, "PREINSTALL_AUDIT.json"), {})
-    health = load_json(os.path.join(gate_dir, "GPU_HEALTH.json"), {})
+    load_json(os.path.join(gate_dir, "GPU_HEALTH.json"), {})
     checks = load_jsonl(os.path.join(gate_dir, "capability_checks.jsonl"))
     by_name = {c["check"]: c for c in checks}
     now = time.strftime("%Y-%m-%dT%H:%M:%S%z")
 
-    lib = (by_name.get("library_identity", {}).get("result") or {})
+    lib = by_name.get("library_identity", {}).get("result") or {}
     versions = lib.get("versions", {})
-    dev = (by_name.get("device_enum", {}).get("result") or {})
+    dev = by_name.get("device_enum", {}).get("result") or {}
 
     sdk_version = versions.get("dist:rocm-sdk-core") or versions.get("dist:rocm")
     hip_version = versions.get("hip_runtime")
@@ -94,7 +95,9 @@ def main():
         "generated_at": now,
         "platform": "windows_native",
         "requested_stack": "ROCM102_GFX1100_XTX",
-        "actual_stack": ("ROCM%s_GFX1100_XTX" % str(sdk_version).replace(".", "") if sdk_version else "SDK_IDENTITY_NOT_ESTABLISHED"),
+        "actual_stack": (
+            "ROCM%s_GFX1100_XTX" % str(sdk_version).replace(".", "") if sdk_version else "SDK_IDENTITY_NOT_ESTABLISHED"
+        ),
         "rocm_sdk_version": sdk_version,
         "hip_runtime_version": hip_version,
         "sdk_identity_established": bool(sdk_version),
@@ -126,12 +129,18 @@ def main():
         if st != "EXECUTED":
             verdict["notes"].append("SDPA backend %s: %s" % (be, st))
 
-    qualified = (verdict["sdk_identity_established"] and verdict["physical_gpu_verified"]
-                 and status("device_enum") == "EXECUTED" and status("small_kernel") == "EXECUTED"
-                 and status("h2d_d2h") == "EXECUTED")
+    qualified = (
+        verdict["sdk_identity_established"]
+        and verdict["physical_gpu_verified"]
+        and status("device_enum") == "EXECUTED"
+        and status("small_kernel") == "EXECUTED"
+        and status("h2d_d2h") == "EXECUTED"
+    )
     verdict["gate"] = "NATIVE_ROCM102_ENVIRONMENT_QUALIFIED" if qualified else "NATIVE_ROCM102_GATE_PARTIAL"
-    verdict["next"] = ("R04 single-track readiness: Windows Native may start lawful ROCm 10.2 experiments; "
-                       "WSL2 remains pending, so no cross-platform performance claim is permitted")
+    verdict["next"] = (
+        "R04 single-track readiness: Windows Native may start lawful ROCm 10.2 experiments; "
+        "WSL2 remains pending, so no cross-platform performance claim is permitted"
+    )
     with open(os.path.join(outdir, "R02_GATE_VERDICT.json"), "w", encoding="utf-8") as fh:
         json.dump(verdict, fh, indent=1, ensure_ascii=False)
 
@@ -139,8 +148,18 @@ def main():
     if os.path.exists(src_csv):
         shutil.copyfile(src_csv, os.path.join(outdir, "NATIVE_CAPABILITY_MATRIX.csv"))
 
-    print(json.dumps({"sdk": sdk_version, "hip": hip_version, "gate": verdict["gate"],
-                      "executed": verdict["checks_executed"], "total": verdict["checks_total"]}, indent=1))
+    print(
+        json.dumps(
+            {
+                "sdk": sdk_version,
+                "hip": hip_version,
+                "gate": verdict["gate"],
+                "executed": verdict["checks_executed"],
+                "total": verdict["checks_total"],
+            },
+            indent=1,
+        )
+    )
 
 
 if __name__ == "__main__":

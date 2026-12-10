@@ -3,6 +3,7 @@
 Collects only facts that can be read without elevation; anything the sandbox
 denies is recorded as NOT_VERIFIABLE with the reason, never guessed.
 """
+
 import json
 import os
 import platform
@@ -102,8 +103,13 @@ def main():
         import shutil
 
         total, used, free = shutil.disk_usage("C:\\")
-        out["disk"] = {"path": "C:\\", "total_bytes": total, "free_bytes": free,
-                       "total_gib": round(total / 2**30, 2), "free_gib": round(free / 2**30, 2)}
+        out["disk"] = {
+            "path": "C:\\",
+            "total_bytes": total,
+            "free_bytes": free,
+            "total_gib": round(total / 2**30, 2),
+            "free_gib": round(free / 2**30, 2),
+        }
     except Exception as exc:
         out["disk"]["error"] = str(exc)
 
@@ -113,11 +119,17 @@ def main():
         import ctypes.wintypes as wt
 
         class MEMORYSTATUSEX(ctypes.Structure):
-            _fields_ = [("dwLength", wt.DWORD), ("dwMemoryLoad", wt.DWORD),
-                        ("ullTotalPhys", ctypes.c_ulonglong), ("ullAvailPhys", ctypes.c_ulonglong),
-                        ("ullTotalPageFile", ctypes.c_ulonglong), ("ullAvailPageFile", ctypes.c_ulonglong),
-                        ("ullTotalVirtual", ctypes.c_ulonglong), ("ullAvailVirtual", ctypes.c_ulonglong),
-                        ("ullAvailExtendedVirtual", ctypes.c_ulonglong)]
+            _fields_ = [
+                ("dwLength", wt.DWORD),
+                ("dwMemoryLoad", wt.DWORD),
+                ("ullTotalPhys", ctypes.c_ulonglong),
+                ("ullAvailPhys", ctypes.c_ulonglong),
+                ("ullTotalPageFile", ctypes.c_ulonglong),
+                ("ullAvailPageFile", ctypes.c_ulonglong),
+                ("ullTotalVirtual", ctypes.c_ulonglong),
+                ("ullAvailVirtual", ctypes.c_ulonglong),
+                ("ullAvailExtendedVirtual", ctypes.c_ulonglong),
+            ]
 
         st = MEMORYSTATUSEX()
         st.dwLength = ctypes.sizeof(MEMORYSTATUSEX)
@@ -138,14 +150,17 @@ def main():
         entry = {"path": root, "exists": os.path.isdir(root), "python": py, "exists_python": os.path.isfile(py)}
         if entry["exists_python"]:
             try:
-                p = subprocess.run([py, "-c", "import sys;print(sys.version.split()[0])"], capture_output=True, text=True, timeout=60)
+                p = subprocess.run(
+                    [py, "-c", "import sys;print(sys.version.split()[0])"], capture_output=True, text=True, timeout=60
+                )
                 entry["version"] = p.stdout.strip()
             except Exception as exc:
                 entry["version_error"] = str(exc)
             sp = os.path.join(root, "Lib", "site-packages")
             if os.path.isdir(sp):
                 entry["rocm_packages"] = sorted(
-                    d for d in os.listdir(sp) if d.lower().startswith(("rocm", "_rocm", "torch-", "amd_torch")))
+                    d for d in os.listdir(sp) if d.lower().startswith(("rocm", "_rocm", "torch-", "amd_torch"))
+                )
         out["python_environments"].append(entry)
 
     for key in ("HIP_PATH", "ROCM_PATH", "HIP_PLATFORM", "ROCM_HOME"):
@@ -156,11 +171,15 @@ def main():
     # existing 7.14.1 stack identity (read-only probe, no GPU work)
     legacy = r"C:\P19\venv\Scripts\python.exe"
     if os.path.isfile(legacy):
-        code = ("import json,torch;print(json.dumps({'torch':torch.__version__,'hip':torch.version.hip,"
-                "'available':torch.cuda.is_available()}))")
+        code = (
+            "import json,torch;print(json.dumps({'torch':torch.__version__,'hip':torch.version.hip,"
+            "'available':torch.cuda.is_available()}))"
+        )
         try:
             p = subprocess.run([legacy, "-c", code], capture_output=True, text=True, timeout=120)
-            out["existing_stack"] = json.loads(p.stdout.strip().splitlines()[-1]) if p.stdout.strip() else {"error": p.stderr[-300:]}
+            out["existing_stack"] = (
+                json.loads(p.stdout.strip().splitlines()[-1]) if p.stdout.strip() else {"error": p.stderr[-300:]}
+            )
         except Exception as exc:
             out["existing_stack"] = {"error": str(exc)}
 

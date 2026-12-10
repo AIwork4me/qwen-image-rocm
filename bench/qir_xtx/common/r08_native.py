@@ -1,4 +1,4 @@
-"""R08 native GEMM qualification on ROCm 10.2 (stock-first, failure-tolerant).
+﻿"""R08 native GEMM qualification on ROCm 10.2 (stock-first, failure-tolerant).
 
 Per shape this records, independently:
   A. platform stock BF16 matmul (torch) - performance + output identity
@@ -7,6 +7,7 @@ Per shape this records, independently:
   D. CPU FP64 oracle residual for smaller shapes
 No single failure aborts the shape or the run.
 """
+
 import argparse
 import json
 import os
@@ -18,8 +19,14 @@ sys.path.insert(0, HERE)
 
 M_LIST = [4096, 6912, 8160, 12288, 16384, 16512]
 ROLES = [("attention_projection", 4096, 4096), ("gate_up", 24576, 4096), ("down", 4096, 12288)]
-PRIORITY = [(8160, 4096, 4096), (12288, 4096, 4096), (16384, 4096, 4096),
-            (16384, 24576, 4096), (16384, 4096, 12288), (4096, 4096, 4096)]
+PRIORITY = [
+    (8160, 4096, 4096),
+    (12288, 4096, 4096),
+    (16384, 4096, 4096),
+    (16384, 24576, 4096),
+    (16384, 4096, 12288),
+    (4096, 4096, 4096),
+]
 
 
 def rocblas_dll():
@@ -86,9 +93,19 @@ def main():
 
     recs = []
     for m, n, k, role in todo:
-        rec = {"M": m, "N": n, "K": k, "role": role, "dtype": "bfloat16",
-               "torch": torch.__version__, "hip": torch.version.hip, "rocm_sdk": "10.2.0",
-               "platform": "windows_native", "rocblas_dll": dll, "details": {}}
+        rec = {
+            "M": m,
+            "N": n,
+            "K": k,
+            "role": role,
+            "dtype": "bfloat16",
+            "torch": torch.__version__,
+            "hip": torch.version.hip,
+            "rocm_sdk": "10.2.0",
+            "platform": "windows_native",
+            "rocblas_dll": dll,
+            "details": {},
+        }
         flops = 2 * m * n * k
         try:
             torch.manual_seed(1234)
@@ -99,10 +116,15 @@ def main():
             y_stock = x @ w.t()
             torch.cuda.synchronize()
             rec["details"]["stock_first_call_s"] = round(time.time() - t0, 3)
-            st_sum, st_raw = bench(lambda: x @ w.t())
-            rec["stock"] = {"status": "EXECUTED", "median_ms": st_sum["median_ms"],
-                            "batches_ms": st_raw, "tflops": round(flops / (st_sum["median_ms"] / 1e3) / 1e12, 2),
-                            "cv": st_sum["cv"]}
+            xa, wa = x, w
+            st_sum, st_raw = bench(lambda: xa @ wa.t())
+            rec["stock"] = {
+                "status": "EXECUTED",
+                "median_ms": st_sum["median_ms"],
+                "batches_ms": st_raw,
+                "tflops": round(flops / (st_sum["median_ms"] / 1e3) / 1e12, 2),
+                "cv": st_sum["cv"],
+            }
 
             # B: prefer hipBLASLt (may be unsupported on Windows)
             try:
@@ -111,24 +133,29 @@ def main():
                 y_lt = x @ w.t()
                 torch.cuda.synchronize()
                 cmp_lt = compare(y_stock, y_lt)
-                lt_sum, lt_raw = bench(lambda: x @ w.t())
+                xb, wb = x, w
+                lt_sum, lt_raw = bench(lambda: xb @ wb.t())
                 rec["hipblaslt_preferred"] = {
-                    "status": "EXECUTED", "previous": str(prev),
-                    "median_ms": lt_sum["median_ms"], "batches_ms": lt_raw,
+                    "status": "EXECUTED",
+                    "previous": str(prev),
+                    "median_ms": lt_sum["median_ms"],
+                    "batches_ms": lt_raw,
                     "tflops": round(flops / (lt_sum["median_ms"] / 1e3) / 1e12, 2),
                     "raw_bytes_equal_to_stock": cmp_lt["raw_bytes_equal"],
                     "differing_elements": cmp_lt["differing_elements"],
-                    "max_abs_err": cmp_lt["max_abs_err"]}
+                    "max_abs_err": cmp_lt["max_abs_err"],
+                }
                 torch.backends.cuda.preferred_blas_library(prev)
                 del y_lt
             except Exception as exc:
-                rec["hipblaslt_preferred"] = {"status": "FAILED",
-                                              "error": "%s: %s" % (type(exc).__name__, str(exc)[:300])}
+                rec["hipblaslt_preferred"] = {
+                    "status": "FAILED",
+                    "error": "%s: %s" % (type(exc).__name__, str(exc)[:300]),
+                }
 
             if m <= args.oracle_max_m:
                 y64 = x.to(torch.float64) @ w.to(torch.float64).t()
-                rec["details"]["oracle"] = {
-                    "max_abs_err_stock": (y_stock.to(torch.float64) - y64).abs().max().item()}
+                rec["details"]["oracle"] = {"max_abs_err_stock": (y_stock.to(torch.float64) - y64).abs().max().item()}
 
             # C: explicit rocBLAS
             if rb is None:
@@ -138,21 +165,28 @@ def main():
                     y_rb = rb.gemm(x, w, transa="T")
                     torch.cuda.synchronize()
                     cmp_rb = compare(y_stock, y_rb)
-                    rb_sum, rb_raw = bench(lambda: rb.gemm(x, w, transa="T", out=y_rb))
+                    xc, wc = x, w
+                    rb_sum, rb_raw = bench(lambda: rb.gemm(xc, wc, transa="T", out=y_rb))
                     rec["rocblas_explicit"] = {
-                        "status": "EXECUTED", "median_ms": rb_sum["median_ms"], "batches_ms": rb_raw,
+                        "status": "EXECUTED",
+                        "median_ms": rb_sum["median_ms"],
+                        "batches_ms": rb_raw,
                         "tflops": round(flops / (rb_sum["median_ms"] / 1e3) / 1e12, 2),
                         "raw_bytes_equal_to_stock": cmp_rb["raw_bytes_equal"],
                         "differing_elements": cmp_rb["differing_elements"],
-                        "max_abs_err": cmp_rb["max_abs_err"]}
+                        "max_abs_err": cmp_rb["max_abs_err"],
+                    }
                     del y_rb
                 except RuntimeError as exc:
                     msg = str(exc)
                     rc = None
                     if "rc=" in msg:
                         rc = int(msg.split("rc=")[1].split()[0])
-                    rec["rocblas_explicit"] = {"status": "FAILED_NOT_IMPLEMENTED" if rc == 2 else "FAILED",
-                                               "rocblas_rc": rc, "error": msg[:300]}
+                    rec["rocblas_explicit"] = {
+                        "status": "FAILED_NOT_IMPLEMENTED" if rc == 2 else "FAILED",
+                        "rocblas_rc": rc,
+                        "error": msg[:300],
+                    }
             rec["status"] = "EXECUTED"
             del x, w, y_stock
             torch.cuda.empty_cache()
@@ -160,9 +194,11 @@ def main():
             rec["status"] = "FAILED"
             rec["error"] = (type(exc).__name__ + ": " + str(exc))[:500]
         recs.append(rec)
-        print("M=%-6d N=%-6d K=%-6d stock=%-7s TF rb=%s" % (
-            m, n, k, rec.get("stock", {}).get("tflops", "-"),
-            (rec.get("rocblas_explicit") or {}).get("status")), flush=True)
+        print(
+            "M=%-6d N=%-6d K=%-6d stock=%-7s TF rb=%s"
+            % (m, n, k, rec.get("stock", {}).get("tflops", "-"), (rec.get("rocblas_explicit") or {}).get("status")),
+            flush=True,
+        )
         with open(args.out, "w", encoding="utf-8") as fh:
             for r in recs:
                 fh.write(json.dumps(r, default=str) + "\n")

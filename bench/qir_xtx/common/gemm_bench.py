@@ -3,12 +3,11 @@
 Measures the 18 core model shapes with warmup + repeated timed batches, GPU
 events and synchronized wall clock, and records exact output identity.
 """
+
 import argparse
 import hashlib
 import json
-import os
 import statistics
-import sys
 import time
 
 M_LIST = [4096, 6912, 8160, 12288, 16384, 16512]
@@ -45,9 +44,18 @@ def main():
 
     for i, s in enumerate(todo):
         m, n, k = s["m"], s["n"], s["k"]
-        rec = {"shape_index": i + 1, "M": m, "N": n, "K": k, "role": s["role"],
-               "dtype": args.dtype, "device": dev, "label": args.label,
-               "torch": torch.__version__, "hip": torch.version.hip}
+        rec = {
+            "shape_index": i + 1,
+            "M": m,
+            "N": n,
+            "K": k,
+            "role": s["role"],
+            "dtype": args.dtype,
+            "device": dev,
+            "label": args.label,
+            "torch": torch.__version__,
+            "hip": torch.version.hip,
+        }
         try:
             a = torch.randn(m, k, device="cuda", dtype=dtype)
             b = torch.randn(k, n, device="cuda", dtype=dtype)
@@ -87,8 +95,11 @@ def main():
             rec["status"] = "FAILED"
             rec["error"] = (type(exc).__name__ + ": " + str(exc))[:500]
         recs.append(rec)
-        print("%2d M=%-6d N=%-6d K=%-6d %-22s %s %s TFLOPS warm=%.1fs" % (
-            i + 1, m, n, k, s["role"], rec["status"], rec.get("tflops", "-"), rec.get("warmup_s", 0)), flush=True)
+        print(
+            "%2d M=%-6d N=%-6d K=%-6d %-22s %s %s TFLOPS warm=%.1fs"
+            % (i + 1, m, n, k, s["role"], rec["status"], rec.get("tflops", "-"), rec.get("warmup_s", 0)),
+            flush=True,
+        )
         with open(args.out, "w", encoding="utf-8") as fh:
             for r in recs:
                 fh.write(json.dumps(r, default=str) + "\n")

@@ -11,6 +11,7 @@ Outputs:
     <out>/CAPABILITY_MATRIX.csv     flattened matrix
     <out>/GPU_HEALTH.json           aggregate verdict
 """
+
 import argparse
 import csv
 import hashlib
@@ -153,8 +154,14 @@ def check_library_identity():
     try:
         import importlib.metadata as md
 
-        for dist in ("rocm", "rocm-sdk-core", "rocm-sdk-libraries", "rocm-sdk-device-gfx1100",
-                     "torch", "amd-torch-device-gfx1100"):
+        for dist in (
+            "rocm",
+            "rocm-sdk-core",
+            "rocm-sdk-libraries",
+            "rocm-sdk-device-gfx1100",
+            "torch",
+            "amd-torch-device-gfx1100",
+        ):
             try:
                 versions["dist:" + dist] = md.version(dist)
             except Exception:
@@ -353,8 +360,9 @@ def check_dispatch_observation():
         hproc = kernel32.GetCurrentProcess()
         modules = (wt.HMODULE * 1024)()
         needed = wt.DWORD()
-        if not psapi.EnumProcessModulesEx(hproc, ctypes.byref(modules), ctypes.sizeof(modules),
-                                          ctypes.byref(needed), 0x03):
+        if not psapi.EnumProcessModulesEx(
+            hproc, ctypes.byref(modules), ctypes.sizeof(modules), ctypes.byref(needed), 0x03
+        ):
             return []
         out = []
         count = needed.value // ctypes.sizeof(wt.HMODULE)
@@ -372,8 +380,7 @@ def check_dispatch_observation():
     a @ a
     torch.cuda.synchronize()
     after = enum_modules()
-    return {"loaded_before": before, "loaded_after": after,
-            "newly_loaded": [p for p in after if p not in before]}
+    return {"loaded_before": before, "loaded_after": after, "newly_loaded": [p for p in after if p not in before]}
 
 
 DISPATCH = {name: globals()["check_" + name] for name in CHECKS}
@@ -387,14 +394,18 @@ def run_one(name, timeout):
         proc = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
         out = proc.stdout.strip()
         payload = json.loads(out.splitlines()[-1]) if out else {}
-        return {"check": name, "status": "EXECUTED" if proc.returncode == 0 else "FAILED",
-                "returncode": proc.returncode, "wall_s": round(time.time() - t0, 2),
-                "result": payload, "stderr": proc.stderr[-1500:]}
+        return {
+            "check": name,
+            "status": "EXECUTED" if proc.returncode == 0 else "FAILED",
+            "returncode": proc.returncode,
+            "wall_s": round(time.time() - t0, 2),
+            "result": payload,
+            "stderr": proc.stderr[-1500:],
+        }
     except subprocess.TimeoutExpired:
         return {"check": name, "status": "TIMEOUT", "wall_s": round(time.time() - t0, 2)}
     except Exception as exc:
-        return {"check": name, "status": "ERROR", "error": str(exc)[:500],
-                "wall_s": round(time.time() - t0, 2)}
+        return {"check": name, "status": "ERROR", "error": str(exc)[:500], "wall_s": round(time.time() - t0, 2)}
 
 
 def flatten(records):
@@ -404,8 +415,9 @@ def flatten(records):
         base = {"check": r["check"], "status": r["status"], "wall_s": r.get("wall_s")}
         if r["check"] == "sdpa":
             for be, v in (res.get("backends") or {}).items():
-                rows.append({**base, "item": "sdpa:" + be, "detail": v.get("status"),
-                             "error": (v.get("error") or "")[:160]})
+                rows.append(
+                    {**base, "item": "sdpa:" + be, "detail": v.get("status"), "error": (v.get("error") or "")[:160]}
+                )
         elif isinstance(res, dict):
             for k, v in res.items():
                 if isinstance(v, (str, int, float, bool)) or v is None:

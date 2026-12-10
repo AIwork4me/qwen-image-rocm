@@ -1,6 +1,6 @@
 """R03.1 WSL2 prerequisite probe — records the real blocker with evidence."""
+
 import json
-import os
 import subprocess
 import sys
 import time
@@ -9,6 +9,7 @@ import time
 def run(cmd, timeout=60):
     try:
         p = subprocess.run(cmd, capture_output=True, timeout=timeout, shell=isinstance(cmd, str))
+
         def dec(b):
             for enc in ("utf-16-le", "utf-8", "mbcs"):
                 try:
@@ -16,8 +17,13 @@ def run(cmd, timeout=60):
                 except Exception:
                     continue
             return b.decode("utf-8", "replace")
-        return {"cmd": cmd, "returncode": p.returncode, "stdout": dec(p.stdout)[-4000:],
-                "stderr": dec(p.stderr)[-4000:]}
+
+        return {
+            "cmd": cmd,
+            "returncode": p.returncode,
+            "stdout": dec(p.stdout)[-4000:],
+            "stderr": dec(p.stderr)[-4000:],
+        }
     except Exception as exc:
         return {"cmd": cmd, "error": str(exc)}
 
@@ -47,11 +53,19 @@ def main():
     out["checks"]["optional_features"] = {}
     for feature in ("Microsoft-Windows-Subsystem-Linux", "VirtualMachinePlatform"):
         out["checks"]["optional_features"][feature] = run(
-            ["powershell", "-NoProfile", "-Command",
-             "(Get-WindowsOptionalFeature -Online -FeatureName %s).State" % feature])
+            [
+                "powershell",
+                "-NoProfile",
+                "-Command",
+                "(Get-WindowsOptionalFeature -Online -FeatureName %s).State" % feature,
+            ]
+        )
     out["checks"]["lxss_registry"] = reg(r"SOFTWARE\Microsoft\Windows\CurrentVersion\Lxss")
-    out["checks"]["dev_dxg"] = {"path": "/dev/dxg", "visible_from_windows": False,
-                                "note": "guest-only device node; cannot exist before a WSL2 distro is installed"}
+    out["checks"]["dev_dxg"] = {
+        "path": "/dev/dxg",
+        "visible_from_windows": False,
+        "note": "guest-only device node; cannot exist before a WSL2 distro is installed",
+    }
     # elevation state of this process
     try:
         import ctypes
@@ -76,9 +90,18 @@ def main():
         }
     with open(sys.argv[1], "w", encoding="utf-8") as fh:
         json.dump(out, fh, indent=1, ensure_ascii=False)
-    print(json.dumps({"is_admin": out["is_admin"], "blocker": out["blocker"],
-                      "wsl_status_rc": out["checks"]["wsl_status"].get("returncode"),
-                      "lxss": out["checks"]["lxss_registry"]}, indent=1, ensure_ascii=False))
+    print(
+        json.dumps(
+            {
+                "is_admin": out["is_admin"],
+                "blocker": out["blocker"],
+                "wsl_status_rc": out["checks"]["wsl_status"].get("returncode"),
+                "lxss": out["checks"]["lxss_registry"],
+            },
+            indent=1,
+            ensure_ascii=False,
+        )
+    )
 
 
 if __name__ == "__main__":
