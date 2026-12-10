@@ -1,0 +1,33 @@
+R00 structural verification (MISSION QIR-XTX-1.1)
+repo root: C:\Users\Rocm\Desktop\Meng\repo
+environment label under acceptance: WINDOWS_NATIVE_ROCM_7_14_1
+
+C1 campaign/qir-xtx-1.0/windows_native/X03/gemm_runs.jsonl: 18 records
+   platforms=['windows_native'] rocm=['7.14.1'] torch=['2.12.0+rocm7.14.1']
+C2 reports/qir-xtx-1.0/GEMM_36_SLOT_QUALIFICATION_MATRIX.csv: 36 rows
+   windows rows=18 executed=18 | wsl2 rows=18 executed=0 | exact_accelerated=0 | stock_fallback=18
+C3 campaign/qir-xtx-1.0/windows_native/X03/NATIVE_GEMM_EXACT_SCOREBOARD.csv: 18 shapes, admission={'NOT_ADMITTED_EXACT': 18}, raw_bytes_equal=0
+C4 tracked paths under campaign/qir-xtx-1.0: 29; X05 artifacts: 0
+   tracked work-package dirs: ['X00', 'X01', 'X03', 'X04', 'X06', 'X07', 'X08', 'X09', 'X10_CROSS_PLATFORM_RCA_BLOCKED.md']
+C5 campaign/qir-xtx-1.0/windows_native/X00/DUAL_TRACK_GPU_IDENTITY.json: hip.compute_units=48, gcnArchName=gfx1100, total_memory_bytes=25753026560 (23.98 GiB)
+   note: field is the HIP runtime multiProcessorCount (WGP basis), not a physical CU count
+C6 campaign/qir-xtx-1.0/windows_native/X07/NATIVE_BF16_MEMORY_TIMELINE.jsonl: 6 records
+   peak/median fields: ['adapter_dedicated_peak_mib', 'peak_total_mib', 'pid_dedicated_median_mib', 'pid_dedicated_peak_mib', 'pid_shared_peak_mib']
+   migration/paging fields: []
+   bf16_1024_s24_a          dedicated_peak=  22955.9 MiB shared_peak=  2883.5 MiB adapter_peak=  24323.5 MiB
+   bf16_1024_s24_b          dedicated_peak=  22956.4 MiB shared_peak=  4731.6 MiB adapter_peak=  24343.9 MiB
+   bf16_1024_s24_cold       dedicated_peak=  16682.3 MiB shared_peak=   302.0 MiB adapter_peak=  18000.9 MiB
+   bf16_1024_s24_warm       dedicated_peak=  17138.7 MiB shared_peak=  2929.6 MiB adapter_peak=  18635.0 MiB
+   bf16_2048_s24            dedicated_peak=  22962.3 MiB shared_peak=  4689.6 MiB adapter_peak=  24311.3 MiB
+   bf16_2048_s40            dedicated_peak=  22962.3 MiB shared_peak=  4369.6 MiB adapter_peak=  24293.1 MiB
+C7 campaign/qir-xtx-1.0/windows_native/X06/VAE_CONV_OPERATOR_RESULT.json: speedup field=1.577527, recomputed conv3d/conv2d=1.577527, value_equal=True
+   md table quotes 0.2285/0.1392 = 1.641523 (different pair; artifact conflict recorded)
+   guard temporal_kernel=1 can_specialize=True mutation_tk3_rejected=True
+C8 campaign/qir-xtx-1.0/wsl2/X00/WSL2_TRACK_BLOCKER.json: wsl_status_exit_code=50, lxss_registry_key_present=False
+C9 campaign/qir-xtx-1.0/windows_native/X04/ATTENTION_BACKEND_RESULT.json: 4 records, 2 measured, 2 OOM
+   X04-ATTN-S4096 admission=NOT_ADMITTED_EXACT speedup=0.8960
+   X04-ATTN-S8160 admission=NOT_ADMITTED_EXACT speedup=1.5926
+   X04-ATTN-S12288 FAIL/OOM
+   X04-ATTN-S16384 FAIL/OOM
+
+ALL STRUCTURAL CHECKS PASS

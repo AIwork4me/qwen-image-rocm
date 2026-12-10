@@ -1,0 +1,52 @@
+NN-layout speedup recomputation (MISSION QIR-XTX-1.1 / R00)
+raw input : campaign/qir-xtx-1.0/windows_native/X03/gemm_runs.jsonl
+records   : 18
+environment label: WINDOWS_NATIVE_ROCM_7_14_1
+
+shape(MxNxK)       role                       stock_ms      cand_ms    speedup   reported   cand_ttf    stk_ttf
+---------------------------------------------------------------------------------------------------------------
+4096x4096x4096     attention_projection       1.540264     1.862104   0.827163   0.827163     73.808     89.231
+4096x24576x4096    gate_up                    8.993430    12.156851   0.739783   0.739783     67.833     91.693
+4096x4096x12288    down                       4.679855     6.010666   0.778592   0.778592     68.598     88.105
+6912x4096x4096     attention_projection       2.531142     3.129644   0.808764   0.808764     74.107     91.630
+6912x24576x4096    gate_up                   15.156528    20.369094   0.744094   0.744094     68.318     91.813
+6912x4096x12288    down                       7.447055    10.263017   0.725620   0.725620     67.795     93.431
+8160x4096x4096     attention_projection       3.047660     3.835829   0.794525   0.794525     71.381     89.841
+8160x24576x4096    gate_up                   17.448263    24.183639   0.721490   0.721490     67.931     94.154
+8160x4096x12288    down                       8.925660    12.061735   0.739998   0.739998     68.101     92.028
+12288x4096x4096    attention_projection       4.471461     5.984620   0.747159   0.747159     68.896     92.211
+12288x24576x4096   gate_up                   26.309444    36.172949   0.727324   0.727324     68.391     94.031
+12288x4096x12288   down                      13.475714    18.355691   0.734144   0.734144     67.388     91.791
+16384x4096x4096    attention_projection       5.914991     7.955017   0.743555   0.743555     69.108     92.943
+16384x24576x4096   gate_up                   35.974390    49.357926   0.728847   0.728847     66.829     91.691
+16384x4096x12288   down                      17.988617    24.593719   0.731431   0.731431     67.061     91.684
+16512x4096x4096    attention_projection       6.125029     7.947002   0.770735   0.770735     69.718     90.457
+16512x24576x4096   gate_up                   36.703630    49.522941   0.741144   0.741144     67.127     90.572
+16512x4096x12288   down                      18.106313    24.826343   0.729319   0.729319     66.951     91.800
+
+per-shape speedup  min = 0.721490  (slower than stock)
+per-shape speedup  max = 0.827163  (slower than stock)
+shapes slower than stock : 18 / 18
+shapes faster than stock : 0 / 18
+
+geometric mean S_gm            = 0.751287  ->  0.7513 x
+throughput reduction  (1-G)*100 = 24.8713 %
+wall-time increase   (1/G-1)*100 = 33.1050 %
+check 1/G - 1 = W/100          : 0.3310498370  (recomputed 0.3310498370)
+check R = (1-G)*100 with W     : 1 - 1/(1+W) = 0.248713  vs G = 0.751287
+
+sum stock_ms   = 234.8394
+sum cand_ms    = 318.5888
+total-time ratio (sum stock / sum cand) = 0.737124  (NOT the geometric mean)
+
+consistency of the raw records against their own speedup_B_vs_A field:
+  OK - A_median_ms / B_median_ms reproduces speedup_B_vs_A for all 18 records (tol 1e-9)
+
+cross-check against the inherited summary artifact:
+  file                    : campaign/qir-xtx-1.0/windows_native/X03/NATIVE_GEMM_SUMMARY.json
+  shapes  raw/summary     : 18 / 18
+  geomean raw/summary     : 0.751287 / 0.7513  (delta 1.33e-05)
+  stock total raw/summary : 234.8394 / 234.839
+  cand  total raw/summary : 318.5888 / 318.589
+
+verdict from raw data: NN pre-transposed layout is SLOWER on all 18/18 shapes; throughput is 24.87% lower and wall time is 33.10% longer than stock; the candidate is therefore NOT an acceleration.

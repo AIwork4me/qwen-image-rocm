@@ -1,0 +1,275 @@
+{
+  "schema": "qir-xtx-1.1/legacy-claim-corrections/1",
+  "mission": "QIR-XTX-1.1",
+  "work_package": "R00",
+  "title": "Legacy claim corrections applied to the PR #20 / QIR-XTX-1.0 baseline",
+  "generated_at": "2026-12-10T16:26:08+08:00",
+  "environment_scope": {
+    "measured_environment_label": "WINDOWS_NATIVE_ROCM_7_14_1",
+    "os": "Windows 10 Pro 26H2 build 26300.9974",
+    "rocm": "7.14.1",
+    "hip": "7.14.60850",
+    "rocblas": "5.5.0",
+    "miopen": "3.5.2",
+    "torch": "2.12.0+rocm7.14.1",
+    "gpu": "AMD Radeon RX 7900 XTX, gfx1100, PCI 1002:744c",
+    "absent_stacks": [
+      "ROCm 10.2 (requested by the original contract; never installed)",
+      "WSL2 (never installed)",
+      "native Linux (not available)"
+    ]
+  },
+  "sources_of_truth": [
+    "campaign/qir-xtx-1.0/windows_native/X03/gemm_runs.jsonl",
+    "campaign/qir-xtx-1.0/windows_native/X00/ROCM102_LIBRARY_IDENTITY.json",
+    "campaign/qir-xtx-1.0/windows_native/X00/DUAL_TRACK_GPU_IDENTITY.json",
+    "campaign/qir-xtx-1.0/windows_native/X00/X00_GATE_VERDICT.json",
+    "campaign/qir-xtx-1.0/windows_native/X04/ATTENTION_BACKEND_RESULT.json",
+    "campaign/qir-xtx-1.0/windows_native/X06/VAE_CONV_OPERATOR_RESULT.json",
+    "campaign/qir-xtx-1.0/windows_native/X06/VAE_CONV3D_TO_CONV2D_REQUALIFICATION.md",
+    "campaign/qir-xtx-1.0/windows_native/X07/NATIVE_BF16_MEMORY_TIMELINE.jsonl",
+    "campaign/qir-xtx-1.0/windows_native/X07/BF16_MEMORY_SOURCE_RCA.md",
+    "campaign/qir-xtx-1.0/windows_native/X08/FUSED_QKV_OPERATOR_RESULT.json",
+    "campaign/qir-xtx-1.0/wsl2/X00/WSL2_TRACK_BLOCKER.json",
+    "reports/qir-xtx-1.0/FINAL_REPORT_ZH.md",
+    "reports/qir-xtx-1.0/FINAL_VERDICT.json",
+    "reports/qir-xtx-1.0/GEMM_36_SLOT_QUALIFICATION_MATRIX.csv",
+    "reports/qir-xtx-1.0/NATIVE_VS_WSL2_FINAL_SCOREBOARD.csv"
+  ],
+  "recomputation_artifacts": [
+    "campaign/qir-xtx-1.1/r00/nn_speedup_recompute.py",
+    "campaign/qir-xtx-1.1/r00/nn_speedup_recompute.txt",
+    "campaign/qir-xtx-1.1/r00/verify_baseline_counts.py",
+    "campaign/qir-xtx-1.1/r00/verify_baseline_counts.txt"
+  ],
+  "claims": [
+    {
+      "claim_id": "R00-C01",
+      "title": "Measured-environment label",
+      "correction_class": "ENVIRONMENT_SCOPE",
+      "previous_wording": "\"requested_stack\": \"ROCM102_GFX1100_XTX\" / \"actual_stack\": \"ROCM7141_GFX1100_XTX\" (X00_GATE_VERDICT.json:8-9); the campaign artefacts and branch name carry the token ROCM102 (e.g. ROCM102_LIBRARY_IDENTITY.json), which reads as if ROCm 10.2 had been measured.",
+      "previous_source": [
+        "campaign/qir-xtx-1.0/windows_native/X00/X00_GATE_VERDICT.json:8-9",
+        "campaign/qir-xtx-1.0/windows_native/X00/ROCM102_LIBRARY_IDENTITY.json:4"
+      ],
+      "corrected_wording": "Every conclusion in the legacy baseline is labelled WINDOWS_NATIVE_ROCM_7_14_1: Windows 10 Pro 26H2, ROCm 7.14.1, HIP 7.14.60850, rocBLAS 5.5.0, MIOpen 3.5.2, torch 2.12.0+rocm7.14.1 on an RX 7900 XTX (gfx1100). 'ROCM102' / 'ROCm 10.2' names only the requested-but-absent contract stack and is never a measured-environment label. The historical file names that contain ROCM102 are kept unchanged for traceability; this ledger states that the token in a file name does not denote the measured environment.",
+      "evidence_path": [
+        "campaign/qir-xtx-1.0/windows_native/X00/ROCM102_LIBRARY_IDENTITY.json:18-19",
+        "campaign/qir-xtx-1.0/windows_native/X00/ROCM102_LIBRARY_IDENTITY.json:11-12",
+        "campaign/qir-xtx-1.0/windows_native/X00/X00_GATE_VERDICT.json:8-9",
+        "campaign/qir-xtx-1.0/windows_native/X00/X00_GATE_VERDICT.json:19",
+        "campaign/qir-xtx-1.0/windows_native/X03/gemm_runs.jsonl:1"
+      ],
+      "verified": true,
+      "verification": "ROCM102_LIBRARY_IDENTITY.json:18 records version_match=false and :19 states 'ROCm 10.2 ... is not installed. Physical stack is ROCm 7.14.1 ... qualified as ROCM7141, not ROCM102.' All 18 raw GEMM records carry rocm='7.14.1' and torch='2.12.0+rocm7.14.1' (verify_baseline_counts.txt C1). No file in this repository contains a measurement taken under ROCm 10.2.",
+      "disambiguation": "ROCM102_LIBRARY_IDENTITY.json = 'identity of the ROCm 10.2 request vs the installed 7.14.1 stack'. It is a version-deviation record, not a 10.2 measurement."
+    },
+    {
+      "claim_id": "R00-C02",
+      "title": "GEMM slot coverage",
+      "correction_class": "COVERAGE_QUANTIFICATION",
+      "previous_wording": "\"O1 只完成了 Windows 侧 18/18 形状的真实资格（WSL2 侧 0/18，WSL 未安装）\" (FINAL_REPORT_ZH.md:3); \"| O1 36 GEMM 槽位 | 18/18 执行，0 个 EXACT 加速 | 0/18（BLOCKED） | 18/36 执行，0 加速 |\" (FINAL_REPORT_ZH.md:16).",
+      "previous_source": [
+        "reports/qir-xtx-1.0/FINAL_REPORT_ZH.md:3",
+        "reports/qir-xtx-1.0/FINAL_REPORT_ZH.md:16"
+      ],
+      "corrected_wording": "Exactly 18/18 GEMM slots were executed on Windows ROCm 7.14.1 (all 18 median pairs retained in gemm_runs.jsonl). 0/18 newly admitted EXACT acceleration: no candidate was byte-identical, and every Windows slot carries admission_status NOT_ADMITTED_EXACT with the stock result retained (18/18 stock baseline retained). WSL2: 0/18 executed. ROCm 10.2: 0/36 executed - no slot of either track ran under ROCm 10.2. Overall executed coverage is 18/36, and admitted acceleration is 0.",
+      "evidence_path": [
+        "campaign/qir-xtx-1.0/windows_native/X03/gemm_runs.jsonl:1-18",
+        "campaign/qir-xtx-1.0/windows_native/X03/NATIVE_GEMM_EXACT_SCOREBOARD.csv:1-19",
+        "reports/qir-xtx-1.0/GEMM_36_SLOT_QUALIFICATION_MATRIX.csv:2-19",
+        "reports/qir-xtx-1.0/GEMM_36_SLOT_QUALIFICATION_MATRIX.csv:20-37",
+        "campaign/qir-xtx-1.0/wsl2/X00/WSL2_TRACK_BLOCKER.json:8-11"
+      ],
+      "verified": true,
+      "verification": "verify_baseline_counts.txt: C1 = 18 raw records, platform windows_native, rocm 7.14.1; C2 = 36 matrix rows, windows executed 18, wsl2 executed 0, exact_accelerated 0, stock_fallback 18; C3 = 18/18 admission_status NOT_ADMITTED_EXACT, 0 rows raw_bytes_equal.",
+      "note": "The 36-slot matrix labels its unexecuted rows platform='wsl2_rocm102'. That is the identifier of a track that never ran, not a measured environment; ROCm 10.2 therefore has 0/36 executed slots."
+    },
+    {
+      "claim_id": "R00-C03",
+      "title": "NN-layout performance statistics",
+      "correction_class": "STATISTICS_RECOMPUTED",
+      "previous_wording": "\"预转置 NN 几何均值 **0.751×**（更慢），0/18 位级一致。\" (FINAL_REPORT_ZH.md:66); \"NN Layout 是否获得 EXACT 收益？ | **否**。0/18 位级一致，且慢 25%\" (FINAL_REPORT_ZH.md:76); \"native_nn_layout_status\": \"NEGATIVE_0_OF_18_EXACT_AND_25PCT_SLOWER\" (FINAL_VERDICT.json:56).",
+      "previous_source": [
+        "reports/qir-xtx-1.0/FINAL_REPORT_ZH.md:66",
+        "reports/qir-xtx-1.0/FINAL_REPORT_ZH.md:76",
+        "reports/qir-xtx-1.0/FINAL_VERDICT.json:56"
+      ],
+      "corrected_wording": "Recomputed from the 18 per-shape raw records: per-shape speedup = stock_ms / candidate_ms ranges 0.721490 (8160x24576x4096) to 0.827163 (4096x4096x4096); 18/18 shapes are slower than stock; geometric mean of the per-shape speedups = 0.751287 (0.7513x). Therefore candidate throughput is 24.87% lower than stock (1 - 0.751287), and the candidate wall time is 33.11% longer than stock (1/0.751287 - 1). At the rounded geomean 0.751 the wall-time increase is 33.16%. '25% slower' is not a wall-time statement: 24.87% is the throughput reduction, 33.11% is the wall-time increase, and 0.7513x is the speedup ratio. The three quantities must never be interchanged.",
+      "evidence_path": [
+        "campaign/qir-xtx-1.0/windows_native/X03/gemm_runs.jsonl:1-18",
+        "campaign/qir-xtx-1.1/r00/nn_speedup_recompute.txt:29-34",
+        "campaign/qir-xtx-1.1/r00/nn_speedup_recompute.txt:32-34",
+        "campaign/qir-xtx-1.0/windows_native/X03/NATIVE_GEMM_SUMMARY.json:5"
+      ],
+      "verified": true,
+      "verification": "python campaign/qir-xtx-1.1/r00/nn_speedup_recompute.py (kept as nn_speedup_recompute.py, stdout in nn_speedup_recompute.txt). The script recomputes S_i=stock_ms/candidate_ms from A_median_ms and B_median_ms, reproduces each record's speedup_B_vs_A to 1e-9, and computes G=exp(mean(ln S_i)). Output lines 32-34: G=0.751287, throughput reduction 24.8713%, wall-time increase 33.1050%. Cross-check against NATIVE_GEMM_SUMMARY.json:5 gives 0.7513 (delta 1.33e-05), so the inherited summary's own geomean is confirmed while its '25%' prose label is not a wall-time figure.",
+      "derivation": {
+        "per_shape_formula": "speedup_i = A_median_ms_i / B_median_ms_i",
+        "geomean_formula": "G = exp( (1/18) * sum_i ln(speedup_i) )",
+        "throughput_reduction_formula": "R = (1 - G) * 100",
+        "wall_time_increase_formula": "W = (1/G - 1) * 100",
+        "geomean": 0.751287,
+        "throughput_reduction_pct": 24.8713,
+        "wall_time_increase_pct": 33.105,
+        "wall_time_increase_pct_at_rounded_geomean": 33.1558,
+        "per_shape_min": 0.72149,
+        "per_shape_max": 0.827163,
+        "sum_stock_ms": 234.8394,
+        "sum_candidate_ms": 318.5888,
+        "total_time_ratio_note": "sum(stock)/sum(candidate)=0.737124 is a total-time ratio, not the geometric mean; it must not replace 0.751287."
+      }
+    },
+    {
+      "claim_id": "R00-C04",
+      "title": "Origami classification",
+      "correction_class": "CLASSIFICATION",
+      "previous_wording": "\"O2 得到四项可信负结果与一项算子级正结果\" (FINAL_REPORT_ZH.md:3); \"4 负 + 1 算子级正\" with Origami listed among the four (FINAL_REPORT_ZH.md:17); evidence column points to \"X04/X05/X06/X08\" (FINAL_REPORT_ZH.md:17).",
+      "previous_source": [
+        "reports/qir-xtx-1.0/FINAL_REPORT_ZH.md:3",
+        "reports/qir-xtx-1.0/FINAL_REPORT_ZH.md:17",
+        "reports/qir-xtx-1.0/FINAL_REPORT_ZH.md:75"
+      ],
+      "corrected_wording": "Origami is NOT_VERIFIABLE, not a measured negative result: it was never executed and its identity as the selecting mechanism was never established. It is counted separately from measured NEGATIVE_RESULT items, which are exactly three: the pre-transposed NN GEMM layout (X03), the fused SDPA backends (X04) and the BF16 fused QKV projection (X08). The single operator-level positive result is VAE Conv3d->Conv2d (X06). No X05 artefact exists in the repository, so the report's 'X05' evidence pointer has no retained artifact behind it.",
+      "evidence_path": [
+        "campaign/qir-xtx-1.1/r00/verify_baseline_counts.txt:10",
+        "reports/qir-xtx-1.0/FINAL_VERDICT.json:54",
+        "campaign/qir-xtx-1.0/windows_native/X00/X00_GATE_VERDICT.json:19-20",
+        "campaign/qir-xtx-1.0/windows_native/X00/WINDOWS_NATIVE_CAPABILITY_MATRIX.csv:9"
+      ],
+      "verified": true,
+      "verification": "verify_baseline_counts.txt C4: 'tracked paths under campaign/qir-xtx-1.0: 29; X05 artifacts: 0', tracked work-package dirs = X00, X01, X03, X04, X06, X07, X08, X09. X00_GATE_VERDICT.json:19-20 records 'rocBLAS BF16 GEMM not_implemented (rc=2)', and WINDOWS_NATIVE_CAPABILITY_MATRIX.csv:9 records C08 UNSUPPORTED for the rocBLAS BF16 explicit solution - i.e. the rocBLAS path that would expose an Origami selection was unavailable, so Origami was never exercised.",
+      "note": "FINAL_VERDICT.json:54 already carried native_origami_status=NOT_VERIFIABLE; the correction removes Origami from the 'four negative results' count so that NOT_VERIFIABLE is never aggregated with measured negatives."
+    },
+    {
+      "claim_id": "R00-C05",
+      "title": "Hardware identity: 48 is a WGP-basis runtime counter, not a CU count",
+      "correction_class": "UNIT_CONFUSION",
+      "previous_wording": "\"| GPU | RX 7900 XTX，gfx1100，48 CU，L2 6 MiB，VRAM 23.98 GiB |\" (FINAL_REPORT_ZH.md:28); the underlying record is \"compute_units\": 48 (DUAL_TRACK_GPU_IDENTITY.json:17).",
+      "previous_source": [
+        "reports/qir-xtx-1.0/FINAL_REPORT_ZH.md:28",
+        "campaign/qir-xtx-1.0/windows_native/X00/DUAL_TRACK_GPU_IDENTITY.json:17"
+      ],
+      "corrected_wording": "The RX 7900 XTX (gfx1100, Navi 31) has 96 physical compute units organised as 48 workgroup processors (WGP), each WGP containing two CUs. The HIP runtime's multiProcessorCount reports 48 on this backend because it counts WGPs; 48 is therefore a WGP-basis counter and is not the physical CU count. The raw record DUAL_TRACK_GPU_IDENTITY.json:17 keeps the runtime value 48 (field name compute_units), and any text derived from it must say '48 WGP = 96 CU', never '48 CU'.",
+      "evidence_path": [
+        "campaign/qir-xtx-1.0/windows_native/X00/DUAL_TRACK_GPU_IDENTITY.json:12-17",
+        "campaign/qir-xtx-1.1/r00/verify_baseline_counts.txt:12"
+      ],
+      "verified": true,
+      "verification": "verify_baseline_counts.txt C5 reads the retained record: hip.compute_units=48, gcnArchName=gfx1100. The value is the runtime counter; the physical architecture (gfx1100 / Navi 31, 96 CUs in 48 WGPs) is the fixed device fact, so the counter value 48 cannot be the CU count. No measurement in this campaign counted CUs directly.",
+      "note": "This correction changes no measured number: it corrects the unit attached to the retained runtime value 48."
+    },
+    {
+      "claim_id": "R00-C06",
+      "title": "Shared system memory vs proven paging",
+      "correction_class": "UNSUPPORTED_INFERENCE",
+      "previous_wording": "\"**发生系统内存迁移**：共享内存峰值 2.88–4.73 GiB。\" (FINAL_REPORT_ZH.md:98); \"2048² | 40 | **22.46 GiB (+4.37 共享)**\" (FINAL_REPORT_ZH.md:92); \"native_22g_research_status\": \"NOT_ACHIEVED_22_46GIB_PLUS_4_37GIB_SHARED_SPILL\" (FINAL_VERDICT.json:73); \"2.9–4.7 GiB is spilled into *shared* (system) memory\" (BF16_MEMORY_SOURCE_RCA.md:19).",
+      "previous_source": [
+        "reports/qir-xtx-1.0/FINAL_REPORT_ZH.md:92",
+        "reports/qir-xtx-1.0/FINAL_REPORT_ZH.md:98",
+        "reports/qir-xtx-1.0/FINAL_VERDICT.json:73",
+        "campaign/qir-xtx-1.0/windows_native/X07/BF16_MEMORY_SOURCE_RCA.md:19"
+      ],
+      "corrected_wording": "Five distinct quantities are reported separately and never merged: (a) dedicated VRAM, per-process counter peak 22,955.9-22,962.3 MiB = 22.42-22.46 GiB (X07 timeline); (b) shared system memory, per-process counter peak 302.0-4,731.6 MiB = 0.29-4.62 GiB; (c) simultaneous occupancy of dedicated and shared memory - NOT_ESTABLISHED, because the two peaks are independent per-counter maxima from ~400 ms samples and are not proven to coincide; (d) independent per-counter peaks - established only as separate maxima, not as a combined footprint; (e) actual paging or migration events - NOT_ESTABLISHED, because no migration, eviction, page-fault or host<->device transfer event was recorded. A non-zero shared-memory counter alone does not prove paging. What remains established is that the dedicated-counter peak (22.42-22.46 GiB) already exceeds the 22 GiB (= 22,528 MiB) research target, which is missed.",
+      "evidence_path": [
+        "campaign/qir-xtx-1.0/windows_native/X07/NATIVE_BF16_MEMORY_TIMELINE.jsonl:1-6",
+        "campaign/qir-xtx-1.1/r00/verify_baseline_counts.txt:14-22",
+        "campaign/qir-xtx-1.0/windows_native/X07/BF16_MEMORY_SOURCE_RCA.md:18-19",
+        "campaign/qir-xtx-1.0/windows_native/X07/BF16_MEMORY_SOURCE_RCA.md:23"
+      ],
+      "verified": true,
+      "verification": "verify_baseline_counts.txt C6 lists the memory-timeline fields: peak/median counters only, and 'migration/paging fields: []'. No record in NATIVE_BF16_MEMORY_TIMELINE.jsonl contains a migration, eviction, fault or copy event, so (c) and (e) are NOT_ESTABLISHED. The dedicated and shared values quoted above are read directly from the six timeline records."
+    },
+    {
+      "claim_id": "R00-C07",
+      "title": "VAE Conv2D novelty and scope",
+      "correction_class": "NOVELTY_SCOPE",
+      "previous_wording": "\"唯一新的无损正结果是 VAE Conv3d→Conv2d 算子级位级一致 1.64×\" (FINAL_REPORT_ZH.md:3); \"VAE 特化是否仍有效？ | **算子级有效**：1.64×、位级一致；整段 VAE 未验收\" (FINAL_REPORT_ZH.md:80).",
+      "previous_source": [
+        "reports/qir-xtx-1.0/FINAL_REPORT_ZH.md:3",
+        "reports/qir-xtx-1.0/FINAL_REPORT_ZH.md:80"
+      ],
+      "corrected_wording": "The Conv3d->Conv2d specialisation is a cross-stack, operator-level re-verification of an existing W7900 research direction, not a new algorithm. What this campaign adds is the physical evidence that the specialisation holds on Windows ROCm 7.14.1 (gfx1100, MIOpen 3.5.2, hipBLASLt): on the real decoder conv1 weight [1152,64,1,3,3] with temporal_kernel=1, the Conv2D output is byte-identical to the Conv3D output (0 differing elements, max_abs_err 0.0). The measured gain applies only to that operator; the whole VAE was not admitted, no end-to-end VAE gain is claimed, and the historical 34-44% VAE claims are not inherited.",
+      "evidence_path": [
+        "campaign/qir-xtx-1.0/windows_native/X06/VAE_CONV_OPERATOR_RESULT.json:18-33",
+        "campaign/qir-xtx-1.0/windows_native/X06/VAE_CONV3D_TO_CONV2D_REQUALIFICATION.md:25",
+        "campaign/qir-xtx-1.0/windows_native/X06/VAE_CONV3D_TO_CONV2D_REQUALIFICATION.md:31",
+        "reports/qir-xtx-1.0/FINAL_VERDICT.json:62"
+      ],
+      "verified": true,
+      "verification": "verify_baseline_counts.txt C7: VAE_CONV_OPERATOR_RESULT.json speedup field 1.577527, recomputed 0.254733/0.161476 = 1.577527, gpu_cmp.raw_bytes_equal=true, differing_elements=0, guard temporal_kernel=1 / can_specialize=true / mutation_tk3_rejected=true. X06 markdown:25 states the operator-level equivalence and explicitly denies a VAE-level gain; :31 states the historical 34-44% claims are not inherited.",
+      "scope_note": "The existing W7900 research direction is campaign history external to this repository; the repository-side evidence for the direction is the X06 statement that no Conv3d->Conv2d specialisation exists upstream in the Qwen-Image/ComfyUI checkout (VAE_CONV3D_TO_CONV2D_REQUALIFICATION.md:7)."
+    },
+    {
+      "claim_id": "R00-C08",
+      "title": "VAE operator speedup figures conflict between retained artifacts",
+      "correction_class": "EVIDENCE_CONFLICT",
+      "previous_wording": "\"1.64×\" (FINAL_REPORT_ZH.md:3 and :80; VAE_CONV3D_TO_CONV2D_REQUALIFICATION.md:21; NATIVE_VS_WSL2_FINAL_SCOREBOARD.csv:4 quotes 0.2285 stock / 0.1392 candidate).",
+      "previous_source": [
+        "campaign/qir-xtx-1.0/windows_native/X06/VAE_CONV3D_TO_CONV2D_REQUALIFICATION.md:21",
+        "reports/qir-xtx-1.0/NATIVE_VS_WSL2_FINAL_SCOREBOARD.csv:4",
+        "campaign/qir-xtx-1.0/windows_native/X06/VAE_CONV_OPERATOR_RESULT.json:30-32"
+      ],
+      "corrected_wording": "The retained artifacts disagree on the operator-level speedup: the markdown table and the scoreboard give 0.2285 ms stock / 0.1392 ms candidate = 1.6415x (quoted as 1.64x), while the machine-readable VAE_CONV_OPERATOR_RESULT.json gives 0.254733 ms / 0.161476 ms = 1.577527x. Both are operator-level only. The baseline therefore quotes the operator gain as the range 1.58x-1.64x and marks the single exact figure RECONCILIATION_REQUIRED; no value outside 1.58x-1.64x may be attributed to this operator, and neither value may be extended to the VAE.",
+      "evidence_path": [
+        "campaign/qir-xtx-1.0/windows_native/X06/VAE_CONV_OPERATOR_RESULT.json:30-32",
+        "campaign/qir-xtx-1.0/windows_native/X06/VAE_CONV3D_TO_CONV2D_REQUALIFICATION.md:19-21",
+        "reports/qir-xtx-1.0/NATIVE_VS_WSL2_FINAL_SCOREBOARD.csv:4",
+        "campaign/qir-xtx-1.1/r00/verify_baseline_counts.txt:23-24"
+      ],
+      "verified": true,
+      "verification": "verify_baseline_counts.txt C7 prints both pairs: JSON 0.254733/0.161476 = 1.577527 and the markdown pair 0.2285/0.1392 = 1.641523. The JSON's internal speedup field equals its own ms pair, so each artifact is internally consistent; the conflict is between artifacts. No raw timing record beyond these two artifacts is retained, so the discrepancy cannot be resolved from disk and is declared rather than silently resolved.",
+      "resolution": "RECONCILIATION_REQUIRED - declared range 1.58x-1.64x, operator-level only."
+    },
+    {
+      "claim_id": "R00-C09",
+      "title": "WSL2 and cross-platform status",
+      "correction_class": "CROSS_PLATFORM_STATUS",
+      "previous_wording": "\"两个平台各自的优化收益：**均为 0%**（无合格候选）。\" (FINAL_REPORT_ZH.md:112); \"| O1 36 GEMM 槽位 | ... | 0/18（BLOCKED） | 18/36 执行，0 加速 |\" (FINAL_REPORT_ZH.md:16).",
+      "previous_source": [
+        "reports/qir-xtx-1.0/FINAL_REPORT_ZH.md:112",
+        "reports/qir-xtx-1.0/FINAL_REPORT_ZH.md:16"
+      ],
+      "corrected_wording": "The WSL2 performance gain is NOT_EXECUTED, not 0%. WSL2 was never installed on this host (wsl.exe --status exit 50, no Lxss registry key, no /dev/dxg, no distro), so no WSL2 measurement, percentage, ratio or comparison exists: not 0%, not 'no gain', simply no data. The same applies to stock-vs-stock, best-vs-best and cross-platform numeric equality, which were not executed. Any historical W7900-on-Linux number set against Windows-XTX numbers is a cross-stage observation only - different stage, different software stack, no common kernel identity - and is never a fair comparison. Cross-platform claims remain BLOCKED.",
+      "evidence_path": [
+        "campaign/qir-xtx-1.0/wsl2/X00/WSL2_TRACK_BLOCKER.json:5-16",
+        "reports/qir-xtx-1.0/FINAL_VERDICT.json:26",
+        "reports/qir-xtx-1.0/FINAL_VERDICT.json:57",
+        "reports/qir-xtx-1.0/FINAL_VERDICT.json:70",
+        "reports/qir-xtx-1.0/NATIVE_VS_WSL2_FINAL_SCOREBOARD.csv:2-7"
+      ],
+      "verified": true,
+      "verification": "verify_baseline_counts.txt C8: wsl_status_exit_code=50, lxss_registry_key_present=false. FINAL_VERDICT.json:26 records same_physical_gpu_verified=false; :57 wsl2_nn_layout_status=NOT_EXECUTED; :70 wsl2_2048_40step_status=NOT_EXECUTED. NATIVE_VS_WSL2_FINAL_SCOREBOARD.csv:2-7 has 'NOT_EXECUTED' in every wsl2 column and an empty ratio column, so the scoreboard itself contains no 0% figure to inherit. A repository-wide search for W7900 ratio claims found no numerical W7900-vs-Windows-XTX comparison in reports/ or docs/, so none can be promoted to a fair comparison.",
+      "note": "'0% gain' is a legitimate statement only for the Windows platform, where 0 admitted candidates exist; it must never be written as a two-platform result."
+    }
+  ],
+  "summary": {
+    "claims_total": 9,
+    "claims_verified": 9,
+    "correction_classes": {
+      "ENVIRONMENT_SCOPE": 1,
+      "COVERAGE_QUANTIFICATION": 1,
+      "STATISTICS_RECOMPUTED": 1,
+      "CLASSIFICATION": 1,
+      "UNIT_CONFUSION": 1,
+      "UNSUPPORTED_INFERENCE": 1,
+      "NOVELTY_SCOPE": 1,
+      "EVIDENCE_CONFLICT": 1,
+      "CROSS_PLATFORM_STATUS": 1
+    },
+    "measured_negative_results": [
+      "NN pre-transposed GEMM layout (X03)",
+      "fused SDPA backends (X04)",
+      "BF16 fused QKV projection (X08)"
+    ],
+    "not_verifiable_items": [
+      "Origami (no execution, no identity, no X05 artifact)"
+    ],
+    "not_established_items": [
+      "simultaneous dedicated+shared occupancy (X07)",
+      "actual paging/migration events (X07)",
+      "whole-VAE gain (X06)"
+    ],
+    "admitted_acceleration_count": 0
+  }
+}
