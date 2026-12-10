@@ -5,17 +5,20 @@
 ## 1. 现在能使用什么
 
 **能用的：**
-- 统一 GEMM 评测与数值判定器（位级 + 统计，fail-closed）。
+- 统一 GEMM 评测与数值判定器（位级 + 统计，fail-closed；8/8 变异检出）。
 - 18 形状 BF16 GEMM 基线（88.1–94.2 TFLOPS）。
 - 显存归因方法（Windows 计数器，按进程 dedicated/shared）。
 - VAE Conv3d→Conv2d 特化（算子级，位级一致，1.64×）+ 时间核护栏。
-- 运行时护栏、Profile 机制、回退机制、验收脚本。
+- 运行时护栏、Profile 状态机、回退机制、验收脚本。
+- 显式 SDK 身份记录（SDK 版本与 HIP 版本分离）。
+- `python -m qir_xtx.qualify` CLI（存在、可运行；GPU 验收路径未实现）。
 
 **现在不能启用的（已从推荐列表剔除）：**
 - 任何 EXACT GEMM 加速表（0 条）。
 - Attention 融合后端（当前栈不可用）。
 - Fused QKV（不位级一致 + 显存代价）。
 - 22 GiB / 低显存 Profile（未达成）。
+- 激活本身：本构建无运行时实现，激活返回 `ACTIVATION_NOT_IMPLEMENTED`，状态最多 `CONFIG_VALIDATED`。
 
 ## 2. 能提高多少性能
 
@@ -53,15 +56,16 @@ VAE 算子收益不能折算为整段 VAE 或整模型收益（占比未测）�
 
 ## 6. 如何保护产品
 
-默认 OFF、硬件护栏、包完整性校验、空表拒绝、未知形状回退、原子状态写入、显式回退、分层健康检查。详见 `07_RUNTIME_GUARD_CN.md`。
+默认 OFF、显式 SDK 身份（HIP 不冒充 SDK）、完整 GEMM 签名键、manifest 失败即关闭、空表拒绝、未知签名回退、原子状态写入、显式回退（`OFF` 不证明 Stock 已恢复）、分层健康检查、数值与派发分离。详见 `07_RUNTIME_GUARD_CN.md`、`RUNTIME_STATE_CONTRACT.md`、`SDK_IDENTITY_CONTRACT.json`。
 
 ## 7. 正式商品化还有什么阻塞
 
-1. ROCm 10.2 环境（当前 7.14.1）。
-2. Native Linux XTX 全部验收（本包未在 Linux 运行）。
-3. WSL2 对等科研轨（当前缺失）。
-4. 整模型逐 tensor EXACT。
-5. F0 真实源码、Editing、CPU OpenVINO TE、OCR、人工复核、16h 稳定性。
-6. 产品负责人验收。
+1. 运行时实现缺失：`ACTIVE` / `ACTUAL_DISPATCH_VERIFIED` 不可达，激活返回 `ACTIVATION_NOT_IMPLEMENTED`。
+2. ROCm 10.2 环境（当前 7.14.1；且开发机 hipBLASLt/MIOpen 未暴露版本，严格 SDK 身份无法建立）。
+3. Native Linux XTX 全部验收（本包未在 Linux 运行；qualify GPU 路径返回 `QUALIFICATION_NOT_IMPLEMENTED`）。
+4. WSL2 对等科研轨（当前缺失）。
+5. 整模型逐 tensor EXACT。
+6. F0 真实源码、Editing、CPU OpenVINO TE、OCR、人工复核、16h 稳定性。
+7. 产品负责人验收。
 
 **产品准入结论：`PRODUCT_ADMISSION_NOT_ESTABLISHED`。**

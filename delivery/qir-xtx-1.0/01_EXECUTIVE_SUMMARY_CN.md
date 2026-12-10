@@ -1,5 +1,9 @@
 # 执行摘要
 
+> R01 脚手架修正（SDK 身份、激活状态机、数值自检、manifest、签名、显存状态、runbook、治理）见
+> `TRANSFER_SCAFFOLD_RCA.md`；交付包版本为 **1.1.0-research-candidate**，产品准入仍为
+> `PRODUCT_ADMISSION_NOT_ESTABLISHED`。
+
 **任务：** QIR-XTX-1.0，ROCm 10.2 双轨精确内核加速、24GB 显存优化与 Linux 技术转移。
 **实测环境：** Windows Native，ROCm **7.14.1**（HIP 7.14.60850，rocBLAS 5.5.0），PyTorch 2.12.0+rocm7.14.1，RX 7900 XTX 23.98 GiB。
 **关键偏差：** ROCm 10.2 未安装；WSL2 未安装；Native Linux 不可用。三项均有硬证据，未做任何替代性推断。
