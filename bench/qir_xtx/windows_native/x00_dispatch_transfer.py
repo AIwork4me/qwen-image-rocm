@@ -13,10 +13,14 @@ for mb in (64,256):
         fn(); torch.cuda.synchronize(); t0=time.perf_counter()
         for _ in range(n): fn()
         torch.cuda.synchronize(); return (time.perf_counter()-t0)/n*1000
-    r={"pinned_h2d_ms":wall(lambda: d.copy_(hp,non_blocking=True)),
-       "pinned_d2h_ms":wall(lambda: h2.copy_(d,non_blocking=True)),
-       "pageable_h2d_ms":wall(lambda: d.copy_(hp2,non_blocking=False)),
-       "pageable_d2h_ms":wall(lambda: hp2.copy_(d,non_blocking=False))}
+    def h2d_pin(d=d, hp=hp): d.copy_(hp, non_blocking=True)
+    def d2h_pin(h2=h2, d=d): h2.copy_(d, non_blocking=True)
+    def h2d_page(d=d, hp2=hp2): d.copy_(hp2, non_blocking=False)
+    def d2h_page(hp2=hp2, d=d): hp2.copy_(d, non_blocking=False)
+    r={"pinned_h2d_ms":wall(h2d_pin),
+       "pinned_d2h_ms":wall(d2h_pin),
+       "pageable_h2d_ms":wall(h2d_page),
+       "pageable_d2h_ms":wall(d2h_page)}
     for k in list(r): r[k.replace("_ms","_GBs")]=round(mb/1024/(r[k]/1000),2)
     res[f"{mb}MiB"]=r
     del hp,hp2,d,h2; torch.cuda.empty_cache()

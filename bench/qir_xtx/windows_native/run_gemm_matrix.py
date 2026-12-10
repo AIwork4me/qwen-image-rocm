@@ -34,11 +34,12 @@ def main():
         wt = w.t().contiguous()
         yA = torch.empty(M,N,device=dev,dtype=torch.bfloat16)
         yB = torch.empty(M,N,device=dev,dtype=torch.bfloat16)
-        def armA(): torch.mm(x, w.t(), out=yA)
-        def armB(): torch.mm(x, wt, out=yB)
+        def armA(x=x, w=w, yA=yA):
+            torch.mm(x, w.t(), out=yA)
+        def armB(x=x, wt=wt, yB=yB):
+            torch.mm(x, wt, out=yB)
         armA(); armB(); torch.cuda.synchronize()
         cmp = G.compare(yA, yB)
-        tA = [G.event_time(armA, n=args.iters, warm=1) for _ in range(3)] if False else None
         # three independent batches, alternating order (ABBA)
         a_samples, b_samples = [], []
         for rep in range(3):

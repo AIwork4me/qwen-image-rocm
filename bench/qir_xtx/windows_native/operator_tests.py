@@ -53,9 +53,9 @@ def qkv(dev, max_m=16384):
         Wv = st_get(DIT, "transformer_blocks.0.attn.to_v.weight").to(dev)
         Wqkv = torch.cat([Wq,Wk,Wv], dim=0)
         x = torch.randn(M,4096,device=dev,dtype=torch.bfloat16)
-        def sep():
+        def sep(x=x, Wq=Wq, Wk=Wk, Wv=Wv):
             return x@Wq.t(), x@Wk.t(), x@Wv.t()
-        def fus():
+        def fus(x=x, Wqkv=Wqkv):
             y = x@Wqkv.t(); return y[:, :4096], y[:, 4096:8192], y[:, 8192:]
         q1,k1,v1 = sep(); q2,k2,v2 = fus(); torch.cuda.synchronize()
         cmp = [NUM.measure(q1,q2,label="q"), NUM.measure(k1,k2,label="k"), NUM.measure(v1,v2,label="v")]
@@ -81,13 +81,13 @@ def attn(dev, seqs=(4096,8160,12288,16384)):
             k=torch.randn_like(q); v=torch.randn_like(q)
             scale=1.0/(D**0.5)
             torch.cuda.reset_peak_memory_stats()
-            def basic():
+            def basic(q=q, k=k, v=v, scale=scale):
                 qf=q.float(); kf=k.float(); vf=v.float()
                 a=torch.softmax(torch.einsum("bhqd,bhkd->bhqk", qf, kf)*scale, dim=-1)
                 return torch.einsum("bhqk,bhkd->bhqd", a, vf).to(torch.bfloat16)
             yb=basic(); torch.cuda.synchronize()
             peak_basic=torch.cuda.max_memory_allocated()
-            def sdpa():
+            def sdpa(q=q, k=k, v=v):
                 with sdpa_kernel(SDPBackend.MATH):
                     return F.scaled_dot_product_attention(q,k,v)
             ys=sdpa(); torch.cuda.synchronize()
