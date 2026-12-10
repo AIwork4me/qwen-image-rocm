@@ -1,4 +1,4 @@
-# R00 — Legacy baseline sealing (MISSION QIR-XTX-1.1)
+﻿# R00 — Legacy baseline sealing (MISSION QIR-XTX-1.1)
 
 This work package seals PR #20 of `AIwork4me/qwen-image-rocm` as the **legacy baseline**
 for the measured stack **`WINDOWS_NATIVE_ROCM_7_14_1`** (Windows 10 Pro 26H2,
@@ -15,7 +15,7 @@ performance status is `NOT_EXECUTED` — never 0%.
 | File | Purpose |
 |---|---|
 | `LEGACY_BASELINE_ACCEPTANCE.md` | What is accepted as the legacy baseline (LB-01…LB-12), with evidence paths and line numbers; what is explicitly not accepted |
-| `LEGACY_CLAIM_CORRECTIONS.json` | Machine-readable ledger of the 9 corrected claims: `claim_id`, `previous_wording`, `corrected_wording`, `evidence_path`, `correction_class`, `verified` |
+| `LEGACY_CLAIM_CORRECTIONS.json` | Machine-readable ledger of the 10 corrected claims: `claim_id`, `previous_wording`, `corrected_wording`, `evidence_path`, `correction_class`, `verified` |
 | `R00_GATE_VERDICT.json` | Per-requirement gate status (`VERIFIED` / `CORRECTED` / `NOT_ESTABLISHED`), merge and tag status, `gate` field |
 | `nn_speedup_recompute.py` | Recomputes the NN-layout statistics from `X03/gemm_runs.jsonl` only |
 | `nn_speedup_recompute.txt` | Retained stdout of the above (UTF-8) |

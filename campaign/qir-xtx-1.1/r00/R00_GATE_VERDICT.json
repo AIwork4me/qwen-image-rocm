@@ -160,9 +160,10 @@
         "R00-C06",
         "R00-C07",
         "R00-C08",
-        "R00-C09"
+        "R00-C09",
+        "R00-C10"
       ],
-      "verification": "LEGACY_CLAIM_CORRECTIONS.json parses with json.load; 9 claims, each with claim_id, previous_wording, corrected_wording, evidence_path, correction_class, verified=true. Schema and generated_at (+08:00) present.",
+      "verification": "LEGACY_CLAIM_CORRECTIONS.json parses with json.load; 10 claims, each with claim_id, previous_wording, corrected_wording, evidence_path, correction_class, verified=true. Schema and generated_at (+08:00) present.",
       "evidence": [
         "campaign/qir-xtx-1.1/r00/LEGACY_CLAIM_CORRECTIONS.json"
       ]
@@ -180,7 +181,8 @@
         "R00-C06",
         "R00-C07",
         "R00-C08",
-        "R00-C09"
+        "R00-C09",
+        "R00-C10"
       ],
       "verification": "LEGACY_BASELINE_ACCEPTANCE.md states accepted items LB-01..LB-12 with evidence paths and line numbers, explicit non-accepted items, use rules and reproduction commands.",
       "evidence": [
@@ -211,7 +213,8 @@
         "R00-C06",
         "R00-C07",
         "R00-C08",
-        "R00-C09"
+        "R00-C09",
+        "R00-C10"
       ],
       "verification": "verify_baseline_counts.py exits 0 with 'ALL STRUCTURAL CHECKS PASS' over checks C1-C10; stdout retained in verify_baseline_counts.txt.",
       "evidence": [

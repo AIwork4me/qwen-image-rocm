@@ -1,9 +1,9 @@
-# Legacy Baseline Acceptance — QIR-XTX-1.0 / PR #20
+﻿# Legacy Baseline Acceptance — QIR-XTX-1.0 / PR #20
 
 - Mission: **QIR-XTX-1.1**, work package **R00** (legacy baseline sealing)
 - Baseline object: PR #20 head `38c45aa9738c83520a7c3247279149da62998a9c` on branch `mission/qir-xtx-1.0-dual-track-rocm102`
 - Measured-environment label: **`WINDOWS_NATIVE_ROCM_7_14_1`**
-- Corrections ledger: `campaign/qir-xtx-1.1/r00/LEGACY_CLAIM_CORRECTIONS.json` (9 claims)
+- Corrections ledger: `campaign/qir-xtx-1.1/r00/LEGACY_CLAIM_CORRECTIONS.json` (10 claims)
 - Merge record: `reports/qir-xtx-1.1/r00/PR20_MERGE_RECEIPT.json` (created after the merge)
 
 This document states exactly what is accepted as the legacy baseline, under which
@@ -50,7 +50,7 @@ measurement**, and it is not used as a measured-environment label in any R00 doc
 | LB-06 | Fused SDPA backends are unusable on this stack (FLASH/EFFICIENT raise `hipErrorInvalidValue`, CUDNN has no kernel); only MATH executes, and neither MATH candidate is byte-exact | VERIFIED | `X04/ATTENTION_BACKEND_RESULT.json:1-44`; `X00/WINDOWS_NATIVE_CAPABILITY_MATRIX.csv:12-13` |
 | LB-07 | BF16 fused QKV rejected: not byte-exact (K/V differ), 0.97x-1.10x, +3.22 GB model memory | VERIFIED | `X08/FUSED_QKV_OPERATOR_RESULT.json:1-70` |
 | LB-08 | VAE Conv3d->Conv2D operator-level equivalence on the real `decoder.conv1` weight is bit-exact; gain is operator-level only, declared range 1.58x-1.64x | CORRECTED | `X06/VAE_CONV_OPERATOR_RESULT.json:18-32`; `X06/VAE_CONV3D_TO_CONV2D_REQUALIFICATION.md:19-25` |
-| LB-09 | BF16 24 GB feasibility: 2048² at 40 steps completes in 355.47 s; dedicated per-process peak 22.42 GiB (22,955.9-22,962.3 MiB), so the 22 GiB target is **missed** | VERIFIED | `X01/full_model_runs.jsonl:7`; `X07/NATIVE_BF16_MEMORY_TIMELINE.jsonl:5-6`; `X07/BF16_MEMORY_SOURCE_RCA.md:18-19` |
+| LB-09 | BF16 24 GB feasibility: 2048² at 40 steps completes in 355.47 s; dedicated per-process peak 22.42 GiB (22,955.9-22,962.3 MiB), so the 22 GiB target is **missed** | VERIFIED | `X01/full_model_runs.jsonl:7`; `X07/NATIVE_BF16_MEMORY_TIMELINE.jsonl:5-6`; `verify_baseline_counts.txt:32-38` |
 | LB-10 | Whole-model wall times are retained for 7 generations (2 x 1024²/24, 1 x 1920x1088/40, 1 x 2048²/24, 1 x 2048²/40, plus cold 46.67 s and initial 61.08 s runs) and 1 cached repeat | VERIFIED | `X01/full_model_runs.jsonl:1-8` |
 | LB-11 | Origami is **NOT_VERIFIABLE** — never executed, identity not established, no X05 artifact exists | CORRECTED | `campaign/qir-xtx-1.1/r00/verify_baseline_counts.txt:10` |
 | LB-12 | No acceleration of any kind is admitted; `admitted_incremental_optimizations` is empty | VERIFIED | `reports/qir-xtx-1.0/FINAL_VERDICT.json:66` |
@@ -89,7 +89,7 @@ Sum stock = 234.8394 ms, sum candidate = 318.5888 ms (arithmetic total-time rati
 
 ## 3. Corrections applied before sealing
 
-All nine corrections are recorded claim-by-claim in
+All ten corrections are recorded claim-by-claim in
 `campaign/qir-xtx-1.1/r00/LEGACY_CLAIM_CORRECTIONS.json` with previous wording,
 corrected wording, evidence path and verification. Summary:
 
@@ -217,9 +217,10 @@ does **not** pass, for three environmental reasons that predate this work packag
    tree, producing the remaining collection error and most `FileNotFoundError` failures.
 3. **Confined temp directory**: pytest's numbered temp directories under
    `C:\Users\Rocm\AppData\Local\Temp\dsh-*` cannot be created/listed by this session,
-   producing 26 errors and several failures with `PermissionError: [WinError 5]`. This
-   is a session sandbox condition (approval prompts disabled; the ACL repair path needs
-   an unconfined run), not a repository defect.
+   producing 19 of the 26 errors (the other 7 are the collection errors above) and
+   several failures with `PermissionError: [WinError 5]`. This is a session sandbox
+   condition (approval prompts disabled; the ACL repair path needs an unconfined run),
+   not a repository defect.
 
 A Python `AssertionError` remains in `tests/test_qir_kernel_2_1_delivery.py:31`
 (CSV sha256 live `3583ff5e…` vs expected `da596a1c…`), consistent with line-ending
