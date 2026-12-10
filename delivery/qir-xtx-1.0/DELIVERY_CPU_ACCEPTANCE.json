@@ -3,7 +3,7 @@
  "mission": "QIR-XTX-1.1",
  "work_package": "R01",
  "package": "qir-xtx-1.1.0",
- "timestamp": "2026-12-10T16:47:42+08:00",
+ "timestamp": "2026-12-10T16:56:59+08:00",
  "platform_scope": "CPU stage on the Windows development host",
  "gpu_linux_qualification_performed": false,
  "statement": "No GPU/Linux physical qualification was performed. This acceptance covers CPU-stage commands only: CLI help, parameter validation, no-GPU refusal, failure statuses, unit tests, lint and manifest verification. The host has an RX 7900 XTX, but it was used solely for a stock numerical self-test and stock baseline; no Linux host and no ROCm 10.2 installation were available.",

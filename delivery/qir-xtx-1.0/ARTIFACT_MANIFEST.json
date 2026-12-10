@@ -1,7 +1,7 @@
 {
  "schema": "qir-xtx-artifact-manifest/2",
  "package": "qir-xtx-1.0",
- "generated_at": "2026-12-10T16:56:10+08:00",
+ "generated_at": "2026-12-10T16:57:02+08:00",
  "product_admission": "PRODUCT_ADMISSION_NOT_ESTABLISHED",
  "hash_algorithm": "sha256",
  "file_count": 60,
@@ -47,7 +47,7 @@
    "bytes": 2232
   },
   "DELIVERY_CPU_ACCEPTANCE.json": {
-   "sha256": "b58c0bbe5d00333109a6985c8d0502b3d90ae081df42f8c6b6c1b24d0596cb0f",
+   "sha256": "b6f1da3ae9f62dabdcbb945c5e41cf57ae89f7e7e166375e097639ebcad402b9",
    "bytes": 6442
   },
   "HEALTH_CHECK_MUTATION_RESULTS.json": {
