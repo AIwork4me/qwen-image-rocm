@@ -29,7 +29,9 @@ def main():
         x = torch.randn(M,K,device="cuda",dtype=torch.bfloat16)
         w = torch.randn(N,K,device="cuda",dtype=torch.bfloat16)
         y = torch.empty(M,N,device="cuda",dtype=torch.bfloat16)
-        ms = evt(torch, lambda: torch.mm(x, w.t(), out=y), a.iters, a.warm)
+        def step(x=x, w=w, y=y):
+            torch.mm(x, w.t(), out=y)
+        ms = evt(torch, step, a.iters, a.warm)
         rows.append({"M":M,"N":N,"K":K,"stock_ms":round(ms,4),"tflops":round(2*M*N*K/(ms/1000)/1e12,2)})
         del x,w,y; torch.cuda.empty_cache()
     out = {"schema":"qir-xtx-bench-ab/1","gpu":guard.gpu_identity(),"rows":rows,
