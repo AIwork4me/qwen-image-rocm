@@ -1,0 +1,17 @@
+work_package,status,evidence_summary,evidence_path
+R00,PASS,"PR #20 merged 7f04bbf4, tag qir-xtx-rocm7141-baseline-1.0",campaign/qir-xtx-1.1/r00/R00_GATE_VERDICT.json
+R01,PASS,"154 tests green, PR #21 head 8c985ac7, activation stays OFF",delivery/qir-xtx-1.0/R01_GATE_VERDICT.json
+R02,PASS,ROCm SDK 10.2.0 + HIP 7.17.26434 physically gated (12 checks),campaign/qir-xtx-1.1/environment/R02_GATE_VERDICT.json
+R03,BLOCKED,WSL2 not installed; requires elevation + reboot,campaign/qir-xtx-1.1/wsl2/WSL2_PREREQUISITE_PROBE.json
+R04,PARTIAL,ROCM102_SINGLE_TRACK_READY_DUAL_TRACK_PENDING,campaign/qir-xtx-1.1/cross_platform/R04_GATE_VERDICT.json
+R05,EXECUTED_NEGATIVE,fused SDPA unusable; AOTriton images absent (source-confirmed),campaign/qir-xtx-1.1/windows_native/R05/R05_GATE_VERDICT.json
+R06,NOT_EXECUTED,no full-model memory campaign this session,
+R07,NOT_EXECUTED,first Conv2D exceeded 420 s in MIOpen search on 10.2,campaign/qir-xtx-1.1/environment/gate/capability_checks.jsonl
+R08,EXECUTED_ZERO_EXACT,18/18 native shapes executed; rocBLAS BF16 rc=2,campaign/qir-xtx-1.1/windows_native/R08/R08_GATE_VERDICT.json
+R09,NOT_EXECUTED,hipBLASLt preferred backend unsupported on Windows,
+R10,NOT_EXECUTED,depends on R08/R09 exact candidates,
+R11,NOT_EXECUTED,no admitted optimisations to compose,
+R12,NOT_EXECUTED,no memory campaign this session,
+R13,NOT_EXECUTED,no second platform,
+R14,NOT_EXECUTED,no Native Linux host,
+R15,PARTIAL,verdict and matrices produced; not all WPs executed,reports/qir-xtx-1.1/FINAL_VERDICT.json

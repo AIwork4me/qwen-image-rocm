@@ -1,0 +1,23 @@
+{
+ "schema": "qir-xtx-gate-verdict/1",
+ "work_package": "R08",
+ "generated_at": "2026-12-10T17:22:09+0800",
+ "platform": "windows_native",
+ "rocm_sdk_version": "10.2.0",
+ "slots_executed_native": 18,
+ "slots_executed_wsl2": 0,
+ "stock_tflops_min": 81.7,
+ "stock_tflops_max": 97.57,
+ "stock_tflops_median": 94.72,
+ "rocblas_bf16_not_implemented_count": 18,
+ "rocblas_bf16_verdict": "STILL_NOT_IMPLEMENTED_RC2",
+ "hipblaslt_preferred_backend": "NOT_SUPPORTED_ON_WINDOWS",
+ "exact_candidates_found": 0,
+ "exact_admission": "NONE",
+ "gate": "NATIVE_18_OF_18_EXECUTED_ZERO_EXACT",
+ "notes": [
+  "BF16 rocBLAS gemm_ex returns rocblas_status_not_implemented (rc=2) for every shape on ROCm 10.2.0 Windows build",
+  "torch BF16 matmul executes at 81.7-97.6 TFLOPS, so the stock path uses a different library (hipBLASLt/Tensile), not rocBLAS",
+  "no explicit EXACT candidate could therefore be admitted from the rocBLAS surface"
+ ]
+}

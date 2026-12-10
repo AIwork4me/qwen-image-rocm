@@ -1,0 +1,99 @@
+{
+ "schema": "qir-xtx-wheelhouse-manifest/1",
+ "generated_at": "2026-12-10T17:06:50+0800",
+ "index_url": "https://stable.repo.amd.com/rocm/whl-next/",
+ "pypi_url": "https://pypi.org/simple/",
+ "artifact_count": 18,
+ "artifacts": [
+  {
+   "filename": "amd_torch_device_gfx1100-2.14.0+rocm10.2.0-cp312-cp312-win_amd64.whl",
+   "bytes": 49695983,
+   "sha256": "cc20cc0aa16d744d1df1cd70e2ef389b658b98072f2b247993bc0a50770e0855"
+  },
+  {
+   "filename": "filelock-4.4.2-py3-none-any.whl",
+   "bytes": 248434,
+   "sha256": "6387bd4d45630542a034e393a66e014c9b65a31c5f384b8bdbe383084d9ff55d"
+  },
+  {
+   "filename": "fsspec-2026.9.0-py3-none-any.whl",
+   "bytes": 221738,
+   "sha256": "8dd6e646e99ea382bd85f97a45e6b526a442d79423a7dc673f1e2756d05fcb5f"
+  },
+  {
+   "filename": "jinja2-3.1.6-py3-none-any.whl",
+   "bytes": 134899,
+   "sha256": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67"
+  },
+  {
+   "filename": "markupsafe-3.0.4-cp312-cp312-win_amd64.whl",
+   "bytes": 14303,
+   "sha256": "11935df9bf455ed0c04eb87bcd720f02b1fe5e02128a9430f23aed6f93336fc7"
+  },
+  {
+   "filename": "mpmath-1.4.1-py3-none-any.whl",
+   "bytes": 567787,
+   "sha256": "dc4f0ea2304480d4a9a48a94c1020571558ade522b44a6912efac63a586e140f"
+  },
+  {
+   "filename": "networkx-3.7-py3-none-any.whl",
+   "bytes": 2142205,
+   "sha256": "e3fd2c13a7814cee3746340d8d7f8598a67f16a58bf47fb7f8793fab6efca1b0"
+  },
+  {
+   "filename": "packaging-26.4-py3-none-any.whl",
+   "bytes": 140049,
+   "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2"
+  },
+  {
+   "filename": "rocm-10.2.0.tar.gz",
+   "bytes": 29416,
+   "sha256": "1ed367cf6fcaeb183ac2cb930605320c6486888881b7d523c998f521f328f027"
+  },
+  {
+   "filename": "rocm_bootstrap-0.3.0-py3-none-any.whl",
+   "bytes": 30532,
+   "sha256": "62d0160ecdd86f7132dbab9aec257cb2c96327df2592b0633aa6bb56399cc095"
+  },
+  {
+   "filename": "rocm_sdk_core-10.2.0-py3-none-win_amd64.whl",
+   "bytes": 829862637,
+   "sha256": "29bee175603f9fee6824027adf227a994be77e34d398f1700a817cbd17aa722f"
+  },
+  {
+   "filename": "rocm_sdk_device_gfx1100-10.2.0-py3-none-win_amd64.whl",
+   "bytes": 214012344,
+   "sha256": "3b7e70b6ac994570c3167efd1347501c05fdce81a0c1a52b5befd83a4cab13c7"
+  },
+  {
+   "filename": "rocm_sdk_libraries-10.2.0-py3-none-win_amd64.whl",
+   "bytes": 124764403,
+   "sha256": "68371e193500750f3b6b5f441097457c15204dc6edccd6dc808e8aa40c9d0ca6"
+  },
+  {
+   "filename": "setuptools-84.2.1-py3-none-any.whl",
+   "bytes": 876263,
+   "sha256": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2"
+  },
+  {
+   "filename": "sympy-1.15.0rc3-py3-none-any.whl",
+   "bytes": 6740199,
+   "sha256": "1085d1c82ce35726aef3053b25c731d8e40d219f4d6670bc1243ee4964097567"
+  },
+  {
+   "filename": "torch-2.14.0+rocm10.2.0-cp312-cp312-win_amd64.whl",
+   "bytes": 115529518,
+   "sha256": "41764298031d3fe91a0358ef6945a3cd7473d37eb0f205137105e214e453ccd2"
+  },
+  {
+   "filename": "typing_extensions-4.16.0-py3-none-any.whl",
+   "bytes": 45571,
+   "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8"
+  },
+  {
+   "filename": "wheel-0.48.0-py3-none-any.whl",
+   "bytes": 33320,
+   "sha256": "3217dcc807155e45db462d7ef2431f5ddda0d7273b700d05a67b271ceb1287ab"
+  }
+ ]
+}

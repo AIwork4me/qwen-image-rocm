@@ -1,0 +1,23 @@
+{
+ "schema": "qir-xtx-gate-verdict/1",
+ "work_package": "R04",
+ "generated_at": "2026-12-10T17:22:09+0800",
+ "gate": "ROCM102_SINGLE_TRACK_READY_DUAL_TRACK_PENDING",
+ "native_qualified": true,
+ "wsl2_qualified": false,
+ "same_physical_gpu_verified": false,
+ "runtime_parity": {
+  "native": {
+   "rocm": "10.2.0",
+   "rocm-sdk-core": "10.2.0",
+   "rocm-sdk-libraries": "10.2.0",
+   "rocm-sdk-device-gfx1100": "10.2.0",
+   "torch": "2.14.0+rocm10.2.0",
+   "amd-torch-device-gfx1100": "2.14.0+rocm10.2.0"
+  },
+  "wsl2": null,
+  "match_status": "NO_SECOND_PLATFORM"
+ },
+ "common_fixture": "NOT_CREATED_NO_SECOND_PLATFORM",
+ "consequence": "Windows Native research may proceed; no cross-platform claims are permitted"
+}

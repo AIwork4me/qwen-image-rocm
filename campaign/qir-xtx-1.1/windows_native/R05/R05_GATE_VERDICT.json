@@ -1,0 +1,20 @@
+{
+ "schema": "qir-xtx-gate-verdict/1",
+ "work_package": "R05",
+ "generated_at": "2026-12-10T17:22:09+0800",
+ "platform": "windows_native",
+ "rocm_sdk_version": "10.2.0",
+ "math_backend": "EXECUTED",
+ "flash_backend": "FAILED_HIPERROR_INVALIDIMAGE",
+ "efficient_backend": "FAILED_HIPERROR_INVALIDIMAGE",
+ "cudnn_backend": "NO_AVAILABLE_KERNEL",
+ "default_backend": "FAILED_HIPERROR_INVALIDIMAGE",
+ "minimal_reproducer": "campaign/qir-xtx-1.1/windows_native/R05/native_sdpa_backends.jsonl",
+ "root_cause_class": "SOURCE_CONFIRMED_PACKAGING_GAP",
+ "root_cause": "AOTriton kernel images absent from the ROCm 10.2 torch wheel",
+ "regression_note": "failure signature changed from hipErrorInvalidValue (7.14.1) to hipErrorInvalidImage (10.2)",
+ "performance_claim": "NONE",
+ "performance_note": "single-shot MATH timing includes first-call overhead and is not a performance result",
+ "gate": "NATIVE_FUSED_ATTENTION_NOT_USABLE",
+ "wsl2": "NOT_EXECUTED"
+}

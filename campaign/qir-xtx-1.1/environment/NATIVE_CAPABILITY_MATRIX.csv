@@ -1,0 +1,52 @@
+check,status,wall_s,item,detail,error
+device_enum,EXECUTED,1.63,torch_version,2.14.0+rocm10.2.0,
+device_enum,EXECUTED,1.63,torch_hip,7.17.26434,
+device_enum,EXECUTED,1.63,cuda_available,True,
+device_enum,EXECUTED,1.63,device_count,1,
+library_identity,EXECUTED,3.05,torch_lib_dir,C:\Users\Rocm\Desktop\Meng\envs\qir-native-rocm102\Lib\site-packages\torch\lib,
+small_kernel,EXECUTED,112.16,ok,True,
+small_kernel,EXECUTED,112.16,sum,2048.0,
+h2d_d2h,EXECUTED,60.05,roundtrip_equal,True,
+h2d_d2h,EXECUTED,60.05,bytes,262144,
+sync,EXECUTED,55.46,sync_ok,True,
+sync,EXECUTED,55.46,elapsed_ms,0.09269999712705612,
+bf16_gemm,EXECUTED,64.95,dtype,torch.bfloat16,
+bf16_gemm,EXECUTED,64.95,ms,3066.7014,
+bf16_gemm,EXECUTED,64.95,tflops,0.04,
+bf16_gemm,EXECUTED,64.95,finite,True,
+bf16_gemm,EXECUTED,64.95,out_sha256,91fa04e45bdbc4f6f40d32ce0c309ef6d710f46fc5765c36e159d91cae07cf55,
+bf16_gemm,EXECUTED,64.95,numel,16777216,
+rocblas_fp32,EXECUTED,142.38,dtype,torch.float32,
+rocblas_fp32,EXECUTED,142.38,ms,3013.2517,
+rocblas_fp32,EXECUTED,142.38,tflops,0.05,
+rocblas_fp32,EXECUTED,142.38,finite,True,
+rocblas_fp32,EXECUTED,142.38,out_sha256,154ca45932b9353f44ef323855a061774b9681c3db51280ade1cf5a1e397ac09,
+rocblas_fp32,EXECUTED,142.38,numel,16777216,
+rocblas_bf16,EXECUTED,64.13,api,torch.mm bf16 (rocBLAS-backed),
+rocblas_bf16,EXECUTED,64.13,preferred_blas,_BlasBackend.Cublaslt,
+rocblas_bf16,EXECUTED,64.13,dtype,torch.bfloat16,
+rocblas_bf16,EXECUTED,64.13,ms,2962.309,
+rocblas_bf16,EXECUTED,64.13,tflops,0.0,
+rocblas_bf16,EXECUTED,64.13,finite,True,
+rocblas_bf16,EXECUTED,64.13,out_sha256,3a49ae9604ec6aa7f2e50dbf4376390e379c76218724c891ec168615ab4728b1,
+rocblas_bf16,EXECUTED,64.13,numel,262144,
+rocblas_bf16,EXECUTED,64.13,status,EXECUTED,
+hipblaslt_bf16,EXECUTED,64.2,set_hipblaslt,True,
+hipblaslt_bf16,EXECUTED,64.2,dtype,torch.bfloat16,
+hipblaslt_bf16,EXECUTED,64.2,ms,2991.05,
+hipblaslt_bf16,EXECUTED,64.2,tflops,0.05,
+hipblaslt_bf16,EXECUTED,64.2,finite,True,
+hipblaslt_bf16,EXECUTED,64.2,out_sha256,d87967a435d37085ecaa497ee1bfc64e32fee5723088c768de820225fb239f1e,
+hipblaslt_bf16,EXECUTED,64.2,numel,16777216,
+hipblaslt_bf16,EXECUTED,64.2,status,EXECUTED,
+tunableop,EXECUTED,55.43,supported,True,
+tunableop,EXECUTED,55.43,enabled,True,
+sdpa,EXECUTED,73.49,sdpa:MATH,EXECUTED,
+sdpa,EXECUTED,73.49,sdpa:FLASH,FAILED,"CUDA error: device kernel image is invalid
+Search for `hipErrorInvalidImage' in https://rocm.docs.amd.com/projects/HIP/en/latest/index.html for more information"
+sdpa,EXECUTED,73.49,sdpa:EFFICIENT,FAILED,"CUDA error: device kernel image is invalid
+Search for `hipErrorInvalidImage' in https://rocm.docs.amd.com/projects/HIP/en/latest/index.html for more information"
+sdpa,EXECUTED,73.49,sdpa:CUDNN,FAILED,No available kernel. Aborting execution.
+sdpa,EXECUTED,73.49,sdpa:OVERRIDEABLE,FAILED,No viable backend for scaled_dot_product_attention was found. This is likely due to turning off both the math kernel and the fused kernels.
+sdpa,EXECUTED,73.49,sdpa:default,FAILED,"CUDA error: device kernel image is invalid
+Search for `hipErrorInvalidImage' in https://rocm.docs.amd.com/projects/HIP/en/latest/index.html for more information"

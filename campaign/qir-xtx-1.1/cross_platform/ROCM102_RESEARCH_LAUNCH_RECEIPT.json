@@ -1,0 +1,38 @@
+{
+ "schema": "qir-xtx-research-launch-receipt/1",
+ "generated_at": "2026-12-10T17:22:09+0800",
+ "mission": "QIR-XTX-1.1",
+ "native": {
+  "status": "READY",
+  "rocm_sdk_version": "10.2.0",
+  "hip_runtime_version": 71726434,
+  "torch": "2.14.0+rocm10.2.0",
+  "gate": "NATIVE_ROCM102_ENVIRONMENT_QUALIFIED"
+ },
+ "wsl2": {
+  "status": "BLOCKED_NOT_INSTALLED",
+  "blocker": {
+   "status": "WSL2_NOT_INSTALLED",
+   "required_actions": [
+    "enable optional feature Microsoft-Windows-Subsystem-Linux",
+    "enable optional feature VirtualMachinePlatform",
+    "install/update the WSL2 kernel package",
+    "install a ROCm-10.2-supported distro (Ubuntu 24.04 LTS is the candidate, to be confirmed against official docs)"
+   ],
+   "requires_elevation": true,
+   "requires_reboot": true,
+   "authorization": "project owner deferred WSL installation until the Windows Native ROCm 10.2 track was qualified (recorded 2026-12-10)"
+  },
+  "gate": "WSL2_NOT_EXECUTED"
+ },
+ "verdict": "ROCM102_SINGLE_TRACK_READY_DUAL_TRACK_PENDING",
+ "permitted": [
+  "Windows Native ROCm 10.2 experiments with their own platform-local references",
+  "within-platform EXACT optimisation qualification"
+ ],
+ "forbidden_until_dual_track": [
+  "cross-platform performance conclusions",
+  "attributing Native vs WSL2 differences to virtualisation",
+  "claiming 36/36 slot coverage"
+ ]
+}

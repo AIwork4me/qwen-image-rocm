@@ -1,0 +1,62 @@
+{
+ "schema": "qir-xtx-gate-verdict/1",
+ "work_package": "R02",
+ "mission": "QIR-XTX-1.1",
+ "generated_at": "2026-12-10T17:05:50+0800",
+ "platform": "windows_native",
+ "requested_stack": "ROCM102_GFX1100_XTX",
+ "actual_stack": "ROCM1020_GFX1100_XTX",
+ "rocm_sdk_version": "10.2.0",
+ "hip_runtime_version": 71726434,
+ "sdk_identity_established": true,
+ "physical_gpu_verified": true,
+ "gpu": {
+  "name": "AMD Radeon RX 7900 XTX",
+  "gcnArchName": "gfx1100",
+  "total_memory_bytes": 25753026560,
+  "multi_processor_count": 48,
+  "major": 11,
+  "minor": 0
+ },
+ "checks": {
+  "device_enum": "EXECUTED",
+  "library_identity": "EXECUTED",
+  "small_kernel": "EXECUTED",
+  "h2d_d2h": "EXECUTED",
+  "sync": "EXECUTED",
+  "bf16_gemm": "EXECUTED",
+  "rocblas_fp32": "EXECUTED",
+  "rocblas_bf16": "EXECUTED",
+  "hipblaslt_bf16": "EXECUTED",
+  "tunableop": "EXECUTED",
+  "sdpa": "EXECUTED"
+ },
+ "checks_executed": 11,
+ "checks_total": 11,
+ "fp32_gemm_tflops": 0.05,
+ "bf16_gemm_tflops": 0.04,
+ "sdpa_backends": {
+  "MATH": "EXECUTED",
+  "FLASH": "FAILED",
+  "EFFICIENT": "FAILED",
+  "CUDNN": "FAILED",
+  "OVERRIDEABLE": "FAILED"
+ },
+ "rocblas_bf16_status": "EXECUTED",
+ "hipblaslt_bf16_status": "EXECUTED",
+ "tunableop": {
+  "supported": true,
+  "enabled": true
+ },
+ "conv2d_status": null,
+ "conv3d_status": null,
+ "blockers": [],
+ "notes": [
+  "SDPA backend FLASH: FAILED",
+  "SDPA backend EFFICIENT: FAILED",
+  "SDPA backend CUDNN: FAILED",
+  "SDPA backend OVERRIDEABLE: FAILED"
+ ],
+ "gate": "NATIVE_ROCM102_ENVIRONMENT_QUALIFIED",
+ "next": "R04 single-track readiness: Windows Native may start lawful ROCm 10.2 experiments; WSL2 remains pending, so no cross-platform performance claim is permitted"
+}

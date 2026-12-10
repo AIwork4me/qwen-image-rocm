@@ -1,0 +1,11 @@
+claim_id,claim,evidence_path,status
+C01,ROCm SDK is 10.2.0,campaign/qir-xtx-1.1/environment/NATIVE_ROCM102_ENVIRONMENT_LOCK.json,EXECUTED
+C02,HIP runtime is 7.17.26434 under SDK 10.2.0,campaign/qir-xtx-1.1/environment/NATIVE_ROCM102_ENVIRONMENT_LOCK.json,EXECUTED
+C03,BF16 stock GEMM 81.70-97.57 TFLOPS,campaign/qir-xtx-1.1/windows_native/R08/native_r08_18_shapes.jsonl,PERFORMANCE_QUALIFIED
+C04,"rocBLAS BF16 not implemented (rc=2, 18/18)",campaign/qir-xtx-1.1/windows_native/R08/R08_GATE_VERDICT.json,NEGATIVE_RESULT
+C05,Fused SDPA fails with hipErrorInvalidImage,campaign/qir-xtx-1.1/windows_native/R05/native_sdpa_backends.jsonl,NEGATIVE_RESULT
+C06,AOTriton image payload absent in 10.2 wheel,campaign/qir-xtx-1.1/windows_native/R05/AOTRITON_PACKAGING_EVIDENCE.json,SOURCE_CONFIRMED
+C07,WSL2 track not executed,campaign/qir-xtx-1.1/wsl2/WSL2_PREREQUISITE_PROBE.json,NOT_EXECUTED
+C08,No EXACT acceleration admitted,reports/qir-xtx-1.1/FINAL_VERDICT.json,NOT_ADMITTED_EXACT
+C09,Product admission not established,reports/qir-xtx-1.1/FINAL_VERDICT.json,PRODUCT_ADMISSION_NOT_ESTABLISHED
+C10,PR #20 legacy baseline sealed and merged,campaign/qir-xtx-1.1/r00/PR20_MERGE_RECEIPT.json,EXECUTED

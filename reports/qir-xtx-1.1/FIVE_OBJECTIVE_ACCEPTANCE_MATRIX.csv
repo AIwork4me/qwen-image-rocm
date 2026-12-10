@@ -1,0 +1,6 @@
+objective,target,native,wsl2,verdict
+O1,36 GEMM slots,"18/18 executed, 0 EXACT",0/18 executed,18_OF_36_EXECUTED_ZERO_EXACT
+O2,New EXACT kernel opportunities,0 admitted; attention/fused paths blocked,not executed,NO_ADMITTED_GAIN
+O3,BF16 2048x2048/40-step <=22 GiB,not executed on 10.2; legacy 22.42 GiB,not executed,NOT_ACHIEVED
+O4,Cross-platform scientific RCA,native side only,not executed,BLOCKED_NO_SECOND_PLATFORM
+O5,Linux technology transfer,portable harness + fail-closed CLI,not executed,NOT_ESTABLISHED

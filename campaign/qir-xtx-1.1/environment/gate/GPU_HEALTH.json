@@ -1,0 +1,23 @@
+{
+ "schema": "qir-xtx-gpu-health/1",
+ "generated_at": "2026-12-10T17:08:31+0800",
+ "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+ "checks_total": 1,
+ "checks_executed": 1,
+ "checks_failed": 0,
+ "checks_timeout": 0,
+ "records": [
+  {
+   "check": "dispatch_observation",
+   "status": "EXECUTED",
+   "returncode": 0,
+   "wall_s": 64.4,
+   "result": {
+    "loaded_before": [],
+    "loaded_after": [],
+    "newly_loaded": []
+   },
+   "stderr": ""
+  }
+ ]
+}
