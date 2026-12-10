@@ -1,7 +1,7 @@
 {
  "schema": "qir-xtx-artifact-manifest/2",
  "package": "qir-xtx-1.0",
- "generated_at": "2026-12-10T16:52:40+08:00",
+ "generated_at": "2026-12-10T16:56:10+08:00",
  "product_admission": "PRODUCT_ADMISSION_NOT_ESTABLISHED",
  "hash_algorithm": "sha256",
  "file_count": 60,
@@ -47,7 +47,7 @@
    "bytes": 2232
   },
   "DELIVERY_CPU_ACCEPTANCE.json": {
-   "sha256": "586e942a9d2410c687f6012010a02b8a339316db7f52fc092c20fe12eb1347cf",
+   "sha256": "b58c0bbe5d00333109a6985c8d0502b3d90ae081df42f8c6b6c1b24d0596cb0f",
    "bytes": 6442
   },
   "HEALTH_CHECK_MUTATION_RESULTS.json": {
@@ -95,8 +95,8 @@
    "bytes": 8229
   },
   "evidence/R01_PYTEST.txt": {
-   "sha256": "6073d818c1f87e4aae49ac28affc8586fc6d0ac6246f8d200f79eee868d002a0",
-   "bytes": 530
+   "sha256": "50d20a73d6f68e46c3f680bfe72af8496e8e7802e4168497dd0aabc72379d901",
+   "bytes": 264
   },
   "evidence/R01_QUALIFY_CLI.json": {
    "sha256": "f7ca7518f4a689b8a2f502981d78266549e9ac1d9af23070fce308bff491792f",
@@ -256,8 +256,8 @@
     "bytes": 8229
    },
    "evidence/R01_PYTEST.txt": {
-    "sha256": "6073d818c1f87e4aae49ac28affc8586fc6d0ac6246f8d200f79eee868d002a0",
-    "bytes": 530
+    "sha256": "50d20a73d6f68e46c3f680bfe72af8496e8e7802e4168497dd0aabc72379d901",
+    "bytes": 264
    },
    "evidence/R01_QUALIFY_CLI.json": {
     "sha256": "f7ca7518f4a689b8a2f502981d78266549e9ac1d9af23070fce308bff491792f",
