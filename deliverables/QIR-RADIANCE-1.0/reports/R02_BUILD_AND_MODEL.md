@@ -1,7 +1,7 @@
 # R02 — Radiance 2.9.0 gfx1100 可复现构建与模型准备
 
 日期：2026-12-11
-状态：**构建 PASS；IQ8R 模型 PASS（SHA256 与上游 LFS 一致）；FP8 路径 UNSUPPORTED（引擎格式策略）+ 容器级复核 BLOCKED（HF 镜像 429）**
+状态：**构建 PASS；IQ8R 模型 PASS（SHA256 与上游 LFS 一致）；FP8 路径 UNSUPPORTED（引擎格式策略）；FP8 容器 header-only 复核 PASS**
 
 ---
 
@@ -12,7 +12,7 @@
 3. `libr3d.so` 内含 **80 个 gfx1100 code object bundle**，`libgeneric.so` 内含 **59 个**；不是“编译了 host 代码但没有设备码”。
 4. Qwen-Image 2.1 IQ8R 容器完整下载并校验：17,324,531,712 字节，SHA256 `99656ced8317b6dcecddeee2c14c3400c80105cb894ac1e05aec94ca215a7dfb`，与 Hugging Face LFS OID **逐位一致**。
 5. `rad-info` 正确识别容器：RAD2、16.13 GiB、architecture `qwenimage21`、pipeline `QwenImage21Pipeline`、recipe 9 行。
-6. FP8 容器存在（revision `b9465e10`，17,266,532,352 字节），但 2.9.0 README 明确拒绝 1.x 的 legacy block-FP8 容器；本次未能完成容器级 `rad-info` 复核，因为 hf-mirror 返回 HTTP 429。该项保持 **UNSUPPORTED / 未执行**，不伪造通过。
+6. FP8 容器存在（revision `b9465e10`，17,266,532,352 字节），2.9.0 README 明确拒绝 1.x 的 legacy block-FP8 容器。本轮用 HTTP Range 取前 4 MiB，并扩展为声明大小的稀疏文件，`rad-info` 成功读取 header/metadata/recipe（RAD2、16.08 GiB、qwenimage21、block E4M3 128×128）。正文为 0，**不是可用模型，未做推理**；引擎加载拒绝未执行。该项保持 **UNSUPPORTED**。
 
 ---
 
@@ -163,8 +163,8 @@ metadata (180)
 | 大小 | 17,266,532,352 字节（16.08 GiB） |
 | 量化 | E4M3 per 128×128 block，bf16 scale |
 | 引擎支持 | **2.9.0 README 明确拒绝**：“Legacy block-FP8 … containers from 1.x are refused at startup; use BF16, IQ8R, IQR-V4, EXL3-V3 or GGUF containers instead.” |
-| 本次容器级复核 | **BLOCKED**：hf-mirror 返回 HTTP 429（rate limit），未完成下载；不把文档结论冒充为 rad-info 实测 |
-| 结论 | `UNSUPPORTED`（引擎格式策略），不是“GPU 算子缺失” |
+| 本次容器级复核 | **HEADER-ONLY PASS**：hf-mirror 首次 429；随后用 HTTP Range 取前 4 MiB，并按声明大小扩展为稀疏文件，`rad-info` 成功读取 header/directory/metadata/recipe。正文为 0，不是可用模型，未做推理。 |
+| 结论 | `UNSUPPORTED`（引擎格式策略），不是“GPU 算子缺失”；容器格式本身是合法 RAD2 / qwenimage21 |
 
 因此本轮无法按任务要求先跑 FP8 再跑 IQ8R；IQ8R 是 2.9.0 实际支持的路径。FP8 与 IQ8R 都是 8-bit，但数值语义不同（block-wise E4M3 vs rotated int8 + per-row/group scales），不能互相替代。
 
@@ -181,6 +181,6 @@ metadata (180)
 
 ## 9. 未完成项
 
-1. FP8 容器的实际 `rad-info`/加载拒绝复核（HF 429）；需要在镜像恢复后补做。
+1. FP8 容器只做了 header-only 复核（4 MiB + 稀疏扩展），没有完整权重下载，也没有执行“引擎加载即拒绝”；需要在原生 Linux 上补做。
 2. 官方 `ctest` 全量套件未跑（构建只选了运行所需 target）；R03 前可补 `ctest -L fast`。
 3. 原生 Linux 构建未做（G7 = NOT_RUN）；WSL2 构建不能替代原生 Linux 验证。

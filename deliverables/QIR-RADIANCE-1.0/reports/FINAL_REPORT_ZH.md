@@ -82,7 +82,7 @@
 - 源码 tar SHA256 `9eb98e4f…`；构建 608 步；`libr3d.so` 46,753,864 B；`libgeneric.so` 14,850,016 B。
 - 代码对象：libr3d **80** 个 gfx1100 bundle，libgeneric **59** 个，qwenimage21 0（host 插件）。
 - IQ8R：revision `6f3ec954`，17,324,531,712 B，SHA256 `99656ced…`，与 HF LFS OID 逐位一致。
-- FP8：revision `b9465e10`，17,266,532,352 B；2.9.0 明确拒绝 legacy block-FP8；容器级 rad-info 因 hf-mirror 429 未完成 → UNSUPPORTED/NOT_RUN。
+- FP8：revision `b9465e10`，17,266,532,352 B；2.9.0 明确拒绝 legacy block-FP8。用 HTTP Range 取前 4 MiB + 稀疏扩展，`rad-info` header-only 复核 PASS（RAD2 / 16.08 GiB / qwenimage21 / block E4M3 128×128）；正文为 0，未推理；引擎加载拒绝未执行 → **UNSUPPORTED**。
 
 ### 5. R03 — 引擎执行与根因（BLOCKED）
 
@@ -190,7 +190,7 @@ QIR_WORK=/home/rocm/qir bash scripts/05_verify_gpu_dispatch.sh    # WSL 预期 e
 
 ### 未完成
 
-- G2/G4/G5/G7；R04 数值；FP8 容器级复核；ComfyUI A/B；品质评测；上游 PR 推送。
+- G2/G4/G5/G7；R04 数值；FP8 完整权重与引擎拒绝复核；ComfyUI A/B；品质评测；上游 PR 推送。
 - 这些全部标记 NOT_RUN/BLOCKED，没有用理论或他卡数据填充。
 
 ### 建议
