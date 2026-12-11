@@ -1,0 +1,25 @@
+claim,status,evidence,notes
+WSL GPU qualification (G0) passes,PASS,evidence/R00/r00_core.out; evidence/R00/r00_rocblas.out,device/gfx1100/vector/GEMM/events
+Target is RX 7900 XTX gfx1100,PASS,evidence/R00/rocminfo.txt; evidence/R00/win_gpu.txt,no HSA_OVERRIDE
+HIP kernels execute on GPU,PASS,evidence/R00/r00_core.out,RDNA3_KERNEL_DISPATCH_OK readback
+rocBLAS BF16 4096 94.386 TFLOPS,PASS,evidence/R00/r00_rocblas.out,WSL2 research data only
+rocBLAS FP16 4096 92.242 TFLOPS,PASS,evidence/R00/r00_rocblas.out,WSL2 research data only
+16 of 17 historical image ops have gfx11 device rows,PASS,reports/R01_OPERATOR_COVERAGE.md; evidence/R01/operator_coverage.csv,source-level registration not runtime
+attn_prefix_self is the last registration gap,CONFIRMED,reports/R04_ROOT_CAUSE_ANALYSIS.md; patches/0001-libr3d-register-attn-prefix-self.patch,kernel already exported
+libr3d row table 245 to 246 after patch,PASS,evidence/R04/row_registration_evidence.txt,compile + list
+Radiance 2.9.0 builds for gfx1100,PASS,evidence/R02/build_manifest.txt,608 steps
+gfx1100 code objects in libr3d/libgeneric,PASS,evidence/R02/libr3d_offloading.txt; evidence/R02/libgeneric_offloading.txt,80 and 59
+IQ8R container hash frozen,PASS,evidence/R02/model.sha256; manifests/MODEL_IQ8R.json,matches HF LFS OID
+FP8 container unsupported by 2.9.0,UNSUPPORTED,reports/R02_BUILD_AND_MODEL.md; evidence/R02/hf_fp8_README.md,documented format refusal
+Engine-level GPU execution,BLOCKED,evidence/R03/debug_graph_aql_failure.log,/dev/kfd missing
+libr3d plugin open on WSL,BLOCKED,evidence/R03/plugin_open_wsl.txt,returned -18
+First image 1024,NOT_RUN,reports/R05_RADIANCE_PERFORMANCE.md,engine blocked
+First image 2048,NOT_RUN,reports/R05_RADIANCE_PERFORMANCE.md,engine blocked
+Hot-run latency,NOT_RUN,reports/R05_RADIANCE_PERFORMANCE.md,no engine run
+ComfyUI standard baseline,NOT_RUN,reports/R06_COMFYUI_AB_BENCHMARK.md,not installed/frozen
+ComfyUI optimized baseline,NOT_RUN,reports/R06_COMFYUI_AB_BENCHMARK.md,not installed/frozen
+Quality non-inferiority,NOT_ESTABLISHED,reports/R07_QUALITY_PRESERVATION.md,no images
+Peak VRAM (engine),NOT_RUN,reports/R05_RADIANCE_PERFORMANCE.md,container 16.13 GiB only
+Native Linux G7,NOT_RUN,NATIVE_LINUX_VALIDATION_GUIDE.md,no native host
+Final decision,Decision C,RELEASE_DECISION.md,port + native validation
+Draft PR created,OPEN,https://github.com/AIwork4me/qwen-image-rocm/pull/23,base main; not merged

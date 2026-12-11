@@ -1,0 +1,1 @@
+{"status":"BLOCKED","reason":"Radiance AQL backend requires /dev/kfd; WSL2 exposes /dev/dxg only","engine_started":false,"ops_dispatched":0}

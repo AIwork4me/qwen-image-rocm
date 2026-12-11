@@ -1,0 +1,50 @@
+=== K06 iq8r microbench 2026-12-11T21:32:50+08:00 ===
+shapes: M=4352 N=6144 K=4096 G=128
+W8A8 correctness: 0 mismatches of 65536, max_abs=0.0 PASS
+fwht_bf16(A)                  0.578 msquant_i8(A)                   0.212 msgemm_w8a8_wmma               10.052 msgemm_bf16_wmma               12.553 ms
+GEMM TFLOPS  : w8a8 21.79  bf16 17.45  (ratio 1.25x)
+IQ8R chain ms: rotation 0.578 + quant 0.212 + gemm 10.052 = 10.842  (vs bf16 gemm 12.553)
+w8a8 traffic : 0.1 GB -> 15 GB/s effective
+shapes: M=4352 N=4096 K=4096 G=128
+W8A8 correctness: 0 mismatches of 65536, max_abs=0.0 PASS
+fwht_bf16(A)                  0.572 msquant_i8(A)                   0.219 msgemm_w8a8_wmma                7.081 msgemm_bf16_wmma                8.668 ms
+GEMM TFLOPS  : w8a8 20.62  bf16 16.85  (ratio 1.22x)
+IQ8R chain ms: rotation 0.572 + quant 0.219 + gemm 7.081 = 7.872  (vs bf16 gemm 8.668)
+w8a8 traffic : 0.1 GB -> 15 GB/s effective
+shapes: M=4352 N=24576 K=4096 G=128
+W8A8 correctness: 0 mismatches of 65536, max_abs=0.0 PASS
+fwht_bf16(A)                  0.579 msquant_i8(A)                   0.198 msgemm_w8a8_wmma               37.648 msgemm_bf16_wmma               77.248 ms
+GEMM TFLOPS  : w8a8 23.27  bf16 11.34  (ratio 2.05x)
+IQ8R chain ms: rotation 0.579 + quant 0.198 + gemm 37.648 = 38.424  (vs bf16 gemm 77.248)
+w8a8 traffic : 0.5 GB -> 15 GB/s effective
+shapes: M=4352 N=4096 K=12288 G=128
+W8A8 correctness: 0 mismatches of 65536, max_abs=0.0 PASS
+fwht_bf16(A)                  1.181 msquant_i8(A)                   1.401 msgemm_w8a8_wmma               27.990 msgemm_bf16_wmma               37.783 ms
+GEMM TFLOPS  : w8a8 15.65  bf16 11.59  (ratio 1.35x)
+IQ8R chain ms: rotation 1.181 + quant 1.401 + gemm 27.990 = 30.572  (vs bf16 gemm 37.783)
+w8a8 traffic : 0.2 GB -> 6 GB/s effective
+shapes: M=16768 N=6144 K=4096 G=128
+W8A8 correctness: 0 mismatches of 65536, max_abs=0.0 PASS
+fwht_bf16(A)                  1.527 msquant_i8(A)                   1.218 msgemm_w8a8_wmma               34.984 msgemm_bf16_wmma               48.325 ms
+GEMM TFLOPS  : w8a8 24.12  bf16 17.46  (ratio 1.38x)
+IQ8R chain ms: rotation 1.527 + quant 1.218 + gemm 34.984 = 37.729  (vs bf16 gemm 48.325)
+w8a8 traffic : 0.5 GB -> 14 GB/s effective
+shapes: M=16768 N=4096 K=4096 G=128
+W8A8 correctness: 0 mismatches of 65536, max_abs=0.0 PASS
+fwht_bf16(A)                  1.316 msquant_i8(A)                   1.062 msgemm_w8a8_wmma               24.051 msgemm_bf16_wmma               33.512 ms
+GEMM TFLOPS  : w8a8 23.39  bf16 16.79  (ratio 1.39x)
+IQ8R chain ms: rotation 1.316 + quant 1.062 + gemm 24.051 = 26.429  (vs bf16 gemm 33.512)
+w8a8 traffic : 0.4 GB -> 15 GB/s effective
+shapes: M=16768 N=24576 K=4096 G=128
+W8A8 correctness: 0 mismatches of 65536, max_abs=0.0 PASS
+fwht_bf16(A)                  1.355 msquant_i8(A)                   1.061 msgemm_w8a8_wmma              139.921 msgemm_bf16_wmma              276.208 ms
+GEMM TFLOPS  : w8a8 24.13  bf16 12.22  (ratio 1.97x)
+IQ8R chain ms: rotation 1.355 + quant 1.061 + gemm 139.921 = 142.338  (vs bf16 gemm 276.208)
+w8a8 traffic : 1.8 GB -> 13 GB/s effective
+shapes: M=16768 N=4096 K=12288 G=128
+W8A8 correctness: 0 mismatches of 65536, max_abs=0.0 PASS
+fwht_bf16(A)                  4.579 msquant_i8(A)                   5.314 msgemm_w8a8_wmma               98.622 msgemm_bf16_wmma              131.596 ms
+GEMM TFLOPS  : w8a8 17.12  bf16 12.83  (ratio 1.33x)
+IQ8R chain ms: rotation 4.579 + quant 5.314 + gemm 98.622 = 108.515  (vs bf16 gemm 131.596)
+w8a8 traffic : 0.5 GB -> 5 GB/s effective
+=== K06 done ===

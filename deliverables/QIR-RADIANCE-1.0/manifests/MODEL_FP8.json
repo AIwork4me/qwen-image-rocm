@@ -1,0 +1,14 @@
+{
+  "schema": "qir-radiance-model/1",
+  "name": "Qwen-Image 2.1 FP8",
+  "repository": "https://huggingface.co/StillDeadcode/radiance-qwen-image-2.1-fp8",
+  "revision": "b9465e10d25dcb8f63fa9490acc2fa62a15a78db",
+  "last_modified": "2026-10-14T11:02:08Z",
+  "file": "qwen-image-2.1-fp8.rad",
+  "bytes": 17266532352,
+  "hf_lfs_oid": "cabd2b5c9d23884888e4af73474a2c72a501932377a2e084056393258c993be9",
+  "quantization": "legacy block FP8 E4M3, 128x128 block, bf16 scales",
+  "engine_support": "UNSUPPORTED by Radiance 2.9.0 (legacy block-FP8 containers from 1.x are refused at startup)",
+  "container_radinfo": "HEADER_ONLY_SPARSE_PASS: first 4 MiB fetched, file extended sparse to declared size, rad-info --meta/--recipe OK; body is zeros, no inference",
+  "license": "Qwen Research License (non-commercial)"
+}

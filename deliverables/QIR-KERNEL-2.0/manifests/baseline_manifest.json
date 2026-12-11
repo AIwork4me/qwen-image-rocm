@@ -1,0 +1,46 @@
+{
+  "freeze_tag": "QIR-RADIANCE-1.1-BASELINE",
+  "frozen_at": "2026-12-11T21:30:00+08:00",
+  "git": {
+    "repo": "https://github.com/AIwork4me/qwen-image-rocm",
+    "base_head": "3c27fc0",
+    "base_branch": "mission/qir-radiance-1.1-wsl2-runtime",
+    "mission_branch": "mission/qir-kernel-2.0-overnight-closure",
+    "prs": {"QIR-RADIANCE-1.0": 23, "QIR-RADIANCE-1.1": 24}
+  },
+  "upstream": {"radiance": "2.9.0", "upstream_commit": "acd90986"},
+  "build": {
+    "binary": {
+      "path": "~/qir/src/radiance-2.9.0/build/bin/radiance",
+      "bytes": 337721480,
+      "sha256": "d46f1d0affab11aeadcdf13afad57189352565017eaf25a98c1c0262a7f71e3e"
+    },
+    "libr3d.so": {"bytes": 46762904, "sha256": "b401072fdd7c07424a636a346dc6a5ccf9f7c87696a41e2e693265c6a8af0630"},
+    "libgeneric.so": {"bytes": 14850016, "sha256": "849d082b30c05f0d6101f2aa49fbdeaebba86e4a21f91aea74c8953e12e76269"},
+    "code_objects": "radiance_home/kernels/*.hipv4-amdgcn-amd-amdhsa--gfx1100 (+host fallbacks)"
+  },
+  "patches": [
+    "0001-libr3d-register-attn-prefix-self.patch",
+    "0002-aql-wsl2-rocr-backend.patch",
+    "0003-libr3d-cross-platform-discovery-and-wide-attn.patch"
+  ],
+  "model": {
+    "file": "qwen-image-2.1-iq8r.rad",
+    "bytes": 17324531712,
+    "sha256": "99656ced8317b6dcecddeee2c14c3400c80105cb894ac1e05aec94ca215a7dfb",
+    "hf_revision": "6f3ec954",
+    "hf_repo": "StillDeadcode/radiance-qwen-image-2.1-iq8r"
+  },
+  "environment": {
+    "gpu": "AMD Radeon RX 7900 XTX (gfx1100), 24536 MiB",
+    "cpu": "i7-13700K", "ram": "15.50 GiB",
+    "os": "Windows 11 + WSL2 3.0.5.0, Ubuntu 24.04.3, kernel 6.18.58.1-microsoft-standard-WSL2",
+    "rocm": "7.2.4 (HIP 7.2.53211)", "rocdxg": "1.2.2",
+    "gpu_access": "/dev/dxg (no /dev/kfd; no KFD sysfs; no SDMA lane; signal-poll waits)"
+  },
+  "historical_reference_40steps": {
+    "note": "re-verify required, not final baseline",
+    "1024x1024_40_hot_p50_s": 36.684, "n": 8,
+    "2048x2048_40_hot_p50_s": 209.056, "n": 2
+  }
+}

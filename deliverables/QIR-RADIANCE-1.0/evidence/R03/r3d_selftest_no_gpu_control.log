@@ -1,0 +1,3 @@
+== gemm_bf16_nt_bias_tiled (gemm_nt_bias)
+  skip no device visible
+no_gpu_rc=0

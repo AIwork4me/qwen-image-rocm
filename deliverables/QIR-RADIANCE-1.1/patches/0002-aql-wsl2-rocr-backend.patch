@@ -1,0 +1,198 @@
+--- a/core/device/aql.cpp
++++ b/core/device/aql.cpp
+@@ -93,6 +93,46 @@
+ namespace aql {
+ namespace {
+ 
++/* ------------------------------------------------------------------ hosts without /dev/kfd (WSL2)
++ *
++ * WSL2 exposes no KFD character device: the ROCr runtime reaches the card through /dev/dxg, and
++ * only when HSA_ENABLE_DXG_DETECTION=1 is in the environment before its first hsa_init. Three
++ * consequences are arranged for here, none of them simulated:
++ *   - no driver file, so the KFD ioctls (event waits, the SDMA lane, the driver's free-memory
++ *     query) are unavailable. Waits poll the signal; copy lists go as copy kernels (the fallback
++ *     the backend already has for a card with no SDMA queue);
++ *   - no KFD topology sysfs, so whether the CPU can write VRAM is measured on a real allocation
++ *     of the runtime's own instead of read from a topology node's mem_banks;
++ *   - no signal events, so an HSA signal has no event mailbox and a host wait spins rather than
++ *     sleeping in the driver.
++ * The queues, the packets and the completion signals are the ones the runtime really executes. */
++struct WslDxgEnv {
++    WslDxgEnv() {
++        if (::access("/dev/kfd", F_OK) != 0 && ::access("/dev/dxg", F_OK) == 0)
++            ::setenv("HSA_ENABLE_DXG_DETECTION", "1", 0);
++    }
++};
++[[maybe_unused]] const WslDxgEnv g_wsl_dxg_env;
++
++/* Whether the CPU may write the pages holding addr, from /proc/self/maps' protection field. */
++bool host_writable_range(const void* addr) {
++    FILE* f = std::fopen("/proc/self/maps", "r");
++    if (!f) return true;
++    char line[512];
++    const uintptr_t want = (uintptr_t)addr;
++    bool writable = false;
++    while (std::fgets(line, (int)sizeof line, f)) {
++        unsigned long long lo = 0, hi = 0;
++        char perm[8] = {0};
++        if (std::sscanf(line, "%llx-%llx %7s", &lo, &hi, perm) == 3 && want >= lo && want < hi) {
++            writable = perm[1] == 'w';
++            break;
++        }
++    }
++    std::fclose(f);
++    return writable;
++}
++
+ constexpr uint64_t kStreamMagic = 0x5241442d41514c53ull;   /* "RAD-AQLS" */
+ constexpr uint64_t kEventMagic  = 0x5241442d41514c45ull;   /* "RAD-AQLE" */
+ constexpr uint64_t kTapeMagic   = 0x5241442d41514c54ull;   /* "RAD-AQLT" */
+@@ -405,11 +445,25 @@
+     Global& g = G();
+     if (hsa_init() != HSA_STATUS_SUCCESS) { g.why = "hsa_init failed"; return false; }
+     g.kfd = open("/dev/kfd", O_RDWR | O_CLOEXEC);
+-    if (g.kfd < 0) { g.why = fmt("/dev/kfd could not be opened: %s", std::strerror(errno)); return false; }
+-    if (hsa_signal_create(0, 0, nullptr, &g.fault) != HSA_STATUS_SUCCESS || !interrupts(g.fault)) {
+-        g.why = "the runtime makes no interrupt signals, and every host wait blocks on one";
++    if (g.kfd < 0) {
++        /* WSL2 has no KFD character device; /dev/dxg is the card's door and ROCr owns it. Only a
++         * host with neither is refused. */
++        if (::access("/dev/dxg", F_OK) != 0) {
++            g.why = fmt("/dev/kfd could not be opened (%s) and there is no /dev/dxg either",
++                        std::strerror(errno));
++            return false;
++        }
++        RAD_INFO("device: no /dev/kfd; the card is reached through ROCr on /dev/dxg (WSL2). "
++                 "Driver event waits and the SDMA copy lane are unavailable: waits poll their "
++                 "signal and copy lists go as copy kernels");
++    }
++    if (hsa_signal_create(0, 0, nullptr, &g.fault) != HSA_STATUS_SUCCESS) {
++        g.why = "the runtime could not make the fault signal";
+         return false;
+     }
++    if (!interrupts(g.fault))
++        RAD_INFO("device: the runtime makes no signal events on this host (WSL2/ROCDXG); a host "
++                 "wait polls its signal instead of sleeping in the driver");
+     std::vector<hsa_agent_t> gpus;
+     hsa_iterate_agents(collect_gpu, &gpus);
+     if (!g.cpu.handle) { g.why = "no CPU agent"; return false; }
+@@ -457,13 +511,26 @@
+          * spans it. A smaller BAR makes the runtime map VRAM for the CPU PROT_NONE, which would
+          * fault at the first launch; the ring goes to pinned host memory instead, as HIP's own
+          * launches do, at the cost of the card reading each dispatch's arguments over the link. */
+-        if (vram_host_writable(g.dev[(size_t)i].kfd_id) == 0) {
++        int host_visible = vram_host_writable(g.dev[(size_t)i].kfd_id);
++        if (host_visible < 0) {
++            /* No KFD topology node (WSL2): ask the runtime. It maps a card whose BAR does not
++             * span VRAM PROT_NONE for the CPU, so a host write to the argument ring would fault
++             * at the first launch. Measured on a real allocation, not assumed from the platform. */
++            void* probe = nullptr;
++            if (hsa_amd_memory_pool_allocate(g.dev[(size_t)i].vram, 4096, 0, &probe) ==
++                HSA_STATUS_SUCCESS) {
++                host_visible = host_writable_range(probe) ? 1 : 0;
++                hsa_amd_memory_pool_free(probe);
++            }
++        }
++        if (host_visible == 0) {
+             g.dev[(size_t)i].host_kargs = true;
+-            RAD_WARN("device: card %d (%s) has a PCI BAR smaller than its VRAM (Resizable BAR "
+-                     "off, or the slot's window too small), so kernel arguments stay in pinned host "
+-                     "memory and every dispatch reads them across the link, which costs launch "
+-                     "rate. Above 4G Decoding and Resizable BAR in the firmware setup remove the "
+-                     "difference where the slot allows it",
++            RAD_WARN("device: card %d (%s): the CPU cannot write this card's VRAM (a PCI BAR "
++                     "smaller than its VRAM, or a host whose runtime maps VRAM PROT_NONE as "
++                     "WSL2 does), so kernel arguments stay in pinned host memory and every "
++                     "dispatch reads them across the link, which costs launch rate. Above 4G "
++                     "Decoding and Resizable BAR in the firmware setup remove the difference "
++                     "where the slot allows it",
+                      i, bus);
+         }
+         const char* fhk = std::getenv("RADIANCE_AQL_HOST_KARGS");
+@@ -549,6 +616,26 @@
+ std::mutex g_names_mu;
+ std::unordered_map<uint64_t, std::string> g_names;
+ 
++/* RADIANCE_AQL_TRACE=FILE: one CSV line per dispatch as its packet is published, for evidence
++ * that a pass really reached the card (the kernel object's name, the queue and the geometry).
++ * Off unless the variable names a file, so normal inference costs one relaxed load. */
++std::atomic<FILE*> g_trace_file{nullptr};
++std::once_flag     g_trace_once;
++FILE* trace_file() {
++    std::call_once(g_trace_once, [] {
++        const char* p = std::getenv("RADIANCE_AQL_TRACE");
++        if (!p || !*p) return;
++        FILE* f = std::fopen(p, "a");
++        if (!f) {
++            RAD_WARN("device: RADIANCE_AQL_TRACE: %s cannot be opened (%s)", p, std::strerror(errno));
++            return;
++        }
++        std::fputs("host_ns,queue,kernel,obj,gx,gy,gz,wgx,wgy,wgz\n", f);
++        g_trace_file.store(f, std::memory_order_release);
++    });
++    return g_trace_file.load(std::memory_order_acquire);
++}
++
+ KernelRec* resolve(Func* fn, int ord) {
+     if (KernelRec* k = fn->rec[ord].load(std::memory_order_acquire)) return k;
+     Module* m = fn->mod;
+@@ -1644,6 +1731,14 @@
+                         !(s->peer_inflight && card_shared(s)) && s->unbarred < kChainUnbarredMax);
+     /* Without the bit, a kernel that acquires for itself takes none from the packet processor,
+      * unless the ring or the host asked for this one. */
++    if (FILE* tf = trace_file()) {   /* RADIANCE_AQL_TRACE: the direct dispatch path */
++        const long long ns = std::chrono::duration_cast<std::chrono::nanoseconds>(
++            std::chrono::steady_clock::now().time_since_epoch()).count();
++        std::fprintf(tf, "%lld,%u,%s,%llu,%u,%u,%u,%u,%u,%u\n", ns, s->id, k->name.c_str(),
++                     (unsigned long long)k->object, (unsigned)gx, (unsigned)gy, (unsigned)gz,
++                     (unsigned)b.x, (unsigned)b.y, (unsigned)b.z);
++        std::fflush(tf);
++    }
+     publish(s, idx,
+             header(HSA_PACKET_TYPE_KERNEL_DISPATCH,
+                    bare && !keep && !asked ? HSA_FENCE_SCOPE_NONE : acq, rel, keep),
+@@ -1739,6 +1834,21 @@
+         auto* p = static_cast<hsa_kernel_dispatch_packet_t*>(s->q->base_address) + (idx & s->mask);
+         std::memcpy(reinterpret_cast<char*>(p) + 4, reinterpret_cast<const char*>(&r.pkt) + 4,
+                     sizeof(hsa_kernel_dispatch_packet_t) - 4);
++        if (FILE* tf = trace_file()) {
++            std::string nm;
++            {
++                std::lock_guard<std::mutex> nl(g_names_mu);
++                auto it = g_names.find(r.pkt.kernel_object);
++                nm = it != g_names.end() ? it->second : fmt("%#" PRIx64, r.pkt.kernel_object);
++            }
++            const long long ns = std::chrono::duration_cast<std::chrono::nanoseconds>(
++                std::chrono::steady_clock::now().time_since_epoch()).count();
++            std::fprintf(tf, "%lld,%u,%s,%llu,%u,%u,%u,%u,%u,%u\n", ns, s->id, nm.c_str(),
++                         (unsigned long long)r.pkt.kernel_object, p->grid_size_x, p->grid_size_y,
++                         p->grid_size_z, p->workgroup_size_x, p->workgroup_size_y,
++                         p->workgroup_size_z);
++            std::fflush(tf);
++        }
+         /* A ride left pending by host work between played stretches (rad_ride) is completed by
+          * the first played dispatch, as with an issued one. If a record already rides on this
+          * dispatch, the ride waits for the next. */
+@@ -1869,16 +1979,18 @@
+ 
+ int host_wait(hsa_signal_t sig) {
+     if (hsa_signal_load_scacquire(sig) != 0) {
+-        if (!interrupts(sig)) {
+-            /* An interrupt signal the runtime made without a KFD event. ROCr hands these out
++        if (!interrupts(sig) || G().kfd < 0) {
++            /* An interrupt signal the runtime made without a KFD event, or a host with no KFD to
++             * wait in (WSL2). ROCr hands these out
+              * silently once the process's 4096 signal events (KFD_SIGNAL_EVENT_LIMIT) are taken,
+              * as rocprofiler-sdk's eager 4096-signal pool does at its first intercepted queue
+              * (until rocm-systems 369f81458c). There is nothing to wait on in the driver, so this
+              * wait polls, with the same fault check and stall dump. Only such a process pays. */
+             static std::atomic<bool> told{false};
+             if (!told.exchange(true, std::memory_order_relaxed))
+-                RAD_WARN("device: the runtime made a signal without a KFD event (the process's "
+-                         "event slots are taken, e.g. by a profiler); host waits on them poll");
++                RAD_WARN("device: the runtime made a signal without a KFD event (WSL2/ROCDXG "
++                         "has none, or the process's event slots are taken, e.g. by a profiler); "
++                         "host waits on them poll");
+             Stall st("a synchronisation (polled: the signal has no KFD event)");
+             while (hsa_signal_load_scacquire(sig) != 0) {
+                 if (G().faulted.load(std::memory_order_acquire)) return RAD_E_DEVICE;

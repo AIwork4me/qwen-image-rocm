@@ -1,0 +1,9 @@
+id,status,reason
+B01,UNSUPPORTED,legacy block-FP8 refused by 2.9.0
+B02,UNSUPPORTED,legacy block-FP8 refused by 2.9.0
+B03,UNSUPPORTED,legacy block-FP8 refused by 2.9.0
+B04,UNSUPPORTED,legacy block-FP8 refused by 2.9.0
+B05,NOT_RUN,engine blocked AQL /dev/kfd
+B06,NOT_RUN,engine blocked AQL /dev/kfd
+B07,NOT_RUN,engine blocked AQL /dev/kfd
+B08,NOT_RUN,engine blocked AQL /dev/kfd

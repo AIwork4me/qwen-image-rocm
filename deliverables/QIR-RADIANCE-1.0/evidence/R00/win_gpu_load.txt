@@ -1,0 +1,10 @@
+﻿
+InstanceName                                                         CookedValue
+------------                                                         -----------
+pid_19368_luid_0x00000000_0x00012939_phys_0_eng_0_engtype_3d   0.250738526257838
+pid_3776_luid_0x00000000_0x00012939_phys_0_eng_0_engtype_3d  0.00195773603844994
+pid_8692_luid_0x00000000_0x00012939_phys_0_eng_0_engtype_3d  0.00812757082629216
+pid_8872_luid_0x00000000_0x00012939_phys_0_eng_0_engtype_3d   0.0029366040576749
+
+
+
