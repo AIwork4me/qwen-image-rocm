@@ -1,1 +1,0 @@
-no amdgpu module (expected in WSL)

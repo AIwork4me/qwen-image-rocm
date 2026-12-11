@@ -1,2 +1,0 @@
-E device: the AQL backend cannot start: /dev/kfd could not be opened: No such file or directory
-timeout: the monitored command dumped core

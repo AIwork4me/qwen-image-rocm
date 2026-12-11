@@ -1,2 +1,0 @@
-ls: cannot access '/dev/kfd': No such file or directory
-crw-rw-rw- 1 root root 10, 258 Dec 11 06:50 /dev/dxg
