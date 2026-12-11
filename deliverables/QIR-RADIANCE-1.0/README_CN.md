@@ -67,6 +67,12 @@ bash scripts/03_prepare_models.sh
 bash scripts/04_generate_first_image.sh
 ```
 
+## 代码交付
+
+- 分支：`mission/qir-radiance-1.0-wsl2-gfx1100`
+- Draft PR：https://github.com/AIwork4me/qwen-image-rocm/pull/23 （base `main`，未合并）
+- 最新提交：`41f480d`
+
 所有脚本：
 - 依赖明确、路径可配置（环境变量）；
 - 日志写入 `QIR_LOG_DIR`；

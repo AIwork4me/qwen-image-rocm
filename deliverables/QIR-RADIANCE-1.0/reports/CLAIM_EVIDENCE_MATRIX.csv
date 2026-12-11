@@ -22,3 +22,4 @@ Quality non-inferiority,NOT_ESTABLISHED,reports/R07_QUALITY_PRESERVATION.md,no i
 Peak VRAM (engine),NOT_RUN,reports/R05_RADIANCE_PERFORMANCE.md,container 16.13 GiB only
 Native Linux G7,NOT_RUN,NATIVE_LINUX_VALIDATION_GUIDE.md,no native host
 Final decision,Decision C,RELEASE_DECISION.md,port + native validation
+Draft PR created,OPEN,https://github.com/AIwork4me/qwen-image-rocm/pull/23,base main; not merged

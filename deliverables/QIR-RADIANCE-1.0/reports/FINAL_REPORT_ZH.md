@@ -137,9 +137,11 @@ HIP 层反证：
 
 - 仓库：`https://github.com/AIwork4me/qwen-image-rocm`
 - 分支：`mission/qir-radiance-1.0-wsl2-gfx1100`
-- 提交：`65b4a2f`（113 files, 6137 insertions）
+- 提交：`41f480d`（含 65b4a2f/b914c01/6016190/7b96dc9 的增量提交；113+ files）
 - 交付目录：`deliverables/QIR-RADIANCE-1.0/`
-- **没有推送远程，也没有创建 PR**：当前环境没有可用的 GitHub 推送凭据/授权；不伪造 PR 地址。
+- **Draft PR #23**：https://github.com/AIwork4me/qwen-image-rocm/pull/23
+  - base: `main`；head: `mission/qir-radiance-1.0-wsl2-gfx1100`；状态 OPEN + Draft
+  - 未合并 main，符合任务要求
 
 ### 交付内容
 
@@ -166,6 +168,7 @@ QIR_WORK=/home/rocm/qir bash scripts/05_verify_gpu_dispatch.sh    # WSL 预期 e
 ### 测试结果
 
 - 脚本语法：11/11 `bash -n` OK；
+- GitHub：分支已推送，Draft PR #23 已创建；
 - `00_check_environment.sh` 实际执行 PASS（WSL，rc=0）；
 - R00 源码可编译并 PASS；
 - R04 补丁可编译、row 可注册；
