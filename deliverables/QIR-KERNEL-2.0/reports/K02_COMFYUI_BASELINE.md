@@ -18,7 +18,7 @@
 ## 2. C0（标准 bf16 全精度）
 
 - **全驻留在 24 GB 卡不可行**：bf16 DiT（16.7 GB）+ TE 装载后 VRAM 余 334 MiB，采样中服务器硬中止（无 traceback 的 abort；客户端 ConnectionReset）。这是产品级约束：24 GB 卡的 bf16"标准路径"必须 `--lowvram`（权重流式）。
-- `--lowvram` 重试结果见附录（chain5 stage4；若时间窗耗尽则标记 TIME_BOXED）。
+- `--lowvram` 重试（04:07–04:19）期间 **WSL2 服务崩溃**（WSA ETIMEDOUT，服务级断连；时间上与 bf16 双 17.5+14.2 GB 权重经 lowvram 流式重压 DXG 并发）— 经 `wsl --shutdown` 恢复。C0-lowvram 四格数据标记 **BLOCKED_BY_WSL_CRASH**（证据：comfyui_srv_c0_A.log 崩溃横幅；该风险本身是 WSL2 产品部署的重要发现）。
 
 ## 3. 归因说明（禁止混同）
 
