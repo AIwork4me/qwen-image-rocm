@@ -1,0 +1,7 @@
+	librocdxg.so.1 (libc6,x86-64) => /opt/rocm/lib/librocdxg.so.1
+	librocdxg.so (libc6,x86-64) => /opt/rocm/lib/librocdxg.so
+	libhsa-runtime64.so.1 (libc6,x86-64) => /opt/rocm/lib/libhsa-runtime64.so.1
+	libhsa-runtime64.so (libc6,x86-64) => /opt/rocm/lib/libhsa-runtime64.so
+	libdxcore.so (libc6,x86-64) => /usr/lib/wsl/lib/libdxcore.so
+	libamdhip64.so.7 (libc6,x86-64) => /opt/rocm/lib/libamdhip64.so.7
+	libamdhip64.so (libc6,x86-64) => /opt/rocm/lib/libamdhip64.so

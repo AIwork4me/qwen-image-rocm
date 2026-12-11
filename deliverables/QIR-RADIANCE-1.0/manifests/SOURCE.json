@@ -1,0 +1,10 @@
+{
+  "schema": "qir-radiance-source/1",
+  "repository": "https://codeberg.org/StillDeadcode/radiance",
+  "commit": "acd90986892f8c6da16342989a24fc4850191d2a",
+  "version": "2.9.0",
+  "commit_date": "2026-12-10T16:50:47+01:00",
+  "archive_sha256": "9eb98e4f83704a68e352a77e8b73b5355b9595ffcc446882071c4e33f76f1243",
+  "license": "Apache-2.0",
+  "local_path": "/home/rocm/qir/src/radiance-2.9.0"
+}

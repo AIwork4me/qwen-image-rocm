@@ -1,0 +1,4 @@
+{"plugin":"build/radiance_home/kernels/libr3d.so","rad_plugin_open":-18,"verdict":"DECLINED"}
+{"plugin":"build/radiance_home/kernels/libgeneric.so","symbol":"missing"}
+{"plugin":"build/radiance_home/kernels/libavx.so","rad_plugin_open":0,"verdict":"OPEN"}
+{"plugin":"build/radiance_home/kernels/libref.so","symbol":"missing"}
