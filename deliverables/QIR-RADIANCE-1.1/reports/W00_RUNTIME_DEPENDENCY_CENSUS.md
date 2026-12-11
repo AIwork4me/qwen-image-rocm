@@ -14,7 +14,7 @@
 | Radiance 源码 | 2.9.0 / acd90986 | 本地 tar `radiance-2.9.0.tar.gz`（80,574,216 B），解包 3.1 GB | PASS |
 | 模型 | IQ8R rev 6f3ec954，17,324,531,712 B，SHA256 99656ced… | 本地 `qwen-image-2.1-iq8r.rad` 17,324,531,712 B，SHA256 前缀一致（上一阶段已逐字节校验 HF LFS OID） | PASS（未重复下载） |
 | 构建 | gfx1100，608 步 | `build/` 现有 ninja 目录，RelWithDebInfo，RAD_GPU_TARGETS=gfx1100，RAD_WITH_HIP=ON | PASS |
-| 插件产物 | libr3d/libgeneric | libr3d 246 kernels / 80 fat binaries；libgeneric 316 / 59，均 gfx1100 | PASS |
+| 插件产物 | libr3d/libgeneric | libr3d 248 kernels / 80 fat binaries；libgeneric 316 / 59，均 gfx1100 | PASS |
 
 冻结清单见 `manifests/`。
 

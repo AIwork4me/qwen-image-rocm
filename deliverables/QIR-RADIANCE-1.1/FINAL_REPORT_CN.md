@@ -11,7 +11,7 @@
 1. **Radiance 如何绕过原生 Linux KFD 依赖？**
    不是“绕过”，而是把 KFD 从必需条件降级为可选服务。保留 HSA AQL 队列/包/信号（本就是公开 API），只把 KFD 专属的五类服务（`/dev/kfd`、event 等待、SDMA 队列、可用显存、DRM/topology）在缺失时替换为：轮询信号、copy kernel、测得的 VRAM 可写性、runtime 自己的分配失败。
 2. **最终采用哪个 Backend？** ROCR/HSA AQL（Route A）。没有实现 HIP 提交后端，也没有实现 KFD 模拟器。
-3. **WSL2 能否真实执行 AQL Queue？** 能。独立探针在 `hsa_queue_create` 的队列上 dispatch 了 64/256/1024 线程组、多 block 的 kernel，数值逐元素正确；引擎每图 10,032 次 dispatch。
+3. **WSL2 能否真实执行 AQL Queue？** 能。独立探针在 `hsa_queue_create` 的队列上 dispatch 了 64/256/1024 线程组、多 block 的 kernel，数值逐元素正确；引擎每图 8,668 次 dispatch（请求内；整会话 10,032）。
 4. **libr3d / libgeneric 是否完整运行？** 是。libr3d 246 kernels + 80 fat binaries，libgeneric 316 + 59，均 gfx1100；轨迹中两者的 kernel 都在跑。
 5. **历史 17 个缺失算子？** 16 个已由上游实现并实际执行；`attn_prefix_self` 由补丁 0001 注册后执行 708 次/图；另外本轮新发现并修复 VAE 宽头 attention（`attn_dense` 768/1152）的注册缺口。未在图中出现的算子（如 `scatter_add_rows`）标注“未执行”，未伪造证据。
 6. **1024²、20 步首张图多少秒？** **18.07 s**（COND 0.047 / DENOISE 17.725 / DECODE 0.294）。
@@ -80,7 +80,7 @@ HSA queue/signal/pool/code object/dispatch 全 PASS；三项差异量化（无 e
 | 1024²/20 | 18.07 s | evidence/W05/first_image_1024.png |
 | 2048²/20 | 102.59 s | evidence/W05/first_image_2048.png |
 
-10,032 次 dispatch / 42 种 kernel；固定种子三次独立进程 PNG 逐字节一致。
+8,668 次 dispatch（请求内；整会话 10,032） / 42 种 kernel；固定种子三次独立进程 PNG 逐字节一致。
 
 ### 4.3 IQ8R 计算路径（W06）
 

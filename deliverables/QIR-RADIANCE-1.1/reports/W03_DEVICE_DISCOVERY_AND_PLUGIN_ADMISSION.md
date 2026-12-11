@@ -27,7 +27,7 @@
 
 ```
 plugin 0: libavx 0.1.0        -- 356 kernels, 356 schemas, 0 fat binaries, host
-plugin 1: libr3d 0.1.0        -- 246 kernels, 70 schemas, 80 fat binaries, gfx1100
+plugin 1: libr3d 0.1.0        -- 248 kernels, 70 schemas, 80 fat binaries, gfx1100
 plugin 2: libgeneric 0.1.0    -- 316 kernels, 266 schemas, 59 fat binaries, gfx1100
 plugin 3: libref 0.1.0        -- 356 kernels, 356 schemas, 0 fat binaries, host
 plugin 4: qwenimage21 0.1.0   -- 0 kernels, 0 schemas, 0 fat binaries, portable

@@ -17,7 +17,7 @@
 | GPU 分配 | 预算：weights 15.02 GiB + KV 625 MiB + arena 6.40 GiB | PASS |
 | 图构建 | `declare: 1397 ops, 1339 weights, 237 buffers, 2 KV groups` | PASS |
 | Kernel 选择 | 1397 ops 全部解析（补 768/1152 两行后 device band 未解析数 = 0） | PASS |
-| Kernel dispatch | 10,032 次（服务启动→请求结束，含加载），42 种 kernel；请求内净计数见 `operator_dispatch_request_only.csv` | PASS |
+| Kernel dispatch | **8,668 次**（1024²/20 步请求内净计数，42 种 kernel）；整会话 10,032 次（含加载）。见 `operator_dispatch_request_only.csv` | PASS |
 
 ## 2. 三张真实图像
 

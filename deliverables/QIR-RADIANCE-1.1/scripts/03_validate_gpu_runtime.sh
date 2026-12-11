@@ -5,7 +5,7 @@ cat > /tmp/qir_check.yaml <<EOF
 server:
   host: 127.0.0.1
   port: ${PORT:-8000}
-  log: info
+  log: debug   # the loader's plugin lines are debug-level; 04 reads them
   radiance-home: $RADIANCE_HOME
 models:
   qwen-image:
