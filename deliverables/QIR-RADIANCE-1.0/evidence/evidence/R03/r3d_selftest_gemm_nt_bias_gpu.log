@@ -1,0 +1,3 @@
+== gemm_bf16_nt_bias_tiled (gemm_nt_bias)
+  ok   ran, 3 output planes read back finite
+selftest_rc=0
