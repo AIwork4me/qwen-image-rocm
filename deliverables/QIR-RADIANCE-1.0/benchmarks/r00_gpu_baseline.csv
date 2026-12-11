@@ -1,0 +1,16 @@
+measurement,value,unit,source
+device_name,AMD Radeon RX 7900 XTX,,r00_core
+gcn_arch,gfx1100,,r00_core
+vram_total,24536,MiB,r00_core
+vram_free_before,23354,MiB,r00_core
+vector_add_max_abs,0,float,r00_core
+vector_add_kernel_time,0.019671,ms,r00_core
+vector_add_bandwidth,639.668,GB/s,r00_core
+h2d_bandwidth_256mib,10.92,GB/s,r00_core
+d2h_bandwidth_256mib,13.69,GB/s,r00_core
+pinned_host_alloc,PASS,,r00_core
+rocblas_bf16_4096,94.386,TFLOPS,r00_rocblas
+rocblas_fp16_4096,92.242,TFLOPS,r00_rocblas
+rocblas_bf16_1024,21.921,TFLOPS,r00_rocblas
+rocblas_fp16_1024,39.729,TFLOPS,r00_rocblas
+hipblaslt_version,100202,,r00_rocblas
