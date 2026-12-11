@@ -17,9 +17,12 @@
 
 ## 通宵 GPU 队列（全部 PID 链自动推进）
 
-1. **overnight3**（运行中）：K01 Phase B → K10 稳定性(110 图+取证) → K09 Radiance 144 批
-2. **chain2**（等待）：C1 完整重测(16) → K09 ComfyUI int8 1024×72 批
-3. **chain3**（等待）：C0 --lowvram 重试(12)
+1. **overnight3**（运行中）：~~K01 Phase B~~ ✓（23:06 完成，rc=0）→ ~~K10~~ **失败 rc=1**（gen() 参数错位 + set -u，0 图；已修复，chain4 重跑）→ K09 Radiance 144 批（运行中，~23s/张@1024）
+2. **chain4 主链**（等待 overnight3）：K10 修复版 → C1 完整(16) → K09 ComfyUI 1024×72 → C0 --lowvram(12)
+
+## 重要测量学发现（Phase A vs B）
+
+Phase A 的 2048² 数据受主机下载流量（aria2c 15MiB/s）干扰：Phase B（安静主机）2048²/25 = **125.8s**（A: 137.5，-8.5%）、2048²/40 = **200.3s**（A: 219.2，-8.7%），SHA 不变。**最终基线以 Phase B 为准**，A 标记为 HOST_CONTENDED。
 
 ## 关键事故与处置记录
 
