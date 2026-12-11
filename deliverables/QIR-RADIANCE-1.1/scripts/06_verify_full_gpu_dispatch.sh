@@ -2,7 +2,8 @@
 source "$(dirname "$0")/_common.sh"
 TRACE=${TRACE:-/tmp/qir_dispatch.csv}
 rm -f "$TRACE"
-pkill -f "bin/radiance --config" 2>/dev/null; sleep 3
+stop_server
+wait_vram || true
 cd "$QIR_BUILD"
 RADIANCE_AQL_TRACE="$TRACE" nohup setsid ./bin/radiance --config /tmp/qir_check.yaml > /tmp/qir_trace.log 2>&1 &
 for i in $(seq 1 180); do curl -sf -m 2 $HOST/health >/dev/null 2>&1 && break; sleep 1; done

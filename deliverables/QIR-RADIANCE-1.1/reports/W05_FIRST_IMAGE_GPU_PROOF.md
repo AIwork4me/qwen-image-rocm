@@ -1,7 +1,7 @@
 # W05 — 首图 GPU 执行证明
 
 日期：2026-12-11
-结论：**真实 GPU 全图执行完成：512² 冒烟、1024²/20 步、2048²/20 步均生成正确图像；单图 10,032 次 GPU dispatch、42 种 kernel；固定种子三次独立进程 PNG 逐字节一致。**
+结论：**真实 GPU 全图执行完成：512² 冒烟、1024²/20 步、2048²/20 步均生成正确图像；一次服务会话内 10,032 次 GPU dispatch（含加载阶段）、42 种 kernel；固定种子三次独立进程 PNG 逐字节一致。**
 
 ---
 
@@ -17,7 +17,7 @@
 | GPU 分配 | 预算：weights 15.02 GiB + KV 625 MiB + arena 6.40 GiB | PASS |
 | 图构建 | `declare: 1397 ops, 1339 weights, 237 buffers, 2 KV groups` | PASS |
 | Kernel 选择 | 1397 ops 全部解析（补 768/1152 两行后 device band 未解析数 = 0） | PASS |
-| Kernel dispatch | 10,032 次/图（1024²/20 步），42 种 kernel | PASS |
+| Kernel dispatch | 10,032 次（服务启动→请求结束，含加载），42 种 kernel；请求内净计数见 `operator_dispatch_request_only.csv` | PASS |
 
 ## 2. 三张真实图像
 
@@ -35,7 +35,7 @@
 
 ## 3. Dispatch 轨迹
 
-证据：`evidence/W05/operator_dispatch.csv`（10,032 行，含 host_ns、queue、kernel、kernel object、grid、workgroup）。
+证据：`evidence/W05/operator_dispatch.csv` / `.jsonl`（10,031 条 dispatch，含 host_ns、queue、kernel、kernel object、grid、workgroup；覆盖服务启动到请求结束，因此包含加载阶段的拷贝）。请求内净计数另存 `operator_dispatch_request_only.csv`（脚本 06 生成）。
 
 Top kernel（1024²/20 步）：
 
