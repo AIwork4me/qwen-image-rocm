@@ -20,3 +20,8 @@
 `--mode preflight` 确认状态。TunableOp 结果无法公开清除，因此**不要**在同一
 进程里反复启用/回退。Health Check 的 `runtime/physical` 通过不代表 F0/XTX/
 16h/OCR/Human Review 通过。
+
+2.2.1 回退只解除本版拥有的链接；请先停止自己启动的 Worker，并使用与安装
+相同的 QIR21_INSTALL_DIR。不会自动终止外部 PID 或删除包目录。
+`ACTIVATION_ACCEPTED` 只代表启动激活回执，不是 HTTP/model readiness 或 GEMM
+命中。缺真实命中 trace 时 physical 不通过；运行态不可用需重新启动新 stock。

@@ -1,0 +1,65 @@
+{
+ "gate": "G02",
+ "status": "PASS",
+ "clean_room_install": true,
+ "default_off_after_install": true,
+ "stock_generation_verified": true,
+ "exact_worker_verified": true,
+ "combined_worker_verified": true,
+ "actual_gemm_dispatch_in_worker": {
+  "explicit_calls": 4609,
+  "default_calls": 614,
+  "solutions": [
+   -1140856068,
+   -1140856061
+  ],
+  "oracle_sha256": "90f304a6815f64becaaabf579b5dc128b83a229853849a68675821a44b3d87f2"
+ },
+ "actual_vae_dispatch_in_worker": {
+  "conv2d_hits": 189,
+  "fallbacks": 0
+ },
+ "pixel_identity": {
+  "stock_1024_s24": "71c5634a3d74a6532bacafde5d7e432e8f7f003b8cee47547b44337a71727254",
+  "gemm_1024_s24": "71c5634a3d74a6532bacafde5d7e432e8f7f003b8cee47547b44337a71727254",
+  "combined_1024_s24": "71c5634a3d74a6532bacafde5d7e432e8f7f003b8cee47547b44337a71727254",
+  "fresh_stock_after_taint": "71c5634a3d74a6532bacafde5d7e432e8f7f003b8cee47547b44337a71727254",
+  "post_rollback_plain_stock": "71c5634a3d74a6532bacafde5d7e432e8f7f003b8cee47547b44337a71727254"
+ },
+ "deployment_fault_matrix": {
+  "cases": 19,
+  "verdict": "PASS"
+ },
+ "activation_fault_matrix": {
+  "cases": 4,
+  "verdict": "PASS"
+ },
+ "lifecycle_matrix": {
+  "cases": 7,
+  "verdict": "PASS"
+ },
+ "rollback_verified": true,
+ "fresh_stock_recovery_verified": true,
+ "defects_found_and_fixed": [
+  "worker launcher left the ComfyUI child alive on SIGTERM; fixed with session isolation and signal handlers",
+  "the historical VAE self-test used uninitialised comfy.ops parameters (sometimes NaN); fixed in G01",
+  "fresh-prompt 512x512 generation is not pixel deterministic in this stack; numerical gates use frozen conditioning/latent"
+ ],
+ "evidence": [
+  "INSTALLATION_PHYSICAL_RECEIPTS.jsonl",
+  "DEPLOYMENT_FAULT_MATRIX.csv",
+  "WORKER_LIFECYCLE_PHYSICAL_RESULTS.jsonl",
+  "G02_DEPLOYMENT_MATRIX.json",
+  "G02_ACTIVATION_MATRIX.json",
+  "G02_LIFECYCLE_MATRIX.json",
+  "FRESH_WORKER_RECOVERY_REPORT.md",
+  "ROLLBACK_PHYSICAL_REPORT.md",
+  "POST_ROLLBACK_STOCK_RECEIPT.json"
+ ],
+ "limitations": [
+  "Read-only-directory installation was not executed because the container runs as root; root bypasses DAC write checks.",
+  "The launcher is a startup/owned-shutdown supervisor, not a continuous watchdog.",
+  "30-request mixed stability and 16h long window are not yet complete.",
+  "No product admission is claimed."
+ ]
+}

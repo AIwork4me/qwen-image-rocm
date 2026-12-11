@@ -39,9 +39,10 @@ QIR21_PYTHON=/path/to/comfyui/python scripts/install.sh /path/to/ComfyUI
 # GPU：环境 preflight（不启用）
 python scripts/health_check.py --mode preflight --out /tmp/qir21_preflight.json
 
-# Dedicated Worker
-QIR21_EXACT_GEMM=off QIR21_VAE_CONV2D=off python main.py --port 8188
-QIR21_EXACT_GEMM=on  QIR21_VAE_CONV2D=on  python main.py --port 8188
+# Dedicated Worker（设置相同 QIR21_INSTALL_DIR 后）
+python /opt/qir-kernel-2.1/scripts/worker.py /path/to/ComfyUI --mode stock
+# 停止前一进程后，GPU 重新验收时才启动 combined
+python /opt/qir-kernel-2.1/scripts/worker.py /path/to/ComfyUI --mode combined
 
 # 回退后必须重启 Worker
 scripts/rollback.sh /path/to/ComfyUI
@@ -53,3 +54,10 @@ scripts/rollback.sh /path/to/ComfyUI
 不现场 Autotune、不自动改生产默认、不把 W7900 Table 授权给 XTX、不覆盖用户
 文件、不删除用户缓存/其它节点。健康检查 `rc=0` 只代表当前模式通过，不代表
 产品资格。
+
+## 2.2.1 工程边界（待 GPU 重新验收）
+
+本版本为 CPU 工程候选。历史 W7900 数值/性能结果仅适用于原已测版本。
+安装使用新版本独立目录，不覆盖既有不同内容；停止旧 Worker 后先人工核实并移除
+旧 QIR 链接，旧包及用户文件保留。回退仅解除本版本拥有的链接，不杀外部 PID，
+不递归清理包目录。任何 GPU 行为改动需要重新物理验收；产品准入仍未建立。

@@ -12,36 +12,14 @@
 
 ## 推荐迁移步骤
 
-1. 停止产品 Worker；记录原启动命令和环境变量。
-2. 在 ComfyUI `custom_nodes/` 中找到 `qir20_exact_gemm`（目录或符号链接）。
-3. 不要直接删除；先改名备份，例如：
-   ```bash
-   mv custom_nodes/qir20_exact_gemm custom_nodes/qir20_exact_gemm.DISABLED
-   ```
-   如果是符号链接，删除链接本身，不要删除链接目标。
-4. 确认环境变量 `QIR20_EXACT_GEMM` 未设置或为 `off`。
-5. 安装 QIR2.1：
-   ```bash
-   QIR21_PYTHON=/path/to/comfyui/python scripts/install.sh /path/to/ComfyUI
-   ```
-6. 用 `--mode package`、`--mode preflight`、`--mode runtime` 分级验证；默认不启用
-   优化。
-7. 需要回退时：`scripts/rollback.sh /path/to/ComfyUI`，再把
-   `qir20_exact_gemm.DISABLED` 改回原名（由用户决定），重启 Worker。
+1. 停止原 Worker，记录启动参数。
+2. 将旧节点目录或符号链接移到 custom_nodes **之外**；不得仅在扫描目录内改名。
+3. unset QIR20_EXACT_GEMM，保持旧包和用户配置不变。
+4. 使用新的 QIR21_INSTALL_DIR 安装，不覆盖不同版本；发现旧 qir21_dispatch 链接时，
+   先由操作者核实原链接并将其移出扫描目录。
+5. 按 Quickstart 进行 package 检查；实际 GPU 重新验收通过后使用受控 Worker。
+6. 回退前停止本版 Worker；使用同一 QIR21_INSTALL_DIR 执行 rollback.sh，只移除本版
+   拥有的链接，必要时操作者恢复旧链接，再启动全新 Worker。
 
-## 仅限受控研究的共存
-
-设置 `QIR21_ALLOW_LEGACY_COEXIST=1` 只是绕过安装阻拦，不等于安全验证。必须在
-专用机器、专用 Worker 上逐项确认：
-- 2.0 节点没有自动启用；
-- 2.1 preflight 的 TunableOp 状态为 pristine；
-- 两者不同时写同一个结果缓存；
-- 回退路径明确。
-不得在客户生产 Worker 上使用共存模式。
-
-## 安装/回退资产边界
-
-- 安装包只管理 `QIR21_INSTALL_DIR` 与 `custom_nodes/qir21_dispatch` 链接；
-- 升级时旧受管文件备份到 `QIR21_INSTALL_DIR/.qir21_backup.*`；
-- 不删除用户模型、配置、其它节点、TunableOp 缓存；
-- `QIR21_PURGE=1` 才会删除包目录，且仍需用户显式设置。
+不允许自动共存、自动覆盖、递归 purge 或按外部 PID 文件停止进程。
+历史版本保留仅供追溯。

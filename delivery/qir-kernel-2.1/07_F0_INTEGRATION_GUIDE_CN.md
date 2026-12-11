@@ -13,11 +13,11 @@
    ```
 2. 启动**专用 Worker**（不要与其它模型/节点共享进程），先跑 Stock：
    ```bash
-   QIR21_EXACT_GEMM=off QIR21_VAE_CONV2D=off python main.py ...
+   python /opt/qir-kernel-2.1/scripts/worker.py /path/to/ComfyUI --mode stock
    ```
 3. 在专用 Worker 中启用：
    ```bash
-   QIR21_EXACT_GEMM=on QIR21_VAE_CONV2D=on python main.py ...
+   python /opt/qir-kernel-2.1/scripts/worker.py /path/to/ComfyUI --mode combined
    ```
 4. F0 必须提供与 B-REF 相同的冻结输入：BF16 权重、prompt、conditioning、
    seed、sampler、scheduler、sigmas、steps、分辨率、attention 路径。
@@ -51,3 +51,10 @@
 - 不得用 B-REF 收益替代 F0 收益；
 - 不得用 24 步外推 40 步；
 - 不得默认启用 Tiled VAE 或任何精度降级。
+
+## 2.2.1 工程边界（待 GPU 重新验收）
+
+本版本为 CPU 工程候选。历史 W7900 数值/性能结果仅适用于原已测版本。
+安装使用新版本独立目录，不覆盖既有不同内容；停止旧 Worker 后先人工核实并移除
+旧 QIR 链接，旧包及用户文件保留。回退仅解除本版本拥有的链接，不杀外部 PID，
+不递归清理包目录。任何 GPU 行为改动需要重新物理验收；产品准入仍未建立。

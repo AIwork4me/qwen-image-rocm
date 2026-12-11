@@ -1,0 +1,169 @@
+{
+ "experiment": "G01-dispatch-oracle-mutations",
+ "oracle_sha256": "1fe5dc84007f95c2d02086c393e50cc3e9bc6bb360b5467e90d2059a480367d5",
+ "results": [
+  {
+   "variant": "M01_real_table",
+   "status": "ESTABLISHED",
+   "reason": null,
+   "probe_status": "PROBE_COMPLETE",
+   "probe_reason": null,
+   "observed_solution_indices": [
+    -1140856068
+   ],
+   "observed_algorithms": [
+    1
+   ],
+   "checks": {
+    "qualified_calls": 1,
+    "qualified_explicit_hits": 1,
+    "unknown_calls": 1,
+    "unknown_stock_calls": 1,
+    "qualified_all_expected": true,
+    "unknown_all_stock": true,
+    "numerical_bitwise": true
+   },
+   "probe_rc": 0,
+   "trace_records": 11
+  },
+  {
+   "variant": "M02_table_loaded_but_stock_default",
+   "status": "REJECTED",
+   "reason": "explicit_solution_not_observed",
+   "probe_status": "PROBE_COMPLETE",
+   "probe_reason": null,
+   "observed_solution_indices": [
+    0
+   ],
+   "observed_algorithms": [
+    0
+   ],
+   "checks": {
+    "qualified_calls": 1,
+    "qualified_explicit_hits": 0,
+    "unknown_calls": 1,
+    "unknown_stock_calls": 1,
+    "qualified_all_expected": false,
+    "unknown_all_stock": true,
+    "numerical_bitwise": true
+   },
+   "probe_rc": 0,
+   "trace_records": 11
+  },
+  {
+   "variant": "M03_wrong_solution_id",
+   "status": "REJECTED",
+   "reason": "explicit_solution_not_observed",
+   "probe_status": "PROBE_COMPLETE",
+   "probe_reason": null,
+   "observed_solution_indices": [
+    -1140856061
+   ],
+   "observed_algorithms": [
+    1
+   ],
+   "checks": {
+    "qualified_calls": 1,
+    "qualified_explicit_hits": 0,
+    "unknown_calls": 1,
+    "unknown_stock_calls": 1,
+    "qualified_all_expected": false,
+    "unknown_all_stock": true,
+    "numerical_bitwise": false
+   },
+   "probe_rc": 0,
+   "trace_records": 7
+  },
+  {
+   "variant": "M04_validator_mismatch",
+   "status": "NOT_ESTABLISHED",
+   "reason": "probe_not_complete",
+   "probe_status": "ACTIVATION_FAILED",
+   "probe_reason": null,
+   "observed_solution_indices": null,
+   "observed_algorithms": null,
+   "checks": {},
+   "probe_rc": 9,
+   "trace_records": 4
+  },
+  {
+   "variant": "M05_missing_csv",
+   "status": "NOT_ESTABLISHED",
+   "reason": "probe_not_complete",
+   "probe_status": "ACTIVATION_FAILED",
+   "probe_reason": null,
+   "observed_solution_indices": null,
+   "observed_algorithms": null,
+   "checks": {},
+   "probe_rc": 9,
+   "trace_records": 4
+  },
+  {
+   "variant": "M06_empty_trace",
+   "status": "NOT_ESTABLISHED",
+   "reason": "trace_empty",
+   "checks": {}
+  },
+  {
+   "variant": "M07_missing_explicit_marker",
+   "status": "NOT_ESTABLISHED",
+   "reason": "trace_missing_explicit_marker",
+   "checks": {}
+  },
+  {
+   "variant": "M08_numeric_mismatch",
+   "status": "REJECTED",
+   "reason": "numerical_mismatch",
+   "checks": {
+    "qualified_calls": 1,
+    "qualified_explicit_hits": 1,
+    "unknown_calls": 1,
+    "unknown_stock_calls": 1,
+    "qualified_all_expected": true,
+    "unknown_all_stock": true,
+    "numerical_bitwise": false
+   }
+  },
+  {
+   "variant": "M09_stock_instead_of_explicit",
+   "status": "REJECTED",
+   "reason": "explicit_solution_not_observed",
+   "checks": {
+    "qualified_calls": 1,
+    "qualified_explicit_hits": 0,
+    "unknown_calls": 1,
+    "unknown_stock_calls": 1,
+    "qualified_all_expected": false,
+    "unknown_all_stock": true,
+    "numerical_bitwise": true
+   }
+  },
+  {
+   "variant": "M10_unknown_shape_not_stock",
+   "status": "REJECTED",
+   "reason": "unknown_shape_not_stock",
+   "checks": {
+    "qualified_calls": 1,
+    "qualified_explicit_hits": 1,
+    "unknown_calls": 1,
+    "unknown_stock_calls": 0,
+    "qualified_all_expected": true,
+    "unknown_all_stock": false,
+    "numerical_bitwise": true
+   }
+  }
+ ],
+ "accepted": true,
+ "rejected_controls": [
+  "M02_table_loaded_but_stock_default",
+  "M03_wrong_solution_id",
+  "M04_validator_mismatch",
+  "M05_missing_csv",
+  "M06_empty_trace",
+  "M07_missing_explicit_marker",
+  "M08_numeric_mismatch",
+  "M09_stock_instead_of_explicit",
+  "M10_unknown_shape_not_stock"
+ ],
+ "unexpected_passes": []
+}

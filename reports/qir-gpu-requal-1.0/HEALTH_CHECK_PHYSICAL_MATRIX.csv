@@ -1,0 +1,8 @@
+mode,exit_rc,result,package_integrity_valid,solution_table_loaded,numerical_selftest_passed,actual_gemm_dispatch_verified,actual_vae_dispatch_verified,gpu_detected,product_admission,failures
+package,0,PASS,True,,,,False,False,PRODUCT_ADMISSION_NOT_ESTABLISHED,
+preflight,0,PASS,True,,,,False,True,PRODUCT_ADMISSION_NOT_ESTABLISHED,
+runtime,0,PASS,True,True,True,,False,True,PRODUCT_ADMISSION_NOT_ESTABLISHED,
+physical,0,PASS,True,True,True,True,True,True,PRODUCT_ADMISSION_NOT_ESTABLISHED,
+off,0,PASS,True,,,,False,False,PRODUCT_ADMISSION_NOT_ESTABLISHED,
+off_forced,7,FAIL,True,,,,False,False,PRODUCT_ADMISSION_NOT_ESTABLISHED,runtime_tunableop_still_enabled;PYTORCH_TUNABLEOP_ENABLED_forces_stock_override
+physical_skipvae,8,FAIL,True,True,True,True,False,True,PRODUCT_ADMISSION_NOT_ESTABLISHED,physical_requires_vae

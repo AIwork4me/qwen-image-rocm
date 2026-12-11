@@ -1,0 +1,4 @@
+{"comfy": "/opt/work/ComfyUI_g02", "default": "OFF", "event": "install", "install_dir": "/opt/work/qir-install-g02", "result": "installed+linked"}
+{"comfy": "/opt/work/ComfyUI_g02", "default": "OFF", "event": "install", "install_dir": "/opt/work/qir-install-g02b", "result": "installed+linked after versioned migration"}
+{"comfy": "/opt/work/ComfyUI_g02", "event": "rollback", "install_dir": "/opt/work/qir-install-g02", "result": "link removed, package retained"}
+{"comfy": "/opt/work/ComfyUI_g02", "event": "reinstall", "install_dir": "/opt/work/qir-install-g02b", "result": "link restored"}

@@ -1,0 +1,56 @@
+{
+ "experiment": "G02-worker-lifecycle",
+ "install": "/opt/work/qir-install-g02b",
+ "verdict": "PASS",
+ "results": [
+  {
+   "case": "sigint_launcher",
+   "status": "PASS",
+   "launcher_rc": 130,
+   "child_pid": 122217,
+   "child_gone": true,
+   "needed_sigkill": false
+  },
+  {
+   "case": "sigterm_launcher",
+   "status": "PASS",
+   "launcher_rc": 130,
+   "child_pid": 122352,
+   "child_gone": true,
+   "needed_sigkill": false
+  },
+  {
+   "case": "startup_timeout",
+   "status": "PASS",
+   "launcher_rc": 78,
+   "needed_sigkill": false,
+   "tail": "Worker not admitted: QIR21 startup receipt not observed\n"
+  },
+  {
+   "case": "port_conflict",
+   "status": "PASS",
+   "launcher_rc": 1,
+   "tail": "\"selftest\": {}, \"state\": \"DISABLED\", \"timings_s\": {}, \"warnings\": []}, \"vae\": {\"calls_total\": 0, \"conv2d_hits\": 0, \"enabled\": false, \"fallback_conv3d\": 0, \"fallback_reasons\": [], \"install_target\": null, \"mode\": \"off\", \"platform\": {}, \"reason\": \"QIR21_VAE_CONV2D is off\", \"reason_code\": \"FLAG_OFF\", \"receipt_path\": null, \"state\": \"DISABLED\"}}\n\u001b[32m[INFO]\u001b[0m \nImport times for custom nodes:\n\u001b[32m[INFO]\u001b[0m    0.0 seconds: /opt/work/ComfyUI_g02/custom_nodes/websocket_image_save.py\n\u001b[32m[INFO]\u001b[0m    0.0 seconds: /opt/work/ComfyUI_g02/custom_nodes/qir21_lab\n\u001b[32m[INFO]\u001b[0m    0.0 seconds: /opt/work/ComfyUI_g02/custom_nodes/qir21_dispatch\n\u001b[32m[INFO]\u001b[0m \nQIR21 ACTIVATION_ACCEPTED {\"pid\": 122488, \"gemm_enabled\": false, \"vae_enabled\": false, \"tainted\": false, \"actual_dispatch\": \"NOT_OBSERVED\"}\n\u001b[32m[INFO]\u001b[0m Using RAM pressure cache.\n\u001b[32m[INFO]\u001b[0m ComfyUI is developed by Comfy Org. We also offer commercial products to deploy ComfyUI as scalable cloud endpoints. Visit platform.comfy.org/ascii for more information.\n\u001b[32m[INFO]\u001b[0m Starting server\n\n\u001b[1m\u001b[31m[ERROR]\u001b[0m Port 8222 is already in use on address 127.0.0.1. Please close the other application or use a different port with --port.\n"
+  },
+  {
+   "case": "existing_cache_conflict",
+   "status": "PASS",
+   "launcher_rc": 78,
+   "receipt": null,
+   "tail": "\u001b[32m[INFO]\u001b[0m AMD arch: gfx1100\n\u001b[32m[INFO]\u001b[0m ROCm version: (7, 2)\n\u001b[32m[INFO]\u001b[0m Set vram state to: NORMAL_VRAM\n\u001b[32m[INFO]\u001b[0m Device: cuda:0 AMD Radeon Graphics : native\n\u001b[32m[INFO]\u001b[0m Using async weight offloading with 2 streams\n\u001b[32m[INFO]\u001b[0m Enabled pinned memory 39936\n\u001b[32m[INFO]\u001b[0m Using pytorch attention\n\u001b[32m[INFO]\u001b[0m Python version: 3.12.3 (main, Mar 23 2026, 19:04:32) [GCC 13.3.0]\n\u001b[32m[INFO]\u001b[0m ComfyUI version: 0.43.0\n\u001b[32m[INFO]\u001b[0m comfy-aimdo version: 0.6.0\n\u001b[32m[INFO]\u001b[0m comfy-kitchen version: 0.2.40\n\u001b[32m[INFO]\u001b[0m comfyui-frontend-package version: 1.57.6\n\u001b[32m[INFO]\u001b[0m comfyui-workflow-templates version: 0.11.100\n\u001b[32m[INFO]\u001b[0m comfyui-embedded-docs version: 0.5.15\n\u001b[32m[INFO]\u001b[0m comfy-aimdo version: 0.6.0\n\u001b[32m[INFO]\u001b[0m comfy-kitchen version: 0.2.40\n\u001b[32m[INFO]\u001b[0m [Prompt Server] web root: /opt/venv/lib/python3.12/site-packages/comfyui_frontend_package/static\n\u001b[32m[INFO]\u001b[0m Asset seeder disabled\n\u001b[32m[INFO]\u001b[0m No OpenGL_accelerate module loaded: No module named 'OpenGL_accelerate'\n[qir21] WORKER_RETIRED: GEMM activation rejected or tainted; start a fresh stock worker\n"
+  },
+  {
+   "case": "external_tunableop_env",
+   "status": "PASS",
+   "launcher_rc": 78,
+   "tail": "Worker not admitted: external TunableOp configuration: PYTORCH_TUNABLEOP_ENABLED\n"
+  },
+  {
+   "case": "repeated_start",
+   "status": "PASS",
+   "second_rc": 1,
+   "first_child_gone": true,
+   "tail": "]\u001b[0m    0.0 seconds: /opt/work/ComfyUI_g02/custom_nodes/websocket_image_save.py\n\u001b[32m[INFO]\u001b[0m    0.0 seconds: /opt/work/ComfyUI_g02/custom_nodes/qir21_lab\n\u001b[32m[INFO]\u001b[0m    0.0 seconds: /opt/work/ComfyUI_g02/custom_nodes/qir21_dispatch\n\u001b[32m[INFO]\u001b[0m \nQIR21 ACTIVATION_ACCEPTED {\"pid\": 122887, \"gemm_enabled\": false, \"vae_enabled\": false, \"tainted\": false, \"actual_dispatch\": \"NOT_OBSERVED\"}\n\u001b[32m[INFO]\u001b[0m Using RAM pressure cache.\n\u001b[32m[INFO]\u001b[0m ComfyUI is developed by Comfy Org. We also offer commercial products to deploy ComfyUI as scalable cloud endpoints. Visit platform.comfy.org/ascii for more information.\n\u001b[32m[INFO]\u001b[0m Starting server\n\n\u001b[1m\u001b[31m[ERROR]\u001b[0m Port 8225 is already in use on address 127.0.0.1. Please close the other application or use a different port with --port.\n"
+  }
+ ]
+}

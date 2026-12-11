@@ -1,0 +1,51 @@
+{
+ "name": "g02_w00_1024_stock",
+ "mode": "stock",
+ "port": 8205,
+ "command": [
+  "/opt/venv/bin/python3",
+  "/opt/work/qir-install-g02/scripts/worker.py",
+  "/opt/work/ComfyUI_g02",
+  "--mode",
+  "stock",
+  "--port",
+  "8205",
+  "--startup-timeout",
+  "300"
+ ],
+ "started_at": 1796797118.2178147,
+ "startup_seconds": 5.402,
+ "launcher_running": true,
+ "activation_receipt": {
+  "pid": 113557,
+  "gemm_enabled": false,
+  "vae_enabled": false,
+  "tainted": false,
+  "actual_dispatch": "NOT_OBSERVED"
+ },
+ "http_ready_seconds": 0.003,
+ "generation": {
+  "prompt_id": "b25a1a2c-1fca-4842-ab81-d5c6ca49d991",
+  "seconds": 45.307,
+  "png_bytes": 1974402,
+  "png_sha256": "2c2a173aa8134017bc36c34bf630d5e27716cc7ddfc9307d675a15bd791a89af",
+  "width": 1024,
+  "height": 1024,
+  "steps": 24,
+  "seed": 42,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "cfg": 1.0
+ },
+ "qir21_log": [
+  "[qir21] exact_gemm enabled=False state=DISABLED code=FLAG_OFF csv=None\n",
+  "[qir21] vae_conv2d enabled=False state=DISABLED code=FLAG_OFF\n",
+  "[qir21] dispatch summary {\"gemm\": {\"csv_path\": null, \"csv_sha256\": null, \"enabled\": false, \"entries\": 0, \"fingerprint\": null, \"global_state_mutated\": false, \"mode\": \"off\", \"platform\": {}, \"preflight\": null, \"process_tainted\": false, \"profile_id\": null, \"reason\": \"QIR21_EXACT_GEMM is off\", \"reason_code\": \"FLAG_OFF\", \"selftest\": {}, \"state\": \"DISABLED\", \"timings_s\": {}, \"warnings\": []}, \"vae\": {\"calls_total\": 0, \"conv2d_hits\": 0, \"enabled\": false, \"fallback_conv3d\": 0, \"fallback_reasons\": [], \"install_target\": null, \"mode\": \"off\", \"platform\": {}, \"reason\": \"QIR21_VAE_CONV2D is off\", \"reason_code\": \"FLAG_OFF\", \"receipt_path\": null, \"state\": \"DISABLED\"}}\n"
+ ],
+ "stop": {
+  "launcher_pid": 113555,
+  "child_pid": 113557,
+  "launcher_exit": 130,
+  "child_gone": true
+ }
+}

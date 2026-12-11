@@ -1,0 +1,104 @@
+{
+ "mission": "QIR-GPU-REQUAL-1.0",
+ "collected_at": "2026-12-09T05:57:15.293016+00:00",
+ "hardware": {
+  "gpu_name": "AMD Radeon Graphics",
+  "gpu_uuid_torch": "32373032-6537-6630-6665-316530333530",
+  "gpu_unique_id_rocm_smi": "0x2702e7f0fe1e0350",
+  "pci_bdf_sysfs": "0000:03:00.0",
+  "torch_pci_bdf": 3,
+  "device_id": "0x744b",
+  "subsystem_id": "0x0e0c",
+  "gfx": "gfx1100",
+  "runtime_multiprocessor_count": 48,
+  "wgp_count": 48,
+  "vram_bytes": 51522830336,
+  "vbios": "113-D7070910-100",
+  "raw": "G00_RAW_ENVIRONMENT.json",
+  "pci_bdf": "0000:03:00.0",
+  "physical_cu_rocminfo": 96,
+  "torch_pci_bus_decimal": 3,
+  "note": "Host exposes 8 gfx1100 cards via DRM sysfs; ROCm container lease exposes one device at PCI 0000:03:00.0 (GPU[0])."
+ },
+ "software": {
+  "os": "Linux 6.8.0-79-generic",
+  "rocm_userspace": "7.2.4",
+  "hip_runtime": "7.2.53211",
+  "torch": "2.10.0+rocm7.2.4.git3d3aa833",
+  "torch_git": "3d3aa833db84eed6b7f5595cb5f162c2f78300a4",
+  "torch_rocblas": null,
+  "rocblas_version_string": "5.2.0.dabb6df2b9",
+  "hipblaslt_version_string": "100202-dabb6df2b9",
+  "miopen_version": null,
+  "comfyui_commit": "b5a432157de6b8884f81104cd02926adf4d597e4",
+  "comfyui_dir": "/opt/work/ComfyUI",
+  "python": "/opt/venv/bin/python3",
+  "python_version": "3.12.3 (main, Mar 23 2026, 19:04:32) [GCC 13.3.0]"
+ },
+ "models_sha256": {
+  "diffusion_models/qwen_image_2.1_bf16.safetensors": {
+   "sha256": "89f4158d066cc33906a199fca85634f766892dd78f49b6698dabf187ac86c4bc",
+   "bytes": 14230280616,
+   "expected_sha256": "89f4158d066cc33906a199fca85634f766892dd78f49b6698dabf187ac86c4bc",
+   "match": true
+  },
+  "vae/qwen_image_2.1_vae_bf16.safetensors": {
+   "sha256": "bb21f7473051e1ac368515dd3f2e15cd44d7a11748ee8823e1ddca3e4876b7c9",
+   "bytes": 675509688,
+   "expected_sha256": "bb21f7473051e1ac368515dd3f2e15cd44d7a11748ee8823e1ddca3e4876b7c9",
+   "match": true
+  },
+  "text_encoders/qwen3vl_8b_bf16.safetensors": {
+   "sha256": "68bdc82bc1b66851162ae656225e7e2068166b603db19bd5d5a3b90eb12669a9",
+   "bytes": 17534334616,
+   "expected_sha256": "68bdc82bc1b66851162ae656225e7e2068166b603db19bd5d5a3b90eb12669a9",
+   "match": true
+  }
+ },
+ "loaded_libraries": {
+  "/opt/rocm-7.2.4/lib/libhsa-runtime64.so.1.18.70204": {
+   "sha256": "b8cdfe93d343649a35c1daf73a0a3a6840f09379ebeee9be65670461ffea43f4",
+   "size": 4248144
+  },
+  "/opt/rocm-7.2.4/lib/libhipblaslt.so.1.2.70204": {
+   "sha256": "4c89a592944beafe388d21cd491c654820baba3d0c12d35fb8fe7020722bb950",
+   "size": 8753200
+  },
+  "/opt/rocm-7.2.4/lib/librocblas.so.5.2.70204": {
+   "sha256": "3f0e5b227d6cf340ac94b08c3061429064f58e18ef62c883bbb543248e1e814b",
+   "size": 55521280
+  },
+  "/opt/rocm-7.2.4/lib/libamdhip64.so.7.2.70204": {
+   "sha256": "f1043337461c8e54ee135e95fa979a7d0e4344676ad5b0554652f844f8f098ac",
+   "size": 27193296
+  },
+  "/opt/venv/lib/python3.12/site-packages/torch/lib/libc10_hip.so": {
+   "sha256": "e5d747a3b1ad15155a3d518d82d16a342b30e80149720e4fdab68dcf6e485241",
+   "size": 736856
+  },
+  "/opt/venv/lib/python3.12/site-packages/torch/lib/libtorch_hip.so": {
+   "sha256": "86c51eecd8617a228b0e00f08e7c3540fe2d2cbbb8be2168281db1b8c5a98c3a",
+   "size": 432569760
+  },
+  "/opt/venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so": {
+   "sha256": "251f90b2df1c949656599443debc3a8478b54fe6900a98671ac2129f49a614a2",
+   "size": 436608304
+  },
+  "/opt/venv/lib/python3.12/site-packages/torch/lib/libtorch_python.so": {
+   "sha256": "a26a56453b27357d49f6834c3899506572de374eb9390688b74b35e4e0d3f9b3",
+   "size": 31923656
+  },
+  "/opt/venv/lib/python3.12/site-packages/torch/lib/libtorch.so": {
+   "sha256": "46ce3ba955ca25c423b3a1e4d073866b564fb9a9b9e229c15776fe7f774e56ae",
+   "size": 28640
+  },
+  "/opt/venv/lib/python3.12/site-packages/torch/lib/libtorch_global_deps.so": {
+   "sha256": "4a8cfb2d6d5dd551cdda52a6d8150f2f61008054ae6ac71e6e3e91b827e72278",
+   "size": 15768
+  }
+ },
+ "notes": [
+  "Python packages were installed into /opt/venv to satisfy the pinned ComfyUI b5a4321 requirements; torch/ROCm libraries were not changed.",
+  "Model weights exist only in this ephemeral environment; identity is recorded by SHA256 and the public source repository."
+ ]
+}
