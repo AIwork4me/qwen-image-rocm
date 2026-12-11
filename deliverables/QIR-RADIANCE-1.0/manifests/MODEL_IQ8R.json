@@ -1,0 +1,17 @@
+{
+  "schema": "qir-radiance-model/1",
+  "name": "Qwen-Image 2.1 IQ8R",
+  "repository": "https://huggingface.co/StillDeadcode/radiance-qwen-image-2.1-iq8r",
+  "revision": "6f3ec954c804fa20a43c7219e4db83e66dd1cb77",
+  "last_modified": "2026-11-10T13:21:51Z",
+  "file": "qwen-image-2.1-iq8r.rad",
+  "bytes": 17324531712,
+  "sha256": "99656ced8317b6dcecddeee2c14c3400c80105cb894ac1e05aec94ca215a7dfb",
+  "hf_lfs_oid": "99656ced8317b6dcecddeee2c14c3400c80105cb894ac1e05aec94ca215a7dfb",
+  "format": "RAD2",
+  "architecture": "qwenimage21",
+  "quantization": "IQ8R (int8 codes, u8 per-row + bf16 per-256-K scales, FWHT128, W8A8)",
+  "license": "Qwen Research License (non-commercial)",
+  "local_path": "/home/rocm/qir/models/qwen-image-2.1-iq8r.rad",
+  "verified": true
+}

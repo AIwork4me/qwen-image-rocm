@@ -1,0 +1,20 @@
+# QIR-RADIANCE-1.1 frozen generation configuration (for reproduction)
+
+model: qwen-image-2.1-iq8r (RAD2 container, rev 6f3ec954)
+engine: radiance 2.9.0, backend aql (ROCr/HSA), device gfx1100
+server:
+  host: 127.0.0.1
+  port: 8000
+  log: info
+  radiance-home: <build>/radiance_home
+models:
+  qwen-image:
+    model: <path>/qwen-image-2.1-iq8r.rad
+    tp: 1
+request:
+  endpoint: POST /v1/images/generations
+  response_format: b64_json
+  size: 1024x1024 | 2048x2048
+  num_inference_steps: 20 | 40
+  seed: 42 (benchmarks), per-case seeds in the quality set
+  sampler/scheduler: engine defaults (frozen by the container)

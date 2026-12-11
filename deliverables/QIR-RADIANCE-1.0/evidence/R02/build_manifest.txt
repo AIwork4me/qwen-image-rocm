@@ -1,0 +1,17 @@
+source_commit=acd90986892f8c6da16342989a24fc4850191d2a
+source_version=2.9.0
+9eb98e4f83704a68e352a77e8b73b5355b9595ffcc446882071c4e33f76f1243  /home/rocm/qir/src/dl/radiance-2.9.0.tar.gz
+dd12e6c233dc49574afe66d64da219a309c8aab830b8ddcdc22dddf1fec7f475  build/bin/radiance
+2916f90dd2fa7beddf74941c92f1a8bc4d7fc94f661a9f09ea7da894cac1a9a0  build/bin/rad-info
+84a09f97f5dabea5870d37e5d1f4c0b8bd2c5ffb36ca92e940051fc4b9740db5  build/bin/r3d_selftest
+d5290928fbf32e97906c2a906043914f142fc004ee9bad44a47bdc3d6b2bf2be  build/radiance_home/kernels/libavx.so
+849d082b30c05f0d6101f2aa49fbdeaebba86e4a21f91aea74c8953e12e76269  build/radiance_home/kernels/libgeneric.so
+e89aec0ef67ef75e3c357c063ef40b6476812794e282330fddee92f9a884c0df  build/radiance_home/kernels/libr3d.so
+1bb50136c3001f92a80ec83aebbf18282d019a8459c9aa0879dd270fa6e1b94d  build/radiance_home/kernels/libref.so
+35fc4a1d6c9300438ed5f42e831da2b9b9f3da34f328aae6a72968b77e8843bb  build/radiance_home/architectures/qwenimage21.so
+336389232 build/bin/radiance
+52110800 build/radiance_home/kernels/libavx.so
+14850016 build/radiance_home/kernels/libgeneric.so
+46753864 build/radiance_home/kernels/libr3d.so
+15068032 build/radiance_home/kernels/libref.so
+2177112 build/radiance_home/architectures/qwenimage21.so

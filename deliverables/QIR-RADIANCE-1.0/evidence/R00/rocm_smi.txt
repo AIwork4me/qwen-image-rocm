@@ -1,0 +1,1 @@
+ERROR:root:Driver not initialized (amdgpu not found in modules)

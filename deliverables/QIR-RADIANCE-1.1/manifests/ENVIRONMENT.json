@@ -1,0 +1,19 @@
+schema: qir-radiance-1.1-environment/1
+captured: 2026-12-11 (Asia/Shanghai)
+host_os: Windows 11 10.0.26300.10248
+wsl: 3.0.5.0
+wsl_kernel: 6.18.58.1-microsoft-standard-WSL2
+distro: Ubuntu 24.04.3 LTS
+gpu: Radeon RX 7900 XTX (gfx1100, RDNA3, 96 CU, wave32)
+gpu_bdf: "0000:03:00.0"
+vram_mib: 24536
+windows_driver: 32.0.32029.2010 (2026-11-18)
+rocm: 7.2.4
+hip: 7.2.53211
+rocr: hsa-rocr 1.18.0.70204
+librocdxg: 1.2.2
+comgr: 3.0.0.70204
+device_nodes: { dxg: present, kfd: absent }
+required_env: { HSA_ENABLE_DXG_DETECTION: "1" }
+host_ram_gib: 15.50
+swap_gib: 4.00

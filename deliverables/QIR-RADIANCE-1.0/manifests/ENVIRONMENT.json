@@ -1,0 +1,25 @@
+{
+  "schema": "qir-radiance-environment/1",
+  "windows": {
+    "version": "10.0.26300",
+    "build": "26300.10248",
+    "wsl": "3.0.5.0",
+    "wsl_kernel": "6.18.58.1-1"
+  },
+  "ubuntu": "24.04.3 LTS",
+  "gpu": {
+    "name": "AMD Radeon RX 7900 XTX",
+    "gcn_arch": "gfx1100",
+    "pnp_id": "PCI\\VEN_1002&DEV_744C&SUBSYS_0E3B1002&REV_C8",
+    "driver_version": "32.0.32029.2010",
+    "driver_date": "2026-11-18",
+    "vram_mib": 24536,
+    "hsa_uuid": "GPU-06746517f66f915e"
+  },
+  "wsl_gpu_path": "B: ROCDXG / librocdxg 1.2.2",
+  "dev_nodes": {
+    "dxg": true,
+    "kfd": false
+  },
+  "no_hsa_override": true
+}

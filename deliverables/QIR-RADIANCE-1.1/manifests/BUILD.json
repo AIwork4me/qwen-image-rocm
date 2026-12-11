@@ -1,0 +1,19 @@
+schema: qir-radiance-1.1-build/1
+source: radiance-2.9.0 (upstream acd90986), tar sha256 9eb98e4f...
+branch: mission/qir-radiance-1.1-wsl2-runtime
+cmake: { build_type: RelWithDebInfo, gpu_targets: gfx1100, hip: ON, ffmpeg: ON }
+compiler: AMD clang 22.0.0git (roc-7.2.4)
+binaries:
+  radiance: { bytes: 337720240, backend: aql, device: gfx1100 }
+  libr3d.so: { bytes: 46762112, kernels: 246, fat_binaries: 80, targets: gfx1100 }
+  libgeneric.so: { bytes: 14850016, kernels: 316, fat_binaries: 59, targets: gfx1100 }
+patches:
+  - id: 0001
+    file: patches/0001-libr3d-register-attn-prefix-self.patch
+    purpose: register attn_prefix_self (carried from QIR-RADIANCE-1.0)
+  - id: 0002
+    file: patches/0002-aql-wsl2-rocr-backend.patch
+    purpose: AQL backend without /dev/kfd (WSL2/ROCDXG)
+  - id: 0003
+    file: patches/0003-libr3d-cross-platform-discovery-and-wide-attn.patch
+    purpose: cross-platform device discovery + attn_dense 768/1152 rows
