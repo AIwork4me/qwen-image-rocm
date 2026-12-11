@@ -107,4 +107,5 @@ ISA 证据：`v_wmma_i32_16x16x16_iu8` 1,200 条；kernel `r3dh_gemm_i8a8_tiled_
 
 - WSL2 可作为 Radiance 的**研究/演示**平台；产品准入需补 ComfyUI A/B、全量品质、长稳。
 - 上游建议拆 PR-A（设备发现）、PR-B（attention 注册）、PR-C/D（WSL2 运行时）分别评审。
+- 本轮 Draft PR：**#24** https://github.com/AIwork4me/qwen-image-rocm/pull/24（base main，head mission/qir-radiance-1.1-wsl2-runtime）。
 - 后续优化优先级：事件等待替代轮询 → 参数环预取 → copy 与 GEMM 重叠。

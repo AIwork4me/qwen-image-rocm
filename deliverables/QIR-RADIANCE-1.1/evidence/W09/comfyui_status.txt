@@ -1,0 +1,5 @@
+status: NOT_RUN
+reason: no ComfyUI installation on this host; installing one needs its own Python
+        environment and the same Qwen-Image 2.1 weights (IQ8R for a strict comparison).
+        Neither was present when this delivery was frozen.
+evidence: this file

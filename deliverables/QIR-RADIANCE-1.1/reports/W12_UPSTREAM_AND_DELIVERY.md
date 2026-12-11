@@ -19,7 +19,8 @@
 
 - 仓库：https://github.com/AIwork4me/qwen-image-rocm
 - 基线：`mission/qir-radiance-1.0-wsl2-gfx1100` @ `b0d6316`（保留，不改写）
-- 本轮分支：`mission/qir-radiance-1.1-wsl2-runtime`
+- 本轮分支：`mission/qir-radiance-1.1-wsl2-runtime`（HEAD `03ea9f1`）
+- **Draft PR #24**：https://github.com/AIwork4me/qwen-image-rocm/pull/24
 - 交付目录：`deliverables/QIR-RADIANCE-1.1/`
 - 未合并 main；未改写 1.0 分支历史。
 
@@ -55,3 +56,20 @@ QIR-RADIANCE-1.1/
 ## 5. 结论
 
 可复现的代码、补丁、证据与技术报告已交付；上游 PR 的具体拆分建议已给出，**本轮只提交研究分支，不擅自合并 main**。
+
+## 6. 一键脚本验证状态（真实执行）
+
+| 脚本 | 状态 | 证据 |
+|---|---|---|
+| 00_check_environment.sh | **PASS**（实跑） | 模型 SHA256 与清单一致 |
+| 01_probe_runtime_capabilities.sh | **PASS**（实跑） | probe6 1024/4096 线程正确；barrier packet PASS；G01 |
+| 02_build_radiance_wsl2.sh | 未重跑（构建已存在） | 构建由同一 cmake 配置完成；脚本语法与路径已核对 |
+| 03_validate_gpu_runtime.sh | **PASS**（实跑） | health resident；AQL backend 1 device |
+| 04_validate_plugins.sh | **PASS**（实跑） | 6 插件；libr3d 248 kernels / gfx1100 |
+| 05_generate_first_image.sh | **PASS**（实跑） | 18.22 s；PNG SHA256 `0ea863b8…` |
+| 06_verify_full_gpu_dispatch.sh | **PASS**（实跑） | 8,668 条请求内 dispatch |
+| 07_benchmark_radiance.sh | 等价脚本实跑 | 四格矩阵账本 |
+| 08_benchmark_comfyui.sh | **PASS**（实跑，输出 NOT_RUN） | evidence/W09/comfyui_status.txt |
+| 09_evaluate_quality.sh | 等价脚本实跑 | 4 张 1024² + 确定性 |
+| 10_stability_test.sh | 等价脚本实跑 | 8/8 成功 |
+| 11_generate_final_report.sh | **PASS**（实跑） | 性能表 + 证据索引 |
