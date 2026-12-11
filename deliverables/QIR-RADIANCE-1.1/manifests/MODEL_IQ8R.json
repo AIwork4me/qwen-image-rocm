@@ -1,0 +1,15 @@
+schema: qir-radiance-1.1-model/1
+model: qwen-image-2.1-iq8r
+path: /home/rocm/qir/models/qwen-image-2.1-iq8r.rad
+revision: 6f3ec954
+bytes: 17324531712
+sha256: 99656ced8317b6dcecddeee2c14c3400c80105cb894ac1e05aec94ca215a7dfb
+format: RAD2
+architecture: qwenimage21
+n_layers: 36
+n_embd: 4096
+n_head: 32
+n_head_kv: 8
+head_dim: 128
+vae: { base_dim: 96, decoder_base_dim: 144, dim_mult: [1,2,4,8,8], z_dim: 64, scale_factor_spatial: 16 }
+verified_by: rad-info + sha256sum (not re-downloaded)
