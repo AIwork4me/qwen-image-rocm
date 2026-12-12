@@ -1,6 +1,44 @@
-# S06 — Exact BF16 Attention（首轮：oracle + 后端能力矩阵，QIR-BF16-1.2）
+# S06 — Exact BF16 Attention（首轮：oracle + 后端矩阵 + A7 v1，QIR-BF16-1.2）
 
-**日期**: 2026-12-12　**实验**: E0005（受监督，research-8g 阶段）　**数据级**: D1
+**日期**: 2026-12-12　**实验**: E0005（oracle/探针）+ **E0007（A7 Triton FA v1 首验，rc=0）**　**数据级**: D1/D2-Shape
+
+## A7 Triton FA v1 首验结果（E0007，受监督 research-8g）
+
+**内核**：`research/attention_lab/triton_fa.py` —— 分块在线 softmax、fp32 统计（m_i/l_i）、bf16 QK/PV tl.dot（f32 累加）、无 Score 物化、非因果、D=128 constexpr。
+
+### 正确性（vs 分块精确 fp32 oracle）
+
+| Shape | rel_l2 | max_abs | NaN | 评级 |
+|---|---:|---:|---:|---|
+| 512×756 | 2.21e-3 | 1.28e-3 | 0 | 与 SDPA math bf16（1.66e-3）同量级 = BF16 P 舍入正常位置 |
+| **BDU1024cens 4096×4340** | **2.27e-3** | 5.46e-4 | 0 | 真实工作点通过 |
+
+### 性能（HIP Event n=20，最佳配置 BM128/BN64/nw8）
+
+| 工作点 | Q×KV | v1 p50 | std | 历史F0(NativeLinux) | v1/F0 |
+|---|---|---:|---:|---:|---:|
+| BDU1024 | 4096×4340 | **6.08ms** | 0.14 | 4.164ms | 0.69× |
+| UPL1920 | 8160×9001 | **24.51ms** | 1.55 | 17.278ms | 0.70× |
+| RLG2752 | 16512×18428 | **110.39ms** | 1.77 | 84.661ms | 0.77× |
+
+**注意**：F0 为孟总 Native Linux 历史数据（不同平台/栈），比值仅作量级参考，非公平 A/B（任务书 §5.3 红线）。WSL2 同机 A/B 留待 A1/A2 后端可得后执行。
+
+### Tile 配置消融（RLG2752）
+
+| BM×BN×warps | p50 | 相对 |
+|---|---:|---:|
+| **128×64×8** | **110.39ms** | 1.00×（最优） |
+| 128×128×8 | 162.74ms | 1.47× |
+| 64×128×4 | 315.59ms | 2.86× |
+
+→ RDNA3 上 BN64 显著优于 BN128（LDS/寄存器压力特性），warps=8 关键。
+
+### v1 → v2 优化方向（已排期）
+
+1. K 布局预转置（k^T 连续存储，消除 strided load）
+2. num_stages 提升（GPREV 式双缓冲，A04 迁移）
+3. Q 分块 L2 swizzle（head-pair 调度）
+4. 与 oracle 的逐行抽样验证扩展到 UPL/RLG（当前 BDU 全量）
 
 ## A 侧后端能力矩阵（当前环境实测/核查）
 
@@ -39,9 +77,8 @@ oracle 语义：fp32 统计（在线 max/sum）、fp32 PV 累加、bf16 输入�
 ## 裁决与下一步
 
 ```
-ATTENTION_CORRECTNESS_GATE = PARTIAL（oracle 与小 Shape PASS；真实后端对照 NOT_RUN）
-A7 计划：Triton FA（flash 风格 tile + fp32 统计 + bf16 QK/PV dot）
-  里程碑 1：BDU1024cens 上的正确性（vs oracle）+ 有界性
-  里程碑 2：RLG2752 全工作点（vs oracle 抽样行验证）
-  里程碑 3：性能对照（A0 小 Shape 外推无效，产品 F0 待 Native Linux）
+ATTENTION_CORRECTNESS_GATE = PARTIAL→改善（A7 v1 vs oracle 通过小 Shape + BDU 真实工作点；
+  UPL/RLG 逐行验证待扩）
+A7 v1 = 本机首个可合法执行全部真实工作点的 attention 后端（历史 math 路径 2.0–37.1GiB 物化全 REJECT）
+A7 v2 优化 + A5/A6（libr3d 10.2 重建）对照 = 下阶段
 ```

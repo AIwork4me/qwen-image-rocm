@@ -12,7 +12,7 @@ import torch
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-sys.path.insert(0, str(HERE.parents[1] / "workload_replay"))
+sys.path.insert(0, str(HERE.parent / "workload_replay"))
 import bench_common as bc
 from attn_reference import attn_chunked_ref, compare
 from triton_fa import triton_fa

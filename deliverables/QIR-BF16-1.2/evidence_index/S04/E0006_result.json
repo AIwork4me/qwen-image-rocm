@@ -1,0 +1,10 @@
+{
+ "exp": "E0006",
+ "action": "completed",
+ "rc": 0,
+ "wall_s": 567.9,
+ "vram_free_before_mib": 23409,
+ "vram_recovered": true,
+ "stdout_tail": "[E0006] backend=torch.mm + TunableOp=1 free=23409MiB\n  dit.ffn.gate_up.img 2752x1536 M16512xN24576xK4096: p50=34.355ms tflops_p50=96.76 (perf)\n  dit.ffn.down.img 2752x1536 M16512xN4096xK24576: p50=33.962ms tflops_p50=97.88 (perf)\n[E0006] DONE fails=0\n",
+ "stderr_tail": ""
+}
