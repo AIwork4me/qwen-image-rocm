@@ -48,12 +48,15 @@ def load_fa05():
     return _fa05_ext
 
 def run_fa05(q, k, v, H):
-    """operator: product layout (1,N,H*D) in/out, non-causal, D=128 -> Br=64 Bc=128."""
+    """operator: product layout (1,N,H*D) in/out, non-causal, D=128 -> Br=64 Bc=128.
+    ext.forward expects 4-D (B,N,H,D) with permute_NH=True; zero-copy views,
+    in-operator padding + output slicing; reshape back to product layout."""
     ext = load_fa05()
     B, Nq, HD = q.shape
     D = HD // H
-    ret = ext.forward(q, k, v, 64, 128, False, D ** -0.5, True)
-    return ret[0]
+    ret = ext.forward(q.view(B, Nq, H, D), k.view(B, -1, H, D), v.view(B, -1, H, D),
+                      64, 128, False, D ** -0.5, True)
+    return ret[0].reshape(B, Nq, HD)
 
 def run_fa05_kernel_only(qh, kh, vh):
     """head layout (1,H,L,D) contiguous; kernel + in-kernel pad/slice only."""

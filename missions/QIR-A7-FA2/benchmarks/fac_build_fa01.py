@@ -17,24 +17,25 @@ import torch.utils.cpp_extension  # noqa: F401
 
 HOME = Path.home()
 FA = HOME / "qir/a7_fa2/src/fa_tar"          # flash-attention 2.8.4 (tridao)
-CK = HOME / "qir/a7_fa2/src/ck_x"            # composable_kernel (develop)
+CK = HOME / "qir/a7_fa2/src/ck_min"          # minimal CK (codegen+fmha headers; include->rocm102)
 BUILD = HOME / "qir/a7_fa2/build/fa01"
 OUTDIR = FA / "build"                        # generate.py output_dir (repo convention)
 
-assert (CK / "example/ck_tile/01_fmha/generate.py").exists(), "CK source missing"
+FMHA_DIR = CK / "example/ck_tile/01_fmha"
+assert (FMHA_DIR / "generate.py").exists(), "CK source missing"
 
-# ---- 1. codegen (exactly the setup.py invocation) ----
+# ---- 1. codegen (exactly the setup.py invocation; cwd=01_fmha so `import codegen` resolves) ----
 targets = "gfx1100"
 optdim = os.environ.get("OPT_DIM", "128")
 t0 = time.time()
 for direction in ["fwd", "fwd_appendkv", "fwd_splitkv", "bwd"]:
-    subprocess.run([sys.executable, str(CK / "example/ck_tile/01_fmha/generate.py"),
+    subprocess.run([sys.executable, str(FMHA_DIR / "generate.py"),
                     "-d", direction, "--output_dir", str(OUTDIR), "--receipt", "2",
-                    "--optdim", optdim, "--targets", targets], check=True)
+                    "--optdim", optdim, "--targets", targets], check=True, cwd=str(FMHA_DIR))
 print("codegen done", round(time.time() - t0, 1), "s")
 
 # ---- 2. RDNA bf16 override detection (setup.py logic) ----
-cfg = (CK / "include/ck_tile/core/config.hpp").read_text()
+cfg = (Path.home() / "qir/bf16/rocm102/include/ck_tile/core/config.hpp").read_text()
 modes = set(re.findall(r"^#define\s+CK_TILE_FLOAT_TO_BFLOAT16_[A-Z0-9_]+\s+(\d+)\s*$", cfg, re.M))
 rdna_default = "5" if "5" in modes else "0"
 default_mode = os.environ.get("CK_TILE_FLOAT_TO_BFLOAT16_DEFAULT", "3")
@@ -68,7 +69,9 @@ for s in [str(FA / f"csrc/flash_attn_ck/{n}") for n in
 
 os.environ["PYTORCH_ROCM_ARCH"] = "gfx1100"
 BUILD.mkdir(parents=True, exist_ok=True)
-cc_flag = ["--offload-arch=gfx1100", "-DCK_CMAKE_GPU_TARGET_IDS=0x1100",
+cc_flag = ["--offload-arch=gfx1100",
+           "--rocm-device-lib-path=" + str(Path(torch.__file__).parent.parent / "_rocm_sdk_core/lib/llvm/amdgcn/bitcode"),
+           "-DCK_CMAKE_GPU_TARGET_IDS=0x1100",
            "-O3", "-std=c++20", "-Wno-unknown-warning-option", "-fbracket-depth=1024",
            "-DCK_TILE_FMHA_FWD_FAST_EXP2=1", "-fgpu-flush-denormals-to-zero",
            "-DCK_ENABLE_BF16", "-DCK_ENABLE_BF8", "-DCK_ENABLE_FP16", "-DCK_ENABLE_FP32",

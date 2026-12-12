@@ -1,0 +1,84 @@
+{
+ "schema": "qir-a7-fa2/workload-manifest/1",
+ "generated": "2026-12-12",
+ "source": "E0044 pilot corpus records (identical regeneration: seed 20261212, torch CPU Generator)",
+ "workpoints": [
+  {
+   "rec": "corpus",
+   "wp": "BDU1024",
+   "res": "1024x1024 (R1)",
+   "B": 1,
+   "H": 32,
+   "D": 128,
+   "Q": 4096,
+   "KV": 4340,
+   "dtype": "bf16",
+   "seed": 20261212,
+   "sha256": {
+    "q": "679f98475edaa2e11fde8a896e0e3d7e6b1350c45ffbb3770f241ff920127fdc",
+    "k": "319208dc5ad22014033f8150401fb5d727a630cab18b2bcf2075ee611707e69b",
+    "v": "0d39c5ee05911fd4cce9d21c0d343b66ad81e24e4ea3c6fcefd3c21d92f9978c"
+   },
+   "scale": 0.08838834764831843,
+   "ts": "2026-12-12T22:42:40+0800"
+  },
+  {
+   "rec": "corpus",
+   "wp": "UPL1920",
+   "res": "1920x1088 (R2)",
+   "B": 1,
+   "H": 32,
+   "D": 128,
+   "Q": 8160,
+   "KV": 9001,
+   "dtype": "bf16",
+   "seed": 20261212,
+   "sha256": {
+    "q": "45b68d2c09278ef17326f25657eed9f4e0f4cf14b140f8ed2f1e0bb44b045395",
+    "k": "0f92b20e4d3bc51852aef69c6384a41134ac27d4c012d1579636ccb0606b0dfe",
+    "v": "5a0d50bf8d6c418e853643f9692af698634c9f586f92c9d9dfce25e2be0b0f46"
+   },
+   "scale": 0.08838834764831843,
+   "ts": "2026-12-12T22:42:46+0800"
+  },
+  {
+   "rec": "corpus",
+   "wp": "BDAportrait",
+   "res": "2048x1536=1536x2048 tokens (R3)",
+   "B": 1,
+   "H": 32,
+   "D": 128,
+   "Q": 12288,
+   "KV": 12537,
+   "dtype": "bf16",
+   "seed": 20261212,
+   "sha256": {
+    "q": "3641cdca6bbf80e5ea51507d6211818ef539f89df7c1c25eff19e059f7a457e4",
+    "k": "54bfd163d93208f6da2edcd1a6505f5ae9331172ee68094738252b455e21b02a",
+    "v": "05a5f2f6386597cdd0d3a23861b7de80e5a7b55a52b27555988da6c7f9e5a3d9"
+   },
+   "scale": 0.08838834764831843,
+   "ts": "2026-12-12T22:42:55+0800"
+  },
+  {
+   "rec": "corpus",
+   "wp": "RLG2752",
+   "res": "2752x1536 (R4)",
+   "B": 1,
+   "H": 32,
+   "D": 128,
+   "Q": 16512,
+   "KV": 18428,
+   "dtype": "bf16",
+   "seed": 20261212,
+   "sha256": {
+    "q": "7058deac90e5f771ef71a32e08cf4036f220769d50ca68d933d159e8c2fc325e",
+    "k": "217a8d33e5e700e61da913ca1650392741adf09809f7ab87f3ef5a37ae34f98d",
+    "v": "da185e373fce05a34ddc61186df168522300682380b2f3dc5c25809a798a5b18"
+   },
+   "scale": 0.08838834764831843,
+   "ts": "2026-12-12T22:43:18+0800"
+  }
+ ],
+ "note": "BDU corpus records repeated across pilot reruns; deduped. Single canonical SHA per workpoint; identical across runs (deterministic regeneration)."
+}

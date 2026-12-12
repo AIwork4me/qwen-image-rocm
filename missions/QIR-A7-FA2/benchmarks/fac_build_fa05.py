@@ -78,8 +78,10 @@ q, k, v = q.to(dev), k.to(dev), v.to(dev)
 scale = D ** -0.5
 
 def run_fa05():
-    o = ext.forward(q, k, v, 64, 128, False, scale, True)  # Br=64 Bc=128 non-causal BNHD
-    return o[0]
+    B, Nq, HD = q.shape
+    ret = ext.forward(q.view(B, Nq, H, D), k.view(B, -1, H, D), v.view(B, -1, H, D),
+                      64, 128, False, scale, True)
+    return ret[0].reshape(B, Nq, HD)
 
 t0 = time.time()
 o1 = run_fa05()

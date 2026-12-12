@@ -28,6 +28,19 @@ from qaf_common import (WORKPOINTS, RES_MAP, materialize, sha256_t, run_a7,  # n
                         to_head_layout, numeric_report, bitwise_ratio, free_mib, ts)
 import fac_backends  # noqa: E402
 
+def fp32_ref_synced(qh, kh, vh):
+    """INCIDENT-001 mitigation: per-chunk sync wrapper around the frozen
+    chunked reference (untimed path; qaf_common.py itself untouched)."""
+    from attn_reference import attn_chunked_ref
+    B, H_, Q, D = qh.shape
+    _, _, KV, _ = kh.shape
+    out = torch.empty(B, H_, Q, D, dtype=torch.float32, device=qh.device)
+    for q0 in range(0, Q, 2048):
+        out[:, :, q0:q0 + 2048] = attn_chunked_ref(
+            qh[:, :, q0:q0 + 2048], kh, vh, kv_chunk=512)
+        torch.cuda.synchronize()  # E0036/E0037/INCIDENT-001 discipline
+    return out
+
 H = 32
 
 _fa02_gpu = None
@@ -38,15 +51,15 @@ def get_fa02():
     from flash_attn.flash_attn_interface import flash_attn_gpu  # noqa
     _fa02_gpu = flash_attn_gpu
     def run_fa02(q, k, v, Hh):
-        # product layout (1,N,H*D) -> (1,H,N,D) contiguous; kernel; back to product
+        # dao_ai fwd expects BSHD (B, seq, heads, dim) — the product layout
+        # (1,N,H*D) viewed 4-D is exactly that, zero-copy.
         B, Nq, HD = q.shape
         D = HD // Hh
-        qh = q.view(B, Nq, Hh, D).permute(0, 2, 1, 3).contiguous()
-        kh = k.view(B, -1, Hh, D).permute(0, 2, 1, 3).contiguous()
-        vh = v.view(B, -1, Hh, D).permute(0, 2, 1, 3).contiguous()
         out, _lse, _S, _rng = flash_attn_gpu.fwd(
-            qh, kh, vh, None, None, 0.0, D ** -0.5, False, -1, -1, 0.0, False)
-        return out.permute(0, 2, 1, 3).reshape(B, Nq, HD)
+            q.view(B, Nq, Hh, D).contiguous(), k.view(B, -1, Hh, D).contiguous(),
+            v.view(B, -1, Hh, D).contiguous(),
+            None, None, 0.0, D ** -0.5, False, -1, -1, 0.0, False)
+        return out.reshape(B, Nq, HD)
     return run_fa02
 
 def main():
@@ -86,7 +99,7 @@ def main():
                            "sha256": {"q": sha256_t(q), "k": sha256_t(k), "v": sha256_t(v)},
                            "scale": 1.0 / (D ** 0.5), "ts": ts()})
             # FA05/FA02 numerics vs independent fp32 reference (FAC17/19)
-            ref = fp32_ref_chunked(qh, kh, vh)
+            ref = fp32_ref_synced(qh, kh, vh)
             outs = {"a7_strict_T4": run_a7(qc, kc, vc, H, "T4"),
                     "a7_perf_T7": run_a7(qc, kc, vc, H, "T7"),
                     "fa05_rocwmma": fac_backends.run_fa05(qc, kc, vc, H)}
@@ -140,7 +153,9 @@ def main():
         if FA02_OK:
             def fa02_kernel_only():
                 out, _lse, _S, _rng = _fa02_gpu.fwd(
-                    qh, kh, vh, None, None, 0.0, D ** -0.5, False, -1, -1, 0.0, False)
+                    qc.view(1, Q, H, D).contiguous(), kc.view(1, -1, H, D).contiguous(),
+                    vh_bshd := vc.view(1, -1, H, D).contiguous(),
+                    None, None, 0.0, D ** -0.5, False, -1, -1, 0.0, False)
                 return out
             samples = bench(fa02_kernel_only, warmup=a.warmup, iters=a.iters)
             append(a.out, {"rec": "perf_kernel_only", "mode": a.mode, "proc": a.proc_id, "wp": wp,
