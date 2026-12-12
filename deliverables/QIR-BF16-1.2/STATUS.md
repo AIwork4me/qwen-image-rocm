@@ -1,6 +1,7 @@
 # MISSION QIR-BF16-1.2 状态账本
 
 - 分支：`mission/qir-bf16-1.2-memory-bounded`（基于 `216ffa6` = QIR-BF16-1.1 HEAD）
+- **Draft PR：https://github.com/AIwork4me/qwen-image-rocm/pull/26**（继承 PR #25 → 1.1 → 本任务）
 - 平台：WSL2 Ubuntu 24.04.3 + RX 7900 XTX (gfx1100, 24536 MiB) + ROCm 10.2（venv wheel 栈）
 - 启动：2026-12-12 11:20 (+08:00)
 
