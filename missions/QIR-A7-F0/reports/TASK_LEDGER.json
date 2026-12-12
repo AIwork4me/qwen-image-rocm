@@ -148,7 +148,7 @@
   },
   "QAF33": {
    "status": "PASS",
-   "evidence": "missions/QIR-A7-F0 tree complete + raw_results + SHA256SUMS + statistics + delivery"
+   "evidence": "committed tree missions/QIR-A7-F0 (98 files) + ledger mirror + guard-regression JSON; raw_results SHA256SUMS in-repo"
   },
   "QAF34": {
    "status": "PASS",
@@ -156,7 +156,7 @@
   },
   "QAF35": {
    "status": "PASS",
-   "evidence": "git commit + push + remote HEAD verification (fill at close)"
+   "evidence": "commit 675e424 pushed; ls-remote verified == local HEAD; incremental bundle backups/QIR-A7-F0/mission_increment.bundle (partial-clone-safe range); machine clean (0 GPU procs, free 24341MiB, breaker clear, zero new HW events)"
   }
  }
 }
