@@ -15,9 +15,9 @@
 | S00 GPU 健康冒烟 | **PASS** | E0001/E0002 受监督执行；gfx1100 ISA BF16 数据通路证据 |
 | S02 Radiance 普查 | **PASS** | 2.9.0 = 上游最新（2026-12-10）；BF16 普查 + 转移矩阵（40+ 项 T1-T4 裁决，全部 NOT_RUN 待真机） |
 | S03 Replay Harness | **PASS** | V2 Registry（7 画幅×11 角色×5 工作点）+ bench_common + capture 工具；D2 级 |
-| S04 GEMM 库对照 | **IN_PROGRESS** | E0003 G0 完成（94–100 TFLOPS 大 Shape）；E0004 G4 TunableOp 进行中（4096³ +12.2% 初步） |
-| S06 Attention | IN_PROGRESS | oracle（分块精确）+ 探针就绪（E0005 待 GPU）；环境缺合法生产级后端（A2/A3 缺 wheel）= 待办 |
-| S05/S07–S12 | NOT_RUN | |
+| S04 GEMM 库对照 | **首轮完成** | E0003 G0（9 Shape，94–100 TFLOPS）+ E0004/E0006 G4 TunableOp（全 9 Shape；方阵 +12.2%/deep-K +7.5%/RLG-to_q +6.0%，大矩形无收益）；热启动调优路径验证；G1–G3/G5–G8 待后续批次 |
+| S06 Attention | **首轮完成** | E0005 oracle 验证 + 四工作点物化量化（2.0–37.1GiB math 全 REJECT）；**E0007 A7 Triton FA v1 PASS**（正确性含真实工作点；性能 BDU 6.1/UPL 24.5/RLG 110.4ms；BN64 消融 1.47×） |
+| S05/S07–S12 | NOT_RUN | A7 v2 优化、libr3d 10.2 重建、融合链为下阶段 |
 
 ## 门禁
 
