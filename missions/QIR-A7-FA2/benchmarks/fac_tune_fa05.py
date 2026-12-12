@@ -33,7 +33,9 @@ for sname, (Q, KV) in SHAPES.items():
     OUT["results"][sname] = {}
     for Br, Bc in CONFIGS:
         def run():
-            return ext.forward(q, k, v, Br, Bc, False, 128 ** -0.5, True)[0]
+            Q_, KV_ = q.shape[1], k.shape[1]
+            return ext.forward(q.view(1, Q_, H, 128), k.view(1, KV_, H, 128), v.view(1, KV_, H, 128),
+                               Br, Bc, False, 128 ** -0.5, True)[0]
         try:
             o = run(); torch.cuda.synchronize()
             finite = bool(torch.isfinite(o).all().item())

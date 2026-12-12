@@ -1,0 +1,56 @@
+{
+ "torch": "2.14.0+rocm10.2.0",
+ "hip": "7.17.26434",
+ "libaotriton_v2.so": {
+  "size_mib": 30.1,
+  "gfx_token_counts": {
+   "gfx1250": 7,
+   "gfx1100": 1,
+   "gfx1101": 1,
+   "gfx1102": 1,
+   "gfx1103": 1,
+   "gfx1150": 1,
+   "gfx1151": 1,
+   "gfx1152": 1,
+   "gfx1153": 1,
+   "gfx1200": 1,
+   "gfx1201": 1
+  },
+  "elf_magic_count": 1,
+  "gfx1100_contexts": [
+   "2TritonKernel13direct_invokeESt17basic_string_viewIcSt11char_traitsIcEES4_S4_S4_4dim3S5_PvmP12ihipStream_tEUlvE_.gfx90a.gfx1100.gfx1101.gfx1102.gfx1103.gfx1150.gfx1151.gfx1152.gfx1153.gfx1200.gfx1201.gfx1250....N8aotriton15DummyClassifierILNS_3Gpu",
+   "ernel13direct_invokeESt17basic_string_viewIcSt11char_traitsIcEES4_S4_S4_4dim3S5_PvmP12ihipStream_tEUlvE_.gfx90a.gfx1100.gfx1101.gfx1102.gfx1103.gfx1150.gfx1151.gfx1152.gfx1153.gfx1200.gfx1201.gfx1250....N8aotriton15DummyClassifierILNS_3GpuE1760092",
+   "irect_invokeESt17basic_string_viewIcSt11char_traitsIcEES4_S4_S4_4dim3S5_PvmP12ihipStream_tEUlvE_.gfx90a.gfx1100.gfx1101.gfx1102.gfx1103.gfx1150.gfx1151.gfx1152.gfx1153.gfx1200.gfx1201.gfx1250....N8aotriton15DummyClassifierILNS_3GpuE17600927629312E",
+   "vokeESt17basic_string_viewIcSt11char_traitsIcEES4_S4_S4_4dim3S5_PvmP12ihipStream_tEUlvE_.gfx90a.gfx1100.gfx1101.gfx1102.gfx1103.gfx1150.gfx1151.gfx1152.gfx1153.gfx1200.gfx1201.gfx1250....N8aotriton15DummyClassifierILNS_3GpuE17600927629312EEE......"
+  ]
+ },
+ "libtorch_hip.so": {
+  "size_mib": 162.4,
+  "gfx_token_counts": {
+   "gfx1250": 13,
+   "gfx1100": 3,
+   "gfx1201": 2,
+   "gfx1101": 1,
+   "gfx1103": 1,
+   "gfx1200": 1,
+   "gfx1150": 1,
+   "gfx1151": 1,
+   "gfx1010": 1,
+   "gfx1011": 1,
+   "gfx1012": 1,
+   "gfx1030": 1,
+   "gfx1102": 1,
+   "gfx1152": 1,
+   "gfx1153": 1
+  },
+  "elf_magic_count": 281,
+  "gfx1100_contexts": [
+   "ionCuDNN.versionRuntimeCuDNN.versionCuDNNFrontend.versionCUDART.batchnormMinEpsilonCuDNN.getDeviceFromPtr.gfx90a.gfx942.gfx1100.gfx1101.gfx1103.gfx1200.gfx1201.gfx908.gfx950.gfx1150.gfx1151.gfx1250.load_nvrtc.showConfig.  - HIP Runtime .  - MIOpen",
+   ".versionRuntimeCuDNN.versionCuDNNFrontend.versionCUDART.batchnormMinEpsilonCuDNN.getDeviceFromPtr.gfx90a.gfx942.gfx1100.gfx1101.gfx1103.gfx1200.gfx1201.gfx908.gfx950.gfx1150.gfx1151.gfx1250.load_nvrtc.showConfig.  - HIP Runtime .  - MIOpen ._hasPr",
+   "RuntimeCuDNN.versionCuDNNFrontend.versionCUDART.batchnormMinEpsilonCuDNN.getDeviceFromPtr.gfx90a.gfx942.gfx1100.gfx1101.gfx1103.gfx1200.gfx1201.gfx908.gfx950.gfx1150.gfx1151.gfx1250.load_nvrtc.showConfig.  - HIP Runtime .  - MIOpen ._hasPrimaryCon",
+   "r_of_blocks: .current_radix_bit: .radix_sort_block_sort_kernel. ms.gfx803.gfx900.gfx906.gfx1010.gfx1011.gfx1012.gfx1030.gfx1102.gfx1152.gfx1153.gfx1250_strict.MI455X.MI350X.MI325X.MI308X.MI300A.MI300X.MI210.MI100.RX 9060.RX 9070.V620.RX 7900.RX 69",
+   "guous.[AOTriton] Accelerated SDPA only supports MI200/MI300X/Navi31 GPUs (gfx90a:sramecc+:xnack-/gfx942:sramecc+:xnack-/gfx1100).Out.encoded_softmax.seqinfo_q0.seqinfo_k0.This operator should be overridden in python before use.Expected self.is_con",
+   " _efficient_attention_forward.[AOTriton] Accelerated SDPA only supports MI200/MI300X/7900XTX/9070XT GPUs (gfx90a/gfx942/gfx1100/gfx1201).Memory Efficient attention defaults to a non-deterministic algorithm. .dout.dk.dv.dq.delta.dq_acc._scaled_dot_"
+  ]
+ }
+}

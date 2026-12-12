@@ -60,7 +60,7 @@ def agg(recs, rec_type):
         s = r.get("samples")
         if s is None:
             continue
-        samples[r["wp"]][r["impl"]][r.get("proc", 0)] = s
+        samples[r["wp"]][r.get("impl") or r.get("variant")][r.get("proc", 0)] = s
     out = {}
     for wp, impls in samples.items():
         out[wp] = {}
@@ -102,12 +102,13 @@ def main():
            "operator_kernel_only": agg(recs, "perf_kernel_only"),
            "block": agg(recs, "block_perf"),
            "attn_subgraph": agg(recs, "attn_subgraph_perf")}
-    # headline: A7 speedup vs each competitor (competitor/A7 ratio, >1 = A7 faster)
-    comp = [c for c in ["fa02_triton_amd", "fa05_rocwmma", "fa01_ck", "fa03_sdpa"]
+    # headline: A7 speedup vs each competitor (Speedup = FA_latency / A7_latency,
+    # mission definition; >1 = A7 faster). pairwise(a=denominator, b=numerator).
+    comp = [c for c in ["fa02_triton_amd", "fa05_rocwmma", "fa02", "fa05"]
             if any(c in impls for impls in rep["operator"].values())]
     for a7 in ["a7_strict_T4", "a7_perf_T7"]:
         for c in comp:
-            r = pairwise(rep["operator"], c, a7)
+            r = pairwise(rep["operator"], a7, c)
             if r:
                 sec = rep.setdefault("a7_speedup", {})[f"{a7}_vs_{c}"] = r
                 for wp, e in r.items():

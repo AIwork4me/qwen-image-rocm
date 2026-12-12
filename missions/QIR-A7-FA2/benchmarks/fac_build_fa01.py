@@ -17,7 +17,7 @@ import torch.utils.cpp_extension  # noqa: F401
 
 HOME = Path.home()
 FA = HOME / "qir/a7_fa2/src/fa_tar"          # flash-attention 2.8.4 (tridao)
-CK = HOME / "qir/a7_fa2/src/ck_min"          # minimal CK (codegen+fmha headers; include->rocm102)
+CK = HOME / "qir/a7_fa2/src/ck_x2"           # composable_kernel develop (full coherent tree)
 BUILD = HOME / "qir/a7_fa2/build/fa01"
 OUTDIR = FA / "build"                        # generate.py output_dir (repo convention)
 
@@ -35,7 +35,7 @@ for direction in ["fwd", "fwd_appendkv", "fwd_splitkv", "bwd"]:
 print("codegen done", round(time.time() - t0, 1), "s")
 
 # ---- 2. RDNA bf16 override detection (setup.py logic) ----
-cfg = (Path.home() / "qir/bf16/rocm102/include/ck_tile/core/config.hpp").read_text()
+cfg = (CK / "include/ck_tile/core/config.hpp").read_text()
 modes = set(re.findall(r"^#define\s+CK_TILE_FLOAT_TO_BFLOAT16_[A-Z0-9_]+\s+(\d+)\s*$", cfg, re.M))
 rdna_default = "5" if "5" in modes else "0"
 default_mode = os.environ.get("CK_TILE_FLOAT_TO_BFLOAT16_DEFAULT", "3")
@@ -91,7 +91,8 @@ ext = torch.utils.cpp_extension.load(
     extra_cflags=["-O3", "-std=c++20", "-DCK_CMAKE_GPU_TARGET_IDS=0x1100",
                   "-DCK_TILE_FMHA_FWD_FAST_EXP2=1", "-D__HIP_PLATFORM_HCC__=1"],
     extra_include_paths=[str(CK / "include"), str(CK / "library/include"),
-                         str(CK / "example/ck_tile/01_fmha")],
+                         str(CK / "example/ck_tile/01_fmha"),
+                         str(HOME / "qir/a7_fa2/inc_extra")],  # thrust shim (torch complex.h)
     build_directory=str(BUILD), verbose=True)
 print(json.dumps({"build_s": round(time.time() - t0, 1), "n_sources": len(sources),
                   "rdna_bf16": rdna_default, "status": "OK"}, indent=1))

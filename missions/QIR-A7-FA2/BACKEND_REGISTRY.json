@@ -3,9 +3,9 @@
  "updated": "2026-12-12T21:30+08:00",
  "competitors": {
   "FA01_ROCM_FA2_CK": {
-   "source": "https://github.com/ROCm/flash-attention (tridao branch, fork of Dao-AILab)",
-   "status": "IN_PROGRESS",
-   "notes": "no prebuilt ROCm wheels on releases (v2.8.4.1-cktile assets empty); source acquisition via api.github.com tarball; CK backend build requires composable_kernel — bounded attempt pending"
+   "source": "https://github.com/ROCm/flash-attention (tridao branch, fork of Dao-AILab) 2.8.4",
+   "status": "BUILD_BLOCKED",
+   "notes": "genuine official-path attempt: full source via api tarball; composable_kernel develop (105MB) obtained; OFFICIAL CODEGEN SUCCEEDED for gfx1100 (fmha_*_gfx11* with RDNA bf16 override) and 60+ objects compiled; blocked at host-side ATen cuda-compat header layer (cusparse et al.) absent from pip-wheel ROCm SDK; 5 root-cause rounds + 90-min budget exhausted -> per charter this is NOT a performance result. Full record: incident_reports/FA01_BUILD_BLOCKED_RECORD.md"
   },
   "FA02_OFFICIAL_TRITON_AITER": {
    "source": "Dao-AILab/ROCm flash-attention 2.8.4 (tridao) triton backend + ROCm/aiter @d03934f6 dao_ai kernels",
@@ -35,8 +35,9 @@
   },
   "FA05_RDNA3_ROCWMMA": {
    "source": "https://github.com/Repeerc/flash-attention-v2-RDNA3-minimal @ 76d4433 (Apache-2.0)",
-   "status": "IN_PROGRESS_BUILD",
-   "notes": "rocWMMA 16x16x16 bf16 WMMA FA2 fwd, gfx1100-native (96CU persistent grid), arbitrary N/N_kv, non-causal OK, explicit scale, in-operator padding+slicing; rocWMMA headers from ROCm/rocWMMA@HEAD; compile with venv-matched ROCm SDK (rocm10.2) + --rocm-device-lib-path fix"
+   "status": "QUALIFIED_FOR_PERF_NUMERICAL_FAIL",
+   "evidence": "E0041 build+smoke OK (BDU 9.23ms deterministic 0 NaN); E0044 full numerics: rel_l2 1.28-1.78e-2 vs frozen gate 0.01, beyond-1ulp-rms-floor 41-55% -> NUMERICAL_FAIL (barred from qualified championship); E0043 dispatch verified (gfx1100 code object in .so); Track P: 1.9-2.1x behind A7; E0060 tuned sweep best Br128/Bc128 (+1.6-7%) does not alter ranking",
+   "build_chain": "venv hipcc (rocm10.2) + --rocm-device-lib-path + -U__HIP_NO_HALF_CONVERSIONS__ + rocWMMA@97562d3 with host-pass block-dim guard patch (compatibility_patches/fa05_rocwmma_compat) + minimal thrust shim (compatibility_patches/fa05_thrust_shim)"
   },
   "A7_STRICT": {"variant": "T4", "sha256": "08cbae70bb1fd26f14c86b7659563746a4b76b705762b17e0afc8a4a4b496d09", "status": "FROZEN"},
   "A7_PERF": {"variant": "T7", "sha256": "08cbae70bb1fd26f14c86b7659563746a4b76b705762b17e0afc8a4a4b496d09", "status": "FROZEN"},

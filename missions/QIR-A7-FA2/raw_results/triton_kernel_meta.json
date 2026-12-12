@@ -1,0 +1,53 @@
+{
+ "cache_dir": "/home/rocm/qir/a7_fa2/triton_cache",
+ "kernels": [
+  {
+   "kernel": "attn_fwd",
+   "target": "{'backend': 'hip', 'arch': 'gfx1100', 'warp_size': 32}",
+   "num_warps": 8,
+   "num_stages": 1,
+   "shared": 32768,
+   "hash": "HPOVNOIGD6JYIIZG",
+   "hsaco_vgprs": [],
+   "hsaco_sgprs": [],
+   "hsaco_size": 31992,
+   "target_confirmed": "gfx1100"
+  },
+  {
+   "kernel": "attn_fwd",
+   "target": "{'backend': 'hip', 'arch': 'gfx1100', 'warp_size': 32}",
+   "num_warps": 8,
+   "num_stages": 1,
+   "shared": 32768,
+   "hash": "2QV2CZDGSVKUQELU",
+   "hsaco_vgprs": [],
+   "hsaco_sgprs": [],
+   "hsaco_size": 31944,
+   "target_confirmed": "gfx1100"
+  },
+  {
+   "kernel": "attn_fwd",
+   "target": "{'backend': 'hip', 'arch': 'gfx1100', 'warp_size': 32}",
+   "num_warps": 8,
+   "num_stages": 1,
+   "shared": 32768,
+   "hash": "RMPDWOSHYX7SGSNT",
+   "hsaco_vgprs": [],
+   "hsaco_sgprs": [],
+   "hsaco_size": 30992,
+   "target_confirmed": "gfx1100"
+  },
+  {
+   "kernel": "attn_fwd",
+   "target": "{'backend': 'hip', 'arch': 'gfx1100', 'warp_size': 32}",
+   "num_warps": 8,
+   "num_stages": 1,
+   "shared": 32768,
+   "hash": "DYB6NXKS25WXN37B",
+   "hsaco_vgprs": [],
+   "hsaco_sgprs": [],
+   "hsaco_size": 31280,
+   "target_confirmed": "gfx1100"
+  }
+ ]
+}

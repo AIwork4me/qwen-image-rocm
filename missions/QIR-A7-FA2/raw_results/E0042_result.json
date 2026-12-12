@@ -1,0 +1,10 @@
+{
+ "exp": "E0042",
+ "action": "completed",
+ "rc": 0,
+ "wall_s": 8.3,
+ "vram_free_before_mib": 23817,
+ "vram_recovered": true,
+ "stdout_tail": "{\n \"ts\": \"2026-12-12T21:43:43+0800\",\n \"flash_attn\": \"2.8.4\",\n \"gpu_module\": \"aiter.ops.triton._triton_kernels.attention.dao_ai.interface_v2\",\n \"shape\": {\n  \"B\": 1,\n  \"H\": 32,\n  \"D\": 128,\n  \"Q\": 4096,\n  \"KV\": 4340,\n  \"layout\": \"bshd\"\n },\n \"first_run_s\": 2.97,\n \"out_dtype\": \"torch.bfloat16\",\n \"out_shape\": [\n  1,\n  4096,\n  32,\n  128\n ],\n \"deterministic_bitwise\": true,\n \"rel_l2\": 0.002274288795888424,\n \"max_abs\": 0.0005425363779067993,\n \"cosine\": 0.01202331017702818,\n \"nan_inf\": 0,\n \"timing_ms_bdu_operator\": {\n  \"n\": 30,\n  \"p50\": 4.1844,\n  \"mean\": 4.1834,\n  \"std\": 0.0635,\n  \"cv\": 0.01518,\n  \"min\": 4.0492,\n  \"p90\": 4.2493,\n  \"p95\": 4.2878,\n  \"max\": 4.328531,\n  \"samples\": [\n   4.1542,\n   4.1706,\n   4.211,\n   4.1939,\n   4.2205,\n   4.2878,\n   4.2493,\n   4.2107,\n   4.1646,\n   4.2083,\n   4.1844,\n   4.2792,\n   4.3285,\n   4.1217,\n   4.1783,\n   4.243,\n   4.2205,\n   4.1217,\n   4.1373,\n   4.1934,\n   4.2309,\n   4.1736,\n   4.0711,\n   4.0492,\n   4.1388,\n   4.0932,\n   4.2463,\n   4.1753,\n   4.1445,\n   4.0989\n  ]\n },\n \"upl_smoke\": {\n  \"rel_l2\": 0.002297821454703808,\n  \"nan_inf\": 0\n },\n \"free_mib_end\": 23387.0\n}\n",
+ "stderr_tail": "/home/rocm/qir/a7_fa2/fa2_site/flash_attn/flash_attn_interface.py:17: UserWarning: flash_attn_2_cuda (which has ROCm/HIP kernels) not found, falling back to Triton implementation\n  warnings.warn(\"flash_attn_2_cuda (which has ROCm/HIP kernels) not found, falling back to Triton implementation\")\n"
+}

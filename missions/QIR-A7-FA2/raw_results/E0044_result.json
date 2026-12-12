@@ -1,0 +1,10 @@
+{
+ "exp": "E0044",
+ "action": "completed",
+ "rc": 0,
+ "wall_s": 79.1,
+ "vram_free_before_mib": 23672,
+ "vram_recovered": true,
+ "stdout_tail": "OPERATOR_RUN_OK pilot 0\n",
+ "stderr_tail": "/home/rocm/qir/a7_fa2/fa2_site/flash_attn/flash_attn_interface.py:17: UserWarning: flash_attn_2_cuda (which has ROCm/HIP kernels) not found, falling back to Triton implementation\n  warnings.warn(\"flash_attn_2_cuda (which has ROCm/HIP kernels) not found, falling back to Triton implementation\")\n/home/rocm/qir/bf16/venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.\n  warn_once(FP_FUSION_DEFAULT_WARNING)\n\u001b[92mSuccessfully preprocessed all matching files.\u001b[0m\n"
+}

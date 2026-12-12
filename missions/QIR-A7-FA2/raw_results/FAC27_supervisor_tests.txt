@@ -1,0 +1,20 @@
+=== FAC27 supervisor fault-injection 2026-12-12T21:46:05+08:00 ===
+--- T1: over-budget preflight abort ---
+RECOVERED
+T1 run_fac rc=10 (expect 10)
+T1 PASS: no worker result created
+--- T2: breaker trip blocks, authorized reset restores ---
+TRIPPED
+{"tripped": true, "reason": "FAC27 fault-injection test (no real fault)", "exp": "-", "ts": "2026-12-12T21:46:08.785+08:00"}
+T2a preflight-under-trip rc=10
+RECOVERED
+T2b run_fac-under-trip rc=10 (expect nonzero, no SHOULD_NOT_RUN above)
+RESET
+{"tripped": false}
+--- T3: stale lock (dead pid) ---
+ "stdout_tail": "CPU_JOB_OK\n",
+ "stderr_tail": ""
+}
+T3 gpu_worker rc=0 (expect 0; stale lock replaced, CPU_JOB_OK above)
+T3 PASS: job output captured
+=== FAC27 done 2026-12-12T21:46:12+08:00 ===

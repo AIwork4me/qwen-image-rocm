@@ -1,0 +1,10 @@
+{
+ "exp": "E0038",
+ "action": "completed",
+ "rc": 0,
+ "wall_s": 2.1,
+ "vram_free_before_mib": 23823,
+ "vram_recovered": true,
+ "stdout_tail": "{\n \"probe\": \"fa03_sdpa\",\n \"torch_lib_candidates\": [\n  \"libaotriton_v2.so\",\n  \"libaotriton_v2.so.0.14.50\",\n  \"libbackend_with_compiler.so\",\n  \"libjitbackend_test.so\"\n ],\n \"lib_string_audit\": {\n  \"libaotriton_v2.so\": {\n   \"gfx1100\": 1,\n   \"gfx110\": 10,\n   \"gfx90a\": 7,\n   \"gfx942\": 191,\n   \"gfx950\": 154,\n   \"aotriton\": 28436,\n   \"fmha\": 920,\n   \"ck_tile\": 13\n  },\n  \"libaotriton_v2.so.0.14.50\": {\n   \"gfx1100\": 1,\n   \"gfx110\": 10,\n   \"gfx90a\": 7,\n   \"gfx942\": 191,\n   \"gfx950\": 154,\n   \"aotriton\": 28436,\n   \"fmha\": 920,\n   \"ck_tile\": 13\n  },\n  \"libbackend_with_compiler.so\": {},\n  \"libjitbackend_test.so\": {}\n },\n \"preferred_rocm_fa_library\": \"_ROCmFABackend.AOTriton\",\n \"flash_sdp_enabled\": true,\n \"mem_efficient_sdp_enabled\": true,\n \"device\": \"AMD Radeon RX 7900 XTX\",\n \"shape\": {\n  \"B\": 1,\n  \"H\": 32,\n  \"D\": 128,\n  \"Q\": 4096,\n  \"KV\": 4340,\n  \"dtype\": \"bf16\",\n  \"causal\": false\n },\n \"can_use_flash_attention\": \"UNAVAILABLE: cannot import name 'SDPParams' from 'torch.nn.attention' (/home/rocm/qir/bf16/venv/lib/python3.12/site-packages/torch/nn/attention/__init__.py)\",\n \"flash_run\": \"FAIL: AcceleratorError: CUDA error: device kernel image is invalid\\nSearch for `hipErrorInvalidImage' in https://rocm.docs.amd.com/projects/HIP/en/latest/index.html for more information.\\nDevice-side assertion tracking was not enabled by user.\",\n \"free_mib_end\": 23608.4,\n \"ts\": \"2026-12-12T21:17:59+0800\"\n}\n",
+ "stderr_tail": ""
+}
