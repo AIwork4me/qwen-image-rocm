@@ -22,7 +22,10 @@ VENV_PY = Path.home() / "qir/bf16/venv/bin/python"
 
 ERROR_PATTERNS = [
     (re.compile(r"hipErrorOutOfMemory|out of memory|OOM", re.I), "OOM"),
-    (re.compile(r"hipErrorDeviceLost|device[- ]lost|CUDA error: device", re.I), "DEVICE_LOST"),
+    # E0012 教训：'CUDA error: device kernel image is invalid' 是 hipErrorInvalidImage
+    # （软件级 kernel 镜像问题），旧正则 'CUDA error: device' 前缀误匹配成 DEVICE_LOST
+    # 并触发熔断误跳闸。DEVICE_LOST 只匹配显式 device-lost 语义（2026-12-12 修复）。
+    (re.compile(r"hipErrorDeviceLost|device[- ]lost|CUDA error: device lost|CUDA error: device-side assert", re.I), "DEVICE_LOST"),
     (re.compile(r"driver timeout|TDR|watchdog", re.I), "DRIVER_TIMEOUT"),
     (re.compile(r"hipErrorIllegalAddress|illegal memory access|hipErrorInvalidImage", re.I), "GPU_ERROR"),
     (re.compile(r"hipError[a-zA-Z]+|CUDA error", re.I), "GPU_ERROR"),

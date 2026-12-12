@@ -123,8 +123,14 @@ def fa_factorial(q: torch.Tensor, k: torch.Tensor, v: torch.Tensor,
                  use_exp2: bool, mask_elim: bool,
                  BLOCK_M: int = 128, BLOCK_N: int = 64, num_warps: int = 8,
                  num_stages: int = 2) -> torch.Tensor:
-    """q/k/v: [1, H, L, D] bf16 contiguous。返回 [1, H, Q, D] bf16。"""
+    """q/k/v: [1, H, L, D] bf16。返回 [1, H, Q, D] bf16。
+
+    布局约束（E0012/AQ06 发现）：内核按最内维 stride=1 寻址（offs_d 直接累加），
+    q/k/v 的 D 维必须 stride==1（产品 (B,N,H,D)→(B,H,N,D) 转置天然满足）。
+    D 维非连续输入会静默错算 —— 此处显式拒绝（v1 内核传 stride_kd 无此限制）。
+    """
     assert q.dtype == torch.bfloat16 and q.is_cuda
+    assert q.stride(3) == 1 and k.stride(3) == 1 and v.stride(3) == 1,         "a7 kernels require innermost-dim contiguous (stride_d==1); use .contiguous() or fallback"
     B, H, Q_len, D = q.shape
     _, _, KV_len, _ = k.shape
     assert B == 1 and D == 128

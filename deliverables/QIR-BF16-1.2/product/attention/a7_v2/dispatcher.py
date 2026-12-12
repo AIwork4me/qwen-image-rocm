@@ -33,8 +33,8 @@ _REGISTRY_PATH = _HERE / "tuning_registry.json"
 VARIANTS = {
     "a7_v2_perf":   {"use_exp2": True,  "mask_elim": True,  "num_stages": 3,
                      "numerics": "E2_PENDING_PRODUCT_REF"},
-    "a7_v2_strict": {"use_exp2": False, "mask_elim": True,  "num_stages": 3,
-                     "numerics": "BITWISE_V1_IF_E0012_CONFIRMED"},
+    "a7_v2_strict": {"use_exp2": False, "mask_elim": False, "num_stages": 3,
+                     "numerics": "BITWISE_IDENTICAL_TO_V1 (E0012 factor-transparency: T4==v1 100%)"},
     "a7_v1":        {"use_exp2": False, "mask_elim": False, "num_stages": 2,
                      "numerics": "BASELINE"},
 }
@@ -95,7 +95,9 @@ def dispatch_a7_v2(q: torch.Tensor, k: torch.Tensor, v: torch.Tensor,
     if k.shape[2] != v.shape[2]:
         reasons.append("kv_len_mismatch")
     # mask 语义：本接口不接收语义 mask（不支持即拒绝到 fallback）
-    # layout：接受 q/k/v 常规 stride（内核以 stride 参数寻址）；存储 offset 兼容
+    # layout：E0012/AQ06 发现 —— 内核要求最内维 stride==1（D 维非连续会静默错算）
+    if q.stride(3) != 1 or k.stride(3) != 1 or v.stride(3) != 1:
+        reasons.append("innermost_dim_not_contiguous(E0012)")
     if reasons:
         return _fb(q, k, v, fallback, info)
 

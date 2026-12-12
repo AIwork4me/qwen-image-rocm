@@ -1,0 +1,32 @@
+{
+  "component_id": "attention/a7_v2",
+  "source_commit": "10a04f1",
+  "kernel": "triton_fa_factorial.py (_fa_fact_fwd)",
+  "gpu_model": "AMD Radeon RX 7900 XTX",
+  "architecture": "gfx1100",
+  "os": "WSL2-Ubuntu-24.04 (research)",
+  "rocm": "10.2.0",
+  "triton": "3.9.0",
+  "pytorch": "2.14.0+rocm10.2.0",
+  "model_compatibility": "Qwen-Image-2.1 DiT target-image self-attention (B=1,H=32,D=128,bf16,non-causal,no semantic mask)",
+  "shapes": ["q4096_kv4340", "q8160_kv9001", "q12288_kv12537", "q16512_kv18428"],
+  "dtype": "bf16 in/out, fp32 stats, f32 accum, bf16 P (F0-class rounding position)",
+  "workspace_mib": 0,
+  "numerical_grade": "E2 (math-verified vs fp32 chunked oracle, rel_l2 2.2e-3, zero NaN; E0/E1 requires F0 behavioral reference - BLOCKED_BY_ASSET_ACCESS)",
+  "variants": {
+    "a7_v2_perf": {"cfg": "T7 (E+M+P)", "numerics": "E2"},
+    "a7_v2_strict": {"cfg": "T6 (M+P, no exp2)", "numerics": "v1-arithmetic-family (see AQ06 factor transparency)"}
+  },
+  "measured_performance": "see tuning_registry.json (E0010 3-proc paired)",
+  "wsl2_qualification": "COMPLETE (AQ01-AQ08 evidence chain)",
+  "native_linux_qualification": "NOT_RUN",
+  "image_quality_qualification": "NOT_RUN",
+  "license": "MIT (this package); see LICENSE + NOTICE",
+  "fallback": "original_product_dispatch (dispatcher records reason)",
+  "default_enable": false,
+  "known_limitations": [
+    "no semantic/causal mask support", "no fully-masked rows", "B=1 D=128 only",
+    "stages=4 PERFORMANCE_CLIFF never selected",
+    "WSL2 tuning data requires Native Linux re-validation"
+  ]
+}

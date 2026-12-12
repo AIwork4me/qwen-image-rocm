@@ -1,0 +1,142 @@
+{
+ "schema": "qir-bf16-1.2-a7v2-tuning-registry/1",
+ "generated": "2026-12-12",
+ "environment": {
+  "gpu_model": "AMD Radeon RX 7900 XTX",
+  "architecture": "gfx1100",
+  "os": "WSL2-Ubuntu (research) / Native Linux (product target)",
+  "rocm": "10.2.0",
+  "triton": "3.9.0",
+  "torch": "2.14.0+rocm10.2.0",
+  "kernel_commit": "10a04f1",
+  "notes": "WSL2 调优数据库不得无条件视为 Native Linux 最优（任务书 AQ08）；Native Linux 需 native_linux_benchmark.sh 重测确认"
+ },
+ "shapes": {
+  "q4096_kv4340_h32_d128": {
+   "label": "BDU1024 (1024x1024)",
+   "config": {
+    "BLOCK_M": 128,
+    "BLOCK_N": 64,
+    "num_warps": 8,
+    "variant_stages": {
+     "perf": 3,
+     "strict": 3
+    },
+    "strict_semantics": "T4: use_exp2=false, mask_elim=false, stages=3 (bitwise==v1)"
+   },
+   "resource": {
+    "lds_bytes": "see aq05_compile.jsonl",
+    "workspace_mib": 0
+   },
+   "measured": {
+    "v1_p50_ms": 6.29,
+    "v2_perf_p50_ms": 5.15,
+    "v2_strict_p50_ms": 4.79,
+    "source": "E0010 paired (3-proc) + E0009 factorial"
+   },
+   "numerical_grade": "E2_PENDING_PRODUCT_REF (math-verified vs fp32 oracle)",
+   "qualification": "QUALIFIED_WSL2",
+   "fallback_rule": "original_product_dispatch"
+  },
+  "q8160_kv9001_h32_d128": {
+   "label": "UPL1920 (1920x1088)",
+   "config": {
+    "BLOCK_M": 128,
+    "BLOCK_N": 64,
+    "num_warps": 8,
+    "variant_stages": {
+     "perf": 3,
+     "strict": 3
+    },
+    "strict_semantics": "T4: use_exp2=false, mask_elim=false, stages=3 (bitwise==v1)"
+   },
+   "resource": {
+    "lds_bytes": "see aq05_compile.jsonl",
+    "workspace_mib": 0
+   },
+   "measured": {
+    "v1_p50_ms": 28.15,
+    "v2_perf_p50_ms": 17.73,
+    "v2_strict_p50_ms": 18.64,
+    "source": "E0010 paired (3-proc) + E0009 factorial"
+   },
+   "numerical_grade": "E2_PENDING_PRODUCT_REF",
+   "qualification": "QUALIFIED_WSL2",
+   "fallback_rule": "original_product_dispatch"
+  },
+  "q12288_kv12537_h32_d128": {
+   "label": "BDAportrait (1536x2048)",
+   "config": {
+    "BLOCK_M": 128,
+    "BLOCK_N": 64,
+    "num_warps": 8,
+    "variant_stages": {
+     "perf": 3,
+     "strict": 3
+    },
+    "strict_semantics": "T4: use_exp2=false, mask_elim=false, stages=3 (bitwise==v1)"
+   },
+   "resource": {
+    "lds_bytes": "see aq05_compile.jsonl",
+    "workspace_mib": 0
+   },
+   "measured": {
+    "v1_p50_ms": 54.38,
+    "v2_perf_p50_ms": 38.82,
+    "v2_strict_p50_ms": 42.13,
+    "source": "E0010 paired (3-proc) + E0009 factorial"
+   },
+   "numerical_grade": "E2_PENDING_PRODUCT_REF",
+   "qualification": "QUALIFIED_WSL2",
+   "fallback_rule": "original_product_dispatch"
+  },
+  "q16512_kv18428_h32_d128": {
+   "label": "RLG2752 (2752x1536)",
+   "config": {
+    "BLOCK_M": 128,
+    "BLOCK_N": 64,
+    "num_warps": 8,
+    "variant_stages": {
+     "perf": 3,
+     "strict": 3
+    },
+    "strict_semantics": "T4: use_exp2=false, mask_elim=false, stages=3 (bitwise==v1)"
+   },
+   "resource": {
+    "lds_bytes": "see aq05_compile.jsonl",
+    "workspace_mib": 0
+   },
+   "measured": {
+    "v1_p50_ms": 121.02,
+    "v2_perf_p50_ms": 72.74,
+    "v2_strict_p50_ms": 81.51,
+    "paired_speedup_perf": 1.668,
+    "paired_ci95": [
+     1.656,
+     1.68
+    ],
+    "source": "E0010 paired (3-proc) + E0009 factorial"
+   },
+   "numerical_grade": "E2_PENDING_PRODUCT_REF",
+   "qualification": "QUALIFIED_WSL2",
+   "fallback_rule": "original_product_dispatch"
+  }
+ },
+ "unsupported_configs": {
+  "kv_len_zero": "no fully-masked-row support (product semantics never exercise)",
+  "semantic_mask": "non-causal target attention only; any semantic mask -> fallback",
+  "causal_mask": "not implemented -> fallback",
+  "batch_ne_1": "unsupported -> fallback",
+  "head_dim_ne_128": "unsupported -> fallback",
+  "dtype_ne_bf16": "unsupported -> fallback",
+  "stages_4": "PERFORMANCE_CLIFF (3.9x degradation, E0008; static root cause AQ05) - never select"
+ },
+ "tail_coverage": {
+  "evidence": [
+   "KV=4100 (E0008 tail_correctness 2.27e-3)",
+   "KV%64 in {0,1,63} (E0012)",
+   "prefix deltas {14,216,244,841} (E0012)"
+  ],
+  "note": "all four qualified workpoints have natural tails (KV%64 = 52,61,57,60)"
+ }
+}

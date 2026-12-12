@@ -1,0 +1,9 @@
+A7 v2 Attention (QIR-BF16-1.2-M2)
+
+- Kernel design informed by public FlashAttention/online-softmax techniques and
+  source-level study of Radiance 2.9.0 (Codeberg, StillDeadcode) under its
+  upstream license; no Radiance source code is included in this package.
+- Numerical semantics (fp32 stats / bf16 P / f32 accumulation) chosen to match
+  the product BF16 attention behavior class.
+- Research evidence: qwen-image-rocm deliverables/QIR-BF16-1.2 (E0007-E0012).
+- Upstream contribution candidates documented in TECHNOLOGY_TRANSFER_MATRIX.

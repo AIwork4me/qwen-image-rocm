@@ -79,8 +79,9 @@ def _fa2_fwd(
 def triton_fa_v2(q: torch.Tensor, k: torch.Tensor, v: torch.Tensor,
                  BLOCK_M: int = 128, BLOCK_N: int = 64, num_warps: int = 8,
                  num_stages: int = 3) -> torch.Tensor:
-    """q/k/v: [1, H, L, D] bf16 contiguous。返回 [1, H, Q, D] bf16。"""
+    """q/k/v: [1, H, L, D] bf16（D 维须连续，见 E0012/AQ06 布局专项）。"""
     assert q.dtype == torch.bfloat16 and q.is_cuda
+    assert q.stride(3) == 1 and k.stride(3) == 1 and v.stride(3) == 1,         "innermost-dim must be contiguous (E0012 finding)"
     B, H, Q_len, D = q.shape
     _, _, KV_len, _ = k.shape
     assert B == 1 and D == 128

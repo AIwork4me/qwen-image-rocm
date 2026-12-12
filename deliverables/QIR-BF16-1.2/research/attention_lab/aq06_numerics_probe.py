@@ -109,8 +109,10 @@ def main() -> int:
                     ("T4_strict", lambda: cell_out("T4", q, k, v)),
                     ("T6_strict", lambda: cell_out("T6", q, k, v))]:
         full_report(tag, fn(), ref)
-    sdpa = torch.nn.functional.scaled_dot_product_attention(
-        q.float(), k.float(), v.float()).to(torch.bfloat16)
+    from torch.nn.attention import sdpa_kernel, SDPBackend
+    with sdpa_kernel(SDPBackend.MATH):   # aotriton.images 缺失 -> 显式 MATH 后端
+        sdpa = torch.nn.functional.scaled_dot_product_attention(
+            q.float(), k.float(), v.float()).to(torch.bfloat16)
     rec(test="sdpa_f32_reference", **compare(sdpa, ref))
     del ref, sdpa, q, k, v; torch.cuda.empty_cache()
 
@@ -190,8 +192,10 @@ def main() -> int:
     qs = q[:, :, rows.to(q.device), :].float()
     kf, vf = k.float(), v.float()
     for h in range(H32):   # 分头分块 fp32 oracle（行子集）
-        o = torch.nn.functional.scaled_dot_product_attention(
-            qs[:, h:h+1], kf[:, h:h+1], vf[:, h:h+1])
+        from torch.nn.attention import sdpa_kernel, SDPBackend
+        with sdpa_kernel(SDPBackend.MATH):
+            o = torch.nn.functional.scaled_dot_product_attention(
+                qs[:, h:h+1], kf[:, h:h+1], vf[:, h:h+1])
         d = (out[:, h, rows.to(q.device), :].float() - o[0, 0]).abs()
         if h == 0:
             tot_max, tot_sum, n = d.max(), d.sum(), d.numel()
