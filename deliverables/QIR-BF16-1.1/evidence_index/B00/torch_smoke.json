@@ -1,0 +1,46 @@
+{
+ "schema": "qir-bf16-b00-smoke/1",
+ "torch": "2.14.0+rocm10.2.0",
+ "hip": "7.17.26434",
+ "cuda_available": true,
+ "device_count": 1,
+ "device": {
+  "name": "AMD Radeon RX 7900 XTX",
+  "arch": "gfx1100",
+  "total_mem_GiB": 23.96,
+  "mp": 48
+ },
+ "bf16_matmul": {
+  "max_abs": 0.578399658203125,
+  "rel_l2": 0.0028831022791564465,
+  "status": "PASS"
+ },
+ "bf16_gemm_4096": {
+  "ms": 1.7607,
+  "tflops": 78.06
+ },
+ "sdpa": {
+  "MATH": "EXECUTED",
+  "FLASH_ATTENTION": "FAILED: AcceleratorError: CUDA error: device kernel image is invalid\nSearch for `hipErrorInvalidImage' in https://rocm.docs.amd.com/projects/HIP/e",
+  "EFFICIENT_ATTENTION": "FAILED: AcceleratorError: CUDA error: device kernel image is invalid\nSearch for `hipErrorInvalidImage' in https://rocm.docs.amd.com/projects/HIP/e",
+  "CUDNN_ATTENTION": "FAILED: RuntimeError: No available kernel. Aborting execution."
+ },
+ "triton": {
+  "version": "3.9.0",
+  "axpy_max_abs": 9.5367431640625e-07,
+  "status": "PASS"
+ },
+ "vram_free_MiB": 23047.1,
+ "loaded_libs": {
+  "libtriton_amd_codegen.so": "/home/rocm/qir/bf16/venv/lib/python3.12/site-packages/triton/backends/amd/lib/libtriton_amd_codegen.so",
+  "libtriton.so": "/home/rocm/qir/bf16/venv/lib/python3.12/site-packages/triton/_C/libtriton.so",
+  "libaotriton_v2.so.0.14.50": "/home/rocm/qir/bf16/venv/lib/python3.12/site-packages/torch/lib/libaotriton_v2.so.0.14.50",
+  "libMIOpen.so.1": "/home/rocm/qir/bf16/venv/lib/python3.12/site-packages/_rocm_sdk_libraries/lib/libMIOpen.so.1",
+  "librocdxg.so.1": "/home/rocm/qir/bf16/venv/lib/python3.12/site-packages/_rocm_sdk_core/lib/librocdxg.so.1",
+  "libhipblaslt.so.1": "/home/rocm/qir/bf16/venv/lib/python3.12/site-packages/_rocm_sdk_libraries/lib/libhipblaslt.so.1",
+  "librocblas.so.5": "/home/rocm/qir/bf16/venv/lib/python3.12/site-packages/_rocm_sdk_libraries/lib/librocblas.so.5",
+  "liborigami.so.1": "/home/rocm/qir/bf16/venv/lib/python3.12/site-packages/_rocm_sdk_libraries/lib/liborigami.so.1",
+  "libhsa-runtime64.so.1": "/home/rocm/qir/bf16/venv/lib/python3.12/site-packages/_rocm_sdk_core/lib/libhsa-runtime64.so.1",
+  "libamdhip64.so.7": "/home/rocm/qir/bf16/venv/lib/python3.12/site-packages/_rocm_sdk_core/lib/libamdhip64.so.7"
+ }
+}

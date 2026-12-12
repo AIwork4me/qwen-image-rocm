@@ -1,0 +1,168 @@
+{
+ "schema": "qir-bf16-b00-gpu-proof/1",
+ "hip_binary": [
+  {
+   "test": "device_props",
+   "name": "AMD Radeon RX 7900 XTX",
+   "gcnArchName": "gfx1100",
+   "totalGlobalMemMiB": 24536,
+   "multiProcessorCount": 48,
+   "warpSize": 32,
+   "clockRateKHz": 2304000,
+   "memoryClockRateKHz": 1250000,
+   "memoryBusWidth": 384,
+   "pciBusID": 3,
+   "pciDeviceID": 0,
+   "pciDomainID": 0
+  },
+  {
+   "test": "target_identity",
+   "gfx1100": true,
+   "rx7900xtx": true,
+   "status": "PASS"
+  },
+  {
+   "test": "gfx1100_dispatch",
+   "marker": "RDNA3_KERNEL_DISPATCH_OK",
+   "status": "PASS"
+  },
+  {
+   "test": "vector_add",
+   "n": 1048576,
+   "max_abs_err": 0,
+   "h2d_ms": 9.3076,
+   "status": "PASS"
+  },
+  {
+   "test": "vector_add_event_timing",
+   "ms": 0.014566,
+   "gbps": 863.876,
+   "status": "PASS"
+  },
+  {
+   "test": "memcpy_bandwidth",
+   "bytes": 268435456,
+   "h2d_ms": 20.792,
+   "h2d_gbps": 12.91,
+   "d2h_ms": 17.959,
+   "d2h_gbps": 14.95,
+   "status": "PASS"
+  },
+  {
+   "test": "gemm_bf16",
+   "size": 128,
+   "max_abs": 0,
+   "rel_l2": 0,
+   "perf_size": 512,
+   "ms": 0.2369,
+   "tflops": 1.1329,
+   "status": "PASS"
+  }
+ ],
+ "rocblas": [
+  {
+   "test": "rocblas_gemm_bf16",
+   "size": 256,
+   "max_abs": 0.0624161,
+   "rel_l2": 0.00166695,
+   "ms": 0.0,
+   "tflops": 0.0,
+   "status": "PASS"
+  },
+  {
+   "test": "rocblas_gemm_f16",
+   "size": 256,
+   "max_abs": 0.00780869,
+   "rel_l2": 0.000206928,
+   "ms": 0.0,
+   "tflops": 0.0,
+   "status": "PASS"
+  },
+  {
+   "test": "rocblas_gemm_bf16",
+   "size": 1024,
+   "max_abs": 0,
+   "rel_l2": 0,
+   "ms": 0.087,
+   "tflops": 24.675,
+   "status": "PASS"
+  },
+  {
+   "test": "rocblas_gemm_bf16",
+   "size": 4096,
+   "max_abs": 0,
+   "rel_l2": 0,
+   "ms": 1.4529,
+   "tflops": 94.598,
+   "status": "PASS"
+  },
+  {
+   "test": "rocblas_gemm_f16",
+   "size": 1024,
+   "max_abs": 0,
+   "rel_l2": 0,
+   "ms": 0.0432,
+   "tflops": 49.71,
+   "status": "PASS"
+  },
+  {
+   "test": "rocblas_gemm_f16",
+   "size": 4096,
+   "max_abs": 0,
+   "rel_l2": 0,
+   "ms": 1.3706,
+   "tflops": 100.28,
+   "status": "PASS"
+  },
+  {
+   "test": "hipblaslt",
+   "version": 100500,
+   "status": "PASS"
+  }
+ ],
+ "torch_smoke": {
+  "torch": "2.14.0+rocm10.2.0",
+  "hip": "7.17.26434",
+  "cuda_available": true,
+  "device": {
+   "name": "AMD Radeon RX 7900 XTX",
+   "arch": "gfx1100",
+   "total_mem_GiB": 23.96,
+   "mp": 48
+  },
+  "bf16_matmul": {
+   "max_abs": 0.578399658203125,
+   "rel_l2": 0.0028831022791564465,
+   "status": "PASS"
+  },
+  "bf16_gemm_4096": {
+   "ms": 1.7607,
+   "tflops": 78.06
+  },
+  "sdpa": {
+   "MATH": "EXECUTED",
+   "FLASH_ATTENTION": "FAILED: AcceleratorError: CUDA error: device kernel image is invalid\nSearch for `hipErrorInvalidImage' in https://rocm.docs.amd.com/projects/HIP/e",
+   "EFFICIENT_ATTENTION": "FAILED: AcceleratorError: CUDA error: device kernel image is invalid\nSearch for `hipErrorInvalidImage' in https://rocm.docs.amd.com/projects/HIP/e",
+   "CUDNN_ATTENTION": "FAILED: RuntimeError: No available kernel. Aborting execution."
+  },
+  "triton": {
+   "version": "3.9.0",
+   "axpy_max_abs": 9.5367431640625e-07,
+   "status": "PASS"
+  },
+  "vram_free_MiB": 23047.1
+ },
+ "comfyui_min_flow": {
+  "status": "PASS",
+  "wall_ms": 15198,
+  "sha16": "8839b4e279f89c80",
+  "config": "int8 convrot DiT+TE, bf16 VAE, 512x512, 4 steps"
+ },
+ "radiance_recheck": {
+  "status": "PASS",
+  "wall_ms": 964,
+  "sha16": "f7612e3a9f4c4950",
+  "stack": "preserved ROCm 7.2.4"
+ },
+ "verdict": "REAL GPU EXECUTION ESTABLISHED on ROCm 10.2.0 / gfx1100 / WSL2"
+}
