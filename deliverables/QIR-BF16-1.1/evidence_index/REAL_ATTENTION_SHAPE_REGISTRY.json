@@ -1,0 +1,55 @@
+{
+ "schema": "qir-bf16-real-attention-registry/1",
+ "shapes": [
+  {
+   "role": "dit.attn.qk",
+   "bmm": "[32,4096,4110]x[32,4110,128]",
+   "baddbmm_out": [
+    32,
+    4096,
+    4110
+   ],
+   "dtype": "bf16",
+   "per_step": 32,
+   "note": "JOINT attention over txt(14)+img(4096); 32 heads x 128"
+  },
+  {
+   "role": "dit.attn.pv",
+   "bmm": "[32,2048,4110]x[32,4110,128]",
+   "baddbmm_out": [
+    32,
+    2048,
+    128
+   ],
+   "dtype": "bf16",
+   "per_step": 32,
+   "note": "PV half-tile 2048 (split-Q attention impl)"
+  },
+  {
+   "role": "dit.attn.txt_qk",
+   "bmm": "[32,14,4110]x[32,4110,128]",
+   "dtype": "bf16",
+   "per_step": 32
+  },
+  {
+   "role": "dit.rope",
+   "bmm": "[32,14,14]x[32,14,128] (txt) + img counterpart",
+   "dtype": "bf16",
+   "per_step": 32
+  },
+  {
+   "role": "te.sdpa",
+   "shape": "q=k=v=[1,1,8,64]",
+   "dtype": "fp16",
+   "note": "TE uses torch SDPA (MATH backend); once per request"
+  }
+ ],
+ "backend_facts": {
+  "comfy_attention": "FLASH disabled on-the-fly (aotriton.images missing in ROCm 10.2 wheel); falls back to sub-quadratic/MATH path => bmm/baddbmm census",
+  "f0_equivalent_env": [
+   "AITER_TRITON_ONLY=1",
+   "FLASH_ATTENTION_TRITON_AMD_ENABLE=TRUE",
+   "FLASH_ATTENTION_TRITON_AMD_AUTOTUNE=FALSE"
+  ]
+ }
+}

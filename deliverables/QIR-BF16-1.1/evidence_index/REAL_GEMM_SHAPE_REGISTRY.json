@@ -1,0 +1,135 @@
+{
+ "schema": "qir-bf16-real-gemm-registry/1",
+ "source": "census_1024_25.jsonl (F0-equivalent ComfyUI run, bf16 DiT + int8 TE, ROCm 10.2 WSL2)",
+ "token_facts": {
+  "img_tokens_1024": 4096,
+  "txt_tokens_frozen_prompt": 14,
+  "kv_len": 4110,
+  "blocks": 32,
+  "steps_measured": 25
+ },
+ "shapes": [
+  {
+   "role": "dit.attn.to_q.img",
+   "M": 4096,
+   "N": 4096,
+   "K": 4096,
+   "dtype": "bf16",
+   "per_step": 32,
+   "layout": "x[1,4096,4096] row-major contig @ w[4096,4096]^T",
+   "note": "projection runs on IMAGE tokens only"
+  },
+  {
+   "role": "dit.attn.to_k.img",
+   "M": 4096,
+   "N": 4096,
+   "K": 4096,
+   "dtype": "bf16",
+   "per_step": 32,
+   "layout": "same"
+  },
+  {
+   "role": "dit.attn.to_v.img",
+   "M": 4096,
+   "N": 4096,
+   "K": 4096,
+   "dtype": "bf16",
+   "per_step": 32,
+   "layout": "same"
+  },
+  {
+   "role": "dit.attn.to_out.img",
+   "M": 4096,
+   "N": 4096,
+   "K": 4096,
+   "dtype": "bf16",
+   "per_step": 32,
+   "layout": "same"
+  },
+  {
+   "role": "dit.attn.to_q.txt",
+   "M": 14,
+   "N": 4096,
+   "K": 4096,
+   "dtype": "bf16",
+   "per_step": 32,
+   "note": "text stream projections (tiny)"
+  },
+  {
+   "role": "dit.attn.to_k.txt",
+   "M": 14,
+   "N": 4096,
+   "K": 4096,
+   "dtype": "bf16",
+   "per_step": 32
+  },
+  {
+   "role": "dit.attn.to_v.txt",
+   "M": 14,
+   "N": 4096,
+   "K": 4096,
+   "dtype": "bf16",
+   "per_step": 32
+  },
+  {
+   "role": "dit.attn.to_out.txt",
+   "M": 14,
+   "N": 4096,
+   "K": 4096,
+   "dtype": "bf16",
+   "per_step": 32
+  },
+  {
+   "role": "dit.ffn.gate_up.img",
+   "M": 4096,
+   "N": 24576,
+   "K": 4096,
+   "dtype": "bf16",
+   "per_step": 32,
+   "note": "matches historical E1 slot (M=8160 @1920x1088 => img tokens only)"
+  },
+  {
+   "role": "dit.ffn.gate_up.txt",
+   "M": 14,
+   "N": 24576,
+   "K": 4096,
+   "dtype": "bf16",
+   "per_step": 32,
+   "note": "img_mlp weights REUSED on text stream by ComfyUI implementation"
+  },
+  {
+   "role": "dit.ffn.out.img",
+   "M": 4096,
+   "N": 4096,
+   "K": 12288,
+   "dtype": "bf16",
+   "per_step": 32
+  },
+  {
+   "role": "dit.ffn.out.txt",
+   "M": 14,
+   "N": 4096,
+   "K": 12288,
+   "dtype": "bf16",
+   "per_step": 32
+  },
+  {
+   "role": "dit.modulation",
+   "M": 2,
+   "N": 16384,
+   "K": 4096,
+   "dtype": "bf16",
+   "per_step": 1,
+   "note": "single global AdaLN weight; M=2 (cond+uncond batch at cfg=1.0)"
+  },
+  {
+   "role": "te.linear",
+   "M": 22,
+   "N": "1024|4096|12288",
+   "K": 4096,
+   "dtype": "fp32",
+   "per_step": 0,
+   "note": "int8_convrot TE dequant->fp32 GEMMs; runs once per request, not per step"
+  }
+ ]
+}
