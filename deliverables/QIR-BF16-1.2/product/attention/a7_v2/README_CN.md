@@ -11,10 +11,12 @@
   - **P 软件流水** num_stages=3（主导，−32%）
   - **M 全块免边界掩码**（仅尾块掩码）
   - **E exp2 scale folding**（log2e 折入 qk scale）
-- 两个变体：
-  - `a7_v2_perf`：E+M+P 全开 —— 最快（RLG2752 72.7ms）
-  - `a7_v2_strict`：M+P（不含 exp2）—— 数值路径与 v1 完全同族（见 qualification_manifest
-    的 STRICT 数值等级更新）
+- 两个变体（F01.1 起以 `a7_config.json` 为唯一配置源）：
+  - `a7_v2_perf`：E+M+P 全开（T7）—— 最快（RLG2752 72.7ms）
+  - `a7_v2_strict`：**仅 P 流水**（T4，不含 exp2、不含免掩码）—— 与 v1 内核**逐位一致**
+    （E0012 实测 T4==v1 100%）。注意参照系：STRICT 是相对本项目 v1 内核逐位一致；
+    v1 相对公开参考（SDPA/分块 oracle）本身是 E2，因此 STRICT 相对产品参考同为 E2。
+    （M2 曾将 STRICT 误标为 T6 —— T6 含 M 因子，实测 0.0183% 位差异，已于 F01 修正。）
 
 ## 性能（WSL2 同机同栈，3 独立进程配对统计，E0010）
 
@@ -45,8 +47,9 @@ print(info["used"], info["config"])            # 实际命中与原因留痕
 
 | 文件 | 用途 |
 |---|---|
+| `a7_config.json` | **唯一配置源**（变体/cell 映射、tile 默认、禁用配置、模式策略） |
 | `triton_fa_factorial.py` | 内核（三因子 constexpr 化，v1/v2 的严格超集） |
-| `dispatcher.py` | Qualified Shape Dispatcher（Guard 链 + 回退 + 留痕） |
+| `dispatcher.py` | Qualified Shape Dispatcher（三模式 Guard 链 + 回退 + 留痕） |
 | `tuning_registry.json` | 已验证 Shape→配置注册表（4 真实工作点） |
 | `qualification_manifest.json` | 准入清单（状态随实验更新） |
 | `validate.py` / `test_tail.py` / `test_numerics.py` | 验证套件 |
@@ -61,13 +64,15 @@ print(info["used"], info["config"])            # 实际命中与原因留痕
 4. stages=4 已知性能悬崖（3.9× 劣化）——注册表永不选择；
 5. WSL2 调优数据不自动适用于 Native Linux —— 需 `native_linux_benchmark.sh` 重测。
 
-## 状态
+## 状态（F01 修订，2026-12-12）
 
 ```
 WSL2 科研准入        = COMPLETE (AQ01-AQ08)
-数值等级             = E2 (vs fp32 oracle 数学验证；E0/E1 需 F0 行为参考，源码不可得)
+数值等级             = E2 (vs fp32 oracle 数学验证；STRICT=相对自研 v1 逐位一致；E0/E1 需 F0 行为参考，源码不可得)
 同机 F0 A/B          = BLOCKED_BY_ASSET_ACCESS
 Native Linux 准入    = NOT_RUN (工具已交付: release/native_linux/)
 完整图像品质         = NOT_RUN
-生产默认启用         = FALSE
+生产默认启用         = FALSE（PRODUCTION 模式另需 qualification_records/ 四类记录）
+组件准入状态         = RESEARCH_PASS / READY_FOR_CUSTOMER_NATIVE_VALIDATION
+                       （PRODUCTION_QUALIFIED 与 CUSTOMER_IMAGE_QUALITY_PASS 未授予）
 ```

@@ -1,32 +1,52 @@
 {
-  "component_id": "attention/a7_v2",
-  "source_commit": "10a04f1",
-  "kernel": "triton_fa_factorial.py (_fa_fact_fwd)",
-  "gpu_model": "AMD Radeon RX 7900 XTX",
-  "architecture": "gfx1100",
-  "os": "WSL2-Ubuntu-24.04 (research)",
-  "rocm": "10.2.0",
-  "triton": "3.9.0",
-  "pytorch": "2.14.0+rocm10.2.0",
-  "model_compatibility": "Qwen-Image-2.1 DiT target-image self-attention (B=1,H=32,D=128,bf16,non-causal,no semantic mask)",
-  "shapes": ["q4096_kv4340", "q8160_kv9001", "q12288_kv12537", "q16512_kv18428"],
-  "dtype": "bf16 in/out, fp32 stats, f32 accum, bf16 P (F0-class rounding position)",
-  "workspace_mib": 0,
-  "numerical_grade": "E2 (math-verified vs fp32 chunked oracle, rel_l2 2.2e-3, zero NaN; E0/E1 requires F0 behavioral reference - BLOCKED_BY_ASSET_ACCESS)",
-  "variants": {
-    "a7_v2_perf": {"cfg": "T7 (E+M+P)", "numerics": "E2"},
-    "a7_v2_strict": {"cfg": "T6 (M+P, no exp2)", "numerics": "v1-arithmetic-family (see AQ06 factor transparency)"}
+ "component_id": "attention/a7_v2",
+ "config_source": "a7_config.json (schema qir-bf16-1.2-final/a7-config/1) — F01.1 唯一配置源",
+ "source_commit": "10a04f1 (kernel); FINAL F01 revision 2026-12-12",
+ "kernel": "triton_fa_factorial.py (_fa_fact_fwd)",
+ "gpu_model": "AMD Radeon RX 7900 XTX",
+ "architecture": "gfx1100",
+ "os": "WSL2-Ubuntu-24.04 (research)",
+ "rocm": "10.2.0",
+ "triton": "3.9.0",
+ "pytorch": "2.14.0+rocm10.2.0",
+ "model_compatibility": "Qwen-Image-2.1 DiT target-image self-attention (B=1,H=32,D=128,bf16,non-causal,no semantic mask)",
+ "shapes": [
+  "q4096_kv4340",
+  "q8160_kv9001",
+  "q12288_kv12537",
+  "q16512_kv18428"
+ ],
+ "dtype": "bf16 in/out, fp32 stats, f32 accum, bf16 P (F0-class rounding position)",
+ "workspace_mib": 0,
+ "numerical_grade": "E2 (math-verified vs fp32 chunked oracle, rel_l2 2.2e-3, zero NaN; E0/E1 requires F0 behavioral reference - BLOCKED_BY_ASSET_ACCESS)",
+ "variants": {
+  "a7_v2_perf": {
+   "cfg": "T7 (E+M+P)",
+   "numerics": "E2 vs v1 (0.135% bits, E0012)"
   },
-  "measured_performance": "see tuning_registry.json (E0010 3-proc paired)",
-  "wsl2_qualification": "COMPLETE (AQ01-AQ08 evidence chain)",
-  "native_linux_qualification": "NOT_RUN",
-  "image_quality_qualification": "NOT_RUN",
-  "license": "MIT (this package); see LICENSE + NOTICE",
-  "fallback": "original_product_dispatch (dispatcher records reason)",
-  "default_enable": false,
-  "known_limitations": [
-    "no semantic/causal mask support", "no fully-masked rows", "B=1 D=128 only",
-    "stages=4 PERFORMANCE_CLIFF never selected",
-    "WSL2 tuning data requires Native Linux re-validation"
-  ]
+  "a7_v2_strict": {
+   "cfg": "T4 (P only, no exp2, no mask-elim)",
+   "numerics": "bitwise == a7_v1 (E0012: T4==v1==T0 100%). 注：STRICT 的参照系是本项目 v1 内核；v1 相对公开参考为 E2，故 STRICT 相对产品参考亦为 E2。旧记录将 STRICT 误标为 T6 已于 F01 修正（T6 != v1，0.0183% 位差异）。"
+  }
+ },
+ "measured_performance": "see tuning_registry.json (E0010 3-proc paired)",
+ "wsl2_qualification": "COMPLETE (AQ01-AQ08 evidence chain)",
+ "native_linux_qualification": "NOT_RUN",
+ "image_quality_qualification": "NOT_RUN",
+ "license": "MIT (this package); see LICENSE + NOTICE",
+ "fallback": "original_product_dispatch (dispatcher records reason)",
+ "default_enable": false,
+ "modes": "RESEARCH / NATIVE_VALIDATION / PRODUCTION (dispatcher.py, F01.2); PRODUCTION 需 qualification_records/ 四类记录 + 环境身份 + 工件哈希全通过",
+ "known_limitations": [
+  "no semantic/causal mask support",
+  "no fully-masked rows",
+  "B=1 D=128 only",
+  "stages=4 PERFORMANCE_CLIFF never selected",
+  "stages=5 COMPILE_RESOURCE_REJECTION never launched",
+  "WSL2 tuning data requires Native Linux re-validation"
+ ],
+ "artifact_hashes": {
+  "triton_fa_factorial.py": "08cbae70bb1fd26f14c86b7659563746a4b76b705762b17e0afc8a4a4b496d09",
+  "a7_config.json": "6e6e87840697db1c4f3380ddaa17a9bf0eedc2c87b555c5b61ff88e713404804"
+ }
 }

@@ -1,9 +1,9 @@
-# 5 分钟上手 — A7 v2 Attention 组件（QIR-BF16-1.2-M2）
+# 5 分钟上手 — A7 v2 Attention 组件（QIR-BF16-1.2-FINAL）
 
 ## 你会得到什么
 
-- 更快的 Qwen-Image-2.1 目标段 attention（2752×1536 档 **1.67×**，与自研 v1 基线比）
-- 两个变体：PERF（最快）与 **STRICT（输出与基线逐位相同，仍快 32%）**
+- 更快的 Qwen-Image-2.1 目标段 attention：**vs 公开 ComfyUI 默认实现** 块级 1.14×→1.53×（注意力算子级 2.13×→2.42×；vs 自研 v1 为 1.25–1.67×）
+- 两个变体：PERF（最快）与 **STRICT（与自研 v1 内核逐位相同）**；对公开实现均为 E2 数值等级（合法 bf16 实现差异）
 - 默认关闭、未命中 Shape 自动回退你的原路径、随时可删
 
 ## 前置（Native Linux 产品机）

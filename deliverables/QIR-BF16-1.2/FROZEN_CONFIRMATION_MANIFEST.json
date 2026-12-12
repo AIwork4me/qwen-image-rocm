@@ -1,0 +1,12 @@
+{
+ "schema": "qir-bf16-1.2-final/confirmation-manifest/1",
+ "frozen_at": "2026-12-12T15:20:51+08:00",
+ "workload_matrix_sha256": "4ce7a6fee1a8bcf5f0f3f18a32b111ba3df0a0bed8072d4518d2dcf292591bce",
+ "confirmation_fixture_seeds": [
+  20261212,
+  7102,
+  9021
+ ],
+ "protocol": "candidates for formal ranking use these seeds only; tuning/development may use any seed; every formal record carries seed + input hashes",
+ "note": "KV lengths are historical real captures; D2 grade (real shape, synthetic values); no D3 this campaign"
+}

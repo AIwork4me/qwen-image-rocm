@@ -1,0 +1,76 @@
+
+/home/rocm/qir/src/radiance-2.9.0/build/radiance_home/kernels/libr3d.so.59.hipv4-amdgcn-amd-amdhsa--gfx1100:	file format elf64-amdgpu
+
+SYMBOL TABLE:
+0000000000000000 l       *ABS*	0000000000000000 _Z22halo_attn_dense_kernelILi64ELi1ELi8ELi1ELi64EEvPKtS1_S1_PtPKifiiiiiiiiii.private_seg_size
+0000000000000000 l       *ABS*	0000000000000000 _Z22halo_attn_dense_kernelILi64ELi1ELi8ELi1ELi64EEvPKtS1_S1_PtPKifiiiiiiiiii.num_agpr
+00000000000000b6 l       *ABS*	0000000000000000 _Z22halo_attn_dense_kernelILi64ELi1ELi8ELi1ELi64EEvPKtS1_S1_PtPKifiiiiiiiiii.num_vgpr
+0000000000000000 l       *ABS*	0000000000000000 _Z22halo_attn_dense_kernelILi64ELi1ELi8ELi1ELi64EEvPKtS1_S1_PtPKifiiiiiiiiii.has_dyn_sized_stack
+0000000000000000 l       *ABS*	0000000000000000 _Z22halo_attn_dense_kernelILi64ELi1ELi8ELi1ELi64EEvPKtS1_S1_PtPKifiiiiiiiiii.has_recursion
+0000000000000000 l       *ABS*	0000000000000000 _Z22halo_attn_dense_kernelILi80ELi1ELi8ELi1ELi64EEvPKtS1_S1_PtPKifiiiiiiiiii.private_seg_size
+0000000000000000 l       *ABS*	0000000000000000 _Z22halo_attn_dense_kernelILi80ELi1ELi8ELi1ELi64EEvPKtS1_S1_PtPKifiiiiiiiiii.num_agpr
+00000000000000c6 l       *ABS*	0000000000000000 _Z22halo_attn_dense_kernelILi80ELi1ELi8ELi1ELi64EEvPKtS1_S1_PtPKifiiiiiiiiii.num_vgpr
+0000000000000000 l       *ABS*	0000000000000000 _Z22halo_attn_dense_kernelILi80ELi1ELi8ELi1ELi64EEvPKtS1_S1_PtPKifiiiiiiiiii.has_dyn_sized_stack
+0000000000000000 l       *ABS*	0000000000000000 _Z22halo_attn_dense_kernelILi80ELi1ELi8ELi1ELi64EEvPKtS1_S1_PtPKifiiiiiiiiii.has_recursion
+0000000000000000 l       *ABS*	0000000000000000 _Z22halo_attn_dense_kernelILi96ELi1ELi8ELi1ELi64EEvPKtS1_S1_PtPKifiiiiiiiiii.private_seg_size
+0000000000000000 l       *ABS*	0000000000000000 _Z22halo_attn_dense_kernelILi96ELi1ELi8ELi1ELi64EEvPKtS1_S1_PtPKifiiiiiiiiii.num_agpr
+00000000000000ce l       *ABS*	0000000000000000 _Z22halo_attn_dense_kernelILi96ELi1ELi8ELi1ELi64EEvPKtS1_S1_PtPKifiiiiiiiiii.num_vgpr
+0000000000000000 l       *ABS*	0000000000000000 _Z22halo_attn_dense_kernelILi96ELi1ELi8ELi1ELi64EEvPKtS1_S1_PtPKifiiiiiiiiii.has_dyn_sized_stack
+0000000000000000 l       *ABS*	0000000000000000 _Z22halo_attn_dense_kernelILi96ELi1ELi8ELi1ELi64EEvPKtS1_S1_PtPKifiiiiiiiiii.has_recursion
+00000000000001a0 l       *ABS*	0000000000000000 _Z22halo_attn_dense_kernelILi256ELi1ELi8ELi1ELi32EEvPKtS1_S1_PtPKifiiiiiiiiii.private_seg_size
+0000000000000000 l       *ABS*	0000000000000000 _Z22halo_attn_dense_kernelILi256ELi1ELi8ELi1ELi32EEvPKtS1_S1_PtPKifiiiiiiiiii.num_agpr
+0000000000000100 l       *ABS*	0000000000000000 _Z22halo_attn_dense_kernelILi256ELi1ELi8ELi1ELi32EEvPKtS1_S1_PtPKifiiiiiiiiii.num_vgpr
+0000000000000000 l       *ABS*	0000000000000000 _Z22halo_attn_dense_kernelILi256ELi1ELi8ELi1ELi32EEvPKtS1_S1_PtPKifiiiiiiiiii.has_dyn_sized_stack
+0000000000000000 l       *ABS*	0000000000000000 _Z22halo_attn_dense_kernelILi256ELi1ELi8ELi1ELi32EEvPKtS1_S1_PtPKifiiiiiiiiii.has_recursion
+00000000000001a4 l       *ABS*	0000000000000000 _Z22halo_attn_dense_kernelILi256ELi2ELi8ELi1ELi32EEvPKtS1_S1_PtPKifiiiiiiiiii.private_seg_size
+0000000000000000 l       *ABS*	0000000000000000 _Z22halo_attn_dense_kernelILi256ELi2ELi8ELi1ELi32EEvPKtS1_S1_PtPKifiiiiiiiiii.num_agpr
+0000000000000100 l       *ABS*	0000000000000000 _Z22halo_attn_dense_kernelILi256ELi2ELi8ELi1ELi32EEvPKtS1_S1_PtPKifiiiiiiiiii.num_vgpr
+0000000000000000 l       *ABS*	0000000000000000 _Z22halo_attn_dense_kernelILi256ELi2ELi8ELi1ELi32EEvPKtS1_S1_PtPKifiiiiiiiiii.has_dyn_sized_stack
+0000000000000000 l       *ABS*	0000000000000000 _Z22halo_attn_dense_kernelILi256ELi2ELi8ELi1ELi32EEvPKtS1_S1_PtPKifiiiiiiiiii.has_recursion
+00000000000001a4 l       *ABS*	0000000000000000 _Z22halo_attn_dense_kernelILi256ELi4ELi4ELi1ELi32EEvPKtS1_S1_PtPKifiiiiiiiiii.private_seg_size
+0000000000000000 l       *ABS*	0000000000000000 _Z22halo_attn_dense_kernelILi256ELi4ELi4ELi1ELi32EEvPKtS1_S1_PtPKifiiiiiiiiii.num_agpr
+0000000000000100 l       *ABS*	0000000000000000 _Z22halo_attn_dense_kernelILi256ELi4ELi4ELi1ELi32EEvPKtS1_S1_PtPKifiiiiiiiiii.num_vgpr
+0000000000000000 l       *ABS*	0000000000000000 _Z22halo_attn_dense_kernelILi256ELi4ELi4ELi1ELi32EEvPKtS1_S1_PtPKifiiiiiiiiii.has_dyn_sized_stack
+0000000000000000 l       *ABS*	0000000000000000 _Z22halo_attn_dense_kernelILi256ELi4ELi4ELi1ELi32EEvPKtS1_S1_PtPKifiiiiiiiiii.has_recursion
+00000000000001a0 l       *ABS*	0000000000000000 _Z22halo_attn_dense_kernelILi256ELi8ELi2ELi1ELi32EEvPKtS1_S1_PtPKifiiiiiiiiii.private_seg_size
+0000000000000000 l       *ABS*	0000000000000000 _Z22halo_attn_dense_kernelILi256ELi8ELi2ELi1ELi32EEvPKtS1_S1_PtPKifiiiiiiiiii.num_agpr
+0000000000000100 l       *ABS*	0000000000000000 _Z22halo_attn_dense_kernelILi256ELi8ELi2ELi1ELi32EEvPKtS1_S1_PtPKifiiiiiiiiii.num_vgpr
+0000000000000000 l       *ABS*	0000000000000000 _Z22halo_attn_dense_kernelILi256ELi8ELi2ELi1ELi32EEvPKtS1_S1_PtPKifiiiiiiiiii.has_dyn_sized_stack
+0000000000000000 l       *ABS*	0000000000000000 _Z22halo_attn_dense_kernelILi256ELi8ELi2ELi1ELi32EEvPKtS1_S1_PtPKifiiiiiiiiii.has_recursion
+000000000000016c l       *ABS*	0000000000000000 _Z22halo_attn_dense_kernelILi512ELi2ELi4ELi2ELi16EEvPKtS1_S1_PtPKifiiiiiiiiii.private_seg_size
+0000000000000000 l       *ABS*	0000000000000000 _Z22halo_attn_dense_kernelILi512ELi2ELi4ELi2ELi16EEvPKtS1_S1_PtPKifiiiiiiiiii.num_agpr
+0000000000000100 l       *ABS*	0000000000000000 _Z22halo_attn_dense_kernelILi512ELi2ELi4ELi2ELi16EEvPKtS1_S1_PtPKifiiiiiiiiii.num_vgpr
+0000000000000000 l       *ABS*	0000000000000000 _Z22halo_attn_dense_kernelILi512ELi2ELi4ELi2ELi16EEvPKtS1_S1_PtPKifiiiiiiiiii.has_dyn_sized_stack
+0000000000000000 l       *ABS*	0000000000000000 _Z22halo_attn_dense_kernelILi512ELi2ELi4ELi2ELi16EEvPKtS1_S1_PtPKifiiiiiiiiii.has_recursion
+0000000000000170 l       *ABS*	0000000000000000 _Z22halo_attn_dense_kernelILi512ELi4ELi2ELi2ELi16EEvPKtS1_S1_PtPKifiiiiiiiiii.private_seg_size
+0000000000000000 l       *ABS*	0000000000000000 _Z22halo_attn_dense_kernelILi512ELi4ELi2ELi2ELi16EEvPKtS1_S1_PtPKifiiiiiiiiii.num_agpr
+0000000000000100 l       *ABS*	0000000000000000 _Z22halo_attn_dense_kernelILi512ELi4ELi2ELi2ELi16EEvPKtS1_S1_PtPKifiiiiiiiiii.num_vgpr
+0000000000000000 l       *ABS*	0000000000000000 _Z22halo_attn_dense_kernelILi512ELi4ELi2ELi2ELi16EEvPKtS1_S1_PtPKifiiiiiiiiii.has_dyn_sized_stack
+0000000000000000 l       *ABS*	0000000000000000 _Z22halo_attn_dense_kernelILi512ELi4ELi2ELi2ELi16EEvPKtS1_S1_PtPKifiiiiiiiiii.has_recursion
+000000000000016c l       *ABS*	0000000000000000 _Z22halo_attn_dense_kernelILi512ELi8ELi1ELi2ELi16EEvPKtS1_S1_PtPKifiiiiiiiiii.private_seg_size
+0000000000000000 l       *ABS*	0000000000000000 _Z22halo_attn_dense_kernelILi512ELi8ELi1ELi2ELi16EEvPKtS1_S1_PtPKifiiiiiiiiii.num_agpr
+0000000000000100 l       *ABS*	0000000000000000 _Z22halo_attn_dense_kernelILi512ELi8ELi1ELi2ELi16EEvPKtS1_S1_PtPKifiiiiiiiiii.num_vgpr
+0000000000000000 l       *ABS*	0000000000000000 _Z22halo_attn_dense_kernelILi512ELi8ELi1ELi2ELi16EEvPKtS1_S1_PtPKifiiiiiiiiii.has_dyn_sized_stack
+0000000000000000 l       *ABS*	0000000000000000 _Z22halo_attn_dense_kernelILi512ELi8ELi1ELi2ELi16EEvPKtS1_S1_PtPKifiiiiiiiiii.has_recursion
+0000000000031990 l       .dynamic	0000000000000000 .hidden _DYNAMIC
+0000000000005500 g     F .text	00000000000028ac .protected _Z22halo_attn_dense_kernelILi64ELi1ELi8ELi1ELi64EEvPKtS1_S1_PtPKifiiiiiiiiii
+0000000000004280 g     O .rodata	0000000000000040 .protected _Z22halo_attn_dense_kernelILi64ELi1ELi8ELi1ELi64EEvPKtS1_S1_PtPKifiiiiiiiiii.kd
+0000000000007e00 g     F .text	0000000000003224 .protected _Z22halo_attn_dense_kernelILi80ELi1ELi8ELi1ELi64EEvPKtS1_S1_PtPKifiiiiiiiiii
+00000000000042c0 g     O .rodata	0000000000000040 .protected _Z22halo_attn_dense_kernelILi80ELi1ELi8ELi1ELi64EEvPKtS1_S1_PtPKifiiiiiiiiii.kd
+000000000000b100 g     F .text	00000000000031fc .protected _Z22halo_attn_dense_kernelILi96ELi1ELi8ELi1ELi64EEvPKtS1_S1_PtPKifiiiiiiiiii
+0000000000004300 g     O .rodata	0000000000000040 .protected _Z22halo_attn_dense_kernelILi96ELi1ELi8ELi1ELi64EEvPKtS1_S1_PtPKifiiiiiiiiii.kd
+000000000000e300 g     F .text	00000000000052d8 .protected _Z22halo_attn_dense_kernelILi256ELi1ELi8ELi1ELi32EEvPKtS1_S1_PtPKifiiiiiiiiii
+0000000000004340 g     O .rodata	0000000000000040 .protected _Z22halo_attn_dense_kernelILi256ELi1ELi8ELi1ELi32EEvPKtS1_S1_PtPKifiiiiiiiiii.kd
+0000000000013600 g     F .text	0000000000004edc .protected _Z22halo_attn_dense_kernelILi256ELi2ELi8ELi1ELi32EEvPKtS1_S1_PtPKifiiiiiiiiii
+0000000000004380 g     O .rodata	0000000000000040 .protected _Z22halo_attn_dense_kernelILi256ELi2ELi8ELi1ELi32EEvPKtS1_S1_PtPKifiiiiiiiiii.kd
+0000000000018500 g     F .text	0000000000004ee4 .protected _Z22halo_attn_dense_kernelILi256ELi4ELi4ELi1ELi32EEvPKtS1_S1_PtPKifiiiiiiiiii
+00000000000043c0 g     O .rodata	0000000000000040 .protected _Z22halo_attn_dense_kernelILi256ELi4ELi4ELi1ELi32EEvPKtS1_S1_PtPKifiiiiiiiiii.kd
+000000000001d400 g     F .text	0000000000004e78 .protected _Z22halo_attn_dense_kernelILi256ELi8ELi2ELi1ELi32EEvPKtS1_S1_PtPKifiiiiiiiiii
+0000000000004400 g     O .rodata	0000000000000040 .protected _Z22halo_attn_dense_kernelILi256ELi8ELi2ELi1ELi32EEvPKtS1_S1_PtPKifiiiiiiiiii.kd
+0000000000022300 g     F .text	0000000000004ca4 .protected _Z22halo_attn_dense_kernelILi512ELi2ELi4ELi2ELi16EEvPKtS1_S1_PtPKifiiiiiiiiii
+0000000000004440 g     O .rodata	0000000000000040 .protected _Z22halo_attn_dense_kernelILi512ELi2ELi4ELi2ELi16EEvPKtS1_S1_PtPKifiiiiiiiiii.kd
+0000000000027000 g     F .text	0000000000004c70 .protected _Z22halo_attn_dense_kernelILi512ELi4ELi2ELi2ELi16EEvPKtS1_S1_PtPKifiiiiiiiiii
+0000000000004480 g     O .rodata	0000000000000040 .protected _Z22halo_attn_dense_kernelILi512ELi4ELi2ELi2ELi16EEvPKtS1_S1_PtPKifiiiiiiiiii.kd
+000000000002bd00 g     F .text	0000000000004c90 .protected _Z22halo_attn_dense_kernelILi512ELi8ELi1ELi2ELi16EEvPKtS1_S1_PtPKifiiiiiiiiii
+00000000000044c0 g     O .rodata	0000000000000040 .protected _Z22halo_attn_dense_kernelILi512ELi8ELi1ELi2ELi16EEvPKtS1_S1_PtPKifiiiiiiiiii.kd
+0000000000032a00 g     O .bss	0000000000000001 __hip_cuid_8d3607c1c06ed043

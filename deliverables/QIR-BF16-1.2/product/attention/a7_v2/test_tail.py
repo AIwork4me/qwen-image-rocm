@@ -6,6 +6,13 @@ import torch
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from attn_reference import attn_chunked_ref, compare
 from triton_fa_factorial import fa_factorial, CELLS
+from dispatcher import _variants  # F01.1
+
+def _cell(variant):
+    var = _variants()[variant]
+    e, m, s = CELLS[var["cell"]]
+    assert (e, m, s) == (var["use_exp2"], var["mask_elim"], var["num_stages"])
+    return e, m, s
 
 def mkb(H, L, KV, seed=7):
     g = torch.Generator().manual_seed(seed)
@@ -19,8 +26,8 @@ def main() -> int:
     cases = [(256, kv) for kv in (1024, 1025, 1087)]          # KV%64 = 0,1,63
     cases += [(1024, 1024 + d) for d in (14, 216, 244, 841)]  # 前缀变体
     cases += [(256, 4100)]                                     # 历史专项点
-    for variant, cell in [("perf", "T7"), ("strict", "T6")]:
-        e, m, s = CELLS[cell]
+    for variant in ("perf", "strict"):
+        e, m, s = _cell(f"a7_v2_{variant}")
         for L, KV in cases:
             q, k, v = mkb(H, L, KV)
             ref = attn_chunked_ref(q, k, v, kv_chunk=1024)

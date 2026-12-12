@@ -1,0 +1,397 @@
+{
+ "schema": "qir-bf16-1.2-final/candidate-registry/1",
+ "updated": "2026-12-12T14:22:55+08:00",
+ "verdict_values": [
+  "QUALIFIED_SPEEDUP",
+  "NO_SPEEDUP",
+  "NUMERICAL_MISMATCH",
+  "RESOURCE_LIMIT",
+  "NOT_APPLICABLE",
+  "UNSUPPORTED",
+  "BLOCKED_BY_VERIFIED_EXTERNAL_DEPENDENCY",
+  "PENDING"
+ ],
+ "candidates": [
+  {
+   "candidate_id": "T01",
+   "name": "ROCm official GEMM tuning (rocBLAS vs hipBLASLt per-shape backend selection)",
+   "mechanism_group": "GEMM-library",
+   "task_ids": [
+    "F04"
+   ],
+   "performance_hypothesis": "default BLAS backend choice is suboptimal for some real shapes; per-shape selection gains >noise",
+   "experiment_ids": [
+    "E0014",
+    "E0014b"
+   ],
+   "status": "PENDING",
+   "final_decision": "NO_SPEEDUP",
+   "numerical_grade": "",
+   "perf_summary": "all backends within ~1% of default on large shapes (anchored)",
+   "extra_vram": "",
+   "block_net_benefit": "",
+   "final_rank": "",
+   "notes": "",
+   "updated": "2026-12-12T15:58:50+08:00"
+  },
+  {
+   "candidate_id": "T02",
+   "name": "hipBLASLt heuristic / Origami algorithm selection",
+   "mechanism_group": "GEMM-library",
+   "task_ids": [
+    "F04"
+   ],
+   "performance_hypothesis": "non-default hipBLASLt algo beats default heuristic on hot shapes",
+   "experiment_ids": [
+    "E0014",
+    "E0014b"
+   ],
+   "status": "PENDING",
+   "final_decision": "NO_SPEEDUP",
+   "numerical_grade": "",
+   "perf_summary": "hipblaslt == default bitwise & timing on F.linear bf16; prefix small-M gains block-negligible",
+   "extra_vram": "",
+   "block_net_benefit": "",
+   "final_rank": "",
+   "notes": "",
+   "updated": "2026-12-12T15:58:50+08:00"
+  },
+  {
+   "candidate_id": "T03",
+   "name": "PyTorch TunableOp (tuned result database)",
+   "mechanism_group": "GEMM-library",
+   "task_ids": [
+    "F04"
+   ],
+   "performance_hypothesis": "offline per-shape tuning gains 5-12% on selected shapes (M2: 4096^3 +12.2%, deep-K +7.5%)",
+   "experiment_ids": [
+    "E0014",
+    "E0014b",
+    "E0013"
+   ],
+   "status": "PENDING",
+   "final_decision": "NO_SPEEDUP",
+   "numerical_grade": "E2 on algo-switch shapes",
+   "perf_summary": "2-6% at 2 mid shapes; ~1min/shape fresh-tune cost; M2 +12% = cold-start artifact",
+   "extra_vram": "",
+   "block_net_benefit": "",
+   "final_rank": "",
+   "notes": "",
+   "updated": "2026-12-12T15:58:50+08:00"
+  },
+  {
+   "candidate_id": "T04",
+   "name": "Radiance native BF16 GEMM (libr3d vocab wmma)",
+   "mechanism_group": "GEMM-radiance-native",
+   "task_ids": [
+    "F05"
+   ],
+   "performance_hypothesis": "Radiance r3d_vocab_bf16_wmma 128x128 macro tile + LDS pitch outperforms rocBLAS on large-M shapes",
+   "experiment_ids": [
+    "E0016"
+   ],
+   "status": "PENDING",
+   "final_decision": "NO_SPEEDUP",
+   "numerical_grade": "E2-correct (same rounding class as rocBLAS)",
+   "perf_summary": "36-46 TFLOPS vs rocBLAS 88-96 on all real shapes = 2.1-2.8x slower",
+   "extra_vram": "",
+   "block_net_benefit": "",
+   "final_rank": "",
+   "notes": "",
+   "updated": "2026-12-12T15:47:53+08:00"
+  },
+  {
+   "candidate_id": "T05",
+   "name": "Radiance-inspired BF16 GEMM (own HIP WMMA kernel)",
+   "mechanism_group": "GEMM-custom",
+   "task_ids": [
+    "F06"
+   ],
+   "performance_hypothesis": "Radiance tiling techniques transfer to a standalone gfx1100 WMMA GEMM competitive with rocBLAS",
+   "experiment_ids": [
+    "E0017"
+   ],
+   "status": "PENDING",
+   "final_decision": "NO_SPEEDUP",
+   "numerical_grade": "E2-correct",
+   "perf_summary": "best Triton 0.40-0.53x of rocBLAS",
+   "extra_vram": "",
+   "block_net_benefit": "",
+   "final_rank": "",
+   "notes": "",
+   "updated": "2026-12-12T15:49:21+08:00"
+  },
+  {
+   "candidate_id": "T06",
+   "name": "GEMM software pipelining (num_stages)",
+   "mechanism_group": "GEMM-custom",
+   "task_ids": [
+    "F06"
+   ],
+   "performance_hypothesis": "as with A7 attention, deeper pipelining yields stable gains on Triton BF16 GEMM",
+   "experiment_ids": [
+    "E0017"
+   ],
+   "status": "PENDING",
+   "final_decision": "NO_SPEEDUP",
+   "numerical_grade": "-",
+   "perf_summary": "pipelining s2->s3 degrades GEMM at BN64 (27.5 vs 31.4 TF); no stable transfer from attention",
+   "extra_vram": "",
+   "block_net_benefit": "",
+   "final_rank": "",
+   "notes": "",
+   "updated": "2026-12-12T15:49:21+08:00"
+  },
+  {
+   "candidate_id": "T07",
+   "name": "LDS / tiling / prefetch / prepacking / split-K etc. (K03-K18)",
+   "mechanism_group": "GEMM-custom",
+   "task_ids": [
+    "F06"
+   ],
+   "performance_hypothesis": "tile shape, LDS staging and weight prepacking improve effective TFLOPS",
+   "experiment_ids": [
+    "E0017"
+   ],
+   "status": "PENDING",
+   "final_decision": "NO_SPEEDUP",
+   "numerical_grade": "-",
+   "perf_summary": "tile study: BN128 best but still <=0.53x rocBLAS; s4/BN256 LDS cliff",
+   "extra_vram": "",
+   "block_net_benefit": "",
+   "final_rank": "",
+   "notes": "",
+   "updated": "2026-12-12T15:49:21+08:00"
+  },
+  {
+   "candidate_id": "T08",
+   "name": "A7 STRICT attention (v1 + pipelining, bitwise == v1)",
+   "mechanism_group": "ATTENTION-a7",
+   "task_ids": [
+    "F07",
+    "F01"
+   ],
+   "performance_hypothesis": "M2: -32.5% latency vs A7 v1 at zero numeric cost relative to v1",
+   "experiment_ids": [
+    "E0015",
+    "E0018",
+    "E0020"
+   ],
+   "status": "PENDING",
+   "final_decision": "QUALIFIED_SPEEDUP",
+   "numerical_grade": "E2 (bitwise==a7_v1; vs public oracle same rounding class)",
+   "perf_summary": "BLOCK (5-proc paired): 1.135/1.268/1.399/1.533x; balanced 1.334x; operator 2.13-2.42x",
+   "extra_vram": "",
+   "block_net_benefit": "",
+   "final_rank": "",
+   "notes": "",
+   "updated": "2026-12-12T16:18:57+08:00"
+  },
+  {
+   "candidate_id": "T09",
+   "name": "A7 PERF attention (exp2 + mask-elim + pipelining)",
+   "mechanism_group": "ATTENTION-a7",
+   "task_ids": [
+    "F07"
+   ],
+   "performance_hypothesis": "M2: -40% latency vs A7 v1; E2 vs v1 (0.135% bits)",
+   "experiment_ids": [
+    "E0015",
+    "E0018"
+   ],
+   "status": "PENDING",
+   "final_decision": "QUALIFIED_SPEEDUP",
+   "numerical_grade": "E2 (0.135% bits vs v1; 2.34e-3 vs oracle)",
+   "perf_summary": "BLOCK: 1.11-1.58x (E0018); operator 2.39-2.62x (E0015)",
+   "extra_vram": "",
+   "block_net_benefit": "",
+   "final_rank": "",
+   "notes": "",
+   "updated": "2026-12-12T16:18:57+08:00"
+  },
+  {
+   "candidate_id": "T10",
+   "name": "Radiance native attention (halo_attn_gen / prefix-self)",
+   "mechanism_group": "ATTENTION-radiance",
+   "task_ids": [
+    "F05",
+    "F07"
+   ],
+   "performance_hypothesis": "Radiance prefill attention kernels are faster at real shapes with matching semantics",
+   "experiment_ids": [
+    "E0016"
+   ],
+   "status": "PENDING",
+   "final_decision": "NOT_APPLICABLE",
+   "numerical_grade": "-",
+   "perf_summary": "-",
+   "extra_vram": "",
+   "block_net_benefit": "",
+   "final_rank": "",
+   "notes": "halo_attn_ps/halo_attn_wide ABI = LLM paged-KV decode (block tables, kv scales, 23 params incl int const* block tables per demangled signature in CODE_OBJECT_INVENTORY.md); cannot express plain non-causal full attention over contiguous K/V at DiT shapes",
+   "updated": "2026-12-12T15:47:53+08:00"
+  },
+  {
+   "candidate_id": "T11",
+   "name": "Resource-aware per-workpoint attention tuning",
+   "mechanism_group": "ATTENTION-a7",
+   "task_ids": [
+    "F07"
+   ],
+   "performance_hypothesis": "per-workpoint tile registry beats single config",
+   "experiment_ids": [],
+   "status": "PENDING",
+   "final_decision": "PENDING",
+   "numerical_grade": "",
+   "perf_summary": "",
+   "extra_vram": "",
+   "block_net_benefit": "",
+   "final_rank": "",
+   "notes": "",
+   "updated": "2026-12-12T14:22:55+08:00"
+  },
+  {
+   "candidate_id": "T12",
+   "name": "Packed QKV (3 GEMM -> 1 GEMM)",
+   "mechanism_group": "QKV",
+   "task_ids": [
+    "F08"
+   ],
+   "performance_hypothesis": "one 4096->12288 GEMM replaces three 4096->4096 GEMMs; weight concat is lossless",
+   "experiment_ids": [
+    "E0014",
+    "E0014b"
+   ],
+   "status": "PENDING",
+   "final_decision": "NO_SPEEDUP",
+   "numerical_grade": "E2 (packed slices not bitwise vs separate)",
+   "perf_summary": "GEMM-level: +15.6% @M4096, +8% @M8160, +1.3% @M12288, -1.1% @M16512; product resolutions nil/negative",
+   "extra_vram": "",
+   "block_net_benefit": "",
+   "final_rank": "",
+   "notes": "",
+   "updated": "2026-12-12T15:39:35+08:00"
+  },
+  {
+   "candidate_id": "T13",
+   "name": "QKV / RoPE / layout cooperative fusion",
+   "mechanism_group": "FUSION-attn",
+   "task_ids": [
+    "F09"
+   ],
+   "performance_hypothesis": "removing redundant materialization/copy around QKV-norm-RoPE-attention saves subgraph time",
+   "experiment_ids": [
+    "E0019",
+    "E0018"
+   ],
+   "status": "PENDING",
+   "final_decision": "QUALIFIED_SPEEDUP",
+   "numerical_grade": "-",
+   "perf_summary": "subgraph 2.0x at RLG via attention swap; zero-copy layout verified",
+   "extra_vram": "",
+   "block_net_benefit": "",
+   "final_rank": "",
+   "notes": "mechanism merged into T08/T09 delivery; not counted as independent product scheme",
+   "updated": "2026-12-12T15:58:50+08:00"
+  },
+  {
+   "candidate_id": "T14",
+   "name": "FFN fusion (gate/up/activation epilogue)",
+   "mechanism_group": "FUSION-ffn",
+   "task_ids": [
+    "F10"
+   ],
+   "performance_hypothesis": "fusing SwiGLU into GEMM epilogue saves memory traffic (public impl already fuses gate_up + act)",
+   "experiment_ids": [
+    "E0019"
+   ],
+   "status": "PENDING",
+   "final_decision": "NO_SPEEDUP",
+   "numerical_grade": "E2 (73.8% bitwise)",
+   "perf_summary": "operator 1.83x but block 0.5%",
+   "extra_vram": "",
+   "block_net_benefit": "",
+   "final_rank": "",
+   "notes": "",
+   "updated": "2026-12-12T15:58:50+08:00"
+  },
+  {
+   "candidate_id": "T15",
+   "name": "AdaLN / norm / residual fusion",
+   "mechanism_group": "FUSION-ffn",
+   "task_ids": [
+    "F10"
+   ],
+   "performance_hypothesis": "public impl already fuses adaln and gated residual; new gain expected NOT_APPLICABLE unless measured otherwise",
+   "experiment_ids": [],
+   "status": "PENDING",
+   "final_decision": "NOT_APPLICABLE",
+   "numerical_grade": "",
+   "perf_summary": "",
+   "extra_vram": "",
+   "block_net_benefit": "",
+   "final_rank": "",
+   "notes": "public impl already fuses adaln/gated-residual (source evidence)",
+   "updated": "2026-12-12T15:58:50+08:00"
+  },
+  {
+   "candidate_id": "T16",
+   "name": "Exact prefix K/V cache",
+   "mechanism_group": "CACHE",
+   "task_ids": [
+    "F11"
+   ],
+   "performance_hypothesis": "step-independent text/reference K/V can be reused across denoising steps (public impl already ships prefix cache)",
+   "experiment_ids": [],
+   "status": "PENDING",
+   "final_decision": "NOT_APPLICABLE",
+   "numerical_grade": "",
+   "perf_summary": "",
+   "extra_vram": "",
+   "block_net_benefit": "",
+   "final_rank": "",
+   "notes": "public impl ships exact prefix KV cache (model.py:344-359,447-458)",
+   "updated": "2026-12-12T15:58:50+08:00"
+  },
+  {
+   "candidate_id": "T17",
+   "name": "Memory / workspace / buffer reuse",
+   "mechanism_group": "RUNTIME",
+   "task_ids": [
+    "F11"
+   ],
+   "performance_hypothesis": "allocator reuse / persistent workspace reduces block time",
+   "experiment_ids": [],
+   "status": "PENDING",
+   "final_decision": "NO_SPEEDUP",
+   "numerical_grade": "",
+   "perf_summary": "",
+   "extra_vram": "",
+   "block_net_benefit": "",
+   "final_rank": "",
+   "notes": "no bottleneck evidence; policy forbids speculative investment",
+   "updated": "2026-12-12T15:58:50+08:00"
+  },
+  {
+   "candidate_id": "T18",
+   "name": "HIP graph / torch.compile / static subgraph runtime",
+   "mechanism_group": "RUNTIME",
+   "task_ids": [
+    "F11"
+   ],
+   "performance_hypothesis": "kernel launch overhead is a measurable fraction of block time; graphs remove it",
+   "experiment_ids": [
+    "E0019"
+   ],
+   "status": "PENDING",
+   "final_decision": "QUALIFIED_SPEEDUP",
+   "numerical_grade": "",
+   "perf_summary": "static subgraph replay 1.048x (~5% dispatch overhead class); block-level est 3-7%; static-shape constraints limit product applicability",
+   "extra_vram": "",
+   "block_net_benefit": "",
+   "final_rank": "",
+   "notes": "",
+   "updated": "2026-12-12T15:58:50+08:00"
+  }
+ ]
+}

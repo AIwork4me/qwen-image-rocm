@@ -1,0 +1,118 @@
+
+/home/rocm/qir/src/radiance-2.9.0/build/radiance_home/kernels/libr3d.so.58.hipv4-amdgcn-amd-amdhsa--gfx1100:	file format elf64-amdgpu
+
+SYMBOL TABLE:
+0000000000000000 l       *ABS*	0000000000000000 _Z19halo_attn_ps_kernelILi64ELi1ELi16ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.private_seg_size
+0000000000000000 l       *ABS*	0000000000000000 _Z19halo_attn_ps_kernelILi64ELi1ELi16ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.num_agpr
+0000000000000093 l       *ABS*	0000000000000000 _Z19halo_attn_ps_kernelILi64ELi1ELi16ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.num_vgpr
+0000000000000000 l       *ABS*	0000000000000000 _Z19halo_attn_ps_kernelILi64ELi1ELi16ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.has_dyn_sized_stack
+0000000000000000 l       *ABS*	0000000000000000 _Z19halo_attn_ps_kernelILi64ELi1ELi16ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.has_recursion
+0000000000000000 l       *ABS*	0000000000000000 _Z19halo_attn_ps_kernelILi64ELi2ELi4ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.private_seg_size
+0000000000000000 l       *ABS*	0000000000000000 _Z19halo_attn_ps_kernelILi64ELi2ELi4ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.num_agpr
+000000000000008f l       *ABS*	0000000000000000 _Z19halo_attn_ps_kernelILi64ELi2ELi4ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.num_vgpr
+0000000000000000 l       *ABS*	0000000000000000 _Z19halo_attn_ps_kernelILi64ELi2ELi4ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.has_dyn_sized_stack
+0000000000000000 l       *ABS*	0000000000000000 _Z19halo_attn_ps_kernelILi64ELi2ELi4ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.has_recursion
+0000000000000000 l       *ABS*	0000000000000000 _Z19halo_attn_ps_kernelILi64ELi4ELi2ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.private_seg_size
+0000000000000000 l       *ABS*	0000000000000000 _Z19halo_attn_ps_kernelILi64ELi4ELi2ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.num_agpr
+000000000000008f l       *ABS*	0000000000000000 _Z19halo_attn_ps_kernelILi64ELi4ELi2ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.num_vgpr
+0000000000000000 l       *ABS*	0000000000000000 _Z19halo_attn_ps_kernelILi64ELi4ELi2ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.has_dyn_sized_stack
+0000000000000000 l       *ABS*	0000000000000000 _Z19halo_attn_ps_kernelILi64ELi4ELi2ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.has_recursion
+0000000000000000 l       *ABS*	0000000000000000 _Z19halo_attn_ps_kernelILi64ELi8ELi1ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.private_seg_size
+0000000000000000 l       *ABS*	0000000000000000 _Z19halo_attn_ps_kernelILi64ELi8ELi1ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.num_agpr
+000000000000008f l       *ABS*	0000000000000000 _Z19halo_attn_ps_kernelILi64ELi8ELi1ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.num_vgpr
+0000000000000000 l       *ABS*	0000000000000000 _Z19halo_attn_ps_kernelILi64ELi8ELi1ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.has_dyn_sized_stack
+0000000000000000 l       *ABS*	0000000000000000 _Z19halo_attn_ps_kernelILi64ELi8ELi1ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.has_recursion
+0000000000000258 l       *ABS*	0000000000000000 _Z19halo_attn_ps_kernelILi128ELi1ELi16ELi64ELb1ELb1EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.private_seg_size
+0000000000000000 l       *ABS*	0000000000000000 _Z19halo_attn_ps_kernelILi128ELi1ELi16ELi64ELb1ELb1EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.num_agpr
+0000000000000100 l       *ABS*	0000000000000000 _Z19halo_attn_ps_kernelILi128ELi1ELi16ELi64ELb1ELb1EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.num_vgpr
+0000000000000000 l       *ABS*	0000000000000000 _Z19halo_attn_ps_kernelILi128ELi1ELi16ELi64ELb1ELb1EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.has_dyn_sized_stack
+0000000000000000 l       *ABS*	0000000000000000 _Z19halo_attn_ps_kernelILi128ELi1ELi16ELi64ELb1ELb1EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.has_recursion
+00000000000002b8 l       *ABS*	0000000000000000 _Z19halo_attn_ps_kernelILi128ELi1ELi16ELi64ELb0ELb1EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.private_seg_size
+0000000000000000 l       *ABS*	0000000000000000 _Z19halo_attn_ps_kernelILi128ELi1ELi16ELi64ELb0ELb1EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.num_agpr
+0000000000000100 l       *ABS*	0000000000000000 _Z19halo_attn_ps_kernelILi128ELi1ELi16ELi64ELb0ELb1EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.num_vgpr
+0000000000000000 l       *ABS*	0000000000000000 _Z19halo_attn_ps_kernelILi128ELi1ELi16ELi64ELb0ELb1EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.has_dyn_sized_stack
+0000000000000000 l       *ABS*	0000000000000000 _Z19halo_attn_ps_kernelILi128ELi1ELi16ELi64ELb0ELb1EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.has_recursion
+0000000000000000 l       *ABS*	0000000000000000 _Z19halo_attn_ps_kernelILi128ELi1ELi16ELi64ELb1ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.private_seg_size
+0000000000000000 l       *ABS*	0000000000000000 _Z19halo_attn_ps_kernelILi128ELi1ELi16ELi64ELb1ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.num_agpr
+00000000000000e2 l       *ABS*	0000000000000000 _Z19halo_attn_ps_kernelILi128ELi1ELi16ELi64ELb1ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.num_vgpr
+0000000000000000 l       *ABS*	0000000000000000 _Z19halo_attn_ps_kernelILi128ELi1ELi16ELi64ELb1ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.has_dyn_sized_stack
+0000000000000000 l       *ABS*	0000000000000000 _Z19halo_attn_ps_kernelILi128ELi1ELi16ELi64ELb1ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.has_recursion
+0000000000000000 l       *ABS*	0000000000000000 _Z19halo_attn_ps_kernelILi128ELi1ELi16ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.private_seg_size
+0000000000000000 l       *ABS*	0000000000000000 _Z19halo_attn_ps_kernelILi128ELi1ELi16ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.num_agpr
+00000000000000eb l       *ABS*	0000000000000000 _Z19halo_attn_ps_kernelILi128ELi1ELi16ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.num_vgpr
+0000000000000000 l       *ABS*	0000000000000000 _Z19halo_attn_ps_kernelILi128ELi1ELi16ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.has_dyn_sized_stack
+0000000000000000 l       *ABS*	0000000000000000 _Z19halo_attn_ps_kernelILi128ELi1ELi16ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.has_recursion
+0000000000000070 l       *ABS*	0000000000000000 _Z19halo_attn_ps_kernelILi128ELi2ELi4ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.private_seg_size
+0000000000000000 l       *ABS*	0000000000000000 _Z19halo_attn_ps_kernelILi128ELi2ELi4ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.num_agpr
+0000000000000100 l       *ABS*	0000000000000000 _Z19halo_attn_ps_kernelILi128ELi2ELi4ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.num_vgpr
+0000000000000000 l       *ABS*	0000000000000000 _Z19halo_attn_ps_kernelILi128ELi2ELi4ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.has_dyn_sized_stack
+0000000000000000 l       *ABS*	0000000000000000 _Z19halo_attn_ps_kernelILi128ELi2ELi4ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.has_recursion
+0000000000000080 l       *ABS*	0000000000000000 _Z19halo_attn_ps_kernelILi128ELi4ELi2ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.private_seg_size
+0000000000000000 l       *ABS*	0000000000000000 _Z19halo_attn_ps_kernelILi128ELi4ELi2ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.num_agpr
+0000000000000100 l       *ABS*	0000000000000000 _Z19halo_attn_ps_kernelILi128ELi4ELi2ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.num_vgpr
+0000000000000000 l       *ABS*	0000000000000000 _Z19halo_attn_ps_kernelILi128ELi4ELi2ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.has_dyn_sized_stack
+0000000000000000 l       *ABS*	0000000000000000 _Z19halo_attn_ps_kernelILi128ELi4ELi2ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.has_recursion
+0000000000000070 l       *ABS*	0000000000000000 _Z19halo_attn_ps_kernelILi128ELi7ELi1ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.private_seg_size
+0000000000000000 l       *ABS*	0000000000000000 _Z19halo_attn_ps_kernelILi128ELi7ELi1ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.num_agpr
+0000000000000100 l       *ABS*	0000000000000000 _Z19halo_attn_ps_kernelILi128ELi7ELi1ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.num_vgpr
+0000000000000000 l       *ABS*	0000000000000000 _Z19halo_attn_ps_kernelILi128ELi7ELi1ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.has_dyn_sized_stack
+0000000000000000 l       *ABS*	0000000000000000 _Z19halo_attn_ps_kernelILi128ELi7ELi1ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.has_recursion
+0000000000000080 l       *ABS*	0000000000000000 _Z19halo_attn_ps_kernelILi128ELi8ELi1ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.private_seg_size
+0000000000000000 l       *ABS*	0000000000000000 _Z19halo_attn_ps_kernelILi128ELi8ELi1ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.num_agpr
+0000000000000100 l       *ABS*	0000000000000000 _Z19halo_attn_ps_kernelILi128ELi8ELi1ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.num_vgpr
+0000000000000000 l       *ABS*	0000000000000000 _Z19halo_attn_ps_kernelILi128ELi8ELi1ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.has_dyn_sized_stack
+0000000000000000 l       *ABS*	0000000000000000 _Z19halo_attn_ps_kernelILi128ELi8ELi1ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.has_recursion
+0000000000000000 l       *ABS*	0000000000000000 _Z21halo_attn_wide_kernelILi384EEvPKtS1_S1_PtPKiifiiii.private_seg_size
+0000000000000000 l       *ABS*	0000000000000000 _Z21halo_attn_wide_kernelILi384EEvPKtS1_S1_PtPKiifiiii.num_agpr
+00000000000000b8 l       *ABS*	0000000000000000 _Z21halo_attn_wide_kernelILi384EEvPKtS1_S1_PtPKiifiiii.num_vgpr
+0000000000000000 l       *ABS*	0000000000000000 _Z21halo_attn_wide_kernelILi384EEvPKtS1_S1_PtPKiifiiii.has_dyn_sized_stack
+0000000000000000 l       *ABS*	0000000000000000 _Z21halo_attn_wide_kernelILi384EEvPKtS1_S1_PtPKiifiiii.has_recursion
+0000000000000000 l       *ABS*	0000000000000000 _Z21halo_attn_wide_kernelILi512EEvPKtS1_S1_PtPKiifiiii.private_seg_size
+0000000000000000 l       *ABS*	0000000000000000 _Z21halo_attn_wide_kernelILi512EEvPKtS1_S1_PtPKiifiiii.num_agpr
+00000000000000f1 l       *ABS*	0000000000000000 _Z21halo_attn_wide_kernelILi512EEvPKtS1_S1_PtPKiifiiii.num_vgpr
+0000000000000000 l       *ABS*	0000000000000000 _Z21halo_attn_wide_kernelILi512EEvPKtS1_S1_PtPKiifiiii.has_dyn_sized_stack
+0000000000000000 l       *ABS*	0000000000000000 _Z21halo_attn_wide_kernelILi512EEvPKtS1_S1_PtPKiifiiii.has_recursion
+0000000000000000 l       *ABS*	0000000000000000 _Z21halo_attn_wide_kernelILi768EEvPKtS1_S1_PtPKiifiiii.private_seg_size
+0000000000000000 l       *ABS*	0000000000000000 _Z21halo_attn_wide_kernelILi768EEvPKtS1_S1_PtPKiifiiii.num_agpr
+00000000000000e6 l       *ABS*	0000000000000000 _Z21halo_attn_wide_kernelILi768EEvPKtS1_S1_PtPKiifiiii.num_vgpr
+0000000000000000 l       *ABS*	0000000000000000 _Z21halo_attn_wide_kernelILi768EEvPKtS1_S1_PtPKiifiiii.has_dyn_sized_stack
+0000000000000000 l       *ABS*	0000000000000000 _Z21halo_attn_wide_kernelILi768EEvPKtS1_S1_PtPKiifiiii.has_recursion
+00000000000000d4 l       *ABS*	0000000000000000 _Z21halo_attn_wide_kernelILi1152EEvPKtS1_S1_PtPKiifiiii.private_seg_size
+0000000000000000 l       *ABS*	0000000000000000 _Z21halo_attn_wide_kernelILi1152EEvPKtS1_S1_PtPKiifiiii.num_agpr
+0000000000000100 l       *ABS*	0000000000000000 _Z21halo_attn_wide_kernelILi1152EEvPKtS1_S1_PtPKiifiiii.num_vgpr
+0000000000000000 l       *ABS*	0000000000000000 _Z21halo_attn_wide_kernelILi1152EEvPKtS1_S1_PtPKiifiiii.has_dyn_sized_stack
+0000000000000000 l       *ABS*	0000000000000000 _Z21halo_attn_wide_kernelILi1152EEvPKtS1_S1_PtPKiifiiii.has_recursion
+000000000004c4e0 l       .dynamic	0000000000000000 .hidden _DYNAMIC
+0000000000009b00 g     F .text	0000000000002070 .protected _Z19halo_attn_ps_kernelILi64ELi1ELi16ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_
+0000000000008640 g     O .rodata	0000000000000040 .protected _Z19halo_attn_ps_kernelILi64ELi1ELi16ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.kd
+000000000000bc00 g     F .text	0000000000002370 .protected _Z19halo_attn_ps_kernelILi64ELi2ELi4ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_
+0000000000008680 g     O .rodata	0000000000000040 .protected _Z19halo_attn_ps_kernelILi64ELi2ELi4ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.kd
+000000000000e000 g     F .text	0000000000002308 .protected _Z19halo_attn_ps_kernelILi64ELi4ELi2ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_
+00000000000086c0 g     O .rodata	0000000000000040 .protected _Z19halo_attn_ps_kernelILi64ELi4ELi2ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.kd
+0000000000010400 g     F .text	0000000000002338 .protected _Z19halo_attn_ps_kernelILi64ELi8ELi1ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_
+0000000000008700 g     O .rodata	0000000000000040 .protected _Z19halo_attn_ps_kernelILi64ELi8ELi1ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.kd
+0000000000012800 g     F .text	000000000000ac20 .protected _Z19halo_attn_ps_kernelILi128ELi1ELi16ELi64ELb1ELb1EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_
+0000000000008740 g     O .rodata	0000000000000040 .protected _Z19halo_attn_ps_kernelILi128ELi1ELi16ELi64ELb1ELb1EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.kd
+000000000001d500 g     F .text	000000000000a074 .protected _Z19halo_attn_ps_kernelILi128ELi1ELi16ELi64ELb0ELb1EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_
+0000000000008780 g     O .rodata	0000000000000040 .protected _Z19halo_attn_ps_kernelILi128ELi1ELi16ELi64ELb0ELb1EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.kd
+0000000000027600 g     F .text	0000000000003f30 .protected _Z19halo_attn_ps_kernelILi128ELi1ELi16ELi64ELb1ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_
+00000000000087c0 g     O .rodata	0000000000000040 .protected _Z19halo_attn_ps_kernelILi128ELi1ELi16ELi64ELb1ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.kd
+000000000002b600 g     F .text	0000000000003488 .protected _Z19halo_attn_ps_kernelILi128ELi1ELi16ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_
+0000000000008800 g     O .rodata	0000000000000040 .protected _Z19halo_attn_ps_kernelILi128ELi1ELi16ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.kd
+000000000002eb00 g     F .text	0000000000003d24 .protected _Z19halo_attn_ps_kernelILi128ELi2ELi4ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_
+0000000000008840 g     O .rodata	0000000000000040 .protected _Z19halo_attn_ps_kernelILi128ELi2ELi4ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.kd
+0000000000032900 g     F .text	0000000000003de0 .protected _Z19halo_attn_ps_kernelILi128ELi4ELi2ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_
+0000000000008880 g     O .rodata	0000000000000040 .protected _Z19halo_attn_ps_kernelILi128ELi4ELi2ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.kd
+0000000000036700 g     F .text	00000000000046c4 .protected _Z19halo_attn_ps_kernelILi128ELi7ELi1ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_
+00000000000088c0 g     O .rodata	0000000000000040 .protected _Z19halo_attn_ps_kernelILi128ELi7ELi1ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.kd
+000000000003ae00 g     F .text	0000000000003d4c .protected _Z19halo_attn_ps_kernelILi128ELi8ELi1ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_
+0000000000008900 g     O .rodata	0000000000000040 .protected _Z19halo_attn_ps_kernelILi128ELi8ELi1ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_.kd
+000000000003ec00 g     F .text	00000000000024b0 .protected _Z21halo_attn_wide_kernelILi384EEvPKtS1_S1_PtPKiifiiii
+0000000000008940 g     O .rodata	0000000000000040 .protected _Z21halo_attn_wide_kernelILi384EEvPKtS1_S1_PtPKiifiiii.kd
+0000000000041100 g     F .text	0000000000002994 .protected _Z21halo_attn_wide_kernelILi512EEvPKtS1_S1_PtPKiifiiii
+0000000000008980 g     O .rodata	0000000000000040 .protected _Z21halo_attn_wide_kernelILi512EEvPKtS1_S1_PtPKiifiiii.kd
+0000000000043b00 g     F .text	00000000000033d8 .protected _Z21halo_attn_wide_kernelILi768EEvPKtS1_S1_PtPKiifiiii
+00000000000089c0 g     O .rodata	0000000000000040 .protected _Z21halo_attn_wide_kernelILi768EEvPKtS1_S1_PtPKiifiiii.kd
+0000000000046f00 g     F .text	00000000000045e0 .protected _Z21halo_attn_wide_kernelILi1152EEvPKtS1_S1_PtPKiifiiii
+0000000000008a00 g     O .rodata	0000000000000040 .protected _Z21halo_attn_wide_kernelILi1152EEvPKtS1_S1_PtPKiifiiii.kd
+000000000004d550 g     O .bss	0000000000000001 __hip_cuid_ef63885f3e99d963

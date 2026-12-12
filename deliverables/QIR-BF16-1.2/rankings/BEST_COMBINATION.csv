@@ -1,0 +1,5 @@
+combination,block_speedup_vs_R0,note
+TOP1 only (A7 STRICT),1.14-1.53x,E0018/E0020
+TOP2 only (A7 PERF),1.11-1.58x,E0018
+TOP1+TOP2,N/A (same mechanism: one kernel delivery with variant switch),a7_config.json
+TOP1+TOP3 (graph),not measured at block level (static-shape constraint),E0019 subgraph probe

@@ -1,0 +1,46 @@
+{
+ "schema": "qir-bf16-1.2-final/a7-config/1",
+ "description": "A7 v2 唯一配置源（F01.1）。所有其他文件在运行时从这里加载变体定义；禁止在任何其他文件中硬编码 cell 映射。",
+ "kernel_artifact": "triton_fa_factorial.py",
+ "variants": {
+  "a7_v1": {
+   "cell": "T0", "use_exp2": false, "mask_elim": false, "num_stages": 2,
+   "numerics": "baseline kernel"
+  },
+  "a7_v2_strict": {
+   "cell": "T4", "use_exp2": false, "mask_elim": false, "num_stages": 3,
+   "numerics": "bitwise == a7_v1 (E0012 factor-transparency: T4==v1==T0 100%). STRICT 的含义是相对本项目 v1 内核逐位一致；v1 自身相对公开参考（SDPA/分块 oracle）为 E2（bit_eq_rate 0.6047），故 STRICT 相对产品参考同为 E2。CUSTOMER_F0_EQUIVALENCE = NOT_RUN。"
+  },
+  "a7_v2_perf": {
+   "cell": "T7", "use_exp2": true, "mask_elim": true, "num_stages": 3,
+   "numerics": "E2 vs a7_v1（0.135% 位差异，E0012）；数学验证 rel_l2 ~2.2e-3 零 NaN"
+  }
+ },
+ "banned_cells": {
+  "T6": "曾被误标为 STRICT。E0012 实测 T6 != v1（0.0183% 位差异）—— M 因子改变数值。永不作为 STRICT 使用。",
+  "T5": "E 因子 + 流水，非基线语义",
+  "T1": "E 因子改变数值",
+  "T2": "M 因子改变数值",
+  "T3": "E+M 改变数值"
+ },
+ "tile_defaults": {"BLOCK_M": 128, "BLOCK_N": 64, "num_warps": 8},
+ "banned_configs": [
+  {"rule": "num_stages >= 4", "reason": "PERFORMANCE_CLIFF：VGPR 256 饱和 -> spill 469-647（3-5x）-> scratch 指令 1760（E0011）；实测 3.9x 劣化（E0008）。永不选择。"},
+  {"rule": "num_stages >= 5", "reason": "COMPILE_RESOURCE_REJECTION：LDS 128KB > gfx1100 64KB 硬上限（E0011）。禁止启动。"}
+ ],
+ "modes": {
+  "default": "RESEARCH",
+  "env_var": "QIR_A7V2_MODE",
+  "values": ["RESEARCH", "NATIVE_VALIDATION", "PRODUCTION"],
+  "enable_env": "QIR_A7V2_ENABLED",
+  "production": {
+   "allowed_variants": ["a7_v2_strict"],
+   "required_records": ["native_linux", "numerical", "image_quality", "performance"],
+   "records_dir": "qualification_records",
+   "note": "PRODUCTION 默认回退；仅当四类记录文件齐备且自校验通过、环境身份与 manifest 一致、内核工件哈希一致、且变体在 allowed_variants 内，才允许运行内核。PERF 默认不允许进入生产。"
+  }
+ },
+ "changelog": [
+  {"version": 1, "date": "2026-12-12", "change": "F01.1 建立：修正 M2 四处 T6-as-STRICT 误标（qualification_manifest/README_CN/validate/benchmark）；变体定义统一本文件。"}
+ ]
+}

@@ -144,6 +144,9 @@ class Supervisor:
         self.lock_file = self.ledger_dir / "gpu_worker.lock"
         self.hb_file = self.ledger_dir / "worker_heartbeat"
         self.registry = self.ledger_dir / "experiment_registry.jsonl"
+        # FINAL/F00 修复：镜像只跟随真实账本目录。此前测试用临时账本目录仍写模块级 MIRROR，
+        # 导致 80 行合成故障注入记录（T-c1..T-c13 等）污染 evidence_index/memory_ledger.jsonl。
+        self.mirror = MIRROR if self.ledger_dir.resolve() == DEFAULT_LEDGER.resolve() else None
 
     # ---- breaker
     def breaker_tripped(self) -> dict | None:
@@ -156,7 +159,7 @@ class Supervisor:
 
     def trip_breaker(self, reason: str, exp: str = "-") -> None:
         atomic_append_jsonl(self.ledger, {"ts": now_iso(), "ev": "BREAKER_TRIP",
-                                          "reason": reason, "exp": exp}, MIRROR)
+                                          "reason": reason, "exp": exp}, self.mirror)
         self.breaker_file.parent.mkdir(parents=True, exist_ok=True)
         tmp = self.breaker_file.with_suffix(".tmp")
         with open(tmp, "w") as f:
@@ -167,7 +170,7 @@ class Supervisor:
     def reset_breaker(self, authorization: str) -> bool:
         if self.breaker_tripped():
             atomic_append_jsonl(self.ledger, {"ts": now_iso(), "ev": "BREAKER_RESET",
-                                              "authorization": authorization}, MIRROR)
+                                              "authorization": authorization}, self.mirror)
         try:
             self.breaker_file.unlink()
             return True
@@ -221,7 +224,7 @@ class Supervisor:
         # EVIDENCE_PERSISTENCE_GATE
         try:
             atomic_append_jsonl(self.ledger, {"ts": now_iso(), "ev": "PERSISTENCE_PROBE",
-                                              "exp": spec.exp_id}, MIRROR)
+                                              "exp": spec.exp_id}, self.mirror)
             gates["EVIDENCE_PERSISTENCE_GATE"] = "PASS"
         except OSError as e:
             gates["EVIDENCE_PERSISTENCE_GATE"] = f"FAIL:{e}"
@@ -333,18 +336,18 @@ class Supervisor:
                    self.policy["memory"]["safety_margin_fraction"]), 1),
                "device_free_mib": dev_free,
                "host_available_gib": round(self.p.host_available_gib(), 2)}
-        atomic_append_jsonl(self.registry, rec, MIRROR)
+        atomic_append_jsonl(self.registry, rec, self.mirror)
         self.hb_file.parent.mkdir(parents=True, exist_ok=True)
         self.hb_file.touch()
         return rec
 
     def complete(self, exp: str, result: dict) -> None:
         atomic_append_jsonl(self.ledger, {"ts": now_iso(), "ev": "EXP_COMPLETE",
-                                          "exp": exp, **result}, MIRROR)
+                                          "exp": exp, **result}, self.mirror)
 
     def fail(self, exp: str, klass: str, detail: str) -> None:
         atomic_append_jsonl(self.ledger, {"ts": now_iso(), "ev": "EXP_FAIL", "exp": exp,
-                                          "class": klass, "detail": detail[:2000]}, MIRROR)
+                                          "class": klass, "detail": detail[:2000]}, self.mirror)
         stop_classes = {"OOM", "GPU_ERROR", "DEVICE_LOST", "DRIVER_TIMEOUT", "HEARTBEAT_LOSS"}
         if klass in stop_classes:
             self.trip_breaker(f"stop_queue_on:{klass}", exp)
@@ -382,7 +385,7 @@ def main(argv=None) -> int:
         ok, gates = sup.preflight(spec)
         print(json.dumps({"exp": spec.exp_id, "pass": ok, "gates": gates}, indent=1))
         atomic_append_jsonl(sup.ledger, {"ts": now_iso(), "ev": "PREFLIGHT",
-                                         "exp": spec.exp_id, "pass": ok, "gates": gates}, MIRROR)
+                                         "exp": spec.exp_id, "pass": ok, "gates": gates}, sup.mirror)
         return EXIT_PASS if ok else EXIT_REJECT
 
     if a.cmd == "begin":

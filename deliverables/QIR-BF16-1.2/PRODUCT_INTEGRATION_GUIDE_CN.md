@@ -1,4 +1,4 @@
-# 产品集成指南 — A7 v2（QIR-BF16-1.2-M2，PT02/PT03）
+# 产品集成指南 — A7 v2（QIR-BF16-1.2-FINAL F01 修订）
 
 ## 1. 集成模式（不改模型 / 不改 API / 不重构 Runtime）
 
@@ -31,7 +31,7 @@ qir_bf16:
   enabled: false                     # 默认关
   attention:
     candidate: a7_v2
-    variants: [strict, perf]         # strict = 与基线逐位相同
+    variants: [strict, perf]         # strict(T4) = 与本项目 v1 内核逐位相同（相对产品参考仍为 E2）
     require_native_linux_qualification: true   # 未完成前不启用
     fallback: original_product_dispatch
     supported_architecture: [gfx1100]
@@ -56,3 +56,16 @@ native_linux_qualification 字段后，方可讨论默认启用。
 
 包内 LICENSE（MIT）+ NOTICE（Radiance 源码研究仅方法借鉴，无源码包含；
 上游贡献候选另见 TECHNOLOGY_TRANSFER_MATRIX）。
+
+---
+
+## F01 修订补充（2026-12-12）
+
+1. **三模式**：`QIR_A7V2_MODE` ∈ RESEARCH / NATIVE_VALIDATION / PRODUCTION（默认 RESEARCH）。
+   PRODUCTION 另需 `qualification_records/` 四类记录（native_linux/numerical/image_quality/performance，
+   各含自哈希）、环境身份与内核工件 sha256 与 manifest 一致；**PERF 默认不允许进入生产**。
+2. **唯一配置源**：变体/cell 映射以 `a7_config.json` 为准（M2 曾将 T6 误标为 STRICT，已修正为 T4）。
+3. **组件准入状态**：`RESEARCH_PASS / READY_FOR_CUSTOMER_NATIVE_VALIDATION`。
+   PRODUCTION_QUALIFIED 与 CUSTOMER_IMAGE_QUALITY_PASS **未授予**（需孟总 Native Linux 完整验收）。
+4. **F0 对照**：`release/native_linux/native_linux_benchmark.sh f0ab`（QIR_F0_HOOK 注入）；
+   全部对照使用有界分块参考，绝不物化完整 Score 矩阵。

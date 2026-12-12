@@ -15,7 +15,18 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from triton_fa_factorial import fa_factorial, CELLS
-from triton_fa import triton_fa as fa_v1  # 若产品包独立分发，此行需替换为 registry 基线数据
+from dispatcher import _variants  # F01.1: 唯一配置源
+
+def _cell(variant):
+    var = _variants()[variant]
+    e, m, s = CELLS[var["cell"]]
+    assert (e, m, s) == (var["use_exp2"], var["mask_elim"], var["num_stages"])
+    return e, m, s
+
+# v1 基线 = T0 cell（E0012 逐位证明 T0 == research triton_fa v1 100%）
+_E1, _M1, _S1 = _cell("a7_v1")
+def fa_v1(q, k, v):
+    return fa_factorial(q, k, v, use_exp2=_E1, mask_elim=_M1, num_stages=_S1)
 
 WPS = {"BDU1024": (4096, 4340), "UPL1920": (8160, 9001),
        "BDAportrait": (12288, 12537), "RLG2752": (16512, 18428)}
@@ -44,12 +55,12 @@ def timed(fn, warmup=5, iters=20):
 
 def run_wp(name, L, KV, H=32):
     q, k, v = mkb(H, L, KV)
-    e7, m7, s7 = CELLS["T7"]
-    e6, m6, s6 = CELLS["T6"]
+    e7, m7, s7 = _cell("a7_v2_perf")
+    e4, m4, s4 = _cell("a7_v2_strict")
     res = {}
     res["v1"] = timed(lambda: fa_v1(q, k, v))
     res["v2_perf"] = timed(lambda: fa_factorial(q, k, v, use_exp2=e7, mask_elim=m7, num_stages=s7))
-    res["v2_strict"] = timed(lambda: fa_factorial(q, k, v, use_exp2=e6, mask_elim=m6, num_stages=s6))
+    res["v2_strict"] = timed(lambda: fa_factorial(q, k, v, use_exp2=e4, mask_elim=m4, num_stages=s4))
     del q, k, v; torch.cuda.empty_cache()
     print(f"\n[{name}] Q={L} KV={KV} H={H} (n=20)")
     for k2, xs in res.items():

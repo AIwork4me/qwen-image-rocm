@@ -1,0 +1,13 @@
+
+/home/rocm/qir/src/radiance-2.9.0/build/radiance_home/kernels/libr3d.so.35.hipv4-amdgcn-amd-amdhsa--gfx1100:	file format elf64-amdgpu
+
+SYMBOL TABLE:
+0000000000000000 l       *ABS*	0000000000000000 _ZN12_GLOBAL__N_118logits_gemm_kernelEPKtS1_Pfjjjjj.private_seg_size
+0000000000000000 l       *ABS*	0000000000000000 _ZN12_GLOBAL__N_118logits_gemm_kernelEPKtS1_Pfjjjjj.num_agpr
+000000000000001f l       *ABS*	0000000000000000 _ZN12_GLOBAL__N_118logits_gemm_kernelEPKtS1_Pfjjjjj.num_vgpr
+0000000000000000 l       *ABS*	0000000000000000 _ZN12_GLOBAL__N_118logits_gemm_kernelEPKtS1_Pfjjjjj.has_dyn_sized_stack
+0000000000000000 l       *ABS*	0000000000000000 _ZN12_GLOBAL__N_118logits_gemm_kernelEPKtS1_Pfjjjjj.has_recursion
+0000000000002c88 l       .dynamic	0000000000000000 .hidden _DYNAMIC
+0000000000001800 g     F .text	0000000000000484 .protected _ZN12_GLOBAL__N_118logits_gemm_kernelEPKtS1_Pfjjjjj
+0000000000000780 g     O .rodata	0000000000000040 _ZN12_GLOBAL__N_118logits_gemm_kernelEPKtS1_Pfjjjjj.kd
+0000000000003cf8 g     O .bss	0000000000000001 __hip_cuid_7ddc20ff4775253d

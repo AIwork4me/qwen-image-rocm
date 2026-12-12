@@ -1,0 +1,159 @@
+{
+ "schema": "qir-bf16-1.2-final/product-guard-regression/1",
+ "generated": "2026-12-12T15:27:32+0800",
+ "env": {
+  "CUDA_VISIBLE_DEVICES": "",
+  "HIP_VISIBLE_DEVICES": "",
+  "torch": "2.14.0+rocm10.2.0",
+  "gpu_probe": "skipped (ROCm build inits HIP on is_available; env-hidden by design)"
+ },
+ "pass": 28,
+ "fail": 0,
+ "results": [
+  {
+   "test": "config_consistency_a7_config_vs_KERNEL_CELLS",
+   "status": "PASS",
+   "detail": "{'a7_v1': ('T0', (False, False, 2)), 'a7_v2_strict': ('T4', (False, False, 3)), 'a7_v2_perf': ('T7', (True, True, 3))}"
+  },
+  {
+   "test": "config_strict_is_T4_not_T6",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "no_T6_as_strict_left_in_package_py",
+   "status": "PASS",
+   "detail": "[]"
+  },
+  {
+   "test": "manifest_strict_is_T4",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "cpu_tensor_falls_back_with_not_cuda",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "rank3_rejected",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "wrong_dtype_rejected",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "noncontig_D_rejected",
+   "status": "PASS",
+   "detail": "['not_cuda', 'innermost_dim_not_contiguous(E0012)']"
+  },
+  {
+   "test": "head_geometry_mismatch_rejected",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "kv_len_mismatch_rejected",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "unknown_variant_rejected",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "default_off_falls_back",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "rejected_without_fallback_raises",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "registry_injection_removed",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "mode_default_research",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "mode_env_resolves_case_insensitive",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "mode_invalid_falls_back_default",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "production_without_records_falls_back",
+   "status": "PASS",
+   "detail": "[\"qualification_records:{'native_linux': 'MISSING', 'numerical': 'MISSING', 'image_quality': 'MISSING', 'performance': 'MISSING'}\", \"env_identity:['cuda_hidden_by_env(identity unverifiable)']\", 'manifest_native_linux=NOT_RUN']"
+  },
+  {
+   "test": "production_perf_variant_not_allowed",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "production_records_missing_by_default",
+   "status": "PASS",
+   "detail": "{'native_linux': 'MISSING', 'numerical': 'MISSING', 'image_quality': 'MISSING', 'performance': 'MISSING'}"
+  },
+  {
+   "test": "artifact_hash_matches_current_files",
+   "status": "PASS",
+   "detail": "match"
+  },
+  {
+   "test": "artifact_hash_mismatch_rejected",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "env_identity_requires_gpu",
+   "status": "PASS",
+   "detail": "['cuda_hidden_by_env(identity unverifiable)']"
+  },
+  {
+   "test": "record_validation_accepts_valid_rejects_invalid",
+   "status": "PASS",
+   "detail": "{'native_linux': 'OK', 'numerical': 'INVALID(status=PASS,hash=ok)', 'image_quality': 'MISSING', 'performance': 'MISSING'}"
+  },
+  {
+   "test": "no_qualification_records_dir_left_behind",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "install_into_temp_root",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "rollback_removes_temp_root",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "release_scripts_bash_n_clean",
+   "status": "PASS",
+   "detail": "[]"
+  }
+ ],
+ "not_coverable_cpu_only": [
+  "kernel launch + numerical behaviour (needs GPU; covered by validate.py on target)",
+  "PRODUCTION env identity positive case (needs qualified GPU env)",
+  "performance / fallback latency characteristics"
+ ]
+}

@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """E0012 — AQ06 严格 BF16 数值准入（QIR-BF16-1.2-M2）。
 
-对象：A7 v2 冠军 (E=1,M=1,s3)、v1 基线、STRICT 候选 T4 (0,0,3) / T6 (0,1,3)、全 8 格。
+对象：A7 v2 冠军 (E=1,M=1,s3)、v1 基线、P 因子透明性候选 T4 (0,0,3) / M 因子对照 T6 (0,1,3)、全 8 格。
+
+注（F01 更正）：本探针旧版把 T6 标注为 "T6_strict" —— 错误。E0012 数据证明 T4==v1 逐位一致
+（唯一 STRICT 候选），T6 含 M 因子、与 v1 存在 0.0183% 位差异，仅作 M 因子数值对照。
 
 内容：
  1) 因子逐位透明性矩阵：8 格两两逐位对比 —— 判定 E/M/P 哪些因子改变数值位级；
@@ -97,8 +100,9 @@ def main() -> int:
             if a < b:
                 be = bit_eq(outs[a], outs[b])
                 rec(test="factor_bitwise", pair=f"{a}_vs_{b}", bit_eq_rate=be)
-                if a in ("T4", "T6") and b in ("T0", "v1") and be != 1.0:
-                    fails += 1   # P/M 因子若改变位级则 STRICT 候选失效
+                if a == "T4" and b in ("T0", "v1") and be != 1.0:
+                    fails += 1   # STRICT 门禁：T4(仅流水) 必须与 v1 逐位一致（E0012 证实成立）
+                # T6/T2(M 因子) 与 T1(T3/T5/T7, E 因子) 的位差异是预期发现，仅记录不计失败
     del outs, q, k, v; torch.cuda.empty_cache()
 
     # ---------- 2) 深度数值 vs oracle（小 Shape 全量）----------
@@ -107,7 +111,7 @@ def main() -> int:
     for tag, fn in [("v1", lambda: fa_v1(q, k, v)),
                     ("v2_champ", lambda: fa_v2(q, k, v, num_stages=3)),
                     ("T4_strict", lambda: cell_out("T4", q, k, v)),
-                    ("T6_strict", lambda: cell_out("T6", q, k, v))]:
+                    ("T6_m_factor", lambda: cell_out("T6", q, k, v))]:
         full_report(tag, fn(), ref)
     from torch.nn.attention import sdpa_kernel, SDPBackend
     with sdpa_kernel(SDPBackend.MATH):   # aotriton.images 缺失 -> 显式 MATH 后端
@@ -170,7 +174,7 @@ def main() -> int:
         ref = attn_chunked_ref(q, k, v, kv_chunk=1024)
         for variant, fn in [("v1", lambda: fa_v1(q, k, v)),
                             ("v2_champ", lambda: fa_v2(q, k, v, num_stages=3)),
-                            ("T6_strict", lambda: cell_out("T6", q, k, v))]:
+                            ("T6_m_factor", lambda: cell_out("T6", q, k, v))]:
             c = compare(fn(), ref)
             rec(test="tail", kv=tail_kv, kv_mod64=tail_kv % 64, variant=variant, **c)
             if c["nan_inf"] or c["rel_l2"] > 5e-2: fails += 1

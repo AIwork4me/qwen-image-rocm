@@ -1,0 +1,4 @@
+rank,technology,basis,block_speedup_range,operator_speedup_range,numerical_grade,vram_extra
+1,A7 v2 STRICT attention (T4: pipelining only),dispatcher+registry product package,1.14-1.53x (E0018/E0020),2.13-2.42x vs R0-public (E0015),E2 (bitwise==a7_v1; block rel2 1.7-2.1e-2 vs R0),0
+2,A7 v2 PERF attention (T7),same package E2-perf variant,1.11-1.58x (E0018),2.39-2.62x (E0015),E2 (0.135% bits vs v1),0
+3,NO THIRD QUALIFIED SCHEME,hip graph +4.8% subgraph only; static-shape product constraints too high,-,-,N/A

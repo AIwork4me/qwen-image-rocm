@@ -1,0 +1,10 @@
+{
+ "exp": "E0020",
+ "action": "completed",
+ "rc": 0,
+ "wall_s": 266.2,
+ "vram_free_before_mib": 23590,
+ "vram_recovered": true,
+ "stdout_tail": "[p1] BDU1024 done\n[p1] UPL1920 done\n[p1] BDAportrait done\n[p1] RLG2752 done\n[p2] BDU1024 done\n[p2] UPL1920 done\n[p2] BDAportrait done\n[p2] RLG2752 done\n[p3] BDU1024 done\n[p3] UPL1920 done\n[p3] BDAportrait done\n[p3] RLG2752 done\n[p4] BDU1024 done\n[p4] UPL1920 done\n[p4] BDAportrait done\n[p4] RLG2752 done\n[p5] BDU1024 done\n[p5] UPL1920 done\n[p5] BDAportrait done\n[p5] RLG2752 done\nE0020_ALL_PROCS_OK\n",
+ "stderr_tail": "t: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.\n  warn_once(FP_FUSION_DEFAULT_WARNING)\n/home/rocm/qir/bf16/venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.\n  warn_once(FP_FUSION_DEFAULT_WARNING)\n/home/rocm/qir/bf16/venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.\n  warn_once(FP_FUSION_DEFAULT_WARNING)\n/home/rocm/qir/bf16/venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.\n  warn_once(FP_FUSION_DEFAULT_WARNING)\n"
+}
