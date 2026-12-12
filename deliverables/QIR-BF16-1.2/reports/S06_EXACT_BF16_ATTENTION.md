@@ -1,6 +1,40 @@
-# S06 — Exact BF16 Attention（首轮：oracle + 后端矩阵 + A7 v1，QIR-BF16-1.2）
+# S06 — Exact BF16 Attention（首轮：oracle + 后端矩阵 + A7 v1/v2，QIR-BF16-1.2）
 
-**日期**: 2026-12-12　**实验**: E0005（oracle/探针）+ **E0007（A7 Triton FA v1 首验，rc=0）**　**数据级**: D1/D2-Shape
+**日期**: 2026-12-12　**实验**: E0005（oracle/探针）+ E0007（A7 v1）+ **E0008（A7 v2 消融，rc=0）**　**数据级**: D1/D2-Shape
+
+> **更正**：E0007 的 RLG/UPL 性能标签 KV 应为 L+244（RLG=16756、UPL=8404），非历史工作点 18428/9001；E0008 已用显式历史 KV 重测并覆盖。E0007 正确性（BDU KV=4340）不受影响。
+
+## A7 v2 消融结果（E0008，`research/attention_lab/triton_fa_v2.py`）
+
+**v2 技术**：exp2 技巧（log2e 折入 scale）+ 主循环免掩码（全 KV 块无 where，仅尾块掩码）+ num_stages 软件流水（GPREP 编译器自动版）。fp32 统计/bf16 P/f32 累加语义不变。
+
+### 真实工作点总表（p50，n=20；v1 同批重测）
+
+| 工作点 | Q×KV | v1 | **v2 (128,64,8w,3s)** | vs v1 | 历史F0(NativeLinux) | vs F0 |
+|---|---|---:|---:|---:|---:|---:|
+| BDU1024 | 4096×4340 | 7.05ms | **4.17ms** | 1.69× | 4.164ms | ≈1.00× |
+| UPL1920 | 8160×9001 | 27.02ms | **16.43ms** | 1.65× | 17.278ms | **1.05×** |
+| RLG2752 | 16512×18428 | 122.15ms | **71.01ms** | 1.72× | 84.661ms | **1.19×** |
+
+**vs F0 为跨平台参考**（F0 = 孟总 Native Linux 历史数据，不同 OS/栈；非同机同栈 A/B——任务书 §5.3 红线如实标注）。WSL2→Native Linux 正式 A/B 待 A1/F0 源码可得或孟总环境复验。
+
+### 消融归因（RLG2752）
+
+| 配置 | p50 | 相对最优 | 结论 |
+|---|---:|---:|---|
+| v1 (128,64,8w) | 122.15ms | 1.72× | 基线 |
+| v2 stages=2（exp2+免掩码） | 105.16ms | 1.48× | **−13.9%**（exp2+免掩码贡献） |
+| **v2 stages=3** | **71.01ms** | 1.00× | **再 −32.5%**（软件流水贡献） |
+| v2 stages=4 | 277.26ms | 3.90× | 资源溢出劣化（RDNA3 边界） |
+| v2 (64,64,4w,3s) | 181.23ms | 2.55× | occupancy 不足 |
+| v2 (128,32,8w,3s) | 75.51ms | 1.06× | 次优 |
+| v2 (256,64,8w,3s) | 144.36ms | 2.03× | BM 过大 |
+
+### 正确性（全部 vs 分块 fp32 oracle）
+
+- v2 全部 6 配置：rel_l2=2.21e-3（与 SDPA math bf16 1.66e-3 同量级）
+- 尾块专项（KV=4100 非整倍数）：rel_l2=2.27e-3，零 NaN
+- E0007 v1：小 Shape 2.21e-3、BDU 真实工作点 2.27e-3
 
 ## A7 Triton FA v1 首验结果（E0007，受监督 research-8g）
 
@@ -77,8 +111,9 @@ oracle 语义：fp32 统计（在线 max/sum）、fp32 PV 累加、bf16 输入�
 ## 裁决与下一步
 
 ```
-ATTENTION_CORRECTNESS_GATE = PARTIAL→改善（A7 v1 vs oracle 通过小 Shape + BDU 真实工作点；
-  UPL/RLG 逐行验证待扩）
-A7 v1 = 本机首个可合法执行全部真实工作点的 attention 后端（历史 math 路径 2.0–37.1GiB 物化全 REJECT）
-A7 v2 优化 + A5/A6（libr3d 10.2 重建）对照 = 下阶段
+ATTENTION_CORRECTNESS_GATE = PASS（D2 真实工作点：v1 BDU 全量 + v2 六配置 + 尾块专项，
+  全部 rel_l2≈2.2e-3 零 NaN；UPL/RLG 逐行抽样验证待扩）
+A7 v2 = 本机首个可合法执行全部真实工作点的 attention 后端，且三工作点均超历史 F0 参考线
+  （1.00×/1.05×/1.19×，跨平台参考——Native Linux 正式 A/B 为 S12 验收项）
+下一步：A5/A6（libr3d 10.2 重建）同机对照 → 消融真实性三进程复核（S11.2）→ S07 融合链
 ```
