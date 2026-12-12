@@ -38,3 +38,13 @@ GEMM/ATTENTION/FUSION/BLOCK_CORRECTNESS_GATE=NOT_RUN
 - 孟总真实 F0 源码：不可访问；F0 等价配方 = census 所用 SDPA 路径
 - flash_attn/AITER/AOTriton 10.2 wheels：venv 未装（候选获取渠道 stable.repo.amd.com whl-next）
 - Radiance libr3d 10.2 重建：未做（S04 计划项）
+
+---
+# M2 增量（2026-12-12 下午）
+
+- **E0009–E0012 全部完成**（受监督，零机器事故；1 次监督器误报跳闸经证据授权解除并修复分类器）
+- AQ01–AQ09 全链：消融/统计/资源/数值/Shape/封装 → 见 M2_MILESTONE_REPORT_CN.md
+- **头条**：RLG2752 配对 1.668× [1.656,1.680]；STRICT(T4) 与 v1 逐位相同 −32.5%；stages=4 悬崖闭环（spill 3–5×）
+- AQ02 F0 同机 = BLOCKED_BY_ASSET_ACCESS（9zzg 仓私有）
+- 产品包 product/attention/a7_v2 + release/ 工具 + native_linux/ 验收套件交付
+- HEAD=7aa3b8e 已推送 GitHub；bundle 备份验证
