@@ -33,6 +33,9 @@ def load_fa05():
                      str(FA05_SRC / "kernel_fp16.cu")],
             extra_cuda_cflags=[
                 f"--rocm-device-lib-path={DEVLIB}",
+                "-U__HIP_NO_HALF_OPERATORS__",
+                "-U__HIP_NO_HALF_CONVERSIONS__",
+                "-U__HIP_NO_HALF2_OPERATORS__",
                 "-Ofast", "-save-temps",
                 "-DROCWMMA_ARCH_GFX1100=1", "-DROCWMMA_ARCH_GFX1101=1",
                 "-DROCWMMA_ARCH_GFX1102=1", "-DROCWMMA_ARCH_GFX1103=1",

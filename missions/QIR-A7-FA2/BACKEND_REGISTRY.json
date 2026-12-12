@@ -8,9 +8,10 @@
    "notes": "no prebuilt ROCm wheels on releases (v2.8.4.1-cktile assets empty); source acquisition via api.github.com tarball; CK backend build requires composable_kernel — bounded attempt pending"
   },
   "FA02_OFFICIAL_TRITON_AITER": {
-   "source": "https://github.com/Dao-AILab/flash-attention triton path + https://github.com/ROCm/aiter",
-   "status": "IN_PROGRESS",
-   "notes": "AITER allowed_archs includes gfx1100 at JIT level, but current attention ops (attention.py asm paths gfx942/950/1250; mha_v4 manifests GFX942/950) show no gfx1100 fmha; hope = flash-attention vendored Triton kernels (pure-Python JIT)"
+   "source": "Dao-AILab/ROCm flash-attention 2.8.4 (tridao) triton backend + ROCm/aiter @d03934f6 dao_ai kernels",
+   "status": "SMOKE_PASS_PENDING_FULL_QUALIFICATION",
+   "evidence": "E0042: BDU1024 fwd p50=4.184ms cv1.5%, rel_l2=2.27e-3, 0 NaN, bitwise deterministic; UPL smoke rel_l2=2.30e-3. Kernel source carries explicit gfx1100 tuning branch (BLOCK_N=64 if arch.name=='gfx1100', fwd_prefill.py:78,195)",
+   "install_path": "pip wheel flash_attn-2.8.4-py3-none-any (pure python, triton backend) + minimal aiter carrier in ~/qir/a7_fa2/fa2_site (dao_ai kernel subset at pinned SHA; build-artifact _triton stub; FA3/gluon path not carried). Isolation: PYTHONPATH-injected site dir, research venv untouched"
   },
   "FA03_TORCH_SDPA_AOTRITON": {
    "source": "torch 2.14.0+rocm10.2.0 wheel (libaotriton_v2.so 0.14.50)",

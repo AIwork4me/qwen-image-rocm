@@ -1,0 +1,46 @@
+{
+ "schema": "qir-a7-fa2/gates/1",
+ "frozen": "2026-12-12T21:50+08:00 (before any formal competition measurement)",
+ "competition_gate": {
+  "rule": "at least one independent public FlashAttention must execute real GPU kernels on gfx1100 and complete at least one valid target-workload A/B; full coverage = one public FA over all 4 workpoints; FA01 and FA02 both attempted with bounded budget; >=2 independent kernel implementations = priority target; if only one public impl runs, conclusions scoped to it",
+  "status_after_bringup": "FA02 smoke-passed on BDU+UPL (E0042). FA05 build in progress. FA03/FA04 runtime-dead in this wheel.",
+  "mission_status_if_none": "BLOCKED_NO_REAL_FLASHATTENTION_COMPETITOR"
+ },
+ "numerics_gate_v2_1": {
+  "reference": "independent fp32 chunked (attn_chunked_ref, kv_chunk=512, q_chunk=2048), full sequence, no truncation",
+  "hard_fail": "NaN/Inf > 0; cosine < 0.99999; rel_l2 > 0.01",
+  "primary_metric": "beyond_1ulp_rms_floor_ratio (renamed from historical '1-ULP gate v2' per FAC18; RMS-floored scale-normalized bound, NOT a true ULP distance)",
+  "primary_threshold": "<= 0.02 (2%); A7 STRICT historical frozen value ~0.0044-class (QIR-A7-F0), public backends judged by same gate",
+  "new_true_ulp": "standard bf16 ULP-distance histogram vs fp32 reference (additive evidence, no pass/fail threshold frozen yet — reported for FAC18 audit)",
+  "determinism": "bitwise identical on re-run within process (2 calls)",
+  "bitwise_claims": "A7 STRICT == A7 v1 (T4 anchor, from QIR-A7-F0 six-process evidence); no bitwise claims across different implementations",
+  "gate_change_policy": "no modification after first formal sample; any evaluator defect fix = versioned, old results retained, holdout requalification (seed 20261213)"
+ },
+ "perf_gate": {
+  "protocol": "5 independent processes per backend-workpoint, 10 warmup (per-call sync) + 30 timed CUDA-event iters, ABBA interleaving, GPU exclusive, supervised",
+  "primary": "complete operator latency (product layout in/out)",
+  "secondary": "pure kernel latency, synchronized wall clock",
+  "units": "ms",
+  "stats": "process-mean based paired bootstrap CI95 (B=10000, seed 20261213)",
+  "pre_registered_bands": {
+   "strong_a7_lead": "CI95 low > 1.10 (FA/A7 ratio)",
+   "practical_a7_lead": "CI95 low > 1.05",
+   "equivalent": "CI95 fully within [0.95, 1.05]",
+   "practically_behind": "CI95 high < 0.95",
+   "else": "INCONCLUSIVE"
+  }
+ },
+ "block_gate": {
+  "real_weights": "qwen_image_2.1_bf16.safetensors transformer_blocks.0 (safe sliced read, identical to QIR-A7-F0 E0032 protocol)",
+  "metrics": "block latency + attn subgraph latency + block output rel_l2 vs STRICT variant (< 0.02) + NaN=0",
+  "no_e2e_claim": "single-block replay only; no full-DiT/product-quality claims from this host"
+ },
+ "fairness": {
+  "track_P": "official default production configs (FA02: repo default triton configs incl. its own arch dispatch; FA05: author FlashAttn.py flags Br=64 Bc=128)",
+  "track_T": "official autotune where present (FLASH_ATTENTION_TRITON_AMD_AUTOTUNE) then pre-registered bounded search <=32 configs <=20min GPU per backend-workpoint; tuning set != qualification set",
+  "a7_side": "frozen T4/T7 configs; NO re-tuning this mission"
+ },
+ "safety": {
+  "supervisor": "memory_supervisor vramwait(23000)->preflight->begin->gpu_worker->complete; E0037 sync discipline inherited (sync per warmup call); no parallel GPU jobs; breaker honored (FAC27 T2 verified)"
+ }
+}

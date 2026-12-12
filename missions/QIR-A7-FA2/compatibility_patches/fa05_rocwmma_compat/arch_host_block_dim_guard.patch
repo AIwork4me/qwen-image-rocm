@@ -1,0 +1,28 @@
+rocWMMA@HEAD compat for flash-attention-v2-RDNA3-minimal (2024 kernels) —
+LOCAL BUILD-DEPENDENCY PATCH (competitor kernel sources untouched).
+
+Problem: hipcc compiles device+host passes in one TU invocation. With
+-DROCWMMA_ARCH_GFX11*=1 (the implementation's own build flags), the host
+pass ALSO takes the ROCWMMA_ARCH_HOST path, whose unconditional
+`#define ROCWMMA_BLOCK_DIM_32_SUPPORTED 1` trips the gfx11 static_assert
+"rocWMMA supports only block size of 16 for gfx11 arch" — an assert meant
+for device config sanity. The 2024-era rocWMMA the author built against
+did not have this interaction.
+
+Fix: guard the ARCH_HOST BLOCK_DIM defines so they do not override an
+explicitly selected gfx11/gfx12 device arch during the host pass of the
+same TU. Runtime behavior unchanged (block size is fixed by the kernel's
+own blockDim = WAVE_SIZE * N_WAVES = 512 = 16 warps... blockDim.x = 32*16).
+
+--- a/library/include/rocwmma/internal/config_hip.hpp
++++ b/library/include/rocwmma/internal/config_hip.hpp
+@@ -150,7 +150,7 @@
+
+ #if ROCWMMA_ARCH_HOST
+-#define ROCWMMA_BLOCK_DIM_16_SUPPORTED 1
+-#define ROCWMMA_BLOCK_DIM_32_SUPPORTED 1
++#define ROCWMMA_BLOCK_DIM_16_SUPPORTED 1
++#if !ROCWMMA_ARCH_GFX11 && !ROCWMMA_ARCH_GFX12
++#define ROCWMMA_BLOCK_DIM_32_SUPPORTED 1
++#endif
+ #endif

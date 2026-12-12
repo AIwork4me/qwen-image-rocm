@@ -40,12 +40,20 @@ DEVLIB = SDK / "lib/llvm/amdgcn/bitcode"
 assert DEVLIB.exists(), f"device bitcode missing at {DEVLIB}"
 INC_EXTRA = Path.home() / "qir/a7_fa2/inc_extra"
 assert (INC_EXTRA / "thrust").exists(), f"thrust headers missing at {INC_EXTRA}"
+CCCL_COMPAT = REPO / "missions" / "QIR-A7-FA2" / "compatibility_patches" / "fa05_build_compat" / "cccl_compat_macros.h"
 t0 = time.time()
 ext = torch.utils.cpp_extension.load(
     name="flash_attn_wmma",
     sources=[str(SRC / "host.cpp"), str(SRC / "kernel_bf16.cu"), str(SRC / "kernel_fp16.cu")],
     extra_cuda_cflags=[
         f"--rocm-device-lib-path={DEVLIB}",
+        # torch cpp_extension defines __HIP_NO_HALF_* (disabling float->__half
+        # conversions rocWMMA relies on); our flags come after, so -U restores
+        # the semantics the implementation's own build uses (same pattern as
+        # flash-attention setup.py's -U__CUDA_NO_HALF_* on the CUDA side).
+        "-U__HIP_NO_HALF_OPERATORS__",
+        "-U__HIP_NO_HALF_CONVERSIONS__",
+        "-U__HIP_NO_HALF2_OPERATORS__",
         "-Ofast", "-save-temps",
         "-DROCWMMA_ARCH_GFX1100=1", "-DROCWMMA_ARCH_GFX1101=1",
         "-DROCWMMA_ARCH_GFX1102=1", "-DROCWMMA_ARCH_GFX1103=1",
@@ -54,6 +62,10 @@ ext = torch.utils.cpp_extension.load(
         "-mcumode", "-ffast-math", "-fgpu-flush-denormals-to-zero",
     ],
     extra_include_paths=[str(WMMA_INC), str(INC_EXTRA)],
+    # NOTE: no arch defines on the host pass — rocWMMA's ARCH_HOST path enables
+    # both BLOCK_DIMs; forcing GFX1100 there trips the gfx11 block-size assert.
+    # The device pass (offload-arch=gfx1100) carries the implementation's flags.
+    extra_cflags=[],
     build_directory=str(BUILD), verbose=True)
 OUT["build_s"] = round(time.time() - t0, 1)
 OUT["build"] = "OK"
