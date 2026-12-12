@@ -1,0 +1,25 @@
+{
+  "schema": "qir-a7-fa2/envlock/1",
+  "captured": "2026-12-12T21:20+08:00",
+  "host": "Windows 11 26300 / WSL2 6.18.58.1-microsoft-standard-WSL2",
+  "gpu": {"name": "AMD Radeon RX 7900 XTX", "arch": "gfx1100", "vram_mib": 24536, "free_at_start_mib": 23802},
+  "venv": "/home/rocm/qir/bf16/venv",
+  "stack": {
+    "torch": "2.14.0+rocm10.2.0",
+    "triton": "3.9.0+git0a6e13e6.rocm10.2.0",
+    "hip": "7.17.26434",
+    "amd_torch_device": "amd-torch-device-gfx1100 2.14.0+rocm10.2.0",
+    "torchvision": "0.29.0+rocm10.2.0"
+  },
+  "env_required": {"HSA_ENABLE_DXG_DETECTION": "1", "ROCPROFILER_REGISTER_ENABLED": "0"},
+  "baseline_branch": "mission/qir-bf16-1.2-memory-bounded @ 227fe3b",
+  "a7_frozen": {
+    "triton_fa_factorial.py": "08cbae70bb1fd26f14c86b7659563746a4b76b705762b17e0afc8a4a4b496d09",
+    "a7_config.json": "6e6e87840697db1c4f3380ddaa17a9bf0eedc2c87b555c5b61ff88e713404804",
+    "tuning_registry.json": "c8b5d3d84d99962f8977175274b38cf501b3b26d485f5af63b6d8c79d2af7117",
+    "dispatcher.py": "f0511a52374bbd398a952d00a2c72ae46f7e0a53039f532b1d478a5b75d787a8",
+    "qaf_common.py": "154e952c63d05df4d10c20fd7e52c33ddd3602158dd158ddfbcc0598b0bff04b",
+    "variants": {"STRICT": "T4 exp2=F mask_elim=F stages=3", "PERF": "T7 exp2=T mask_elim=T stages=3"}
+  },
+  "network": {"github": "ls-remote OK, bulk historically <50KB/s", "pypi": "OK", "hf-mirror": "OK"}
+}
