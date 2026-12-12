@@ -1,0 +1,24 @@
+########## E0004 preflight ##########
+{
+ "exp": "E0004",
+ "pass": true,
+ "gates": {
+  "CIRCUIT_BREAKER_GATE": "PASS",
+  "SINGLE_WORKER_GATE": "PASS",
+  "HEARTBEAT_GATE": "PASS",
+  "EVIDENCE_PERSISTENCE_GATE": "PASS",
+  "WORKSPACE_BOUND_GATE": "PASS:256MiB",
+  "MEMORY_PREFLIGHT_GATE": "PASS:pred_stage=2677MiB pred_total=2677MiB lim_stage=4096 lim_dev=17393 lim_head=22001 free=23537",
+  "LOAD_BOUNDARY_GATE": "PASS:not_applicable",
+  "UNSAFE_ATTENTION_FALLBACK_GATE": "PASS:not_involved",
+  "HOST_MEMORY_GATE": "PASS:host=22.7GiB need=3.0GiB win_commit=NA"
+ }
+}
+########## E0004 worker (timeout 20min) ##########
+ "vram_free_before_mib": 23537,
+ "vram_recovered": true,
+ "stdout_tail": "",
+ "stderr_tail": ""
+}
+OK
+########## E0004 done rc=11 ##########

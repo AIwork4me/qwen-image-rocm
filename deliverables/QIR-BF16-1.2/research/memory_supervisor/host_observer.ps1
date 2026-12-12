@@ -14,8 +14,8 @@ $ErrorActionPreference = 'SilentlyContinue'
 New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
 $out = Join-Path $OutDir ("{0}_{1}.jsonl" -f (Get-Date -Format 'yyyyMMdd_HHmmss'), $Tag)
 
-# GPU 利用率计数器（Windows GPU 引擎计数器；无独占显存计数器，用利用率+commit 近似）
-$ctr = '\GPU Engine(*engtype_3D)\Utilization Percentage'
+# GPU 利用率计数器（全部引擎求和：WSL2 ROCm 计算负载出现在 engtype_compute 而非 3D）
+$ctr = '\GPU Engine(*)\Utilization Percentage'
 $deadline = (Get-Date).AddMinutes($DurationMin)
 $sw = [System.Diagnostics.Stopwatch]::StartNew()
 

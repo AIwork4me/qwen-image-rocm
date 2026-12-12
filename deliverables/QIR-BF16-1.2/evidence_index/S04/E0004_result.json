@@ -1,0 +1,10 @@
+{
+ "exp": "E0004",
+ "action": "timeout_sigterm",
+ "rc": -15,
+ "wall_s": 1200.2,
+ "vram_free_before_mib": 23537,
+ "vram_recovered": true,
+ "stdout_tail": "",
+ "stderr_tail": ""
+}
