@@ -1,0 +1,28 @@
+{
+  "schema": "qir-bf16-1.2-aq02-f0-env/1",
+  "generated": "2026-12-12",
+  "verdict": "SAME_STACK_F0_GATE=BLOCKED_BY_ASSET_ACCESS",
+  "f0_source_access": {
+    "moduoduo-Runtime-Image": "PRIVATE, anonymous+token clone -> Repository not found",
+    "Hardwear-Station-AMDTest": "PRIVATE, anonymous+token clone -> Repository not found",
+    "local_product_copy": "vanilla ComfyUI 0.43.0, no custom nodes",
+    "prior_mission_record": "delivery/qir-kernel-2.1/F0_INTEGRATION_CONTRACT.md F0_PRODUCT_BASELINE_PENDING"
+  },
+  "f0_known_facts": {
+    "definition": "product worker Triton/AITER FlashAttention path (mission statement, unverified)",
+    "historical_native_linux_ms": {"BDU1024": 4.164, "UPL1920": 17.278, "BDAportrait": 36.202, "RLG2752": 84.661},
+    "historical_data_grade": "cross-platform reference only, NOT same-machine A/B",
+    "autotune": "UNVERIFIED", "tensor_layout": "UNVERIFIED", "scale": "UNVERIFIED",
+    "mask_semantics": "UNVERIFIED", "bf16_probability_rounding_position": "UNVERIFIED (needed for AQ06 E0/E1)",
+    "aiter_commit": "UNVERIFIED", "flashattention_commit": "UNVERIFIED"
+  },
+  "comparison_groups": {
+    "F0-EXACT": "NOT_RUN", "F0-10.2": "NOT_RUN", "F0-TUNED": "NOT_RUN",
+    "A7-V1": "measured E0007/E0008/E0009/E0010", "A7-V2": "measured E0008/E0009/E0010"
+  },
+  "unblock_paths": [
+    "grant AIwork4me read access to 9zzg repos",
+    "or provide qwen_f0.py + deps + F0 commit archive",
+    "or run PT05 native_linux_benchmark.sh on product machine (formal N02 path)"
+  ]
+}

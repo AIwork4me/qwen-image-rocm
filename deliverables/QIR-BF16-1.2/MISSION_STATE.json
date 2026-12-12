@@ -1,0 +1,38 @@
+{
+  "mission": "QIR-BF16-1.2-M2",
+  "updated": "2026-12-12T13:25+08:00",
+  "head": "07a2f89428d3167c7500e6c6f64ff2ae30b378dd",
+  "branch": "mission/qir-bf16-1.2-memory-bounded",
+  "gates": {
+    "MACHINE_SAFETY_GATE": "PASS",
+    "ROCM_10_2_GATE": "PASS",
+    "EVIDENCE_INTEGRITY_GATE": "PASS",
+    "M200_EVIDENCE_RECOVERY": "PASS",
+    "AQ01_EVIDENCE_AUDIT": "PASS",
+    "AQ02_SAME_STACK_F0": "BLOCKED_BY_ASSET_ACCESS",
+    "AQ03_STATISTICAL": "IN_PROGRESS",
+    "AQ04_FACTORIAL": "RUNNING_E0009",
+    "AQ05_RESOURCE_ANALYSIS": "PENDING",
+    "AQ06_NUMERICAL": "PENDING",
+    "AQ07_SHAPE_COVERAGE": "PARTIAL_BDAPORTRAIT_IN_E0009",
+    "AQ08_TUNING_REGISTRY": "PENDING",
+    "AQ09_PRODUCT_CANDIDATE": "PENDING"
+  },
+  "experiments": {
+    "E0009": "AQ04 factorial T0-T7 x 4 workpoints (running)",
+    "E0010": "AQ03 independent-process statistical qualification (planned)",
+    "E0011": "AQ05 compile-only resource dump (planned)",
+    "E0012": "AQ06 numerics deep probe (planned)"
+  },
+  "blockers": [
+    "孟总产品仓库 9zzg/moduoduo-Runtime-Image 与 Hardwear-Station-AMDTest 私有不可访问 -> F0 源码 (qwen_f0.py) 无法获取 -> AQ02/AQ06-vs-F0 BLOCKED；已按任务书保留 BLOCKED 状态继续其他任务",
+    "GitHub push 间歇故障 -> 3 commits REMOTE_PUSH_PENDING, bundle 已验证"
+  ],
+  "safety": {
+    "free_vram_at_session_start_mib": 23305,
+    "gpu_workers": 0,
+    "stale_lock": "gpu_worker.lock from E0008 12:37 (no live owner)",
+    "known_death_domain": "full-residency bf16 DiT >=13GB + post-sampling VAE decode = FORBIDDEN",
+    "microbenchmark_domain": "research-4g/8g supervised, zero incidents E0001-E0008"
+  }
+}
