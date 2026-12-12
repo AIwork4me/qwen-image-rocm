@@ -1,0 +1,248 @@
+{
+ "schema": "qir-bf16-1.2-final/experiment-registry/1",
+ "updated": "2026-12-12T16:18:57+08:00",
+ "next_exp_id": "E0022",
+ "experiments": [
+  {
+   "exp_id": "E0001",
+   "task_id": "S00",
+   "title": "S00 torch battery smoke (supervised)",
+   "stage": "smoke",
+   "fixture": "D1:synthetic-small",
+   "kernel_variant": "s00-torch-battery",
+   "campaign": "QIR-BF16-1.2 / M2 (inherited, audited by FINAL/F00)",
+   "decision": "PASS",
+   "notes": "8 terminal events; last ev=EXP_COMPLETE class=None worker_rc=0",
+   "updated": "2026-12-12T14:22:55+08:00"
+  },
+  {
+   "exp_id": "E0002",
+   "task_id": "S00",
+   "title": "S00 native hipcc code object + gfx1100 ISA BF16 evidence",
+   "stage": "smoke",
+   "fixture": "D1:synthetic-small",
+   "kernel_variant": "s00-hipcc-codeobj-isa",
+   "campaign": "QIR-BF16-1.2 / M2 (inherited, audited by FINAL/F00)",
+   "decision": "PASS",
+   "notes": "11 terminal events; last ev=EXP_COMPLETE class=None worker_rc=0",
+   "updated": "2026-12-12T14:22:55+08:00"
+  },
+  {
+   "exp_id": "E0003",
+   "task_id": "S04",
+   "title": "S04 G0 torch.mm BF16 GEMM baseline, 9 real shapes",
+   "stage": "research-4g",
+   "fixture": "D2:real-shape-synthetic-value (V2 Registry)",
+   "kernel_variant": "s04-g0-torch-mm",
+   "campaign": "QIR-BF16-1.2 / M2 (inherited, audited by FINAL/F00)",
+   "decision": "PASS",
+   "notes": "1 terminal events; last ev=EXP_COMPLETE class=None worker_rc=0",
+   "updated": "2026-12-12T14:22:55+08:00"
+  },
+  {
+   "exp_id": "E0004",
+   "task_id": "S04",
+   "title": "S04 G4 TunableOp cold tune (20 min budget)",
+   "stage": "research-4g",
+   "fixture": "D2:real-shape-synthetic-value (V2 Registry)",
+   "kernel_variant": "s04-g4-tunableop",
+   "campaign": "QIR-BF16-1.2 / M2 (inherited, audited by FINAL/F00)",
+   "decision": "TIMEOUT_PARTIAL",
+   "notes": "Cold TunableOp tuning hit the 20-min wall bound (action=timeout_sigterm, rc=-15, wall 1200.2s, VRAM recovered=true). Partial DB usable; hot-start path validated by E0006.",
+   "updated": "2026-12-12T14:24:13+08:00"
+  },
+  {
+   "exp_id": "E0005",
+   "task_id": "S06",
+   "title": "S06 attention oracle verification + materialization quantification",
+   "stage": "research-8g",
+   "fixture": "D1:synthetic-small + RLG2752 D2 shape",
+   "kernel_variant": "s06-attn-oracle-probe",
+   "campaign": "QIR-BF16-1.2 / M2 (inherited, audited by FINAL/F00)",
+   "decision": "PASS",
+   "notes": "1 terminal events; last ev=EXP_COMPLETE class=None worker_rc=0",
+   "updated": "2026-12-12T14:22:55+08:00"
+  },
+  {
+   "exp_id": "E0006",
+   "task_id": "S04",
+   "title": "S04 G4 TunableOp warm-start RLG fill",
+   "stage": "research-4g",
+   "fixture": "D2:real-shape-synthetic-value (V2 Registry)",
+   "kernel_variant": "s04-g4-tunableop-warm-rlg",
+   "campaign": "QIR-BF16-1.2 / M2 (inherited, audited by FINAL/F00)",
+   "decision": "PASS",
+   "notes": "1 terminal events; last ev=EXP_COMPLETE class=None worker_rc=0",
+   "updated": "2026-12-12T14:22:55+08:00"
+  },
+  {
+   "exp_id": "E0007",
+   "task_id": "S06",
+   "title": "S06 A7 Triton flash-attention v1 (correctness + perf)",
+   "stage": "research-8g",
+   "fixture": "D1/D2: synthetic small + real workpoints (4096/4340, 8160/9001, 16512/18428)",
+   "kernel_variant": "s06-a7-triton-fa-v1",
+   "campaign": "QIR-BF16-1.2 / M2 (inherited, audited by FINAL/F00)",
+   "decision": "PASS",
+   "notes": "3 terminal events; last ev=EXP_COMPLETE class=None worker_rc=0",
+   "updated": "2026-12-12T14:22:55+08:00"
+  },
+  {
+   "exp_id": "E0008",
+   "task_id": "S06",
+   "title": "S06 A7 v2 ablation (exp2 / mask-elim / num_stages)",
+   "stage": "research-8g",
+   "fixture": "D1 small correctness + D2 real workpoints perf",
+   "kernel_variant": "s06-a7-triton-fa-v2-ablation",
+   "campaign": "QIR-BF16-1.2 / M2 (inherited, audited by FINAL/F00)",
+   "decision": "PASS",
+   "notes": "3 terminal events; last ev=EXP_COMPLETE class=None worker_rc=0",
+   "updated": "2026-12-12T14:22:55+08:00"
+  },
+  {
+   "exp_id": "E0009",
+   "task_id": "M2",
+   "title": "AQ04 3-factor factorial ablation, 8 cells, bitwise anchors",
+   "stage": "research-8g",
+   "fixture": "D1 small correctness + tail + D2 real workpoints perf (4 wp incl BDAportrait)",
+   "kernel_variant": "m2-aq04-triton-fa-factorial-3factor",
+   "campaign": "QIR-BF16-1.2 / M2 (inherited, audited by FINAL/F00)",
+   "decision": "PASS",
+   "notes": "1 terminal events; last ev=EXP_COMPLETE class=None worker_rc=0",
+   "updated": "2026-12-12T14:22:55+08:00"
+  },
+  {
+   "exp_id": "E0010",
+   "task_id": "M2",
+   "title": "AQ03 statistical qualification, 3 independent processes ABBA/BAAB",
+   "stage": "research-8g",
+   "fixture": "D2 real workpoints perf only (4 wp), 3 independent process sessions",
+   "kernel_variant": "m2-aq03-statistical-v1-vs-v2champ",
+   "campaign": "QIR-BF16-1.2 / M2 (inherited, audited by FINAL/F00)",
+   "decision": "PASS",
+   "notes": "3 terminal events; last ev=EXP_COMPLETE class=None worker_rc=0",
+   "updated": "2026-12-12T14:22:55+08:00"
+  },
+  {
+   "exp_id": "E0011",
+   "task_id": "M2",
+   "title": "AQ05 compile-only static resources + ISA (VGPR/LDS/spill)",
+   "stage": "research-4g",
+   "fixture": "compile-only resource dump (no kernel execution)",
+   "kernel_variant": "m2-aq05-compile-static-analysis",
+   "campaign": "QIR-BF16-1.2 / M2 (inherited, audited by FINAL/F00)",
+   "decision": "PASS",
+   "notes": "1 terminal events; last ev=EXP_COMPLETE class=None worker_rc=0",
+   "updated": "2026-12-12T14:22:55+08:00"
+  },
+  {
+   "exp_id": "E0012",
+   "task_id": "M2",
+   "title": "AQ06 strict numerics battery + factor bitwise matrix",
+   "stage": "research-8g",
+   "fixture": "D1 numerics battery + D2 RLG row-sample",
+   "kernel_variant": "m2-aq06-strict-numerics",
+   "campaign": "QIR-BF16-1.2 / M2 (inherited, audited by FINAL/F00)",
+   "decision": "PASS_WITH_CORRECTION",
+   "notes": "Final ledger class=CRASH/worker_rc=11 and probe summary FAIL:2. FINAL/F00 audit: the 2 fails are T6_vs_T0 and T6_vs_v1 bitwise!=1.0, i.e. the pre-registered hypothesis 'T6 is strict' was refuted (0.0183% bits differ). T4_vs_v1 and T0_vs_v1 = 100% bitwise. All other 48 checks pass. Scientific conclusion STRICT=T4 stands; ledger class was mislabeled CRASH and is corrected by LEDGER_CORRECTION.",
+   "updated": "2026-12-12T14:22:55+08:00"
+  },
+  {
+   "exp_id": "E0013",
+   "task_id": "F02",
+   "title": "FINAL env live probe + same-process GEMM backend A/B (default vs hipBLASLt vs TunableOp-DB)",
+   "created": "2026-12-12T15:18:59+08:00",
+   "stage": "research-4g",
+   "fixture": "D2 real shapes",
+   "updated": "2026-12-12T15:20:51+08:00",
+   "decision": "PASS",
+   "notes": "CK GEMM UNSUPPORTED on gfx1100 (runtime); TunableOp square4096 NOT bitwise vs default (E2), RLG bitwise; hipblaslt timing re-measured in E0014"
+  },
+  {
+   "exp_id": "E0014",
+   "task_id": "F04",
+   "title": "Official GEMM full A/B (default/hipBLASLt/TunableOp DB+fresh) + packed-QKV GEMM study",
+   "created": "2026-12-12T15:22:09+08:00",
+   "stage": "research-8g",
+   "updated": "2026-12-12T15:39:35+08:00",
+   "decision": "PASS_PARTIAL",
+   "notes": "11/20 shapes before safe timeout (fresh tuning ~1min/shape = itself a finding); interleaved anchors show default(rocBLAS) within ~1-5% of best on all completed shapes; hipblaslt bitwise==default everywhere (likely same underlying path for F.linear bf16); tunable_db switches algo (NOT bitwise) on to_q 4096/8160 with ~2-6% gain"
+  },
+  {
+   "exp_id": "E0014b",
+   "task_id": "F04",
+   "title": "E0014 completion: 16512 arm + modulation + prefix + packed-QKV (no fresh tuning)",
+   "created": "2026-12-12T15:37:03+08:00",
+   "stage": "research-8g",
+   "updated": "2026-12-12T15:39:35+08:00",
+   "decision": "PASS",
+   "notes": "16512 arm: all backends within ~1%; ffn_down hlt/tdb 3.5% SLOWER; prefix small-M: hipblaslt up to 10-20% (block-level negligible); PACKED QKV: M4096 1.156x / M8160 1.082x / M12288 1.013x / M16512 0.989x (LOSES at product resolutions), slices NOT bitwise (E2), pack cost ~2.7ms one-off per block"
+  },
+  {
+   "exp_id": "E0015",
+   "task_id": "F07",
+   "title": "Attention R0 public baseline (sub_quad port) vs A7 v1/STRICT/PERF, 4 workpoints + numerics",
+   "created": "2026-12-12T15:38:28+08:00",
+   "stage": "research-8g",
+   "updated": "2026-12-12T15:39:35+08:00",
+   "decision": "PASS",
+   "notes": "R0 public sub_quad vs A7: STRICT 2.13-2.42x, PERF 2.39-2.62x across 4 workpoints; strict==v1 bitwise 100% reconfirmed; sub_quad rel_l2 2.37e-3 same class as A7; R0 conservative (safe chunking)"
+  },
+  {
+   "exp_id": "E0016",
+   "task_id": "F05",
+   "title": "Radiance native vocab_bf16_wmma GEMM direct execution + numerics vs torch",
+   "created": "2026-12-12T15:42:59+08:00",
+   "stage": "research-8g",
+   "updated": "2026-12-12T15:47:53+08:00",
+   "decision": "PASS",
+   "notes": "Radiance native vocab_bf16_wmma executed via hipModuleLoad (7.2.4-built gfx1100 ELF under 10.2 runtime): CORRECT math (rel2_vs_fp32 1.65e-3, bitwise-vs-torch 99.98%, 0 NaN, NT GEMM semantics confirmed) but 2.1-2.8x SLOWER than rocBLAS on all 6 real shapes (36-46 vs 88-96 TFLOPS)"
+  },
+  {
+   "exp_id": "E0017",
+   "task_id": "F06",
+   "title": "Triton GEMM software-pipelining/tile ablation vs rocBLAS (T05/T06/T07)",
+   "created": "2026-12-12T15:48:16+08:00",
+   "stage": "research-8g",
+   "updated": "2026-12-12T15:49:21+08:00",
+   "decision": "PASS",
+   "notes": "Best Triton config (128x128x64 s3) = only 0.40-0.53x of rocBLAS; stages 2->3 HURTS GEMM at BN64 (opposite of attention); stages=4 & BN>=256 = LDS OOR 98KB>64KB cliff; numerics correct (bit 99.7%+, rel2 1-2e-4)"
+  },
+  {
+   "exp_id": "E0018",
+   "task_id": "F12",
+   "title": "Real DiT block replay with real block-0 weights: R0/R2/R3/R6 variants + numerics",
+   "created": "2026-12-12T15:50:37+08:00",
+   "stage": "research-8g",
+   "updated": "2026-12-12T15:50:37+08:00"
+  },
+  {
+   "exp_id": "E0019",
+   "task_id": "F09",
+   "title": "Subgraph settlement: attn subgraph R0 vs A7 / FFN silu-mul fusion / HIP graph / torch.compile",
+   "created": "2026-12-12T15:54:50+08:00",
+   "stage": "research-8g",
+   "updated": "2026-12-12T15:54:50+08:00"
+  },
+  {
+   "exp_id": "E0020",
+   "task_id": "F13",
+   "title": "5-process ABBA/BAAB paired confirmation: block R0 vs a7_strict, 4 workpoints",
+   "created": "2026-12-12T15:57:08+08:00",
+   "stage": "research-8g",
+   "updated": "2026-12-12T16:18:57+08:00",
+   "decision": "PASS",
+   "notes": "5-proc ABBA/BAAB block-level paired: BDU 1.135 [1.122,1.147] / UPL 1.268 [1.255,1.281] / BDA 1.399 [1.381,1.417] / RLG 1.533 [1.522,1.544]; sensitivity small 1.201 / balanced 1.334 / large 1.466; all CIs far from 1.0"
+  },
+  {
+   "exp_id": "E0021",
+   "task_id": "F15",
+   "title": "Release one-key scripts real GPU verification (doctor/validate/benchmark)",
+   "created": "2026-12-12T16:02:06+08:00",
+   "stage": "research-8g",
+   "updated": "2026-12-12T16:18:57+08:00",
+   "decision": "PASS",
+   "notes": "release one-key scripts GPU-verified: doctor PASS / validate --quick all-PASS (correctness+tails+dispatcher guards) / benchmark BDU1024 works (strict 1.38x vs v1 fresh-process); fixed validate.py old-API dispatcher demo + arg passthrough usage"
+  }
+ ]
+}

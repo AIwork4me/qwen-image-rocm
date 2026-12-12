@@ -1,0 +1,79 @@
+--- a/libr3d/r3d_rows.cpp
++++ b/libr3d/r3d_rows.cpp
+@@ -63,6 +63,9 @@
+ #include <string>
+ #include <vector>
+ 
++/* rad_plugin_open asks the runtime for the card target where no KFD topology names it (WSL2). */
++#include <hip/hip_runtime.h>
++
+ /* Parameter spellings for libr3d-local schemas. */
+ #define P_INT(k)   { (k), RAD_P_INT, RAD_REQUIRED }
+ #define P_INTO(k)  { (k), RAD_P_INT, RAD_OPTIONAL }
+@@ -1413,6 +1416,17 @@
+ static const RadConstraint cAttnDenseH384[] = {
+     C_EQ("head_dim", 384), C_EQ("gqa", 1), C_EQ("causal", 0), C_IN("dtype", "bf16"),
+ };
++/* A video VAE's mid-block attention is one head as wide as the block's channels (Qwen-Image
++ * 2.1's are 768 on the encoder side and 1152 on the decoder side). halo_attn_gen.hip's
++ * halo_attn_wide_kernel already compiles 768 and 1152; the rows were the missing half, as they
++ * were for 384 before it, so gfx11 fell through to a host kernel that the planner cannot place
++ * and the whole model refused to declare. */
++static const RadConstraint cAttnDenseH768[] = {
++    C_EQ("head_dim", 768), C_EQ("gqa", 1), C_EQ("causal", 0), C_IN("dtype", "bf16"),
++};
++static const RadConstraint cAttnDenseH1152[] = {
++    C_EQ("head_dim", 1152), C_EQ("gqa", 1), C_EQ("causal", 0), C_IN("dtype", "bf16"),
++};
+ static const RadConstraint cConv2dBf16[] = { C_IN("dtype", "bf16") };
+ 
+ static int r3d_conv_geom(const RadParam* p, int n_p, const RadTensor* pl, int n,
+@@ -1822,6 +1836,20 @@
+     "bf16 operands, f32 accumulation",
+     R3D_PRIO_ONLY, cAttnDenseH384, halo_rad_attn_dense_wide),
+ 
++ROW_DEV_NOTUNE("attn_dense_h768_bf16", "attn_dense", "attn",
++    "one 768-wide head over every row of a segment: a video VAE encoder's mid-block attention "
++    "(halo_attn_gen.hip, halo_attn_wide_kernel)",
++    "head_dim 768, one query head, bidirectional over cu_seqlens segments",
++    "bf16 operands, f32 accumulation",
++    R3D_PRIO_ONLY, cAttnDenseH768, halo_rad_attn_dense_wide),
++
++ROW_DEV_NOTUNE("attn_dense_h1152_bf16", "attn_dense", "attn",
++    "one 1152-wide head over every row of a segment: a video VAE decoder's mid-block attention "
++    "(halo_attn_gen.hip, halo_attn_wide_kernel)",
++    "head_dim 1152, one query head, bidirectional over cu_seqlens segments",
++    "bf16 operands, f32 accumulation",
++    R3D_PRIO_ONLY, cAttnDenseH1152, halo_rad_attn_dense_wide),
++
+ ROW_DEV_NOTUNE("attn_prefix_self_h128_bf16", "attn_prefix_self", "attn",
+     "attention over a paged prefix and the pass's own rows, causal over the own rows or not "
+     "(halo_attn_gen.hip, the gfx11 source shared with libhalo)",
+@@ -3568,9 +3596,26 @@
+  * open, so a container without /dev/kfd sees the CPU node alone; with no topology at all there is
+  * no card, and the library declines too. */
+ extern "C" int rad_plugin_open(void) {
++    /* The KFD topology is the driver's own answer and is preferred wherever it exists: a host
++     * whose visible cards are all another family's must decline, whatever HIP would enumerate.
++     * WSL2 has no KFD sysfs at all; there the runtime that will run the kernels is the only
++     * authority on the card's target, so the card is asked through HIP (declared below, called
++     * only on that path). */
+     const char* root = "/sys/class/kfd/kfd/topology/nodes";
+     DIR* d = opendir(root);
+-    if (!d) return RAD_E_UNSUPPORTED;
++    if (!d) {
++        /* ROCr reaches a WSL2 card through /dev/dxg and needs this before its first hsa_init;
++         * a tool that opens the plugin first would otherwise initialise it down the KFD path. */
++        ::setenv("HSA_ENABLE_DXG_DETECTION", "1", 0);
++        int n = 0;
++        if (hipGetDeviceCount(&n) != hipSuccess) return RAD_E_UNSUPPORTED;
++        for (int i = 0; i < n; ++i) {
++            hipDeviceProp_t p{};
++            if (hipGetDeviceProperties(&p, i) != hipSuccess) continue;
++            if (!std::strncmp(p.gcnArchName, "gfx11", 5)) return RAD_OK;
++        }
++        return RAD_E_UNSUPPORTED;
++    }
+     bool gfx11 = false;
+     while (const dirent* e = readdir(d)) {
+         if (e->d_name[0] == '.') continue;

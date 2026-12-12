@@ -1,0 +1,52 @@
+{
+ "schema": "qir-bf16-b00-env-manifest/1",
+ "generated": "2026-12-12T08:48:40+08:00",
+ "host_os": null,
+ "wsl": {
+  "distro": "Ubuntu-24.04",
+  "kernel": "6.18.58.1-microsoft-standard-WSL2"
+ },
+ "gpu": {
+  "name": "AMD Radeon RX 7900 XTX",
+  "arch": "gfx1100",
+  "vram_MiB": 24536
+ },
+ "rocm_source": "therock-dist-linux-gfx110X-all-10.2.0.tar.gz (stable.repo.amd.com/rocm/core/tarball/, 2845535074 B, built 2026-11-18)",
+ "dist_root": "/home/rocm/qir/bf16/rocm102",
+ "sdk_version": "10.2.0",
+ "hip_version": "7.17.26434 (hipcc --version)",
+ "clang": "AMD clang 24.0.0git (bdc35841c97f)",
+ "hsa_runtime": "1.21 (rocminfo)",
+ "python_stack": {
+  "venv": "/home/rocm/qir/bf16/venv",
+  "torch": "2.14.0+rocm10.2.0",
+  "torch_hip": "7.17.26434",
+  "torchvision": "0.29.0+rocm10.2.0",
+  "triton": "3.9.0+git0a6e13e6.rocm10.2.0",
+  "rocm_sdk_core": "10.2.0",
+  "rocm_sdk_libraries": "10.2.0",
+  "rocm_sdk_device_gfx1100": "10.2.0",
+  "amd_torch_device_gfx1100": "2.14.0+rocm10.2.0",
+  "rocm_profiler": "10.2.0",
+  "numpy": "2.5.5"
+ },
+ "comfyui": {
+  "version": "0.43.0",
+  "path": "~/qir/k20/ComfyUI_src",
+  "f0_equivalent_env": [
+   "AITER_TRITON_ONLY=1",
+   "FLASH_ATTENTION_TRITON_AMD_ENABLE=TRUE",
+   "FLASH_ATTENTION_TRITON_AMD_AUTOTUNE=FALSE"
+  ]
+ },
+ "wsl_gpu_bridge": "librocdxg.so.1 bundled in dist (_rocm_sdk_core/lib), loaded natively",
+ "legacy_stack_preserved": "/opt/rocm-7.2.4 (apt) + rocdxg-roct 1.2.2 kept untouched",
+ "models": {
+  "dit_bf16": "~/qir/k20/comfyui_models/diffusion_models/qwen_image_2.1_bf16.safetensors (14230280616 B)",
+  "dit_int8": "qwen_image_2.1_int8_convrot.safetensors (7256783064 B)",
+  "te_bf16": "qwen3vl_8b_bf16.safetensors (17534334616 B)",
+  "te_int8": "qwen3vl_8b_int8_convrot.safetensors (9350798360 B)",
+  "vae_bf16": "qwen_image_2.1_vae_bf16.safetensors (675509688 B)",
+  "radiance_iq8r": "~/qir/models/qwen-image-2.1-iq8r.rad (17324531712 B)"
+ }
+}

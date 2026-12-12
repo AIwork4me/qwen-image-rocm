@@ -1,0 +1,4 @@
+(anonymous namespace)::vocab_bf16_wmma_kernel(unsigned short const*, unsigned short const*, unsigned short*, int, int, int, int, int, int)
+void halo_attn_ps_kernel<128, 1, 16, 64, false, false>(unsigned short const*, unsigned short const*, signed char const*, float const*, unsigned short const*, unsigned short*, int const*, int const*, int, int const*, int const*, int, unsigned short const*, int, float, int, int, int, int, int, int, int, float const*)
+void halo_gemm_bf16_nt_tiled_kernel<4, 2, false>(unsigned short const*, unsigned short const*, __hip_bfloat16*, int, int, int, int)
+void halo_gemm_bf16_nt_tiled_kernel<2, 1, false>(unsigned short const*, unsigned short const*, __hip_bfloat16*, int, int, int, int)

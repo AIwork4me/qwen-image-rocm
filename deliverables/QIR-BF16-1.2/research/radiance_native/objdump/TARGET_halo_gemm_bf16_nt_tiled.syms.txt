@@ -1,0 +1,34 @@
+
+/home/rocm/qir/src/radiance-2.9.0/build/radiance_home/kernels/libr3d.so.67.hipv4-amdgcn-amd-amdhsa--gfx1100:	file format elf64-amdgpu
+
+SYMBOL TABLE:
+0000000000000000 l       *ABS*	0000000000000000 _Z30halo_gemm_bf16_nt_tiled_kernelILi4ELi2ELb1EEvPKtS1_P14__hip_bfloat16iiii.private_seg_size
+0000000000000000 l       *ABS*	0000000000000000 _Z30halo_gemm_bf16_nt_tiled_kernelILi4ELi2ELb1EEvPKtS1_P14__hip_bfloat16iiii.num_agpr
+00000000000000ee l       *ABS*	0000000000000000 _Z30halo_gemm_bf16_nt_tiled_kernelILi4ELi2ELb1EEvPKtS1_P14__hip_bfloat16iiii.num_vgpr
+0000000000000000 l       *ABS*	0000000000000000 _Z30halo_gemm_bf16_nt_tiled_kernelILi4ELi2ELb1EEvPKtS1_P14__hip_bfloat16iiii.has_dyn_sized_stack
+0000000000000000 l       *ABS*	0000000000000000 _Z30halo_gemm_bf16_nt_tiled_kernelILi4ELi2ELb1EEvPKtS1_P14__hip_bfloat16iiii.has_recursion
+0000000000000000 l       *ABS*	0000000000000000 _Z30halo_gemm_bf16_nt_tiled_kernelILi4ELi2ELb0EEvPKtS1_P14__hip_bfloat16iiii.private_seg_size
+0000000000000000 l       *ABS*	0000000000000000 _Z30halo_gemm_bf16_nt_tiled_kernelILi4ELi2ELb0EEvPKtS1_P14__hip_bfloat16iiii.num_agpr
+00000000000000de l       *ABS*	0000000000000000 _Z30halo_gemm_bf16_nt_tiled_kernelILi4ELi2ELb0EEvPKtS1_P14__hip_bfloat16iiii.num_vgpr
+0000000000000000 l       *ABS*	0000000000000000 _Z30halo_gemm_bf16_nt_tiled_kernelILi4ELi2ELb0EEvPKtS1_P14__hip_bfloat16iiii.has_dyn_sized_stack
+0000000000000000 l       *ABS*	0000000000000000 _Z30halo_gemm_bf16_nt_tiled_kernelILi4ELi2ELb0EEvPKtS1_P14__hip_bfloat16iiii.has_recursion
+0000000000000000 l       *ABS*	0000000000000000 _Z30halo_gemm_bf16_nt_tiled_kernelILi2ELi1ELb1EEvPKtS1_P14__hip_bfloat16iiii.private_seg_size
+0000000000000000 l       *ABS*	0000000000000000 _Z30halo_gemm_bf16_nt_tiled_kernelILi2ELi1ELb1EEvPKtS1_P14__hip_bfloat16iiii.num_agpr
+000000000000005a l       *ABS*	0000000000000000 _Z30halo_gemm_bf16_nt_tiled_kernelILi2ELi1ELb1EEvPKtS1_P14__hip_bfloat16iiii.num_vgpr
+0000000000000000 l       *ABS*	0000000000000000 _Z30halo_gemm_bf16_nt_tiled_kernelILi2ELi1ELb1EEvPKtS1_P14__hip_bfloat16iiii.has_dyn_sized_stack
+0000000000000000 l       *ABS*	0000000000000000 _Z30halo_gemm_bf16_nt_tiled_kernelILi2ELi1ELb1EEvPKtS1_P14__hip_bfloat16iiii.has_recursion
+0000000000000000 l       *ABS*	0000000000000000 _Z30halo_gemm_bf16_nt_tiled_kernelILi2ELi1ELb0EEvPKtS1_P14__hip_bfloat16iiii.private_seg_size
+0000000000000000 l       *ABS*	0000000000000000 _Z30halo_gemm_bf16_nt_tiled_kernelILi2ELi1ELb0EEvPKtS1_P14__hip_bfloat16iiii.num_agpr
+000000000000006a l       *ABS*	0000000000000000 _Z30halo_gemm_bf16_nt_tiled_kernelILi2ELi1ELb0EEvPKtS1_P14__hip_bfloat16iiii.num_vgpr
+0000000000000000 l       *ABS*	0000000000000000 _Z30halo_gemm_bf16_nt_tiled_kernelILi2ELi1ELb0EEvPKtS1_P14__hip_bfloat16iiii.has_dyn_sized_stack
+0000000000000000 l       *ABS*	0000000000000000 _Z30halo_gemm_bf16_nt_tiled_kernelILi2ELi1ELb0EEvPKtS1_P14__hip_bfloat16iiii.has_recursion
+000000000000bfd0 l       .dynamic	0000000000000000 .hidden _DYNAMIC
+0000000000003100 g     F .text	00000000000033b0 .protected _Z30halo_gemm_bf16_nt_tiled_kernelILi4ELi2ELb1EEvPKtS1_P14__hip_bfloat16iiii
+0000000000001f80 g     O .rodata	0000000000000040 .protected _Z30halo_gemm_bf16_nt_tiled_kernelILi4ELi2ELb1EEvPKtS1_P14__hip_bfloat16iiii.kd
+0000000000006500 g     F .text	0000000000002c24 .protected _Z30halo_gemm_bf16_nt_tiled_kernelILi4ELi2ELb0EEvPKtS1_P14__hip_bfloat16iiii
+0000000000001fc0 g     O .rodata	0000000000000040 .protected _Z30halo_gemm_bf16_nt_tiled_kernelILi4ELi2ELb0EEvPKtS1_P14__hip_bfloat16iiii.kd
+0000000000009200 g     F .text	0000000000001000 .protected _Z30halo_gemm_bf16_nt_tiled_kernelILi2ELi1ELb1EEvPKtS1_P14__hip_bfloat16iiii
+0000000000002000 g     O .rodata	0000000000000040 .protected _Z30halo_gemm_bf16_nt_tiled_kernelILi2ELi1ELb1EEvPKtS1_P14__hip_bfloat16iiii.kd
+000000000000a200 g     F .text	0000000000000dd0 .protected _Z30halo_gemm_bf16_nt_tiled_kernelILi2ELi1ELb0EEvPKtS1_P14__hip_bfloat16iiii
+0000000000002040 g     O .rodata	0000000000000040 .protected _Z30halo_gemm_bf16_nt_tiled_kernelILi2ELi1ELb0EEvPKtS1_P14__hip_bfloat16iiii.kd
+000000000000d040 g     O .bss	0000000000000001 __hip_cuid_1516a53717edafec

@@ -1,0 +1,31 @@
+### profiler binaries present in dist
+/home/rocm/qir/bf16/rocm102/bin/rocprof-sys-instrument
+/home/rocm/qir/bf16/rocm102/bin/rocprof-sys-causal
+/home/rocm/qir/bf16/rocm102/bin/rocprofv3
+/home/rocm/qir/bf16/rocm102/bin/rocprof-sys-avail
+/home/rocm/qir/bf16/rocm102/bin/rocprof-sys-sample
+/home/rocm/qir/bf16/rocm102/bin/rocprof-sys-run
+/home/rocm/qir/bf16/rocm102/bin/rocprofv3-avail
+/home/rocm/qir/bf16/rocm102/bin/rocprof-compute
+/home/rocm/qir/bf16/rocm102/bin/rocprof-sys-python
+/home/rocm/qir/bf16/rocm102/bin/rocprof-sys-attach
+/home/rocm/qir/bf16/rocm102/bin/rocprof-attach
+### rocprof v3 attempt (help only)
+-- /home/rocm/qir/bf16/rocm102/bin/rocprofv3
+usage: rocprofv3 [options] -- <application> [application options]
+
+ROCProfilerV3 Run Script
+
+options:
+  -h, --help                            show this help message and exit
+  -v, --version                         Print the version information and exit
+
+I/O options:
+  -i INPUT, --input INPUT               Input file for run configuration (JSON or YAML) or counter collection (TXT)
+  -o OUTPUT_FILE, --output-file OUTPUT_FILE
+                                        For the output file name. If nothing specified default path is `%hostname%/%pid%`
+### roctracer lib
+libroctracer64.so
+libroctracer64.so.4
+libroctracer64.so.4.1.0
+roctracer

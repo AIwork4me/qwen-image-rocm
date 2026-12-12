@@ -1,0 +1,49 @@
+{
+ "schema": "qir-bf16-1.2-aq04-interaction/1",
+ "unit": "percent_time_change_RLG2752",
+ "factors": {
+  "E_exp2_standalone_s2": -3.1,
+  "M_maskelim_standalone_s2": -17.9,
+  "P_pipelining_standalone_from_T0": -32.4,
+  "P_from_T3": -32.0,
+  "E_standalone_s3": -6.4,
+  "M_standalone_s3": -4.2
+ },
+ "interactions_pct": {
+  "E_x_M_at_s2": 9.9,
+  "E_x_M_at_s3": 0.0,
+  "note": "negative=antagonistic(cost exceeds sum of singles), positive=synergistic"
+ },
+ "cells_ms": {
+  "T0": 120.65,
+  "T1": 116.86,
+  "T2": 99.02,
+  "T3": 107.19,
+  "T4": 81.51,
+  "T5": 76.27,
+  "T6": 78.11,
+  "T7": 72.88
+ },
+ "anchors_ms": {
+  "v1": 123.79,
+  "v2s2": 107.53,
+  "v2s3": 72.2
+ },
+ "v7_vs_T0_by_wp": {
+  "BDU1024": -28.8,
+  "UPL1920": -36.0,
+  "BDAportrait": -32.4,
+  "RLG2752": -39.6
+ },
+ "vs_F0_historical_reference": {
+  "BDU1024": 4.29,
+  "UPL1920": 16.64,
+  "BDAportrait": 35.82,
+  "RLG2752": 72.2
+ },
+ "bitwise_anchors": {
+  "T0_eq_v1": "100%",
+  "T3_eq_v2s2": "100%",
+  "T7_eq_v2s3": "100%"
+ }
+}

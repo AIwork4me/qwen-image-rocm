@@ -1,0 +1,124 @@
+{
+ "schema": "qir-bf16-1.2-final/campaign-plan/1",
+ "mission": "QIR-BF16-1.2-FINAL",
+ "created": "2026-12-12T14:22:55+08:00",
+ "base_head": "bf9ef0664d9c2b50e40d3259cf3d85a7763fa4be",
+ "branch": "mission/qir-bf16-1.2-memory-bounded",
+ "core_question": "Under original BF16 precision and strict numeric semantics, on ROCm 10.2 / RX 7900 XTX, for the DiT workload: the three most effective acceleration schemes, how much faster each is, why, and the real block-level gain of the best combination.",
+ "execution_order": [
+  "F00",
+  "F01",
+  "F02",
+  "F03",
+  "F04",
+  "F05",
+  "F06",
+  "F07",
+  "F08",
+  "F09",
+  "F10",
+  "F11",
+  "F12",
+  "F13",
+  "F14",
+  "F15",
+  "F16"
+ ],
+ "baselines": {
+  "R0-PUBLIC": "public ComfyUI 0.43.0 (b5a4321) Qwen-Image 2.1 BF16 implementation: real QwenImage21TransformerBlock class, default attention path",
+  "R0-ROCM102": "same code on the ROCm 10.2 qualified stack (TheRock _rocm_sdk_core/_rocm_sdk_libraries 10.2.0 in venv)",
+  "R0-BEST": "best verified non-candidate baseline in this environment (chosen per workpoint, recorded in BASELINE_REFERENCE_MANIFEST.json)",
+  "R1-OPTIMIZED": "this campaign's optimized implementations",
+  "F0_HISTORICAL": "customer F0 HIP-Event data: external reference only, never a formal denominator"
+ },
+ "data_levels": {
+  "D1": "synthetic tensor",
+  "D2": "real shape/layout workload (frozen seeded BF16 weights, or real single-block weight slices, labelled)",
+  "D3": "captured real product tensor (unavailable this campaign)"
+ },
+ "numerical_grades": {
+  "E0": "bitwise identical to REF-BASE for the operator/subgraph",
+  "E1": "intermediate tensors differ but subgraph/block final output bitwise identical to REF-BASE",
+  "E2": "mathematically correct, floating-point differs from REF-BASE",
+  "E3": "numeric failure or insufficient evidence",
+  "REF-MATH": "high-precision chunked math reference",
+  "REF-BASE": "frozen original BF16 behaviour reference in this environment",
+  "REF-CUSTOMER": "NOT_RUN (customer product unavailable)",
+  "rule": "E0/E1 are always labelled with reference identity + coverage; bitwise vs own A7-v1 is NOT bitwise vs REF-BASE"
+ },
+ "ranking": {
+  "primary_metric": "Delta_T(i,j) = T_baseline(j) - T_candidate(i,j) on the unified real DiT block / representative subgraph, including packing, copy, layout conversion, sync, workspace",
+  "aggregation": "pre-registered equal weight over frozen workpoints (no real customer distribution available) + per-resolution tables",
+  "sensitivity": [
+   "small-resolution-heavy",
+   "balanced",
+   "large-resolution-heavy"
+  ],
+  "boards": {
+   "A": "Strict numerical TOP-3 (E0/E1 + significant gain + safety gates)",
+   "B": "Mathematically-correct performance TOP-3 (E2 allowed)"
+  },
+  "anti_rules": [
+   "no single-kernel-speedup ranking",
+   "no peak TFLOPS ranking",
+   "no best-single-run",
+   "no multiplying independent speedups",
+   "no double counting of shared mechanisms"
+  ]
+ },
+ "statistics": {
+  "processes": 5,
+  "warmup_per_candidate_per_workpoint": 5,
+  "timed_samples": 20,
+  "design": "ABBA/BAAB or pre-registered randomised interleave, independent process-level paired ratios, cluster/bootstrap CI",
+  "noise_rule": "gains inside the measurement CI are reported as not established"
+ },
+ "safety": {
+  "policy_file": "research/memory_supervisor/SAFETY_POLICY.yaml (v2)",
+  "absolute_process_budget_gib": 12,
+  "max_workspace_mib": 512,
+  "min_device_free_after_allocation_gib": 6,
+  "max_gpu_workers": 1,
+  "full_model_gpu_load": false,
+  "full_model_streaming": false,
+  "automatic_cpu_offload": false,
+  "automatic_budget_escalation": false,
+  "unbounded_attention_fallback": false,
+  "stop_queue_on": [
+   "oom",
+   "gpu_error",
+   "device_lost",
+   "driver_timeout"
+  ],
+  "automatic_retry": false,
+  "forbidden": [
+   "full BF16/IQ8R model load",
+   "near-limit VRAM",
+   "long-sequence full score-matrix materialization",
+   "unbounded autotune",
+   "known-dangerous configs (attention stages=4 cliff, stages=5 LDS overflow)",
+   "TDR change",
+   "forced GPU reset",
+   "host driver/BIOS change"
+  ],
+  "bf16_red_line": [
+   "no IQ8R/INT8/INT4/FP8/W8A8/W8A16",
+   "no low-precision KV cache",
+   "no approximate attention/token pruning/TeaCache/feature reuse",
+   "no unverified fast math",
+   "no reduced accumulation precision",
+   "no fewer steps",
+   "no lower resolution"
+  ],
+  "note": "these are conservative engineering budgets, not hardware guarantees; host has a marginal hardware fault history (3 hard hangs on 2026-12-12, all at >=13GB residency + VAE boundary)"
+ },
+ "external_blockers_not_blocking": [
+  "customer private GitHub access",
+  "customer F0 source",
+  "real activation tensors",
+  "customer Native Linux environment",
+  "customer full inference environment",
+  "manual image blind rating"
+ ],
+ "customer_status": "CUSTOMER_NATIVE_VALIDATION_PENDING"
+}

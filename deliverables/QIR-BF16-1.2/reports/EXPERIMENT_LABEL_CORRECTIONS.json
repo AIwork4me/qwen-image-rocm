@@ -1,0 +1,66 @@
+{
+ "schema": "qir-bf16-1.2-aq01-label-corrections/1",
+ "generated": "2026-12-12",
+ "corrections": [
+  {
+   "original_label": "E0007 perf RLG2752/UPL1920 (S06 report correction note claimed KV=L+244)",
+   "actual_shape": {
+    "UPL1920": [
+     8160,
+     9001
+    ],
+    "RLG2752": [
+     16512,
+     18428
+    ]
+   },
+   "expected_historical_shape": {
+    "UPL1920": [
+     8160,
+     9001
+    ],
+    "RLG2752": [
+     16512,
+     18428
+    ]
+   },
+   "corrected_label": "E0007-valid: KV=historical (9001/18428). The L+244 values (8404/16756) occur ONLY in E0008-aborted perf_v1 rows (12:36:38-42)",
+   "superseded_by": "none needed - E0007-valid rows already correct; S06 correction note attribution itself corrected",
+   "valid_for_comparison": true
+  },
+  {
+   "original_label": "E0008-aborted perf_v1 rows (8404/16756 KV)",
+   "actual_shape": {
+    "UPL1920": [
+     8160,
+     8404
+    ],
+    "RLG2752": [
+     16512,
+     16756
+    ]
+   },
+   "expected_historical_shape": {
+    "UPL1920": [
+     8160,
+     9001
+    ],
+    "RLG2752": [
+     16512,
+     18428
+    ]
+   },
+   "corrected_label": "ABORTED-RUN rows, excluded from official stats",
+   "superseded_by": "E0008-valid perf_v1 rows (12:37:54-12:38:05, KV=4340/9001/18428)",
+   "valid_for_comparison": false
+  },
+  {
+   "original_label": "historical claim: stages=4 crash",
+   "actual_shape": null,
+   "expected_historical_shape": null,
+   "corrected_label": "PERFORMANCE_CLIFF only - stages=4 completed rc=0 (277.26ms RLG, correctness 2.21e-3 zero NaN)",
+   "superseded_by": "AQ05 static resource analysis",
+   "valid_for_comparison": true
+  }
+ ]
+}

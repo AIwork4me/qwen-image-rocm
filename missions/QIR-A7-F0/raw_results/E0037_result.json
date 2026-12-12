@@ -1,0 +1,10 @@
+{
+ "exp": "E0037",
+ "action": "completed",
+ "rc": 0,
+ "wall_s": 4.0,
+ "vram_free_before_mib": 24345,
+ "vram_recovered": true,
+ "stdout_tail": "[18:59:26] weights 436208128B\n[18:59:26] x0 ready\n[18:59:26] r0 call 1/5 ok nan=0\n[18:59:26] r0 call 2/5 ok nan=0\n[18:59:27] r0 call 3/5 ok nan=0\n[18:59:27] r0 call 4/5 ok nan=0\n[18:59:27] r0 call 5/5 ok nan=0\n[18:59:27] strict call 1/5 ok nan=0\n[18:59:27] strict call 2/5 ok nan=0\n[18:59:27] strict call 3/5 ok nan=0\n[18:59:27] strict call 4/5 ok nan=0\n[18:59:27] strict call 5/5 ok nan=0\n[18:59:27] DISCRIMINATOR_ALL_OK\nDISCRIMINATOR_ALL_OK\n",
+ "stderr_tail": "/home/rocm/qir/bf16/venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.\n  warn_once(FP_FUSION_DEFAULT_WARNING)\n"
+}

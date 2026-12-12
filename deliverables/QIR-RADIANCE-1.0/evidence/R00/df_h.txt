@@ -1,0 +1,4 @@
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G  7.1G  949G   1% /
+/dev/sdd       1007G  7.1G  949G   1% /
+C:\             931G  795G  137G  86% /mnt/c

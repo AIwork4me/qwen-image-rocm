@@ -1,0 +1,80 @@
+=== compile r00_core (gfx1100, ROCm 10.2 toolchain)
+r00_core.hip:65:63: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+   65 | static double now_ms(hipEvent_t a, hipEvent_t b){ float ms=0; hipEventElapsedTime(&ms,a,b); return (double)ms; }
+      |                                                               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+r00_core.hip:102:67: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  102 |         HIPCALL(hipEventDestroy(s)); HIPCALL(hipEventDestroy(e)); hipFree(qA); hipFree(qB); hipFree(qC);
+      |                                                                   ^~~~~~~~~~~
+r00_core.hip:102:80: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  102 |         HIPCALL(hipEventDestroy(s)); HIPCALL(hipEventDestroy(e)); hipFree(qA); hipFree(qB); hipFree(qC);
+      |                                                                                ^~~~~~~~~~~
+r00_core.hip:102:93: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  102 |         HIPCALL(hipEventDestroy(s)); HIPCALL(hipEventDestroy(e)); hipFree(qA); hipFree(qB); hipFree(qC);
+      |                                                                                             ^~~~~~~~~~~
+r00_core.hip:105:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  105 |     hipFree(dA); hipFree(dB); hipFree(dC); return 0;
+      |     ^~~~~~~~~~~
+r00_core.hip:105:18: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  105 |     hipFree(dA); hipFree(dB); hipFree(dC); return 0;
+      |                  ^~~~~~~~~~~
+r00_core.hip:105:31: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  105 |     hipFree(dA); hipFree(dB); hipFree(dC); return 0;
+      |                               ^~~~~~~~~~~
+r00_core.hip:125:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  125 |     hipFree(dmark);
+      |     ^~~~~~~~~~~~~~
+r00_core.hip:154:24: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  154 |     if(pe==hipSuccess) hipHostFree(pinned);
+      |                        ^~~~~~~~~~~~~~~~~~~
+9 warnings generated when compiling for gfx1100.
+r00_core.hip:65:63: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+   65 | static double now_ms(hipEvent_t a, hipEvent_t b){ float ms=0; hipEventElapsedTime(&ms,a,b); return (double)ms; }
+      |                                                               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+r00_core.hip:102:67: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  102 |         HIPCALL(hipEventDestroy(s)); HIPCALL(hipEventDestroy(e)); hipFree(qA); hipFree(qB); hipFree(qC);
+      |                                                                   ^~~~~~~~~~~
+r00_core.hip:102:80: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  102 |         HIPCALL(hipEventDestroy(s)); HIPCALL(hipEventDestroy(e)); hipFree(qA); hipFree(qB); hipFree(qC);
+      |                                                                                ^~~~~~~~~~~
+r00_core.hip:102:93: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  102 |         HIPCALL(hipEventDestroy(s)); HIPCALL(hipEventDestroy(e)); hipFree(qA); hipFree(qB); hipFree(qC);
+      |                                                                                             ^~~~~~~~~~~
+r00_core.hip:105:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  105 |     hipFree(dA); hipFree(dB); hipFree(dC); return 0;
+      |     ^~~~~~~~~~~
+r00_core.hip:105:18: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  105 |     hipFree(dA); hipFree(dB); hipFree(dC); return 0;
+      |                  ^~~~~~~~~~~
+r00_core.hip:105:31: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  105 |     hipFree(dA); hipFree(dB); hipFree(dC); return 0;
+      |                               ^~~~~~~~~~~
+r00_core.hip:125:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  125 |     hipFree(dmark);
+      |     ^~~~~~~~~~~~~~
+r00_core.hip:154:24: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  154 |     if(pe==hipSuccess) hipHostFree(pinned);
+      |                        ^~~~~~~~~~~~~~~~~~~
+9 warnings generated when compiling for host.
+COMPILE_CORE_OK
+=== compile r00_rocblas
+r00_rocblas.hip:51:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+   51 |     hipFree(dA);hipFree(dB);hipFree(dC);return 0;
+      |     ^~~~~~~~~~~
+r00_rocblas.hip:51:17: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+   51 |     hipFree(dA);hipFree(dB);hipFree(dC);return 0;
+      |                 ^~~~~~~~~~~
+r00_rocblas.hip:51:29: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+   51 |     hipFree(dA);hipFree(dB);hipFree(dC);return 0;
+      |                             ^~~~~~~~~~~
+3 warnings generated when compiling for gfx1100.
+r00_rocblas.hip:51:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+   51 |     hipFree(dA);hipFree(dB);hipFree(dC);return 0;
+      |     ^~~~~~~~~~~
+r00_rocblas.hip:51:17: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+   51 |     hipFree(dA);hipFree(dB);hipFree(dC);return 0;
+      |                 ^~~~~~~~~~~
+r00_rocblas.hip:51:29: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+   51 |     hipFree(dA);hipFree(dB);hipFree(dC);return 0;
+      |                             ^~~~~~~~~~~
+3 warnings generated when compiling for host.
+COMPILE_ROCBLAS_OK

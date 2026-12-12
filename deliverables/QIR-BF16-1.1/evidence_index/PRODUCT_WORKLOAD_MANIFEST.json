@@ -1,0 +1,42 @@
+{
+ "schema": "qir-bf16-product-workload-manifest/1",
+ "resolution_grid": {
+  "1024x1024": {
+   "img_tokens": 4096
+  },
+  "1536x1152": {
+   "img_tokens": 6912
+  },
+  "1920x1088": {
+   "img_tokens": 8160
+  },
+  "1536x2048": {
+   "img_tokens": 12288
+  },
+  "2048x1536": {
+   "img_tokens": 12288
+  },
+  "2048x2048": {
+   "img_tokens": 16384
+  },
+  "2752x1536": {
+   "img_tokens": 16512
+  }
+ },
+ "protocols": {
+  "P": [
+   24,
+   40
+  ],
+  "R": [
+   25,
+   40
+  ]
+ },
+ "models": {
+  "dit": "qwen_image_2.1_bf16.safetensors (14.23GB)",
+  "te": "qwen3vl_8b_int8_convrot (product recipe, 9.35GB)",
+  "vae": "qwen_image_2.1_vae_bf16 (675MB)"
+ },
+ "census_evidence": "census_1024_25.jsonl (43 unique op-shape keys captured)"
+}

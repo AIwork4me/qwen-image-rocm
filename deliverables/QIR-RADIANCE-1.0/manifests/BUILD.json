@@ -1,0 +1,65 @@
+{
+  "schema": "qir-radiance-build/1",
+  "platform": "WSL2 Ubuntu 24.04.3 LTS",
+  "rocm": "7.2.4",
+  "hip": "7.2.53211",
+  "clang": "22.0.0git",
+  "cmake": "3.28.3",
+  "ninja": "1.11.1",
+  "gpu_targets": [
+    "gfx1100"
+  ],
+  "cmake_options": {
+    "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+    "RAD_GPU_TARGETS": "gfx1100",
+    "RAD_WITH_HIP": "ON",
+    "RAD_WITH_FFMPEG": "OFF",
+    "RAD_BUILD_TESTS": "ON"
+  },
+  "artifacts": [
+    {
+      "path": "build/bin/radiance",
+      "bytes": 336389232,
+      "sha256": "dd12e6c233dc49574afe66d64da219a309c8aab830b8ddcdc22dddf1fec7f475"
+    },
+    {
+      "path": "build/bin/rad-info",
+      "sha256": "2916f90dd2fa7beddf74941c92f1a8bc4d7fc94f661a9f09ea7da894cac1a9a0"
+    },
+    {
+      "path": "build/bin/r3d_selftest",
+      "sha256": "84a09f97f5dabea5870d37e5d1f4c0b8bd2c5ffb36ca92e940051fc4b9740db5"
+    },
+    {
+      "path": "build/radiance_home/kernels/libr3d.so",
+      "bytes": 46753864,
+      "sha256": "e89aec0ef67ef75e3c357c063ef40b6476812794e282330fddee92f9a884c0df"
+    },
+    {
+      "path": "build/radiance_home/kernels/libgeneric.so",
+      "bytes": 14850016,
+      "sha256": "849d082b30c05f0d6101f2aa49fbdeaebba86e4a21f91aea74c8953e12e76269"
+    },
+    {
+      "path": "build/radiance_home/kernels/libavx.so",
+      "bytes": 52110800,
+      "sha256": "d5290928fbf32e97906c2a906043914f142fc004ee9bad44a47bdc3d6b2bf2be"
+    },
+    {
+      "path": "build/radiance_home/kernels/libref.so",
+      "bytes": 15068032,
+      "sha256": "1bb50136c3001f92a80ec83aebbf18282d019a8459c9aa0879dd270fa6e1b94d"
+    },
+    {
+      "path": "build/radiance_home/architectures/qwenimage21.so",
+      "bytes": 2177112,
+      "sha256": "35fc4a1d6c9300438ed5f42e831da2b9b9f3da34f328aae6a72968b77e8843bb"
+    }
+  ],
+  "gfx1100_code_objects": {
+    "libr3d": 80,
+    "libgeneric": 59,
+    "qwenimage21": 0
+  },
+  "patch_applied": false
+}

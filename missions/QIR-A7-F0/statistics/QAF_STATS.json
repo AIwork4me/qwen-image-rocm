@@ -1,0 +1,274 @@
+{
+ "operator": {
+  "BDU1024": {
+   "r0": 10.5678,
+   "r0_b": 10.8088,
+   "v1": 5.9191,
+   "strict": 4.9364,
+   "perf": 4.5262,
+   "a7_v1_T0_speedup": {
+    "point": 1.7854,
+    "ci95": [
+     1.7803,
+     1.7904
+    ],
+    "procs": 5
+   },
+   "a7_strict_T4_speedup": {
+    "point": 2.1408,
+    "ci95": [
+     2.1319,
+     2.1526
+    ],
+    "procs": 5
+   },
+   "a7_perf_T7_speedup": {
+    "point": 2.3348,
+    "ci95": [
+     2.3274,
+     2.3421
+    ],
+    "procs": 5
+   }
+  },
+  "UPL1920": {
+   "r0": 40.1657,
+   "r0_b": 40.1412,
+   "v1": 25.006,
+   "strict": 19.6166,
+   "perf": 18.0003,
+   "a7_v1_T0_speedup": {
+    "point": 1.6062,
+    "ci95": [
+     1.6038,
+     1.6102
+    ],
+    "procs": 5
+   },
+   "a7_strict_T4_speedup": {
+    "point": 2.0475,
+    "ci95": [
+     2.0298,
+     2.067
+    ],
+    "procs": 5
+   },
+   "a7_perf_T7_speedup": {
+    "point": 2.2314,
+    "ci95": [
+     2.1927,
+     2.2726
+    ],
+    "procs": 5
+   }
+  },
+  "BDAportrait": {
+   "r0": 94.715,
+   "r0_b": 94.8507,
+   "v1": 56.3889,
+   "strict": 47.5672,
+   "perf": 43.903,
+   "a7_v1_T0_speedup": {
+    "point": 1.6797,
+    "ci95": [
+     1.6398,
+     1.7216
+    ],
+    "procs": 5
+   },
+   "a7_strict_T4_speedup": {
+    "point": 1.9912,
+    "ci95": [
+     1.9434,
+     2.0326
+    ],
+    "procs": 5
+   },
+   "a7_perf_T7_speedup": {
+    "point": 2.1574,
+    "ci95": [
+     2.0271,
+     2.3068
+    ],
+    "procs": 5
+   }
+  },
+  "RLG2752": {
+   "r0": 187.5854,
+   "r0_b": 188.0828,
+   "v1": 237.0309,
+   "strict": 88.2133,
+   "perf": 76.5645,
+   "a7_v1_T0_speedup": {
+    "point": 0.7914,
+    "ci95": [
+     0.7872,
+     0.795
+    ],
+    "procs": 5
+   },
+   "a7_strict_T4_speedup": {
+    "point": 2.1265,
+    "ci95": [
+     2.0966,
+     2.1573
+    ],
+    "procs": 5
+   },
+   "a7_perf_T7_speedup": {
+    "point": 2.45,
+    "ci95": [
+     2.3743,
+     2.5095
+    ],
+    "procs": 5
+   }
+  }
+ },
+ "kernel_only": {
+  "BDU1024": {
+   "a7_strict_T4": 4.7393,
+   "a7_perf_T7": 4.2981,
+   "a7_v1_T0": 5.8923
+  },
+  "UPL1920": {
+   "a7_strict_T4": 18.495,
+   "a7_perf_T7": 16.5534,
+   "a7_v1_T0": 25.8341
+  },
+  "BDAportrait": {
+   "a7_strict_T4": 39.7777,
+   "a7_perf_T7": 37.5194,
+   "a7_v1_T0": 52.788
+  },
+  "RLG2752": {
+   "a7_strict_T4": 77.2196,
+   "a7_perf_T7": 70.7903,
+   "a7_v1_T0": 114.9682
+  }
+ },
+ "block": {
+  "BDU1024": {
+   "r0": 35.8298,
+   "strict": 29.7143,
+   "perf": 29.3793,
+   "strict_speedup": {
+    "point": 1.2058,
+    "ci95": [
+     1.2037,
+     1.2078
+    ],
+    "procs": 5
+   },
+   "perf_speedup": {
+    "point": 1.2196,
+    "ci95": [
+     1.2177,
+     1.2214
+    ],
+    "procs": 5
+   }
+  },
+  "UPL1920": {
+   "r0": 88.5135,
+   "strict": 67.9439,
+   "perf": 66.1636,
+   "strict_speedup": {
+    "point": 1.3027,
+    "ci95": [
+     1.3022,
+     1.3034
+    ],
+    "procs": 5
+   },
+   "perf_speedup": {
+    "point": 1.3378,
+    "ci95": [
+     1.337,
+     1.3386
+    ],
+    "procs": 5
+   }
+  },
+  "BDAportrait": {
+   "r0": 164.9589,
+   "strict": 115.7225,
+   "perf": 112.2358,
+   "strict_speedup": {
+    "point": 1.4255,
+    "ci95": [
+     1.4244,
+     1.4266
+    ],
+    "procs": 5
+   },
+   "perf_speedup": {
+    "point": 1.4698,
+    "ci95": [
+     1.4673,
+     1.4717
+    ],
+    "procs": 5
+   }
+  },
+  "RLG2752": {
+   "r0": 280.891,
+   "strict": 177.9637,
+   "perf": 168.8823,
+   "strict_speedup": {
+    "point": 1.5784,
+    "ci95": [
+     1.5758,
+     1.5804
+    ],
+    "procs": 5
+   },
+   "perf_speedup": {
+    "point": 1.6632,
+    "ci95": [
+     1.6588,
+     1.6666
+    ],
+    "procs": 5
+   }
+  }
+ },
+ "attn_subgraph": {},
+ "amdahl": {
+  "BDU1024": {
+   "attn_share_r0": 0.5187,
+   "attn_subgraph_speedup": 2.8674,
+   "block_bound_theoretical": 1.5101,
+   "block_measured": 1.2058,
+   "note": "approximate partition (subgraph excludes first modnorm); full-DiT-step/E2E NOT measured on this host (death domain)"
+  },
+  "UPL1920": {
+   "attn_share_r0": 0.6194,
+   "attn_subgraph_speedup": 2.5879,
+   "block_bound_theoretical": 1.6131,
+   "block_measured": 1.3027,
+   "note": "approximate partition (subgraph excludes first modnorm); full-DiT-step/E2E NOT measured on this host (death domain)"
+  },
+  "BDAportrait": {
+   "attn_share_r0": 0.6945,
+   "attn_subgraph_speedup": 2.5339,
+   "block_bound_theoretical": 1.7253,
+   "block_measured": 1.4255,
+   "note": "approximate partition (subgraph excludes first modnorm); full-DiT-step/E2E NOT measured on this host (death domain)"
+  },
+  "RLG2752": {
+   "attn_share_r0": 0.7562,
+   "attn_subgraph_speedup": 2.5725,
+   "block_bound_theoretical": 1.8597,
+   "block_measured": 1.5784,
+   "note": "approximate partition (subgraph excludes first modnorm); full-DiT-step/E2E NOT measured on this host (death domain)"
+  }
+ },
+ "geomean": {
+  "operator:a7_v1_T0": 1.3973,
+  "operator:a7_strict_T4": 2.0756,
+  "operator:a7_perf_T7": 2.2908,
+  "block:strict": 1.3711,
+  "block:perf": 1.4132
+ }
+}

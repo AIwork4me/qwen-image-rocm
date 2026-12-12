@@ -1,0 +1,80 @@
+# QIR-BF16-1.2 Safety Policy — 显存有界 GPU 科研安全策略
+# 来源：任务书 §8.1 + S00.1 三连挂教训（H1/H2/H3，2026-12-12）
+# 这些数值是本项目自主采用的保守工程预算，不是 AMD 官方硬件安全保证。
+# 变更需显式版本递增并在账本留痕。
+
+schema: qir-bf16-1.2/safety-policy
+version: 2   # v1=任务书原文; v2=加入 S00.1 三连挂教训的 load 段与 profiling 段
+
+research_safety:
+  platform: wsl2
+  architecture: gfx1100
+  required_rocm: "10.2.0"
+
+  # 强制环境配方（S00.2 实测：缺 ROCPROFILER_REGISTER_ENABLED=0 会段错误）
+  env_recipe:
+    HSA_ENABLE_DXG_DETECTION: "1"
+    ROCPROFILER_REGISTER_ENABLED: "0"
+
+  memory:
+    initial_smoke_budget_mib: 256          # S00 冒烟增量预算（Runtime 初始化另计总账）
+    initial_research_budget_gib: 2          # S04 起步阶段
+    allowed_research_stages_gib: [2, 4, 8, 12]
+    absolute_process_budget_gib: 12         # 本轮绝对上限，非默认用量
+    max_workspace_mib: 512
+    min_device_free_after_allocation_gib: 6
+    min_headroom_before_run_gib: 1.5        # S00 教训：运行前 headroom
+    vram_recovery_threshold_mib: 23000      # 大进程退出后恢复判据
+    vram_recovery_timeout_s: 120
+    inter_experiment_cooldown_s: 10         # 两次实验间冷却
+    runtime_overhead_mib: 512               # HIP Runtime + context + 编译器保留
+    safety_margin_fraction: 0.15            # 预测内存的安全余量比例
+
+    allow_full_model_gpu_load: false
+    allow_full_model_streaming: false
+    allow_automatic_cpu_offload: false
+    allow_automatic_budget_escalation: false
+    reject_unknown_memory_bound: true
+
+  # S00.1 新增：三连挂均死于「满驻留 + 采样后驱逐/VAE 边界」+ 当日累计满载 ~40min
+  load:
+    max_continuous_full_load_min: 10         # 单实验连续满载上限
+    forced_cooldown_after_max_load_s: 60
+    daily_full_load_budget_min: 40           # 当日满载熔断线
+    ban_vae_decode_with_large_residency: true
+    large_residency_threshold_gib: 8         # ≥8GiB 驻留即视为大驻留
+    max_single_experiment_wall_min: 20       # 单实验墙钟上限（超时即 SIGTERM）
+
+  attention:
+    require_declared_backend: true
+    forbid_materialized_score_matrix: true
+    materialized_score_bound_mib: 512        # 物化分数矩阵的绝对上界（超过即 REJECT_UNSAFE_FALLBACK）
+
+  profiling:
+    rocprof_default: disabled                # attrib_run IMA 前科
+    rocprof_requires_separate_gate: true
+
+  execution:
+    max_gpu_workers: 1
+    isolated_process: true
+    preflight_required: true
+    persistent_ledger: true
+    ledger_path: "~/qir/bf16_12/ledger/MEMORY_BUDGET_LEDGER.jsonl"
+    ledger_mirror: "/mnt/c/Users/Rocm/Desktop/Meng/repo/deliverables/QIR-BF16-1.2/evidence_index/memory_ledger.jsonl"
+    heartbeat_interval_s: 5
+    heartbeat_staleness_s: 60
+    worker_graceful_termination_s: 120       # SIGTERM 后等待；超时上报人工，禁止 SIGKILL 高占用进程
+    escalate_instead_of_sigkill: true
+
+  host_observer:
+    enabled: true
+    windows_side: "host_observer.ps1"        # 宿主机侧独立观察（GPU 利用率/commit，1Hz）
+    note: "监控轮询不是绝对防死机机制；不可观察时进一步收缩预算或停 GPU 任务"
+
+  failure:
+    stop_queue_on_oom: true
+    stop_queue_on_gpu_error: true
+    stop_queue_on_device_lost: true
+    stop_queue_on_driver_timeout: true
+    stop_queue_on_heartbeat_loss: true
+    automatic_retry: false

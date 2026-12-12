@@ -1,0 +1,460 @@
+/home/rocm/qir/models/qwen-image-2.1-iq8r.rad
+  format        RAD2, 16.13 GiB, little-endian
+  architecture  qwenimage21
+  model         qwenimage21
+  source quant  (none)
+  recipe        9 line(s) -- --recipe prints it
+  created by    rad-convert Nov  9 2026 from Qwen/Qwen-Image-2.1
+
+  section          offset        bytes    count
+  strings            248     1.49 MiB        -
+  metadata       1565480     4.22 KiB      180
+  directory      1569800   141.71 KiB     1067
+  planes         1714912    25.17 KiB     1611
+  encodings      1740688     1.11 KiB        2
+  vocab          1741824     2.46 MiB        -
+  profile        4318200          0 B        0
+  data           6291456    16.13 GiB     1067
+
+metadata (180)
+  n_layers                                    36
+  n_embd                                      4096
+  n_head                                      32
+  n_head_kv                                   8
+  head_dim                                    128
+  n_ff                                        12288
+  n_vocab                                     151936
+  n_ctx_train                                 262144
+  n_expert                                    0
+  n_expert_used                               0
+  n_expert_shared                             0
+  rms_eps                                     1e-06
+  rope_theta                                  5e+06
+  pipeline._class_name                        QwenImage21Pipeline
+  pipeline._diffusers_version                 0.37.0.dev0
+  pipeline.processor                          transformers Qwen3VLProcessor
+  pipeline.scheduler                          diffusers FlowMatchEulerDiscreteScheduler
+  pipeline.text_encoder                       transformers Qwen3VLForConditionalGeneration
+  pipeline.transformer                        diffusers QwenImage21Transformer2DModel
+  pipeline.vae                                diffusers AutoencoderKLQwenImage21
+  architectures                               Qwen3VLForConditionalGeneration
+  dtype                                       bfloat16
+  image_token_id                              151655
+  model_type                                  qwen3_vl
+  text_config.attention_bias                  0
+  text_config.attention_dropout               0
+  text_config.bos_token_id                    151643
+  text_config.dtype                           bfloat16
+  text_config.eos_token_id                    151645
+  text_config.head_dim                        128
+  text_config.hidden_act                      silu
+  text_config.hidden_size                     4096
+  text_config.initializer_range               0.02
+  text_config.intermediate_size               12288
+  text_config.max_position_embeddings         262144
+  text_config.model_type                      qwen3_vl_text
+  text_config.num_attention_heads             32
+  text_config.num_hidden_layers               36
+  text_config.num_key_value_heads             8
+  text_config.rms_norm_eps                    9.9999999999999995e-07
+  text_config.rope_scaling.mrope_interleaved  1
+  text_config.rope_scaling.mrope_section      24 20 20
+  text_config.rope_scaling.rope_type          default
+  text_config.rope_theta                      5000000
+  text_config.use_cache                       1
+  text_config.vocab_size                      151936
+  tie_word_embeddings                         0
+  transformers_version                        4.57.1
+  video_token_id                              151656
+  vision_config.deepstack_visual_indexes      8 16 24
+  vision_config.depth                         27
+  vision_config.dtype                         bfloat16
+  vision_config.hidden_act                    gelu_pytorch_tanh
+  vision_config.hidden_size                   1152
+  vision_config.in_channels                   3
+  vision_config.initializer_range             0.02
+  vision_config.intermediate_size             4304
+  vision_config.model_type                    qwen3_vl
+  vision_config.num_heads                     16
+  vision_config.num_position_embeddings       2304
+  vision_config.out_hidden_size               4096
+  vision_config.patch_size                    16
+  vision_config.spatial_merge_size            2
+  vision_config.temporal_patch_size           2
+  vision_end_token_id                         151653
+  vision_start_token_id                       151652
+  attention_bias                              0
+  attention_dropout                           0
+  bos_token_id                                151643
+  eos_token_id                                151645
+  head_dim                                    128
+  hidden_act                                  silu
+  hidden_size                                 4096
+  initializer_range                           0.02
+  intermediate_size                           12288
+  max_position_embeddings                     262144
+  num_attention_heads                         32
+  num_hidden_layers                           36
+  num_key_value_heads                         8
+  rms_norm_eps                                9.9999999999999995e-07
+  rope_scaling.mrope_interleaved              1
+  rope_scaling.mrope_section                  24 20 20
+  rope_scaling.rope_type                      default
+  rope_theta                                  5000000
+  use_cache                                   1
+  vocab_size                                  151936
+  generation.bos_token_id                     151643
+  generation.do_sample                        1
+  generation.eos_token_id                     151645 151643
+  generation.pad_token_id                     151643
+  generation.temperature                      0.69999999999999996
+  generation.top_k                            20
+  generation.top_p                            0.80000000000000004
+  generation.transformers_version             4.57.1
+  transformer._class_name                     QwenImage21Transformer2DModel
+  transformer._diffusers_version              0.37.0.dev0
+  transformer.attention_head_dim              128
+  transformer.axes_dims_rope                  16 56 56
+  transformer.context_in_dim                  4096
+  transformer.in_channels                     64
+  transformer.num_attention_heads             32
+  transformer.num_layers                      32
+  transformer.out_channels                    64
+  transformer.patch_size                      1
+  transformer.mlp_ratio                       3
+  transformer.eps                             9.9999999999999995e-07
+  transformer.causal_condition                1
+  vae._class_name                             AutoencoderKLQwenImage21
+  vae._diffusers_version                      0.37.0.dev0
+  vae.attn_scales                             
+  vae.base_dim                                96
+  vae.decoder_base_dim                        144
+  vae.dim_mult                                1 2 4 8 8
+  vae.dropout                                 0
+  vae.in_channels                             4
+  vae.is_residual                             1
+  vae.latents_mean                            0.51259999999999994 0.77210000000000001 -0.063100000000000003 1.3506 -0.78549999999999998 -2.1025 -0.3458 1.372200000000...
+  vae.latents_std                             3.2000999999999999 3.2936000000000001 3.4321000000000002 3.0091000000000001 3.1061000000000001 4.0378999999999996 4.0705...
+  vae.num_res_blocks                          2
+  vae.out_channels                            4
+  vae.scale_factor_spatial                    16
+  vae.scale_factor_temporal                   8
+  vae.temperal_downsample                     0 1 1 1
+  vae.z_dim                                   64
+  scheduler._class_name                       FlowMatchEulerDiscreteScheduler
+  scheduler._diffusers_version                0.37.0.dev0
+  scheduler.base_image_seq_len                256
+  scheduler.base_shift                        0.5
+  scheduler.invert_sigmas                     0
+  scheduler.max_image_seq_len                 8192
+  scheduler.max_shift                         0.90000000000000002
+  scheduler.num_train_timesteps               1000
+  scheduler.shift                             1
+  scheduler.shift_terminal                    0.02
+  scheduler.stochastic_sampling               0
+  scheduler.time_shift_type                   exponential
+  scheduler.use_beta_sigmas                   0
+  scheduler.use_dynamic_shifting              1
+  scheduler.use_exponential_sigmas            0
+  scheduler.use_karras_sigmas                 0
+  preprocessor.data_format                    channels_first
+  preprocessor.default_to_square              1
+  preprocessor.do_convert_rgb                 1
+  preprocessor.do_normalize                   1
+  preprocessor.do_rescale                     1
+  preprocessor.do_resize                      1
+  preprocessor.image_mean                     0.5 0.5 0.5
+  preprocessor.image_processor_type           Qwen2VLImageProcessorFast
+  preprocessor.image_std                      0.5 0.5 0.5
+  preprocessor.merge_size                     2
+  preprocessor.patch_size                     16
+  preprocessor.processor_class                Qwen3VLProcessor
+  preprocessor.resample                       3
+  preprocessor.rescale_factor                 0.0039215686274509803
+  preprocessor.size.longest_edge              16777216
+  preprocessor.size.shortest_edge             65536
+  preprocessor.temporal_patch_size            2
+  video_preprocessor.data_format              channels_first
+  video_preprocessor.default_to_square        1
+  video_preprocessor.do_convert_rgb           1
+  video_preprocessor.do_normalize             1
+  video_preprocessor.do_rescale               1
+  video_preprocessor.do_resize                1
+  video_preprocessor.do_sample_frames         1
+  video_preprocessor.fps                      2
+  video_preprocessor.image_mean               0.5 0.5 0.5
+  video_preprocessor.image_std                0.5 0.5 0.5
+  video_preprocessor.max_frames               768
+  video_preprocessor.merge_size               2
+  video_preprocessor.min_frames               4
+  video_preprocessor.patch_size               16
+  video_preprocessor.processor_class          Qwen3VLProcessor
+  video_preprocessor.resample                 3
+  video_preprocessor.rescale_factor           0.0039215686274509803
+  video_preprocessor.return_metadata          0
+  video_preprocessor.size.longest_edge        25165824
+  video_preprocessor.size.shortest_edge       4096
+  video_preprocessor.temporal_patch_size      2
+  video_preprocessor.video_processor_type     Qwen3VLVideoProcessor
+  radiance.encoder                            vision
+
+weight directory (1067 entries, grouped by layer and movement unit)
+
+  model                 28 tensor(s)       1.47 GiB   unit: one tensor
+
+  layer 0                8 tensor(s)     184.81 MiB   unit: one tensor
+
+  layer 1                8 tensor(s)     184.81 MiB   unit: one tensor
+
+  layer 2                8 tensor(s)     184.81 MiB   unit: one tensor
+
+  layer 3                8 tensor(s)     184.81 MiB   unit: one tensor
+
+  layer 4                8 tensor(s)     184.81 MiB   unit: one tensor
+
+  layer 5                8 tensor(s)     184.81 MiB   unit: one tensor
+
+  layer 6                8 tensor(s)     184.81 MiB   unit: one tensor
+
+  layer 7                8 tensor(s)     184.81 MiB   unit: one tensor
+
+  layer 8                8 tensor(s)     184.81 MiB   unit: one tensor
+
+  layer 9                8 tensor(s)     184.81 MiB   unit: one tensor
+
+  layer 10               8 tensor(s)     184.81 MiB   unit: one tensor
+
+  layer 11               8 tensor(s)     184.81 MiB   unit: one tensor
+
+  layer 12               8 tensor(s)     184.81 MiB   unit: one tensor
+
+  layer 13               8 tensor(s)     184.81 MiB   unit: one tensor
+
+  layer 14               8 tensor(s)     184.81 MiB   unit: one tensor
+
+  layer 15               8 tensor(s)     184.81 MiB   unit: one tensor
+
+  layer 16               8 tensor(s)     184.81 MiB   unit: one tensor
+
+  layer 17               8 tensor(s)     184.81 MiB   unit: one tensor
+
+  layer 18               8 tensor(s)     184.81 MiB   unit: one tensor
+
+  layer 19               8 tensor(s)     184.81 MiB   unit: one tensor
+
+  layer 20               8 tensor(s)     184.81 MiB   unit: one tensor
+
+  layer 21               8 tensor(s)     184.81 MiB   unit: one tensor
+
+  layer 22               8 tensor(s)     184.81 MiB   unit: one tensor
+
+  layer 23               8 tensor(s)     184.81 MiB   unit: one tensor
+
+  layer 24               8 tensor(s)     184.81 MiB   unit: one tensor
+
+  layer 25               8 tensor(s)     184.81 MiB   unit: one tensor
+
+  layer 26               8 tensor(s)     184.81 MiB   unit: one tensor
+
+  layer 27               8 tensor(s)     184.81 MiB   unit: one tensor
+
+  layer 28               8 tensor(s)     184.81 MiB   unit: one tensor
+
+  layer 29               8 tensor(s)     184.81 MiB   unit: one tensor
+
+  layer 30               8 tensor(s)     184.81 MiB   unit: one tensor
+
+  layer 31               8 tensor(s)     184.81 MiB   unit: one tensor
+
+  layer 32               8 tensor(s)     184.81 MiB   unit: one tensor
+
+  layer 33               8 tensor(s)     184.81 MiB   unit: one tensor
+
+  layer 34               8 tensor(s)     184.81 MiB   unit: one tensor
+
+  layer 35               8 tensor(s)     184.81 MiB   unit: one tensor
+
+  layer 1000             3 tensor(s)      64.01 MiB   unit: one tensor
+
+  layer 1100            98 tensor(s)     148.61 MiB   unit: one tensor
+
+  layer 1200           128 tensor(s)     482.69 MiB   unit: one tensor
+
+  layer 2000             6 tensor(s)     195.00 MiB   unit: one tensor
+
+  layer 2001             6 tensor(s)     208.90 MiB   unit: one tensor
+
+  layer 2002             6 tensor(s)     208.90 MiB   unit: one tensor
+
+  layer 2003             6 tensor(s)     208.90 MiB   unit: one tensor
+
+  layer 2004             6 tensor(s)     208.90 MiB   unit: one tensor
+
+  layer 2005             6 tensor(s)     208.90 MiB   unit: one tensor
+
+  layer 2006             6 tensor(s)     208.90 MiB   unit: one tensor
+
+  layer 2007             6 tensor(s)     208.90 MiB   unit: one tensor
+
+  layer 2008             6 tensor(s)     208.90 MiB   unit: one tensor
+
+  layer 2009             6 tensor(s)     208.90 MiB   unit: one tensor
+
+  layer 2010             6 tensor(s)     208.90 MiB   unit: one tensor
+
+  layer 2011             6 tensor(s)     208.90 MiB   unit: one tensor
+
+  layer 2012             6 tensor(s)     208.90 MiB   unit: one tensor
+
+  layer 2013             6 tensor(s)     208.90 MiB   unit: one tensor
+
+  layer 2014             6 tensor(s)     208.90 MiB   unit: one tensor
+
+  layer 2015             6 tensor(s)     208.90 MiB   unit: one tensor
+
+  layer 2016             6 tensor(s)     208.90 MiB   unit: one tensor
+
+  layer 2017             6 tensor(s)     208.90 MiB   unit: one tensor
+
+  layer 2018             6 tensor(s)     208.90 MiB   unit: one tensor
+
+  layer 2019             6 tensor(s)     208.90 MiB   unit: one tensor
+
+  layer 2020             6 tensor(s)     208.90 MiB   unit: one tensor
+
+  layer 2021             6 tensor(s)     208.90 MiB   unit: one tensor
+
+  layer 2022             6 tensor(s)     208.90 MiB   unit: one tensor
+
+  layer 2023             6 tensor(s)     208.90 MiB   unit: one tensor
+
+  layer 2024             6 tensor(s)     208.90 MiB   unit: one tensor
+
+  layer 2025             6 tensor(s)     208.90 MiB   unit: one tensor
+
+  layer 2026             6 tensor(s)     208.90 MiB   unit: one tensor
+
+  layer 2027             6 tensor(s)     208.90 MiB   unit: one tensor
+
+  layer 2028             6 tensor(s)     208.90 MiB   unit: one tensor
+
+  layer 2029             6 tensor(s)     208.90 MiB   unit: one tensor
+
+  layer 2030             6 tensor(s)     208.90 MiB   unit: one tensor
+
+  layer 2031             6 tensor(s)     208.90 MiB   unit: one tensor
+
+  layer 2032             6 tensor(s)     208.90 MiB   unit: one tensor
+
+  layer 3000            12 tensor(s)      29.07 MiB   unit: one tensor
+
+  layer 3001            12 tensor(s)      29.07 MiB   unit: one tensor
+
+  layer 3002            12 tensor(s)      29.07 MiB   unit: one tensor
+
+  layer 3003            12 tensor(s)      29.07 MiB   unit: one tensor
+
+  layer 3004            12 tensor(s)      29.07 MiB   unit: one tensor
+
+  layer 3005            12 tensor(s)      29.07 MiB   unit: one tensor
+
+  layer 3006            12 tensor(s)      29.07 MiB   unit: one tensor
+
+  layer 3007            12 tensor(s)      29.07 MiB   unit: one tensor
+
+  layer 3008            12 tensor(s)      29.07 MiB   unit: one tensor
+
+  layer 3009            12 tensor(s)      29.07 MiB   unit: one tensor
+
+  layer 3010            12 tensor(s)      29.07 MiB   unit: one tensor
+
+  layer 3011            12 tensor(s)      29.07 MiB   unit: one tensor
+
+  layer 3012            12 tensor(s)      29.07 MiB   unit: one tensor
+
+  layer 3013            12 tensor(s)      29.07 MiB   unit: one tensor
+
+  layer 3014            12 tensor(s)      29.07 MiB   unit: one tensor
+
+  layer 3015            12 tensor(s)      29.07 MiB   unit: one tensor
+
+  layer 3016            12 tensor(s)      29.07 MiB   unit: one tensor
+
+  layer 3017            12 tensor(s)      29.07 MiB   unit: one tensor
+
+  layer 3018            12 tensor(s)      29.07 MiB   unit: one tensor
+
+  layer 3019            12 tensor(s)      29.07 MiB   unit: one tensor
+
+  layer 3020            12 tensor(s)      29.07 MiB   unit: one tensor
+
+  layer 3021            12 tensor(s)      29.07 MiB   unit: one tensor
+
+  layer 3022            12 tensor(s)      29.07 MiB   unit: one tensor
+
+  layer 3023            12 tensor(s)      29.07 MiB   unit: one tensor
+
+  layer 3024            12 tensor(s)      29.07 MiB   unit: one tensor
+
+  layer 3025            12 tensor(s)      29.07 MiB   unit: one tensor
+
+  layer 3026            12 tensor(s)      29.07 MiB   unit: one tensor
+
+  pool totals
+      planes              16.13 GiB
+      alignment pad        1.38 MiB   (4096 B per entry, 256 B per plane; the movement unit
+                                      never straddles a page needlessly)
+      data blob           16.13 GiB
+
+  by encoding
+      i8*u8[1x256]*bf16[1x*]/fwht128               272      13.02 GiB    80.8%
+      bf16                                         795       3.10 GiB    19.2%
+
+  by what made it
+      rtn block2=1x*,clamp=sym,codes=i8,group=256,rule=search,scale=u8,scale2=bf16,transform=fwht128     272      13.02 GiB    80.8%
+      checkpoint                                   569       2.49 GiB    15.4%
+      cast dtype=bf16                              226     631.31 MiB     3.8%
+
+vocab
+  kind          bpe
+  tokens        151669
+  merges        151387
+  specials      bos=-1 eos=151645 eot=151645 pad=151643 unk=-1 sep=-1  add_bos=0 add_eos=0
+  chat template 5291 bytes
+  chain (4 steps, in order)
+       0  norm.NFC             flags=0x0
+       1  pre.Split            flags=0x0  arg0="(?i:'s|'t|'re|'ve|'m|'ll|'d)|[^\r\n\p{L}\p{N}]?\p{L}+|\p{N}|..."  i=1
+       2  pre.ByteLevel        flags=0x0
+       3  dec.ByteLevel        flags=0x0
+  token types   normal=151643 unknown=0 control=14 user=12 byte=0
+  control/user  (the tokens a turn can end on; eos/eot marked)
+      151643   control  "<|endoftext|>"
+      151644   control  "<|im_start|>"
+      151645   control  "<|im_end|>" <- eos
+      151646   control  "<|object_ref_start|>"
+      151647   control  "<|object_ref_end|>"
+      151648   control  "<|box_start|>"
+      151649   control  "<|box_end|>"
+      151650   control  "<|quad_start|>"
+      151651   control  "<|quad_end|>"
+      151652   control  "<|vision_start|>"
+      151653   control  "<|vision_end|>"
+      151654   control  "<|vision_pad|>"
+      151655   control  "<|image_pad|>"
+      151656   control  "<|video_pad|>"
+      151657   user     "<tool_call>"
+      151658   user     "</tool_call>"
+      151659   user     "<|fim_prefix|>"
+      151660   user     "<|fim_middle|>"
+      151661   user     "<|fim_suffix|>"
+      151662   user     "<|fim_pad|>"
+      151663   user     "<|repo_name|>"
+      151664   user     "<|file_sep|>"
+      151665   user     "<tool_response>"
+      151666   user     "</tool_response>"
+      151667   user     "<think>"
+      151668   user     "</think>"
+  first 8       "!" """ "#" "$" "%" "&" "'" "("
+
+expert profile: none. The placement planner will start cold and the heat
+engine will rank from real routing within a few dispatches (spec §5.3).

@@ -1,0 +1,54 @@
+{
+ "schema": "qir-a7-f0/software-manifest/1",
+ "generated": "2026-12-12T19:04:11+0800",
+ "python": "3.12 (venv ~/qir/bf16/venv)",
+ "torch": "2.14.0+rocm10.2.0",
+ "triton": "3.9.0",
+ "hip_runtime": "7.17.26434 (ROCm 10.2 stack)",
+ "attention_libs": {
+  "flash_attn": "ABSENT",
+  "AITER": "ABSENT",
+  "AOTriton": "images missing -> SDPA FLASH/EFFICIENT broken (S06 fact)",
+  "sdpa_math": "available (bounded probe only)"
+ },
+ "comfyui_source_reference": "0.43.0 commit b5a4321 (sub_quad port source)",
+ "critical_source_files": {
+  "triton_fa_factorial.py": {
+   "path": "deliverables/QIR-BF16-1.2/research/attention_lab/triton_fa_factorial.py",
+   "sha256": "08cbae70bb1fd26f14c86b7659563746a4b76b705762b17e0afc8a4a4b496d09"
+  },
+  "attn_reference.py": {
+   "path": "deliverables/QIR-BF16-1.2/research/attention_lab/attn_reference.py",
+   "sha256": "6b8b9694fb0452d8a88502e6f7e3ac1da68cfb65689803c667a1d377876d5f1f"
+  },
+  "public_attn_port.py": {
+   "path": "deliverables/QIR-BF16-1.2/research/final_campaign/public_attn_port.py",
+   "sha256": "c87195a6a2eb71c375f9eb86a82f08538f3cd0fbf5372682042d943fb2d5bf49"
+  },
+  "bench_common.py": {
+   "path": "deliverables/QIR-BF16-1.2/research/workload_replay/bench_common.py",
+   "sha256": "6eb4e3d262d02f09bd62f273439651f7809fbdc839c24fb6d445cb4ff893015a"
+  },
+  "REAL_SHAPE_REGISTRY_V2.json": {
+   "path": "deliverables/QIR-BF16-1.2/research/workload_replay/REAL_SHAPE_REGISTRY_V2.json",
+   "sha256": "7b268725f954203977774b7902ffb3a050d63ed9bce84ec6753512edd0b5b3af"
+  },
+  "dispatcher.py": {
+   "path": "deliverables/QIR-BF16-1.2/product/attention/a7_v2/dispatcher.py",
+   "sha256": "f0511a52374bbd398a952d00a2c72ae46f7e0a53039f532b1d478a5b75d787a8"
+  }
+ },
+ "mission_scripts_final_sha256": {
+  "gen_manifests.py": "a639dbe5c5982d51d914d3a849f5186cd4e49d9d7ad60eb5e790898e95cb70f3",
+  "qaf_block.py": "cf182f41de9001e41ba2bf6000813cc16d5ee4b5a4dce672f498ec3c10dd4823",
+  "qaf_block_diag.py": "a7f95ce597f3694189e45e14991b59e55e51530ab24300225036a2139e505591",
+  "qaf_block_r0disc.py": "3f13d660e5cc57d261ec61b226a97c20d95ef275972e83a006ee2de38f295dea",
+  "qaf_common.py": "154e952c63d05df4d10c20fd7e52c33ddd3602158dd158ddfbcc0598b0bff04b",
+  "qaf_operator.py": "810124da9523564eb780b5d476a431e1f7e3696a945057f7341da52193bca492",
+  "qaf_regression.py": "d4963305e95ab7e924efc1e9e2265a31bcda7dc764f2dcdad3ca6d989ce45809",
+  "qaf_report.py": "b0913b76586554e042aaa5793d8d2bb34fe4a982b26dd5e6caec021eaf8eeece",
+  "qaf_repro.py": "bd600588565690a5bade017c9ab244ffc983c4275c004df2cbe4a24bca1757d1",
+  "qaf_soak.py": "35e0dfd98b10eadfd3964244eae28ec37b578a4d14f039699140d029ed71127e",
+  "qaf_stats.py": "0aa8e590d3ec3b01402efa137f06c53412aff479768c63c3d0903c1c1c31c299"
+ }
+}

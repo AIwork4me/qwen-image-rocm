@@ -1,0 +1,47 @@
+
+smoke_kernel.o.0.hip-amdgcn-amd-amdhsa--gfx1100:	file format elf64-amdgpu
+	.amdgcn_target "amdgpu-amd-amdhsa-unknown-gfx1100"
+
+Disassembly of section .text:
+
+0000000000001a00 <_Z9bf16_axpyPK14__hip_bfloat16PS_S2_fi>:
+	s_clause 0x1                                               // 000000001A00: BF850001
+	s_load_b32 s4, s[0:1], 0x2c                                // 000000001A04: F4000100 F800002C
+	s_load_b64 s[2:3], s[0:1], 0x18                            // 000000001A0C: F4040080 F8000018
+	s_waitcnt lgkmcnt(0)                                       // 000000001A14: BF89FC07
+	s_and_b32 s4, s4, 0xffff                                   // 000000001A18: 8B04FF04 0000FFFF
+	s_delay_alu instid0(SALU_CYCLE_1) | instskip(NEXT) | instid1(VALU_DEP_1)// 000000001A20: BF870099
+	v_mad_u64_u32 v[1:2], null, s15, s4, v[0:1]                // 000000001A24: D6FE7C01 0400080F
+	v_cmp_gt_i32_e32 vcc_lo, s3, v1                            // 000000001A2C: 7C880203
+	s_and_saveexec_b32 s3, vcc_lo                              // 000000001A30: BE83206A
+	s_cbranch_execz 45                                         // 000000001A34: BFA5002D <_Z9bf16_axpyPK14__hip_bfloat16PS_S2_fi+0xec>
+	s_load_b128 s[4:7], s[0:1], null                           // 000000001A38: F4080100 F8000000
+	v_ashrrev_i32_e32 v2, 31, v1                               // 000000001A40: 3404029F
+	s_load_b64 s[0:1], s[0:1], 0x10                            // 000000001A44: F4040000 F8000010
+	s_delay_alu instid0(VALU_DEP_1) | instskip(SKIP_1) | instid1(VALU_DEP_1)// 000000001A4C: BF8700A1
+	v_lshlrev_b64 v[0:1], 1, v[1:2]                            // 000000001A50: D73C0000 02020281
+	s_waitcnt lgkmcnt(0)                                       // 000000001A58: BF89FC07
+	v_add_co_u32 v2, vcc_lo, s4, v0                            // 000000001A5C: D7006A02 02020004
+	s_delay_alu instid0(VALU_DEP_1) | instskip(SKIP_1) | instid1(VALU_DEP_1)// 000000001A64: BF8700A1
+	v_add_co_ci_u32_e64 v3, null, s5, v1, vcc_lo               // 000000001A68: D5207C03 01AA0205
+	v_add_co_u32 v4, vcc_lo, s6, v0                            // 000000001A70: D7006A04 02020006
+	v_add_co_ci_u32_e64 v5, null, s7, v1, vcc_lo               // 000000001A78: D5207C05 01AA0207
+	global_load_u16 v2, v[2:3], off                            // 000000001A80: DC4A0000 027C0002
+	global_load_u16 v3, v[4:5], off                            // 000000001A88: DC4A0000 037C0004
+	s_waitcnt vmcnt(1)                                         // 000000001A90: BF8907F7
+	v_lshlrev_b32_e32 v2, 16, v2                               // 000000001A94: 30040490
+	s_waitcnt vmcnt(0)                                         // 000000001A98: BF8903F7
+	v_lshlrev_b32_e32 v3, 16, v3                               // 000000001A9C: 30060690
+	s_delay_alu instid0(VALU_DEP_1) | instskip(NEXT) | instid1(VALU_DEP_1)// 000000001AA0: BF870091
+	v_fmac_f32_e32 v3, s2, v2                                  // 000000001AA4: 56060402
+	v_bfe_u32 v2, v3, 16, 1                                    // 000000001AA8: D6100002 02052103
+	v_or_b32_e32 v4, 0x400000, v3                              // 000000001AB0: 380806FF 00400000
+	v_cmp_u_f32_e32 vcc_lo, v3, v3                             // 000000001AB8: 7C300703
+	s_delay_alu instid0(VALU_DEP_3) | instskip(NEXT) | instid1(VALU_DEP_1)// 000000001ABC: BF870093
+	v_add3_u32 v2, v2, v3, 0x7fff                              // 000000001AC0: D6550002 03FE0702 00007FFF
+	v_cndmask_b32_e32 v2, v2, v4, vcc_lo                       // 000000001ACC: 02040902
+	v_add_co_u32 v0, vcc_lo, s0, v0                            // 000000001AD0: D7006A00 02020000
+	s_delay_alu instid0(VALU_DEP_1)                            // 000000001AD8: BF870001
+	v_add_co_ci_u32_e64 v1, null, s1, v1, vcc_lo               // 000000001ADC: D5207C01 01AA0201
+	global_store_d16_hi_b16 v[0:1], v2, off                    // 000000001AE4: DC960000 007C0200
+	s_endpgm                                                   // 000000001AEC: BFB00000

@@ -1,0 +1,53 @@
+########## E0001 preflight ##########
+{
+ "exp": "E0001",
+ "pass": true,
+ "gates": {
+  "CIRCUIT_BREAKER_GATE": "PASS",
+  "SINGLE_WORKER_GATE": "PASS",
+  "HEARTBEAT_GATE": "PASS",
+  "EVIDENCE_PERSISTENCE_GATE": "PASS",
+  "WORKSPACE_BOUND_GATE": "PASS:64MiB",
+  "MEMORY_PREFLIGHT_GATE": "PASS:pred_stage=239MiB pred_total=828MiB lim_stage=256 lim_dev=17334 lim_head=21942 free=23478",
+  "LOAD_BOUNDARY_GATE": "PASS:not_applicable",
+  "UNSAFE_ATTENTION_FALLBACK_GATE": "PASS:not_involved",
+  "HOST_MEMORY_GATE": "PASS:host=22.7GiB need=2.5GiB win_commit=NA"
+ }
+}
+########## E0001 begin ##########
+{
+ "ts": "2026-12-12T11:49:48.665+08:00",
+ "ev": "EXP_BEGIN",
+ "exp": "E0001",
+ "stage": "smoke",
+ "fixture": "D1:synthetic-small",
+ "kernel_variant": "s00-torch-battery",
+ "source_commit": "",
+ "gpu_identity": "RX7900XTX/gfx1100/24536MiB",
+ "env_hash": "04b0bb07730a",
+ "predicted_device_mib": {
+  "input": 48,
+  "weight": 8,
+  "output": 16,
+  "reference": 8,
+  "temp": 64,
+  "workspace": 64,
+  "runtime": 512
+ },
+ "predicted_total_with_margin_mib": 828.0,
+ "device_free_mib": 23478,
+ "host_available_gib": 22.73
+}
+########## E0001 worker ##########
+{
+ "exp": "E0001",
+ "action": "completed",
+ "rc": 0,
+ "wall_s": 1.9,
+ "vram_free_before_mib": 23478,
+ "vram_recovered": true,
+ "stdout_tail": "{\"alloc_free\": {\"status\": \"PASS\", \"total_increment_mib\": 256}}\n{\"bf16_elementwise\": {\"status\": \"PASS\", \"mismatch\": 0}}\n{\"bf16_gemm_512\": {\"status\": \"PASS\", \"rel_l2\": 0.0016611611936241388, \"max_abs\": 0.249542236328125}}\n{\"hip_event_timing\": {\"status\": \"PASS\", \"mean_ms\": 0.4661, \"tflops\": 36.86}}\n{\"repeat_small_requests\": {\"status\": \"PASS\", \"iterations\": 32, \"bad\": 0}}\n{\n \"schema\": \"qir-bf16-1.2/s00-smoke-torch/1\",\n \"vram_free_before_mib\": 23478,\n \"alloc_free\": {\n  \"status\": \"PASS\",\n  \"total_increment_mib\": 256\n },\n \"bf16_elementwise\": {\n  \"status\": \"PASS\",\n  \"mismatch\": 0\n },\n \"bf16_gemm_512\": {\n  \"status\": \"PASS\",\n  \"rel_l2\": 0.0016611611936241388,\n  \"max_abs\": 0.249542236328125\n },\n \"hip_event_timing\": {\n  \"status\": \"PASS\",\n  \"mean_ms\": 0.4661,\n  \"tflops\": 36.86\n },\n \"repeat_small_requests\": {\n  \"status\": \"PASS\",\n  \"iterations\": 32,\n  \"bad\": 0\n },\n \"vram_free_after_mib\": 22985,\n \"summary\": \"PASS\"\n}\n",
+ "stderr_tail": ""
+}
+########## E0001 complete ##########
+OK

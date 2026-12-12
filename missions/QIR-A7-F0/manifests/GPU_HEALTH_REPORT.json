@@ -1,0 +1,20 @@
+{
+ "schema": "qir-a7-f0/gpu-health/1",
+ "generated": "2026-12-12T19:04:11+0800",
+ "free_vram_mib": 23466,
+ "total_vram_mib": 24536,
+ "host_boot": "2026-12-12 11:17:50 (post 3rd hard-hang Kernel-Power 41)",
+ "hw_events_since_boot": "only boot-time WHEA CPER replay (Id 3, informational); no new WHEA/driver errors",
+ "prior_incidents_today": [
+  "08:35 7x LiveKernelEvent 141",
+  "09:24 freeze (log silence 15min)",
+  "11:15-11:17 freeze -> forced reboot"
+ ],
+ "standing_constraints": [
+  "death-domain ban full-residency DiT+VAE",
+  "single GPU process serial",
+  "cooldown >=10s",
+  "stage<=research-8g",
+  "daily full-load budget 40min"
+ ]
+}

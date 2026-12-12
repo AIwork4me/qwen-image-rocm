@@ -1,0 +1,2246 @@
+Displaying notes found in: .note
+  Owner                Data size 	Description
+  AMDGPU               0x0000c7f6	NT_AMDGPU_METADATA (AMDGPU Metadata)
+    AMDGPU Metadata:
+        ---
+amdhsa.kernels:
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+      - .offset:         168
+        .size:           8
+        .value_kind:     by_value
+    .group_segment_fixed_size: 0
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 176
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_reduceENS_4ArgsEx
+    .private_segment_fixed_size: 0
+    .sgpr_count:     25
+    .sgpr_spill_count: 0
+    .symbol:         _ZN12_GLOBAL__N_111attn_reduceENS_4ArgsEx.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     22
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb0ELb0ELb0ELi1ELi1EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     54
+    .sgpr_spill_count: 0
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb0ELb0ELb0ELi1ELi1EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     255
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb1ELb0ELb0ELi1ELi1EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     107
+    .sgpr_spill_count: 46
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb1ELb0ELb0ELi1ELi1EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     239
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb0ELb1ELb0ELi1ELi1EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     54
+    .sgpr_spill_count: 0
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb0ELb1ELb0ELi1ELi1EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     253
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb1ELb1ELb0ELi1ELi1EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     107
+    .sgpr_spill_count: 45
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb1ELb1ELb0ELi1ELi1EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     239
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb0ELb0ELb1ELi1ELi1EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     54
+    .sgpr_spill_count: 0
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb0ELb0ELb1ELi1ELi1EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     255
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb1ELb0ELb1ELi1ELi1EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     107
+    .sgpr_spill_count: 45
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb1ELb0ELb1ELi1ELi1EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     239
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb0ELb1ELb1ELi1ELi1EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     54
+    .sgpr_spill_count: 0
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb0ELb1ELb1ELi1ELi1EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     253
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb1ELb1ELb1ELi1ELi1EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     107
+    .sgpr_spill_count: 44
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb1ELb1ELb1ELi1ELi1EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     239
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb0ELb0ELb0ELi1ELi2EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     54
+    .sgpr_spill_count: 0
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb0ELb0ELb0ELi1ELi2EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     248
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb1ELb0ELb0ELi1ELi2EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     107
+    .sgpr_spill_count: 46
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb1ELb0ELb0ELi1ELi2EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     233
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb0ELb1ELb0ELi1ELi2EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     54
+    .sgpr_spill_count: 0
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb0ELb1ELb0ELi1ELi2EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     246
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb1ELb1ELb0ELi1ELi2EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     107
+    .sgpr_spill_count: 45
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb1ELb1ELb0ELi1ELi2EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     233
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb0ELb0ELb1ELi1ELi2EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     54
+    .sgpr_spill_count: 0
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb0ELb0ELb1ELi1ELi2EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     248
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb1ELb0ELb1ELi1ELi2EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     107
+    .sgpr_spill_count: 45
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb1ELb0ELb1ELi1ELi2EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     233
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb0ELb1ELb1ELi1ELi2EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     54
+    .sgpr_spill_count: 0
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb0ELb1ELb1ELi1ELi2EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     246
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb1ELb1ELb1ELi1ELi2EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     107
+    .sgpr_spill_count: 44
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb1ELb1ELb1ELi1ELi2EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     233
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb0ELb0ELb0ELi1ELi4EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     54
+    .sgpr_spill_count: 0
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb0ELb0ELb0ELi1ELi4EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     242
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb1ELb0ELb0ELi1ELi4EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     107
+    .sgpr_spill_count: 46
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb1ELb0ELb0ELi1ELi4EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     229
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb0ELb1ELb0ELi1ELi4EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     54
+    .sgpr_spill_count: 0
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb0ELb1ELb0ELi1ELi4EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     240
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb1ELb1ELb0ELi1ELi4EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     107
+    .sgpr_spill_count: 45
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb1ELb1ELb0ELi1ELi4EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     229
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb0ELb0ELb1ELi1ELi4EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     54
+    .sgpr_spill_count: 0
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb0ELb0ELb1ELi1ELi4EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     242
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb1ELb0ELb1ELi1ELi4EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     107
+    .sgpr_spill_count: 45
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb1ELb0ELb1ELi1ELi4EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     229
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb0ELb1ELb1ELi1ELi4EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     54
+    .sgpr_spill_count: 0
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb0ELb1ELb1ELi1ELi4EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     240
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb1ELb1ELb1ELi1ELi4EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     107
+    .sgpr_spill_count: 44
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb1ELb1ELb1ELi1ELi4EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     229
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb0ELb0ELb0ELi2ELi1EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     54
+    .sgpr_spill_count: 0
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb0ELb0ELb0ELi2ELi1EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     256
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb1ELb0ELb0ELi2ELi1EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     107
+    .sgpr_spill_count: 44
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb1ELb0ELb0ELi2ELi1EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     241
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb0ELb1ELb0ELi2ELi1EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     54
+    .sgpr_spill_count: 0
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb0ELb1ELb0ELi2ELi1EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     255
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb1ELb1ELb0ELi2ELi1EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     107
+    .sgpr_spill_count: 43
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb1ELb1ELb0ELi2ELi1EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     241
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb0ELb0ELb1ELi2ELi1EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     54
+    .sgpr_spill_count: 0
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb0ELb0ELb1ELi2ELi1EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     255
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb1ELb0ELb1ELi2ELi1EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     107
+    .sgpr_spill_count: 45
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb1ELb0ELb1ELi2ELi1EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     240
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb0ELb1ELb1ELi2ELi1EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     54
+    .sgpr_spill_count: 0
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb0ELb1ELb1ELi2ELi1EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     254
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb1ELb1ELb1ELi2ELi1EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     107
+    .sgpr_spill_count: 44
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb1ELb1ELb1ELi2ELi1EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     240
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb0ELb0ELb0ELi2ELi2EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     54
+    .sgpr_spill_count: 0
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb0ELb0ELb0ELi2ELi2EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     250
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb1ELb0ELb0ELi2ELi2EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     107
+    .sgpr_spill_count: 44
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb1ELb0ELb0ELi2ELi2EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     235
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb0ELb1ELb0ELi2ELi2EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     54
+    .sgpr_spill_count: 0
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb0ELb1ELb0ELi2ELi2EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     248
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb1ELb1ELb0ELi2ELi2EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     107
+    .sgpr_spill_count: 43
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb1ELb1ELb0ELi2ELi2EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     235
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb0ELb0ELb1ELi2ELi2EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     54
+    .sgpr_spill_count: 0
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb0ELb0ELb1ELi2ELi2EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     249
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb1ELb0ELb1ELi2ELi2EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     107
+    .sgpr_spill_count: 45
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb1ELb0ELb1ELi2ELi2EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     234
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb0ELb1ELb1ELi2ELi2EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     54
+    .sgpr_spill_count: 0
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb0ELb1ELb1ELi2ELi2EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     247
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb1ELb1ELb1ELi2ELi2EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     107
+    .sgpr_spill_count: 44
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb1ELb1ELb1ELi2ELi2EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     234
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb0ELb0ELb0ELi2ELi4EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     54
+    .sgpr_spill_count: 0
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb0ELb0ELb0ELi2ELi4EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     244
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb1ELb0ELb0ELi2ELi4EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     107
+    .sgpr_spill_count: 44
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb1ELb0ELb0ELi2ELi4EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     231
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb0ELb1ELb0ELi2ELi4EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     54
+    .sgpr_spill_count: 0
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb0ELb1ELb0ELi2ELi4EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     242
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb1ELb1ELb0ELi2ELi4EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     107
+    .sgpr_spill_count: 43
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb1ELb1ELb0ELi2ELi4EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     231
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb0ELb0ELb1ELi2ELi4EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     54
+    .sgpr_spill_count: 0
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb0ELb0ELb1ELi2ELi4EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     243
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb1ELb0ELb1ELi2ELi4EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     107
+    .sgpr_spill_count: 45
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb1ELb0ELb1ELi2ELi4EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     230
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb0ELb1ELb1ELi2ELi4EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     54
+    .sgpr_spill_count: 0
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb0ELb1ELb1ELi2ELi4EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     241
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb1ELb1ELb1ELi2ELi4EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     107
+    .sgpr_spill_count: 44
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb1ELb1ELb1ELi2ELi4EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     230
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb0ELb0ELb0ELi4ELi1EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     54
+    .sgpr_spill_count: 0
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb0ELb0ELb0ELi4ELi1EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     256
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb1ELb0ELb0ELi4ELi1EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     107
+    .sgpr_spill_count: 44
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb1ELb0ELb0ELi4ELi1EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     241
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb0ELb1ELb0ELi4ELi1EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     54
+    .sgpr_spill_count: 0
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb0ELb1ELb0ELi4ELi1EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     255
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb1ELb1ELb0ELi4ELi1EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     107
+    .sgpr_spill_count: 43
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb1ELb1ELb0ELi4ELi1EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     241
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb0ELb0ELb1ELi4ELi1EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     54
+    .sgpr_spill_count: 0
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb0ELb0ELb1ELi4ELi1EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     255
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb1ELb0ELb1ELi4ELi1EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     107
+    .sgpr_spill_count: 45
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb1ELb0ELb1ELi4ELi1EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     240
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb0ELb1ELb1ELi4ELi1EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     54
+    .sgpr_spill_count: 0
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb0ELb1ELb1ELi4ELi1EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     254
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb1ELb1ELb1ELi4ELi1EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     107
+    .sgpr_spill_count: 44
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb1ELb1ELb1ELi4ELi1EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     240
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb0ELb0ELb0ELi4ELi2EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     54
+    .sgpr_spill_count: 0
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb0ELb0ELb0ELi4ELi2EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     250
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb1ELb0ELb0ELi4ELi2EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     107
+    .sgpr_spill_count: 44
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb1ELb0ELb0ELi4ELi2EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     235
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb0ELb1ELb0ELi4ELi2EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     54
+    .sgpr_spill_count: 0
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb0ELb1ELb0ELi4ELi2EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     248
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb1ELb1ELb0ELi4ELi2EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     107
+    .sgpr_spill_count: 43
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb1ELb1ELb0ELi4ELi2EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     235
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb0ELb0ELb1ELi4ELi2EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     54
+    .sgpr_spill_count: 0
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb0ELb0ELb1ELi4ELi2EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     249
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb1ELb0ELb1ELi4ELi2EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     107
+    .sgpr_spill_count: 45
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb1ELb0ELb1ELi4ELi2EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     234
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb0ELb1ELb1ELi4ELi2EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     54
+    .sgpr_spill_count: 0
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb0ELb1ELb1ELi4ELi2EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     247
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb1ELb1ELb1ELi4ELi2EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     107
+    .sgpr_spill_count: 44
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb1ELb1ELb1ELi4ELi2EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     234
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb0ELb0ELb0ELi4ELi4EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     54
+    .sgpr_spill_count: 0
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb0ELb0ELb0ELi4ELi4EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     244
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb1ELb0ELb0ELi4ELi4EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     107
+    .sgpr_spill_count: 44
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb1ELb0ELb0ELi4ELi4EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     231
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb0ELb1ELb0ELi4ELi4EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     54
+    .sgpr_spill_count: 0
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb0ELb1ELb0ELi4ELi4EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     242
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb1ELb1ELb0ELi4ELi4EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     107
+    .sgpr_spill_count: 43
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb1ELb1ELb0ELi4ELi4EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     231
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb0ELb0ELb1ELi4ELi4EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     54
+    .sgpr_spill_count: 0
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb0ELb0ELb1ELi4ELi4EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     243
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb1ELb0ELb1ELi4ELi4EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     107
+    .sgpr_spill_count: 45
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb1ELb0ELb1ELi4ELi4EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     230
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb0ELb1ELb1ELi4ELi4EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     54
+    .sgpr_spill_count: 0
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb0ELb1ELb1ELi4ELi4EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     241
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb1ELb1ELb1ELi4ELi4EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     107
+    .sgpr_spill_count: 44
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb1ELb1ELb1ELi4ELi4EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     230
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb0ELb0ELb0ELi8ELi1EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     54
+    .sgpr_spill_count: 0
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb0ELb0ELb0ELi8ELi1EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     256
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb1ELb0ELb0ELi8ELi1EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     107
+    .sgpr_spill_count: 44
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb1ELb0ELb0ELi8ELi1EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     241
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb0ELb1ELb0ELi8ELi1EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     54
+    .sgpr_spill_count: 0
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb0ELb1ELb0ELi8ELi1EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     255
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb1ELb1ELb0ELi8ELi1EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     107
+    .sgpr_spill_count: 43
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb1ELb1ELb0ELi8ELi1EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     241
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb0ELb0ELb1ELi8ELi1EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     54
+    .sgpr_spill_count: 0
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb0ELb0ELb1ELi8ELi1EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     255
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb1ELb0ELb1ELi8ELi1EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     107
+    .sgpr_spill_count: 45
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb1ELb0ELb1ELi8ELi1EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     240
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb0ELb1ELb1ELi8ELi1EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     54
+    .sgpr_spill_count: 0
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb0ELb1ELb1ELi8ELi1EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     254
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb1ELb1ELb1ELi8ELi1EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     107
+    .sgpr_spill_count: 44
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb1ELb1ELb1ELi8ELi1EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     240
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb0ELb0ELb0ELi8ELi2EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     54
+    .sgpr_spill_count: 0
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb0ELb0ELb0ELi8ELi2EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     250
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb1ELb0ELb0ELi8ELi2EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     107
+    .sgpr_spill_count: 44
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb1ELb0ELb0ELi8ELi2EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     235
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb0ELb1ELb0ELi8ELi2EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     54
+    .sgpr_spill_count: 0
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb0ELb1ELb0ELi8ELi2EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     248
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb1ELb1ELb0ELi8ELi2EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     107
+    .sgpr_spill_count: 43
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb1ELb1ELb0ELi8ELi2EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     235
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb0ELb0ELb1ELi8ELi2EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     54
+    .sgpr_spill_count: 0
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb0ELb0ELb1ELi8ELi2EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     249
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb1ELb0ELb1ELi8ELi2EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     107
+    .sgpr_spill_count: 45
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb1ELb0ELb1ELi8ELi2EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     234
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb0ELb1ELb1ELi8ELi2EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     54
+    .sgpr_spill_count: 0
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb0ELb1ELb1ELi8ELi2EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     247
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb1ELb1ELb1ELi8ELi2EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     107
+    .sgpr_spill_count: 44
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb1ELb1ELb1ELi8ELi2EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     234
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb0ELb0ELb0ELi8ELi4EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     54
+    .sgpr_spill_count: 0
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb0ELb0ELb0ELi8ELi4EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     244
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb1ELb0ELb0ELi8ELi4EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     107
+    .sgpr_spill_count: 44
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb1ELb0ELb0ELi8ELi4EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     231
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb0ELb1ELb0ELi8ELi4EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     54
+    .sgpr_spill_count: 0
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb0ELb1ELb0ELi8ELi4EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     242
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb1ELb1ELb0ELi8ELi4EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     107
+    .sgpr_spill_count: 43
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb1ELb1ELb0ELi8ELi4EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     231
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb0ELb0ELb1ELi8ELi4EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     54
+    .sgpr_spill_count: 0
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb0ELb0ELb1ELi8ELi4EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     243
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb1ELb0ELb1ELi8ELi4EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     107
+    .sgpr_spill_count: 45
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb1ELb0ELb1ELi8ELi4EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     230
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb0ELb1ELb1ELi8ELi4EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     54
+    .sgpr_spill_count: 0
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb0ELb1ELb1ELi8ELi4EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     241
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .group_segment_fixed_size: 8192
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 128
+    .name:           _ZN12_GLOBAL__N_111attn_kernelILb1ELb1ELb1ELi8ELi4EEEvNS_4ArgsE
+    .private_segment_fixed_size: 432
+    .sgpr_count:     107
+    .sgpr_spill_count: 44
+    .symbol:         _ZN12_GLOBAL__N_111attn_kernelILb1ELb1ELb1ELi8ELi4EEEvNS_4ArgsE.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     230
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+amdhsa.target:   amdgcn-amd-amdhsa--gfx1100
+amdhsa.version:
+  - 1
+  - 2
+...
+

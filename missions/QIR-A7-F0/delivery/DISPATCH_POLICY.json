@@ -1,0 +1,26 @@
+{
+  "schema": "qir-a7-f0/dispatch-policy/1",
+  "generated": "2026-12-12",
+  "default_backend": "F0 (unchanged - no A7 configuration qualified for product admission this mission)",
+  "policy": {
+    "rules": [
+      "0. Product default remains F0. This mission did NOT enable A7 anywhere in product paths.",
+      "1. A7 allowlist entries require: (a) formal qualification on exact (B,H,D,Q,KV,dtype,arch) tuple, (b) F0 head-to-head on Meng-side native Linux (f0ab), (c) E2E quality matrix pass, (d) native-Linux stability pass.",
+      "2. Unknown shape / unknown dtype / unverified architecture -> safe fallback to F0 (dispatcher guard chain: stride_d==1, D==128, B==1, allowlist hit, PRODUCTION records + artifact hash).",
+      "3. Interpolated or untested shapes must never enter the allowlist (static veto rules inherited from CANDIDATE_REGISTRY).",
+      "4. WSL2-measured qualification is research-grade only; max status = WSL2-qualified / Linux-transfer candidate."
+    ],
+    "research_qualified_shapes_wsl2": {
+      "note": "research qualification vs F0_PROXY_PUBLIC_SUBQUAD (R0), NOT vs F0; see PERFORMANCE_COMPARISON.csv",
+      "workpoints": ["BDU1024", "UPL1920", "BDAportrait", "RLG2752"],
+      "backends": ["a7_v2_strict (T4)", "a7_v2_perf (T7)"]
+    },
+    "product_allowlist": [],
+    "product_allowlist_note": "EMPTY by rule: F0 head-to-head + native Linux gates not closed."
+  },
+  "rollback": {
+    "needed": false,
+    "why": "No product path changed; A7 ships disabled (guard chain default).",
+    "if_ever_enabled": "dispatcher env/config revert documented in deliverables/QIR-BF16-1.2/release/rollback + product README; A7 is a drop-in attention call behind guards, removal restores prior backend with zero weight/format impact."
+  }
+}

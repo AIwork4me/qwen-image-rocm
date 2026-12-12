@@ -1,0 +1,46 @@
+{
+  "schema": "qir-bf16-1.2/real-shape-registry/2",
+  "provenance": {
+    "base": "QIR-BF16-1.1 B01.2 registries (census_1024_25.jsonl, F0-equivalent ComfyUI bf16 run, ROCm 10.2 WSL2, D2 real-shape)",
+    "extension": "Token counts for all product resolutions derived from img_tokens = (H/16)*(W/16), cross-checked vs historical evidence: 1920x1088->8160 (E1 GEMM M), 2752x1536->16512 & KV 18428, 1536x1152->6912, BDAportrait 12288 & KV 12537. Attention KV lengths for non-census resolutions are the four historical REAL workpoints (mission section 4.3), transcribed verbatim.",
+    "data_grade": "D2 (real shape/layout; synthetic values). D3 capture tool separate (S03.4)."
+  },
+  "model_facts": {
+    "blocks": 32, "heads": 32, "head_dim": 128, "hidden": 4096, "ffn": 24576,
+    "structure": "h += tanh(g1)*attn(LN(h)(1+s1)); h += tanh(g2)*mlp(LN(h)(1+s2)); ZeroCenterRMSNorm(1+w); packed QKV {T,3*qd}; SwiGLU FFN; shared modulation"
+  },
+  "resolutions": {
+    "1024x1024":   {"img_tokens": 4096,  "kv_len_census": 4110,  "kv_len_hist": 4340},
+    "1536x1152":   {"img_tokens": 6912,  "kv_len_hist": null},
+    "1920x1088":   {"img_tokens": 8160,  "kv_len_hist": 9001},
+    "1536x2048":   {"img_tokens": 12288, "kv_len_hist": null},
+    "2048x1536":   {"img_tokens": 12288, "kv_len_hist": 12537},
+    "2048x2048":   {"img_tokens": 16384, "kv_len_hist": null},
+    "2752x1536":   {"img_tokens": 16512, "kv_len_hist": 18428}
+  },
+  "gemm_roles": [
+    {"role": "dit.attn.to_q.img", "N": 4096, "K": 4096, "per_step": 32, "M_rule": "img_tokens"},
+    {"role": "dit.attn.to_k.img", "N": 4096, "K": 4096, "per_step": 32, "M_rule": "img_tokens"},
+    {"role": "dit.attn.to_v.img", "N": 4096, "K": 4096, "per_step": 32, "M_rule": "img_tokens"},
+    {"role": "dit.attn.to_out.img", "N": 4096, "K": 4096, "per_step": 32, "M_rule": "img_tokens"},
+    {"role": "dit.attn.to_qkv.img_packed", "N": 12288, "K": 4096, "per_step": 32, "M_rule": "img_tokens", "note": "F01 fusion candidate: product uses separate to_q/to_k/to_v on img stream (census); packed is the Radiance layout {T,3*qd}"},
+    {"role": "dit.attn.to_q.txt", "N": 4096, "K": 4096, "per_step": 32, "M_rule": "txt_tokens(~14 frozen prompt; varies in production)"},
+    {"role": "dit.ffn.gate_up.img", "N": 24576, "K": 4096, "per_step": 32, "M_rule": "img_tokens", "note": "historical E1 hotspot: M=8160 @1920x1088"},
+    {"role": "dit.ffn.down.img", "N": 4096, "K": 24576, "per_step": 32, "M_rule": "img_tokens"},
+    {"role": "dit.ffn.gate_up.txt", "N": 24576, "K": 4096, "per_step": 32, "M_rule": "txt_tokens"},
+    {"role": "modulation.linear", "N": 4096, "K": 4096, "per_step": 1, "M_rule": "4 (shared mod rows)", "note": "once per step, tiny M arm (m16/m64)"},
+    {"role": "prefix.small_m", "N": 4096, "K": 4096, "per_step": 1, "M_rule": "txt+ref tokens (244..1916)", "note": "conditioning pass, once per request"}
+  ],
+  "attention_workpoints": [
+    {"name": "BDU1024",     "res": "1024x1024", "B": 1, "H": 32, "D": 128, "Q_len": 4096,  "KV_len": 4340,  "source": "historical U-06"},
+    {"name": "BDU1024cens", "res": "1024x1024", "B": 1, "H": 32, "D": 128, "Q_len": 4096,  "KV_len": 4110,  "source": "1.1 census (frozen prompt)"},
+    {"name": "UPL1920",     "res": "1920x1088", "B": 1, "H": 32, "D": 128, "Q_len": 8160,  "KV_len": 9001,  "source": "historical"},
+    {"name": "BDAportrait", "res": "2048x1536", "B": 1, "H": 32, "D": 128, "Q_len": 12288, "KV_len": 12537, "source": "historical"},
+    {"name": "RLG2752",     "res": "2752x1536", "B": 1, "H": 32, "D": 128, "Q_len": 16512, "KV_len": 18428, "source": "historical; PRIMARY workpoint"}
+  ],
+  "subgraph_templates": [
+    {"name": "attention_subgraph", "ops": ["to_q","to_k","to_v (img)", "qk norm", "rope", "joint attention (qk+softmax+pv)", "to_out", "tanh-gate residual add"]},
+    {"name": "ffn_subgraph", "ops": ["gate_up GEMM", "silu*gate", "down GEMM", "tanh-gate residual add"]},
+    {"name": "single_dit_block", "ops": ["mod slice", "rmsnorm(1+w)", "attention_subgraph", "rmsnorm", "ffn_subgraph", "x2 per block"]}
+  ]
+}

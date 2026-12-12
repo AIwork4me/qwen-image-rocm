@@ -1,0 +1,4 @@
+rank,technology,basis,block_speedup_range,numerical_grade
+1,A7 v2 PERF,1.11-1.58x block / 2.39-2.62x operator,E2
+2,A7 v2 STRICT,1.14-1.53x block / 2.13-2.42x operator,E2 (bitwise==v1)
+3,HIP Graph static capture (conditional),+3-7% block est (subgraph 1.048x measured),E0-class (replay identical)

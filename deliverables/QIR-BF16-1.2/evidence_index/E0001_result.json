@@ -1,0 +1,10 @@
+{
+ "exp": "E0001",
+ "action": "completed",
+ "rc": 0,
+ "wall_s": 1.9,
+ "vram_free_before_mib": 23478,
+ "vram_recovered": true,
+ "stdout_tail": "{\"alloc_free\": {\"status\": \"PASS\", \"total_increment_mib\": 256}}\n{\"bf16_elementwise\": {\"status\": \"PASS\", \"mismatch\": 0}}\n{\"bf16_gemm_512\": {\"status\": \"PASS\", \"rel_l2\": 0.0016611611936241388, \"max_abs\": 0.249542236328125}}\n{\"hip_event_timing\": {\"status\": \"PASS\", \"mean_ms\": 0.4661, \"tflops\": 36.86}}\n{\"repeat_small_requests\": {\"status\": \"PASS\", \"iterations\": 32, \"bad\": 0}}\n{\n \"schema\": \"qir-bf16-1.2/s00-smoke-torch/1\",\n \"vram_free_before_mib\": 23478,\n \"alloc_free\": {\n  \"status\": \"PASS\",\n  \"total_increment_mib\": 256\n },\n \"bf16_elementwise\": {\n  \"status\": \"PASS\",\n  \"mismatch\": 0\n },\n \"bf16_gemm_512\": {\n  \"status\": \"PASS\",\n  \"rel_l2\": 0.0016611611936241388,\n  \"max_abs\": 0.249542236328125\n },\n \"hip_event_timing\": {\n  \"status\": \"PASS\",\n  \"mean_ms\": 0.4661,\n  \"tflops\": 36.86\n },\n \"repeat_small_requests\": {\n  \"status\": \"PASS\",\n  \"iterations\": 32,\n  \"bad\": 0\n },\n \"vram_free_after_mib\": 22985,\n \"summary\": \"PASS\"\n}\n",
+ "stderr_tail": ""
+}

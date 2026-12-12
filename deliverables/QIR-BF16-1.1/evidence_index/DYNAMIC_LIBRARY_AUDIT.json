@@ -1,0 +1,28 @@
+{
+ "schema": "qir-bf16-b00-libaudit/1",
+ "hip_binary_loaded": [
+  "/home/rocm/qir/bf16/rocm102/lib/libamd_comgr.so.3",
+  "/home/rocm/qir/bf16/rocm102/lib/libamdhip64.so.7",
+  "/home/rocm/qir/bf16/rocm102/lib/libhipblaslt.so.1",
+  "/home/rocm/qir/bf16/rocm102/lib/libhsa-runtime64.so.1",
+  "/home/rocm/qir/bf16/rocm102/lib/liborigami.so.1",
+  "/home/rocm/qir/bf16/rocm102/lib/librocblas.so.5",
+  "/home/rocm/qir/bf16/rocm102/lib/librocdxg.so.1",
+  "/home/rocm/qir/bf16/rocm102/lib/librocprofiler-register.so.0",
+  "/home/rocm/qir/bf16/rocm102/lib/librocroller.so.1",
+  "/home/rocm/qir/bf16/rocm102/lib/libtensilelite-host.so.1"
+ ],
+ "torch_process_loaded": {
+  "libtriton_amd_codegen.so": "/home/rocm/qir/bf16/venv/lib/python3.12/site-packages/triton/backends/amd/lib/libtriton_amd_codegen.so",
+  "libtriton.so": "/home/rocm/qir/bf16/venv/lib/python3.12/site-packages/triton/_C/libtriton.so",
+  "libaotriton_v2.so.0.14.50": "/home/rocm/qir/bf16/venv/lib/python3.12/site-packages/torch/lib/libaotriton_v2.so.0.14.50",
+  "libMIOpen.so.1": "/home/rocm/qir/bf16/venv/lib/python3.12/site-packages/_rocm_sdk_libraries/lib/libMIOpen.so.1",
+  "librocdxg.so.1": "/home/rocm/qir/bf16/venv/lib/python3.12/site-packages/_rocm_sdk_core/lib/librocdxg.so.1",
+  "libhipblaslt.so.1": "/home/rocm/qir/bf16/venv/lib/python3.12/site-packages/_rocm_sdk_libraries/lib/libhipblaslt.so.1",
+  "librocblas.so.5": "/home/rocm/qir/bf16/venv/lib/python3.12/site-packages/_rocm_sdk_libraries/lib/librocblas.so.5",
+  "liborigami.so.1": "/home/rocm/qir/bf16/venv/lib/python3.12/site-packages/_rocm_sdk_libraries/lib/liborigami.so.1",
+  "libhsa-runtime64.so.1": "/home/rocm/qir/bf16/venv/lib/python3.12/site-packages/_rocm_sdk_core/lib/libhsa-runtime64.so.1",
+  "libamdhip64.so.7": "/home/rocm/qir/bf16/venv/lib/python3.12/site-packages/_rocm_sdk_core/lib/libamdhip64.so.7"
+ },
+ "finding": "All GPU libraries load from the ROCm 10.2.0 dist/venv (rocm102 or site-packages/_rocm_sdk_*); zero fallback to /opt/rocm-7.2.4"
+}

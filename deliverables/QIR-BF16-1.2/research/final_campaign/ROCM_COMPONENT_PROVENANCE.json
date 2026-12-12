@@ -1,0 +1,45 @@
+{
+ "schema": "qir-bf16-1.2-final/rocm-provenance/1",
+ "generated": "2026-12-12T15:29:32+08:00",
+ "summary": {"runtime_source": "torch python process loads all ROCm libs from venv site-packages (_rocm_sdk_core / _rocm_sdk_libraries, TheRock-built, 10.2.0); native toolchain = TheRock dist at ~/qir/bf16/rocm102 (10.2.0); legacy apt ROCm 7.2.4 at /opt/rocm-7.2.4 used only by the old Radiance build; zero runtime fallback to 7.2.4 (E0013 /proc/self/maps evidence)",
+   "provenance_string_for_rankings": "compiler: hipcc 7.17.26434 (TheRock ROCm 10.2.0 dist, AMD clang 24.0.0git); runtime: libamdhip64.so.7=7.17.26434 from rocm-sdk-core 10.2.0; BLAS: rocBLAS 5.8.0 / hipBLASLt 1.5.0 from rocm-sdk-libraries 10.2.0; python: torch 2.14.0+rocm10.2.0 + triton 3.9.0+git0a6e13e6.rocm10.2.0"},
+ "components": [
+  {"component": "torch-wheel", "role": "torch python process", "provider": "pip torch-2.14.0+rocm10.2.0 (TheRock build)", "path": "/home/rocm/qir/bf16/venv/lib/python3.12/site-packages/torch/version.py", "size_bytes": 332, "sha256": "f6b90da8bb6850ee817e67b6bd5ee0ba257a9fa5776aba0c1ee67b1f82f9e78a"}
+,
+  {"component": "triton", "role": "triton compile (venv)", "provider": "pip triton-3.9.0+git0a6e13e6.rocm10.2.0", "path": "/home/rocm/qir/bf16/venv/lib/python3.12/site-packages/triton/__init__.py", "size_bytes": 1717, "sha256": "43b9ae175947f975d27563dc832150a7d8e27632ab12379fffbacccb37ea4a36"}
+,
+  {"component": "hip-runtime", "role": "torch+triton runtime", "provider": "pip rocm-sdk-core 10.2.0 (TheRock)", "path": "/home/rocm/qir/bf16/venv/lib/python3.12/site-packages/_rocm_sdk_core/lib/libamdhip64.so.7", "size_bytes": 6693457, "sha256": "a64765773940767aecd4c9412c70623b8844bb991382ad5e7c5def5f2b3548ca"}
+,
+  {"component": "hsa-runtime", "role": "ROCr user mode", "provider": "pip rocm-sdk-core 10.2.0", "path": "/home/rocm/qir/bf16/venv/lib/python3.12/site-packages/_rocm_sdk_core/lib/libhsa-runtime64.so.1", "size_bytes": 5100537, "sha256": "3fe3af9daca220b566739e727aa8a029fbab9d5dbec7780f26f00058cb6b5e4b"}
+,
+  {"component": "wsl2-gpu-bridge(rocdxg)", "role": "/dev/dxg bridge (WSL2)", "provider": "pip rocm-sdk-core 10.2.0", "path": "/home/rocm/qir/bf16/venv/lib/python3.12/site-packages/_rocm_sdk_core/lib/librocdxg.so.1", "size_bytes": 7028977, "sha256": "66c5e6d1d21cf86215775b63fab69ce2f0579049c447272db55c902244bb6cc4"}
+,
+  {"component": "comgr", "role": "code object manager", "provider": "pip rocm-sdk-core 10.2.0", "path": "/home/rocm/qir/bf16/venv/lib/python3.12/site-packages/_rocm_sdk_core/lib/libamd_comgr.so.3", "size_bytes": 169340985, "sha256": "59ef75a100f50b1f7c32c75d0ee02cbe6cf1d71ea719558e0f0defc1f2c01efb"}
+,
+  {"component": "hiprtc", "role": "runtime compilation", "provider": "pip rocm-sdk-core 10.2.0", "path": "/home/rocm/qir/bf16/venv/lib/python3.12/site-packages/_rocm_sdk_core/lib/libhiprtc.so.7", "size_bytes": 1164529, "sha256": "66262791b70fd8c9c5cabf57680a46a2365bc880cc8ea2d842879564bb85544a"}
+,
+  {"component": "rocblas", "role": "torch.mm default GEMM", "provider": "pip rocm-sdk-libraries 10.2.0 (TheRock)", "path": "/home/rocm/qir/bf16/venv/lib/python3.12/site-packages/_rocm_sdk_libraries/lib/librocblas.so.5", "size_bytes": 28860937, "sha256": "69f9776540aa52721d730c94eba26cc1fe95a4bcc12b93f54f6346c66b70c03b"}
+,
+  {"component": "hipblaslt", "role": "torch GEMM alt backend + TunableOp", "provider": "pip rocm-sdk-libraries 10.2.0", "path": "/home/rocm/qir/bf16/venv/lib/python3.12/site-packages/_rocm_sdk_libraries/lib/libhipblaslt.so.1", "size_bytes": 5134625, "sha256": "6900ca46d3d6d0aa911366a6b908c90eecb6b6093454f725174b70a86810adb4"}
+,
+  {"component": "origami", "role": "algorithm selection library", "provider": "pip rocm-sdk-libraries 10.2.0", "path": "/home/rocm/qir/bf16/venv/lib/python3.12/site-packages/_rocm_sdk_libraries/lib/liborigami.so.1", "size_bytes": 799209, "sha256": "0d29d2e36eab9d253a7712c99ee228dc5ba76893ab4bedb59de99251e36bd9ee"}
+,
+  {"component": "rocroller", "role": "kernel launch runtime", "provider": "pip rocm-sdk-libraries 10.2.0", "path": "/home/rocm/qir/bf16/venv/lib/python3.12/site-packages/_rocm_sdk_libraries/lib/librocroller.so.1", "size_bytes": 617864785, "sha256": "skipped: size"}
+,
+  {"component": "tensilelite", "role": "rocBLAS host-side", "provider": "pip rocm-sdk-libraries 10.2.0", "path": "/home/rocm/qir/bf16/venv/lib/python3.12/site-packages/_rocm_sdk_libraries/lib/libtensilelite-host.so.1", "size_bytes": 6983129, "sha256": "f23f8845764afa34900666dea30d356332738eb2c1682f9bc76b0c5b056af482"}
+,
+  {"component": "miopen", "role": "conv (unused this campaign)", "provider": "pip rocm-sdk-libraries 10.2.0", "path": "/home/rocm/qir/bf16/venv/lib/python3.12/site-packages/_rocm_sdk_libraries/lib/libMIOpen.so.1", "size_bytes": 486713089, "sha256": "skipped: size"}
+,
+  {"component": "hipcc-native", "role": "F02/F05/F06 native compiles", "provider": "TheRock dist 10.2.0", "path": "/home/rocm/qir/bf16/rocm102/bin/hipcc", "size_bytes": 644360, "sha256": "e17bc313f6da9ea10a191bb9022a7f326680fc0752133ff21c2179870a193378"}
+,
+  {"component": "clang-native", "role": "native compiles", "provider": "TheRock dist 10.2.0", "path": "/home/rocm/qir/bf16/rocm102/llvm/bin/clang", "size_bytes": 8, "sha256": "7c0bca5771a9a9748ccf22aece01169f5e2dacbd64e9e4c2cfbe6678a6b405d5"}
+,
+  {"component": "llvm-objdump-native", "role": "ISA/code-object inspection", "provider": "TheRock dist 10.2.0", "path": "/home/rocm/qir/bf16/rocm102/llvm/bin/llvm-objdump", "size_bytes": 1167008, "sha256": "4e19439a0654c109aff61a88d867297f7524840605fddb67332aef86275b416c"}
+,
+  {"component": "rocblas-native-dist", "role": "native link option", "provider": "TheRock dist 10.2.0", "path": "/home/rocm/qir/bf16/rocm102/lib/librocblas.so.5", "size_bytes": 17, "sha256": "af69df3c272062c729f31103e6f47350664824c02bcf3b4dd64bd73e07f4bb1b"}
+,
+  {"component": "hipblaslt-native-dist", "role": "native link option", "provider": "TheRock dist 10.2.0", "path": "/home/rocm/qir/bf16/rocm102/lib/libhipblaslt.so.1", "size_bytes": 19, "sha256": "2a10b4ff871bb7f502d5113f7f6b3c3968d451a9dfdb0c07d22be46aedff08de"}
+ ],
+ "legacy_stack": {"path": "/opt/rocm-7.2.4", "provider": "apt (rocm-core 7.2.4.70204, hipcc 1.1.1.70204, rocblas 5.2.0, hipblaslt 1.2.2, rocm-llvm 22.0.0)", "consumer": "existing Radiance 2.9.0 build only (link-time); no part of the torch/venv runtime; see DYNAMIC_LIBRARY_AUDIT.json + E0013 maps"},
+ "notes": ["roc-obj-ls/roc-obj-extract absent from TheRock dist; use llvm-objdump/llvm-readelf/clang-offload-bundler instead", "CK GEMM backend rejected at runtime on gfx1100: architecture supported for CK GEMM: 0 (E0013)", "versions: libamdhip64 SONAME .7 = HIP 7.17.26434; dist .info/version=10.2.0; hipBLASLt DB validator string 100500-8faffed0f; rocBLAS 5.8.0.8faffed0f"]
+}

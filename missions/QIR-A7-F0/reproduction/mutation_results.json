@@ -1,0 +1,56 @@
+{
+ "tests": [
+  {
+   "name": "baseline_passes",
+   "detected": true,
+   "note": "rel_l2=0.00031 gt1ulp=0.000000"
+  },
+  {
+   "name": "value_change_detected",
+   "detected": true,
+   "note": "fails=['rel_l2', 'cosine', 'mismatch_gt1ulp']"
+  },
+  {
+   "name": "nan_detected",
+   "detected": true,
+   "note": "fails=['nan_inf']"
+  },
+  {
+   "name": "inf_detected",
+   "detected": true,
+   "note": "nan_inf>0"
+  },
+  {
+   "name": "signed_zero_detected",
+   "detected": true,
+   "note": "sz=1"
+  },
+  {
+   "name": "shape_mismatch_detected",
+   "detected": true,
+   "note": "RuntimeError raised"
+  },
+  {
+   "name": "dtype_change_flagged",
+   "detected": true,
+   "note": "declared=float16 actual=torch.bfloat16"
+  },
+  {
+   "name": "png_byte_change_hash_flagged",
+   "detected": true,
+   "note": "sha differs"
+  },
+  {
+   "name": "forged_artifact_hash_flagged",
+   "detected": true,
+   "note": "hash mismatch"
+  },
+  {
+   "name": "gt1ulp_change_detected",
+   "detected": true,
+   "note": "ratio=0.00781 fails=['rel_l2', 'cosine', 'mismatch_gt1ulp']"
+  }
+ ],
+ "pass": 10,
+ "total": 10
+}

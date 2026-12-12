@@ -1,0 +1,210 @@
+{
+ "tag": "img1024_25_1024x1024_25",
+ "dispatches": 10590,
+ "distinct_kernels": 41,
+ "burst_span_ms": 23393.1,
+ "small_gap_total_ms": 96.9,
+ "small_gap_pct_of_span": 0.41,
+ "top_kernels": [
+  {
+   "kernel": "_Z27r3dh_gemm_i8a8_tiled_kernelILi4ELi2ELb0ELi256EEvPKhPKfS1_PKtP14__hip_bfloat16iiiiii",
+   "count": 3200,
+   "workitems": 590558003200
+  },
+  {
+   "kernel": "_ZN12_GLOBAL__N_119ln_mod_quant_kernelILb1ELb1ELi2EEEvPKtS2_S2_PKiPtPhPfS5_iifiiiiiii",
+   "count": 1638,
+   "workitems": 422922092544
+  },
+  {
+   "kernel": "_ZN12_GLOBAL__N_125had_quant_wave_i8g_kernelILNS_11HadGateModeE0ELi0ELi2EEEvPKtPtPhPfjjjj",
+   "count": 940,
+   "workitems": 53787557888
+  },
+  {
+   "kernel": "_ZN12_GLOBAL__N_123qk_norm_rope_any_kernelEPtPKvS2_S2_jjjjiffffjNS_8QkBlocksEjiii",
+   "count": 868,
+   "workitems": 214928457728
+  },
+  {
+   "kernel": "_ZN12_GLOBAL__N_125had_quant_wave_i8g_kernelILNS_11HadGateModeE1ELi0ELi2EEEvPKtPtPhPfjjjj",
+   "count": 868,
+   "workitems": 161196343296
+  },
+  {
+   "kernel": "_ZN12_GLOBAL__N_120quant_act_i8g_kernelILi128EEEvPKtPhPfjjjj",
+   "count": 800,
+   "workitems": 214748364800
+  },
+  {
+   "kernel": "_Z19halo_attn_ps_kernelILi128ELi1ELi16ELi64ELb1ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_",
+   "count": 800,
+   "workitems": 114085068800
+  },
+  {
+   "kernel": "_ZN12_GLOBAL__N_19aql_copy1EPKhPhm",
+   "count": 387,
+   "workitems": 25362432
+  },
+  {
+   "kernel": "_Z21r3dh_gemm_i8a8_kernelILi3ELi16ELi256E13HaloUnchainedEvPKhPKfS2_PKtP14__hip_bfloat16iiiiiii",
+   "count": 272,
+   "workitems": 2910846976
+  },
+  {
+   "kernel": "_ZN12_GLOBAL__N_113binary_kernelI12GenUnchainedtEEvPKtPKT0_Ptjjjjijf",
+   "count": 90,
+   "workitems": 275636551680
+  },
+  {
+   "kernel": "_Z21halo_gemv_bf16_kernelILi2ELi1ELi4ELi256E13HaloUnchainedEvPKtS2_P14__hip_bfloat16iiiii",
+   "count": 78,
+   "workitems": 20937965568
+  },
+  {
+   "kernel": "_ZN12_GLOBAL__N_113aql_copy_linkEPKDv4_jPS0_m",
+   "count": 76,
+   "workitems": 1245184
+  },
+  {
+   "kernel": "_ZN12_GLOBAL__N_114rmsnorm_kernelILb1ELj512E12GenUnchainedtEEvPKT2_PKvPtjfffjjj",
+   "count": 73,
+   "workitems": 899416064
+  },
+  {
+   "kernel": "_ZN12_GLOBAL__N_116unary_row_kernelILi4Ett12GenUnchainedEEvPKT0_PT1_jjjj",
+   "count": 52,
+   "workitems": 54525952
+  },
+  {
+   "kernel": "_Z19halo_attn_ps_kernelILi128ELi4ELi2ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_",
+   "count": 36,
+   "workitems": 56623104
+  },
+  {
+   "kernel": "_ZN12_GLOBAL__N_113l2norm_kernelEPKtS1_Ptlifbb",
+   "count": 36,
+   "workitems": 77410074624
+  },
+  {
+   "kernel": "_ZN12_GLOBAL__N_117conv_igemm_kernelILi4ELi3ELi3ELi1EEEvPKtS2_S2_Ptiiiiiiiiiiiiii",
+   "count": 35,
+   "workitems": 5876219904
+  },
+  {
+   "kernel": "_ZN12_GLOBAL__N_115kv_store_kernelEPKtS1_PKiPtjjjjjj",
+   "count": 32,
+   "workitems": 69206016
+  },
+  {
+   "kernel": "_Z19halo_attn_ps_kernelILi128ELi1ELi16ELi64ELb0ELb0EEvPKtS1_PKaPKfS1_PtPKiS8_iS8_S8_iS1_ifiiiiiiiS5_",
+   "count": 32,
+   "workitems": 536870912
+  },
+  {
+   "kernel": "_ZN12_GLOBAL__N_115timestep_kernelItEEvPKfPT_iffifi",
+   "count": 26,
+   "workitems": 1703936
+  },
+  {
+   "kernel": "_Z21halo_gemv_bf16_kernelILi2ELi1ELi1ELi256E13HaloUnchainedEvPKtS2_P14__hip_bfloat16iiiii",
+   "count": 26,
+   "workitems": 872415232
+  },
+  {
+   "kernel": "_ZN12_GLOBAL__N_119ln_mod_quant_kernelILb0ELb1ELi2EEEvPKtS2_S2_PKiPtPhPfS5_iifiiiiiii",
+   "count": 26,
+   "workitems": 6713049088
+  },
+  {
+   "kernel": "_ZN12_GLOBAL__N_115gate_add_kernelEPKtS1_PKiPtiiiiii",
+   "count": 26,
+   "workitems": 6713049088
+  },
+  {
+   "kernel": "_ZN12_GLOBAL__N_118randn_lanes_kernelItEEvPKiPKjS2_S2_PT_iii",
+   "count": 25,
+   "workitems": 6881280000
+  },
+  {
+   "kernel": "_ZN12_GLOBAL__N_118lane_gather_kernelEPKjPKiS3_Pjiiiiil",
+   "count": 25,
+   "workitems": 838860800
+  },
+  {
+   "kernel": "_Z30halo_gemm_bf16_nt_tiled_kernelILi4ELi2ELb0EEvPKtS1_P14__hip_bfloat16iiii",
+   "count": 25,
+   "workitems": 1677721600
+  },
+  {
+   "kernel": "_ZN12_GLOBAL__N_113ln_mod_kernelEPKtS1_PKiPtiifiii",
+   "count": 25,
+   "workitems": 6710886400
+  },
+  {
+   "kernel": "_Z28halo_gemm_bf16_nt_m64_kernelILi1EEvPKtS1_P14__hip_bfloat16iiiii",
+   "count": 25,
+   "workitems": 6710886400
+  },
+  {
+   "kernel": "_ZN12_GLOBAL__N_117flow_euler_kernelEPKtPKfS3_S3_PKiS5_S5_PKjS5_S1_S3_PtS8_iiiiii",
+   "count": 25,
+   "workitems": 6881280000
+  },
+  {
+   "kernel": "_ZN12_GLOBAL__N_117conv_igemm_kernelILi4ELi3ELi1ELi1EEEvPKtS2_S2_Ptiiiiiiiiiiiiii",
+   "count": 5,
+   "workitems": 956301312
+  },
+  {
+   "kernel": "_ZN12_GLOBAL__N_117conv_igemm_kernelILi4ELi3ELi3ELi2EEEvPKtS2_S2_Ptiiiiiiiiiiiiii",
+   "count": 4,
+   "workitems": 1728053248
+  },
+  {
+   "kernel": "_ZN12_GLOBAL__N_114d2s_add_kernelEPKtPtiiiiiii",
+   "count": 4,
+   "workitems": 140123308032
+  },
+  {
+   "kernel": "_Z28halo_gemm_bf16_nt_m64_kernelILi3EEvPKtS1_P14__hip_bfloat16iiiii",
+   "count": 2,
+   "workitems": 524288
+  },
+  {
+   "kernel": "_ZN12_GLOBAL__N_119embed_lookup_kernelI12GenUnchainedEEvPKiPKtPtjiijf",
+   "count": 1,
+   "workitems": 3080192
+  },
+  {
+   "kernel": "_ZN12_GLOBAL__N_116gelu_tanh_kernelILb0EEEvPKtPtiii",
+   "count": 1,
+   "workitems": 3080192
+  },
+  {
+   "kernel": "_ZN12_GLOBAL__N_118gather_rows_kernelI12GenUnchainedEEvPKtPKiPtjijj",
+   "count": 1,
+   "workitems": 2162688
+  },
+  {
+   "kernel": "_ZN12_GLOBAL__N_118chan_affine_kernelIttEEvPKT_PT0_liiiiNS_9ChanListsE",
+   "count": 1,
+   "workitems": 67108864
+  },
+  {
+   "kernel": "_ZN12_GLOBAL__N_117conv_igemm_kernelILi4ELi1ELi1ELi1EEEvPKtS2_S2_Ptiiiiiiiiiiiiii",
+   "count": 1,
+   "workitems": 2097152
+  },
+  {
+   "kernel": "_Z21halo_attn_wide_kernelILi1152EEvPKtS1_S1_PtPKiifiiii",
+   "count": 1,
+   "workitems": 16842752
+  },
+  {
+   "kernel": "_ZN12_GLOBAL__N_117conv_igemm_kernelILi4ELi1ELi3ELi1EEEvPKtS2_S2_Ptiiiiiiiiiiiiii",
+   "count": 1,
+   "workitems": 536870912
+  }
+ ]
+}

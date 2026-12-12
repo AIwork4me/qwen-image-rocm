@@ -1,0 +1,10 @@
+{
+ "exp": "E0021",
+ "action": "completed",
+ "rc": 0,
+ "wall_s": 6.5,
+ "vram_free_before_mib": 23265,
+ "vram_recovered": true,
+ "stdout_tail": "=== doctor ===\ntorch=2.14.0+rocm10.2.0 triton=3.9.0\ngpu: AMD Radeon RX 7900 XTX\nfree_vram=23265 MiB\n=== validate --quick ===\n== A7 v2 validate ==\ntorch=2.14.0+rocm10.2.0 dev=AMD Radeon RX 7900 XTX\n[correctness] perf: rel_l2=2.22e-03 nan=0 -> PASS\n[correctness] strict: rel_l2=2.22e-03 nan=0 -> PASS\n[tail kv=1024 (%64=0)] rel_l2=2.23e-03 -> PASS\n[tail kv=1025 (%64=1)] rel_l2=2.23e-03 -> PASS\n[tail kv=1087 (%64=63)] rel_l2=2.23e-03 -> PASS\n[dispatcher] default-off guard: PASS (['not_enabled(QIR_A7V2_ENABLED!=1, default-off)'])\n[dispatcher] enabled+unqualified-shape: used=fallback reasons=['shape_not_qualified:q512_kv756_h4_d128']\n== RESULT: PASS ==\n=== benchmark --wp BDU1024 ===\n== A7 v2 benchmark == torch=2.14.0+rocm10.2.0 dev=AMD Radeon RX 7900 XTX\n\n[BDU1024] Q=4096 KV=4340 H=32 (n=20)\n  v1         p50=    7.55ms  p95=    7.68ms  mean=    7.54ms\n  v2_perf    p50=    5.36ms  p95=    5.50ms  mean=    5.29ms\n  v2_strict  p50=    5.45ms  p95=    5.74ms  mean=    5.45ms\n  paired speedup perf=1.424x  strict=1.382x\n\n(samples saved to benchmark_last.json)\nE0021_SCRIPTS_OK\n",
+ "stderr_tail": "/home/rocm/qir/bf16/venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.\n  warn_once(FP_FUSION_DEFAULT_WARNING)\n/home/rocm/qir/bf16/venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.\n  warn_once(FP_FUSION_DEFAULT_WARNING)\n"
+}

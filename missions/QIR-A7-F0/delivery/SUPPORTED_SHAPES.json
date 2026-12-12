@@ -1,0 +1,25 @@
+{
+  "schema": "qir-a7-f0/supported-shapes/1",
+  "generated": "2026-12-12",
+  "scope": "RESEARCH-QUALIFIED shapes measured this mission (WSL2 + gfx1100 + ROCm10.2). NOT product admission.",
+  "qualification_basis": "vs F0_PROXY_PUBLIC_SUBQUAD (R0) only - F0 head-to-head NOT performed (asset blocked)",
+  "shapes": [
+    {"workpoint": "BDU1024", "resolution": "1024x1024", "B": 1, "H": 32, "D": 128, "Q": 4096, "KV": 4340,
+     "dtype": "bf16", "layout": "(1,N,H*D) product / kernel view (1,H,N,D) stride_d==1",
+     "operator_speedup_vs_r0": "see PERFORMANCE_COMPARISON.csv", "block_speedup_vs_r0": "see CSV",
+     "numeric_gate": "PASS (rel_l2 2.27e-3 vs fp32 ref)"},
+    {"workpoint": "UPL1920", "resolution": "1920x1088", "B": 1, "H": 32, "D": 128, "Q": 8160, "KV": 9001,
+     "dtype": "bf16", "layout": "same", "operator_speedup_vs_r0": "see CSV", "block_speedup_vs_r0": "see CSV",
+     "numeric_gate": "PASS (rel_l2 2.30e-3)"},
+    {"workpoint": "BDAportrait", "resolution": "2048x1536 (=1536x2048 tokens)", "B": 1, "H": 32, "D": 128, "Q": 12288, "KV": 12537,
+     "dtype": "bf16", "layout": "same", "operator_speedup_vs_r0": "see CSV", "block_speedup_vs_r0": "see CSV",
+     "numeric_gate": "PASS (rel_l2 2.31e-3)"},
+    {"workpoint": "RLG2752", "resolution": "2752x1536", "B": 1, "H": 32, "D": 128, "Q": 16512, "KV": 18428,
+     "dtype": "bf16", "layout": "same", "operator_speedup_vs_r0": "see CSV", "block_speedup_vs_r0": "see CSV",
+     "numeric_gate": "PASS (rel_l2 2.31e-3)"}
+  ],
+  "short_sequence_probe": "Q in {256,512,1024,2048} regression probe: see E0035 records (raw_results)",
+  "hard_constraints": ["innermost dim stride must be 1 (guard rejects, fallback path)", "D==128 only", "B==1 only", "gfx1100-compiled; other archs untested"],
+  "product_allowlist": [],
+  "product_allowlist_note": "empty - F0 head-to-head and native-Linux gates open"
+}

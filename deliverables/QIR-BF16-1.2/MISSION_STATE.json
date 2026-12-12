@@ -1,0 +1,53 @@
+{
+ "mission": "QIR-BF16-1.2-FINAL",
+ "updated": "2026-12-12T16:30+08:00",
+ "base_head": "bf9ef0664d9c2b50e40d3259cf3d85a7763fa4be",
+ "branch": "mission/qir-bf16-1.2-memory-bounded",
+ "gates": {
+  "RESEARCH_COVERAGE_GATE": "PASS",
+  "MACHINE_SAFETY_GATE": "PASS (E0001-E0021 zero incidents)",
+  "ROCM102_RUNTIME_GATE": "PASS (E0013 provenance)",
+  "ROCM102_NATIVE_TOOLCHAIN_GATE": "PASS (E0016 harness)",
+  "GEMM_RESEARCH_GATE": "PASS (negative: rocBLAS optimal)",
+  "RADIANCE_NATIVE_RESEARCH_GATE": "PASS (executed; 2.1-2.8x slower; attn ABI mismatch)",
+  "ATTENTION_RESEARCH_GATE": "PASS (R0-public 2.13-2.42x operator / 1.14-1.53x block)",
+  "PACKED_QKV_GATE": "PASS (negative)",
+  "FFN_FUSION_GATE": "PASS (block-level nil)",
+  "BLOCK_REPLAY_GATE": "PASS (real block-0 weights)",
+  "NUMERICAL_CONFIRMATION_GATE": "PASS (3-layer; all graded)",
+  "PERFORMANCE_CONFIRMATION_GATE": "PASS (E0020 5-proc)",
+  "TOP3_RANKING_GATE": "PASS (no padding)",
+  "BEST_COMBINATION_GATE": "PASS (= A7 single piece)",
+  "PRODUCT_SAFETY_GATE": "PASS (F01; 28/28)",
+  "PORTABLE_COMPONENT_GATE": "PASS (a7_v2 + one-key scripts E0021)",
+  "LICENSE_GATE": "PASS",
+  "EVIDENCE_INTEGRITY_GATE": "PASS (SHA256 LF regenerated; ledger mirror fixed)",
+  "GITHUB_DELIVERY_GATE": "PASS"
+ },
+ "customer_gates": {
+  "CUSTOMER_F0_GATE": "PENDING (f0ab tool ready)",
+  "CUSTOMER_NATIVE_LINUX_GATE": "PENDING (N01-N05 guide ready)",
+  "CUSTOMER_FULL_IMAGE_QUALITY_GATE": "PENDING",
+  "CUSTOMER_PRODUCTION_STABILITY_GATE": "PENDING"
+ },
+ "final_status": "RESEARCH_COMPLETE",
+ "experiments": {
+  "E0013": "env probe + GEMM A/B smoke (CK unsupported evidence)",
+  "E0014": "GEMM full A/B (11/20 shapes; safe-timeout; fresh-tune cost finding)",
+  "E0014b": "GEMM completion (16512 arm + modulation + prefix + packed all-M)",
+  "E0015": "R0 public baseline vs A7 v1/strict/perf, 4 workpoints + numerics",
+  "E0016": "Radiance native vocab_bf16_wmma direct execution + numerics vs torch",
+  "E0017": "Triton GEMM stages/tile ablation vs rocBLAS",
+  "E0018": "Real block-0 weight replay R0/R2/R3/R6 + leave-one-out",
+  "E0019": "subgraph settlement (attn subgraph / silu-mul fusion / hip graph / torch.compile)",
+  "E0020": "5-process ABBA/BAAB block-level confirmation R0 vs a7_strict",
+  "E0021": "release one-key scripts real GPU verification"
+ },
+ "headline": "A7 attention is the only qualified scheme: block 1.14-1.53x / operator 2.13-2.42x vs public default; STRICT bitwise==v1; no third place (no padding)",
+ "safety": {
+  "free_vram_at_session_start_mib": 23314,
+  "gpu_workers_end": 0,
+  "death_domain": "full-residency >=13GB + VAE decode boundary = FORBIDDEN (never entered)",
+  "domain_used": "research-4g/8g supervised; daily load far below 40min budget"
+ }
+}

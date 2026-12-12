@@ -1,0 +1,24 @@
+########## E0003 preflight ##########
+{
+ "exp": "E0003",
+ "pass": true,
+ "gates": {
+  "CIRCUIT_BREAKER_GATE": "PASS",
+  "SINGLE_WORKER_GATE": "PASS",
+  "HEARTBEAT_GATE": "PASS",
+  "EVIDENCE_PERSISTENCE_GATE": "PASS",
+  "WORKSPACE_BOUND_GATE": "PASS:128MiB",
+  "MEMORY_PREFLIGHT_GATE": "PASS:pred_stage=2530MiB pred_total=2530MiB lim_stage=4096 lim_dev=17383 lim_head=21991 free=23527",
+  "LOAD_BOUNDARY_GATE": "PASS:not_applicable",
+  "UNSAFE_ATTENTION_FALLBACK_GATE": "PASS:not_involved",
+  "HOST_MEMORY_GATE": "PASS:host=22.8GiB need=3.0GiB win_commit=NA"
+ }
+}
+########## E0003 worker (timeout 12min) ##########
+ "vram_free_before_mib": 23527,
+ "vram_recovered": true,
+ "stdout_tail": "[E0003] backend=torch.mm (product-equivalent, hipBLASLt default algo) free=23524MiB\n  dit.attn.to_q.img 1024x1024 M4096xN4096xK4096: p50=1.597ms tflops_p50=86.06 rel_l2=1.66e-03\n  dit.ffn.gate_up.img 1024x1024 M4096xN24576xK4096: p50=8.416ms tflops_p50=97.99 rel_l2=1.66e-03\n  dit.ffn.down.img 1024x1024 M4096xN4096xK24576: p50=9.534ms tflops_p50=86.5 rel_l2=1.66e-03\n  dit.attn.to_q.img 1920x1088 M8160xN4096xK4096: p50=2.878ms tflops_p50=95.14 (perf)\n  dit.ffn.gate_up.img 1920x1088 M8160xN24576xK4096: p50=16.384ms tflops_p50=100.27 (perf)\n  dit.ffn.down.img 1920x1088 M8160xN4096xK24576: p50=16.563ms tflops_p50=99.19 (perf)\n  dit.attn.to_q.img 2752x1536 M16512xN4096xK4096: p50=5.794ms tflops_p50=95.62 (perf)\n  dit.ffn.gate_up.img 2752x1536 M16512xN24576xK4096: p50=34.169ms tflops_p50=97.29 (perf)\n  dit.ffn.down.img 2752x1536 M16512xN4096xK24576: p50=33.540ms tflops_p50=99.11 (perf)\n[E0003] DONE fails=0\n",
+ "stderr_tail": ""
+}
+OK
+########## E0003 done rc=0 ##########

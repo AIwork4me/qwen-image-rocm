@@ -1,0 +1,19 @@
+candidate,decision,numerical,perf_evidence,block_level,experiments
+T01 rocBLAS default tuning,NO_SPEEDUP,-,anchored <=1-3% deltas,E0014/E0014b
+T02 hipBLASLt/Origami,NO_SPEEDUP,bitwise==default,<=1% large M; prefix small-M 4-20% block-negligible,E0014/E0014b
+T03 TunableOp,NO_SPEEDUP,E2 on algo-switch,2-6% two mid shapes; ~1min/shape tune cost; M2 +12% corrected,E0013/E0014
+T04 Radiance native GEMM,NO_SPEEDUP,E2-correct,2.1-2.8x SLOWER,E0016
+T05 Triton own GEMM,NO_SPEEDUP,E2-correct,0.40-0.53x of rocBLAS,E0017
+T06 GEMM software pipelining,NO_SPEEDUP,-,stages2->3 degrades GEMM; no transfer from attention,E0017
+T07 GEMM tiling/LDS/prefetch,NO_SPEEDUP,-,BN128 best still <=0.53x; s4 LDS cliff,E0017
+T08 A7 STRICT attention,QUALIFIED_SPEEDUP,E2,1.14-1.53x block / 2.13-2.42x operator,E0015/E0018/E0020
+T09 A7 PERF attention,QUALIFIED_SPEEDUP,E2,1.11-1.58x block / 2.39-2.62x operator,E0015/E0018
+T10 Radiance native attention,NOT_APPLICABLE,-,paged-KV ABI semantic mismatch,inventory+E0016
+T11 per-workpoint attention tuning,merged into T08/T09,-,registry delivered,E0009-E0012
+T12 packed QKV,NO_SPEEDUP,E2,0.99-1.02x block (negative at 16512),E0014/E0014b/E0018
+T13 QKV/RoPE/layout fusion,QUALIFIED(merged into T08/T09),-,subgraph 2.0x RLG = attention swap,E0019
+T14 FFN silu-mul fusion,NO_SPEEDUP,E2,1.83x operator / 0.5% block,E0019
+T15 AdaLN/residual fusion,NOT_APPLICABLE,-,public impl already fuses,source
+T16 exact prefix cache,NOT_APPLICABLE,-,public impl ships it,source
+T17 memory/workspace reuse,NO_SPEEDUP,-,no bottleneck evidence,policy
+T18 HIP graph runtime,QUALIFIED_SPEEDUP(small),E0-class replay,+4.8% subgraph; static shapes constrain product,E0019

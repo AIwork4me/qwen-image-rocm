@@ -1,0 +1,8 @@
+{"ts": "2026-12-11T20:50:23+08:00", "phase": "A", "size": "1024x1024", "steps": 25, "startup_health_s": 15.492, "model_load_s": 0.0, "vram_free_before_mib": 23352, "startup_to_first_image_s": 23.881}
+{"ts": "2026-12-11T20:52:49+08:00", "phase": "A", "size": "1024x1024", "steps": 40, "startup_health_s": 13.122, "model_load_s": 0.0, "vram_free_before_mib": 23639, "startup_to_first_image_s": 37.848}
+{"ts": "2026-12-11T20:57:21+08:00", "phase": "A", "size": "2048x2048", "steps": 25, "startup_health_s": 10.427, "model_load_s": 0.0, "vram_free_before_mib": 23621, "startup_to_first_image_s": 137.464}
+{"ts": "2026-12-11T21:08:23+08:00", "phase": "A", "size": "2048x2048", "steps": 40, "startup_health_s": 11.521, "model_load_s": 0.0, "vram_free_before_mib": 23471, "startup_to_first_image_s": 217.84}
+{"ts": "2026-12-11T21:53:14+08:00", "phase": "B", "size": "1024x1024", "steps": 25, "startup_health_s": 10.201, "model_load_s": 9.1, "vram_free_before_mib": 23593}
+{"ts": "2026-12-11T21:53:56+08:00", "phase": "B", "size": "1024x1024", "steps": 25, "startup_health_s": 10.126, "model_load_s": 9.3, "vram_free_before_mib": 23583}
+{"ts": "2026-12-11T21:58:13+08:00", "phase": "B", "size": "1024x1024", "steps": 40, "startup_health_s": 10.373, "model_load_s": 9.3, "vram_free_before_mib": 23602}
+{"ts": "2026-12-11T21:59:07+08:00", "phase": "B", "size": "1024x1024", "steps": 40, "startup_health_s": 9.469, "model_load_s": 8.8, "vram_free_before_mib": 23603}

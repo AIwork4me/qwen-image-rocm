@@ -1,0 +1,709 @@
+{
+ "schema": "qir-bf16-1.2-final/task-ledger/1",
+ "mission": "QIR-BF16-1.2-FINAL",
+ "base_head": "bf9ef0664d9c2b50e40d3259cf3d85a7763fa4be",
+ "updated": "2026-12-12T14:22:55+08:00",
+ "status_values": [
+  "PENDING",
+  "IN_PROGRESS",
+  "DONE",
+  "PARTIAL",
+  "BLOCKED",
+  "FAIL",
+  "NOT_APPLICABLE"
+ ],
+ "tasks": [
+  {
+   "task_id": "F00",
+   "title": "M2 evidence seal & final campaign initialization",
+   "execution_order": 0,
+   "dependency": [],
+   "candidate_ids": [],
+   "experiment_ids": [],
+   "status": "DONE",
+   "evidence": [
+    "FINAL_CAMPAIGN_PLAN.json",
+    "FINAL_TASK_LEDGER.json",
+    "EXPERIMENT_REGISTRY.json",
+    "CANDIDATE_REGISTRY.json",
+    "reports/F00_EVIDENCE_SEAL.md"
+   ],
+   "failure_reason": "",
+   "final_decision": "PASS",
+   "decision_detail": "Audit complete; 3 inherited defects found (mirror ledger contamination [fixed], E0012 CRASH mislabel [corrected by appended ledger record], SHA256SUMS CRLF/mixed base [regenerate in F16])",
+   "notes": "Audit 2026-12-12: HEAD=bf9ef06 == origin (local tracking ref; ls-remote blocked by GitHub network). 14 untracked files, all other mission lines; tracked tree clean. Immutable evidence SHA256 25/25 OK; 3 ledger hashes stale by legitimate append. Bundle verify OK (m2, HEAD=bf9ef06). GPU free 23314MiB, breaker clear, 0 GPU procs, 0 new WHEA/Kernel-Power since 13:40 (4 hard resets earlier today, last boot 11:17:50). Defects found+fixed: mirror ledger contaminated by 80 synthetic fault-injection lines (rebuilt from live ledger); SHA256SUMS has CRLF + mixed base paths.",
+   "updated": "2026-12-12T14:24:13+08:00"
+  },
+  {
+   "task_id": "F01",
+   "title": "M2 product safety & scientific defect closure",
+   "execution_order": 1,
+   "dependency": [
+    "F00"
+   ],
+   "candidate_ids": [
+    "T08",
+    "T09"
+   ],
+   "experiment_ids": [],
+   "status": "DONE",
+   "evidence": [
+    "reports/F01_PRODUCT_SAFETY_CLOSURE.md",
+    "tests/product/PRODUCT_GUARD_REGRESSION.json",
+    "product/attention/a7_v2/a7_config.json"
+   ],
+   "failure_reason": "",
+   "final_decision": "PASS",
+   "decision_detail": "",
+   "notes": "28/28 CPU regression + 20/20 fault injection; T6-as-STRICT x6 fixed; single config source; 3-mode dispatcher with production gates; bounded native reference; pycache untracked",
+   "updated": "2026-12-12T15:28:43+08:00"
+  },
+  {
+   "task_id": "F02",
+   "title": "ROCm 10.2 toolchain closure",
+   "execution_order": 2,
+   "dependency": [
+    "F00"
+   ],
+   "candidate_ids": [],
+   "experiment_ids": [
+    "E0013"
+   ],
+   "status": "DONE",
+   "evidence": [
+    "E0013",
+    "research/final_campaign/ROCM_COMPONENT_PROVENANCE.json",
+    "reports/F02_ROCM102_TOOLCHAIN_REPORT.md",
+    "reports/F02_OFFICIAL_REFERENCES.md",
+    "reports/F02_TUNING_API_NOTES.md"
+   ],
+   "failure_reason": "",
+   "final_decision": "PASS(7 gates: 5 PASS + radiance-build NOT_APPLICABLE-proven-unnecessary + radiance-exec PASS-gemm-domain)",
+   "decision_detail": "",
+   "notes": "",
+   "updated": "2026-12-12T15:58:49+08:00"
+  },
+  {
+   "task_id": "F03",
+   "title": "Freeze unified real workload matrix",
+   "execution_order": 3,
+   "dependency": [
+    "F00"
+   ],
+   "candidate_ids": [],
+   "experiment_ids": [],
+   "status": "DONE",
+   "evidence": [
+    "FINAL_WORKLOAD_MATRIX.json",
+    "FROZEN_CONFIRMATION_MANIFEST.json",
+    "BASELINE_REFERENCE_MANIFEST.json"
+   ],
+   "failure_reason": "",
+   "final_decision": "PASS",
+   "decision_detail": "",
+   "notes": "Real checkpoint header + real historical KV; corrected V2 registry errors (ffn.down K=12288, modulation N=16384, single-stream blocks)",
+   "updated": "2026-12-12T15:20:51+08:00"
+  },
+  {
+   "task_id": "F04",
+   "title": "Complete ROCm 10.2 official BF16 GEMM research",
+   "execution_order": 4,
+   "dependency": [
+    "F02",
+    "F03"
+   ],
+   "candidate_ids": [
+    "T01",
+    "T02",
+    "T03"
+   ],
+   "experiment_ids": [
+    "E0014",
+    "E0014b"
+   ],
+   "status": "DONE",
+   "evidence": [
+    "E0014",
+    "E0014b",
+    "E0013",
+    "reports/F04_GEMM_FINAL_REPORT.md"
+   ],
+   "failure_reason": "",
+   "final_decision": "PASS(negative result: rocBLAS default optimal; all tuning <=noise/block-negligible; CK unsupported; M2 +12% claim corrected as cold-start artifact)",
+   "decision_detail": "",
+   "notes": "",
+   "updated": "2026-12-12T15:58:49+08:00"
+  },
+  {
+   "task_id": "F05",
+   "title": "Radiance native kernel extraction & direct execution",
+   "execution_order": 5,
+   "dependency": [
+    "F02",
+    "F03"
+   ],
+   "candidate_ids": [
+    "T04",
+    "T10"
+   ],
+   "experiment_ids": [
+    "E0016"
+   ],
+   "status": "DONE",
+   "evidence": [
+    "E0016",
+    "research/radiance_native/CODE_OBJECT_INVENTORY.md",
+    "research/radiance_native/rad_gemm_harness.cpp"
+   ],
+   "failure_reason": "",
+   "final_decision": "PASS(native executed: GEMM NO_SPEEDUP 2.1-2.8x slower + math correct; attention ABI mismatch; 10.2-runtime-load proven)",
+   "decision_detail": "",
+   "notes": "",
+   "updated": "2026-12-12T15:47:53+08:00"
+  },
+  {
+   "task_id": "F06",
+   "title": "Radiance-inspired BF16 GEMM deep optimization (K01-K18)",
+   "execution_order": 6,
+   "dependency": [
+    "F04"
+   ],
+   "candidate_ids": [
+    "T05",
+    "T06",
+    "T07"
+   ],
+   "experiment_ids": [
+    "E0017"
+   ],
+   "status": "DONE",
+   "evidence": [
+    "E0017"
+   ],
+   "failure_reason": "",
+   "final_decision": "PASS(all K-techniques measured or source-vetoed: WMMA native slower, pipelining no transfer, tiles bounded, prepacking N/A vs rocBLAS winner, split-K irrelevant at these shapes)",
+   "decision_detail": "",
+   "notes": "",
+   "updated": "2026-12-12T15:49:21+08:00"
+  },
+  {
+   "task_id": "F07",
+   "title": "Complete A7 STRICT/PERF & Radiance attention research",
+   "execution_order": 7,
+   "dependency": [
+    "F01",
+    "F03"
+   ],
+   "candidate_ids": [
+    "T08",
+    "T09",
+    "T10",
+    "T11"
+   ],
+   "experiment_ids": [
+    "E0015"
+   ],
+   "status": "DONE",
+   "evidence": [
+    "E0015",
+    "E0019",
+    "reports/F07_ATTENTION_FINAL_REPORT.md"
+   ],
+   "failure_reason": "",
+   "final_decision": "PASS(R0 public baseline established; A7 STRICT 2.13-2.42x operator / 1.14-1.53x block; radiance attn NOT_APPLICABLE)",
+   "decision_detail": "",
+   "notes": "",
+   "updated": "2026-12-12T15:58:49+08:00"
+  },
+  {
+   "task_id": "F08",
+   "title": "Packed QKV & projection layout optimization",
+   "execution_order": 8,
+   "dependency": [
+    "F03",
+    "F04"
+   ],
+   "candidate_ids": [
+    "T12"
+   ],
+   "experiment_ids": [],
+   "status": "DONE",
+   "evidence": [
+    "E0014",
+    "E0014b",
+    "E0018",
+    "reports/F08_PACKED_QKV_REPORT.md"
+   ],
+   "failure_reason": "",
+   "final_decision": "NO_SPEEDUP(packed QKV nil/negative at product resolutions; E2)",
+   "decision_detail": "",
+   "notes": "",
+   "updated": "2026-12-12T15:58:49+08:00"
+  },
+  {
+   "task_id": "F09",
+   "title": "QKV / RoPE / attention cooperative fusion (subgraph)",
+   "execution_order": 9,
+   "dependency": [
+    "F07",
+    "F08"
+   ],
+   "candidate_ids": [
+    "T13"
+   ],
+   "experiment_ids": [
+    "E0019"
+   ],
+   "status": "DONE",
+   "evidence": [
+    "E0019",
+    "reports/F09_F10_F11_SETTLEMENT.md"
+   ],
+   "failure_reason": "",
+   "final_decision": "PASS(public impl already fuses norm/rope/adaln/residual; subgraph gain == attention swap; layout zero-copy verified)",
+   "decision_detail": "",
+   "notes": "",
+   "updated": "2026-12-12T15:58:49+08:00"
+  },
+  {
+   "task_id": "F10",
+   "title": "FFN / AdaLN / rounding-preserving fusion",
+   "execution_order": 10,
+   "dependency": [
+    "F03",
+    "F04"
+   ],
+   "candidate_ids": [
+    "T14",
+    "T15"
+   ],
+   "experiment_ids": [],
+   "status": "DONE",
+   "evidence": [
+    "E0019"
+   ],
+   "failure_reason": "",
+   "final_decision": "PASS(silu-mul fusion 1.83x operator but 0.5% block; adaln NOT_APPLICABLE in public; torch.compile UNSUPPORTED w/ evidence)",
+   "decision_detail": "",
+   "notes": "",
+   "updated": "2026-12-12T15:58:49+08:00"
+  },
+  {
+   "task_id": "F11",
+   "title": "Exact cache / memory / runtime / isolated VAE closure",
+   "execution_order": 11,
+   "dependency": [
+    "F03"
+   ],
+   "candidate_ids": [
+    "T16",
+    "T17",
+    "T18"
+   ],
+   "experiment_ids": [],
+   "status": "DONE",
+   "evidence": [
+    "E0019"
+   ],
+   "failure_reason": "",
+   "final_decision": "PASS(prefix cache NOT_APPLICABLE-in-public; memory no bottleneck evidence; hip graph +4.8% subgraph = small-real; VAE NOT_RUN by safety decision)",
+   "decision_detail": "",
+   "notes": "",
+   "updated": "2026-12-12T15:58:49+08:00"
+  },
+  {
+   "task_id": "F12",
+   "title": "Real DiT block replay R0-R6, combinations and leave-one-out",
+   "execution_order": 12,
+   "dependency": [
+    "F04",
+    "F05",
+    "F06",
+    "F07",
+    "F08",
+    "F09",
+    "F10",
+    "F11"
+   ],
+   "candidate_ids": [
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T05",
+    "T06",
+    "T07",
+    "T08",
+    "T09",
+    "T10",
+    "T11",
+    "T12",
+    "T13",
+    "T14",
+    "T15",
+    "T16",
+    "T17",
+    "T18"
+   ],
+   "experiment_ids": [
+    "E0018"
+   ],
+   "status": "DONE",
+   "evidence": [
+    "E0018",
+    "E0020",
+    "reports/F12_DIT_BLOCK_FINAL_REPORT.md"
+   ],
+   "failure_reason": "",
+   "final_decision": "PASS(real block-0 weights; A7 STRICT 1.14-1.53x block; packed nil; best combination = A7 single-piece)",
+   "decision_detail": "",
+   "notes": "",
+   "updated": "2026-12-12T15:58:50+08:00"
+  },
+  {
+   "task_id": "F13",
+   "title": "Unified scientific confirmation (5-process paired protocol, 3-layer numerics)",
+   "execution_order": 13,
+   "dependency": [
+    "F12"
+   ],
+   "candidate_ids": [],
+   "experiment_ids": [
+    "E0020"
+   ],
+   "status": "DONE",
+   "evidence": [
+    "E0020",
+    "reports/F13_CONFIRMATION.md"
+   ],
+   "failure_reason": "",
+   "final_decision": "PASS(5-proc confirmation; tight CIs; significance established)",
+   "decision_detail": "",
+   "notes": "",
+   "updated": "2026-12-12T16:18:57+08:00"
+  },
+  {
+   "task_id": "F14",
+   "title": "Scientific TOP-3 acceleration ranking & full candidate verdicts",
+   "execution_order": 14,
+   "dependency": [
+    "F13"
+   ],
+   "candidate_ids": [
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T05",
+    "T06",
+    "T07",
+    "T08",
+    "T09",
+    "T10",
+    "T11",
+    "T12",
+    "T13",
+    "T14",
+    "T15",
+    "T16",
+    "T17",
+    "T18"
+   ],
+   "experiment_ids": [],
+   "status": "DONE",
+   "evidence": [
+    "rankings/"
+   ],
+   "failure_reason": "",
+   "final_decision": "PASS(two boards + 18-candidate full verdicts + sensitivity; NO padding)",
+   "decision_detail": "",
+   "notes": "",
+   "updated": "2026-12-12T16:18:57+08:00"
+  },
+  {
+   "task_id": "F15",
+   "title": "Best combined acceleration pack & turnkey delivery",
+   "execution_order": 15,
+   "dependency": [
+    "F14",
+    "F01"
+   ],
+   "candidate_ids": [],
+   "experiment_ids": [
+    "E0021"
+   ],
+   "status": "DONE",
+   "evidence": [
+    "E0021",
+    "FINAL_BEST_COMBINATION_CN.md"
+   ],
+   "failure_reason": "",
+   "final_decision": "PASS(best combination = A7 single piece; one-key scripts GPU-verified E0021)",
+   "decision_detail": "",
+   "notes": "",
+   "updated": "2026-12-12T16:18:57+08:00"
+  },
+  {
+   "task_id": "F16",
+   "title": "Final audit, delivery & machine cleanup",
+   "execution_order": 16,
+   "dependency": [
+    "F00",
+    "F01",
+    "F02",
+    "F03",
+    "F04",
+    "F05",
+    "F06",
+    "F07",
+    "F08",
+    "F09",
+    "F10",
+    "F11",
+    "F12",
+    "F13",
+    "F14"
+   ],
+   "candidate_ids": [],
+   "experiment_ids": [],
+   "status": "DONE",
+   "evidence": [
+    "STATUS.md",
+    "MISSION_STATE.json",
+    "SHA256SUMS"
+   ],
+   "failure_reason": "",
+   "final_decision": "PASS(final audit: F00-F16 all DONE; S00-S12 mapped closed; evidence synced; SHA256 regenerated)",
+   "decision_detail": "",
+   "notes": "",
+   "updated": "2026-12-12T16:19:05+08:00"
+  },
+  {
+   "task_id": "S00",
+   "title": "(original mission) GPU health / 3x host-hang root cause",
+   "execution_order": 99,
+   "dependency": [],
+   "candidate_ids": [],
+   "experiment_ids": [],
+   "status": "DONE",
+   "evidence": [
+    "reports/S00_CRASH_ROOT_CAUSE_REPORT.md",
+    "reports/S00_GPU_HEALTH_REPORT.md"
+   ],
+   "failure_reason": "",
+   "final_decision": "",
+   "decision_detail": "",
+   "notes": "M2",
+   "updated": "2026-12-12T14:22:55+08:00"
+  },
+  {
+   "task_id": "S01",
+   "title": "(original mission) Memory safety supervisor",
+   "execution_order": 99,
+   "dependency": [],
+   "candidate_ids": [],
+   "experiment_ids": [],
+   "status": "DONE",
+   "evidence": [
+    "reports/S01_SAFETY_QUALIFICATION.md"
+   ],
+   "failure_reason": "",
+   "final_decision": "",
+   "decision_detail": "",
+   "notes": "M2; FINAL/F00 fixed mirror contamination",
+   "updated": "2026-12-12T14:22:55+08:00"
+  },
+  {
+   "task_id": "S02",
+   "title": "(original mission) Radiance census",
+   "execution_order": 99,
+   "dependency": [],
+   "candidate_ids": [],
+   "experiment_ids": [],
+   "status": "DONE",
+   "evidence": [
+    "reports/RADIANCE_BF16_TECHNOLOGY_CENSUS.md",
+    "reports/RD01_RADIANCE_CENSUS.md"
+   ],
+   "failure_reason": "",
+   "final_decision": "",
+   "decision_detail": "",
+   "notes": "M2",
+   "updated": "2026-12-12T14:22:55+08:00"
+  },
+  {
+   "task_id": "S03",
+   "title": "(original mission) Real-shape replay harness",
+   "execution_order": 99,
+   "dependency": [],
+   "candidate_ids": [],
+   "experiment_ids": [],
+   "status": "DONE",
+   "evidence": [
+    "reports/S03_WORKLOAD_REPLAY.md",
+    "research/workload_replay/REAL_SHAPE_REGISTRY_V2.json"
+   ],
+   "failure_reason": "",
+   "final_decision": "",
+   "decision_detail": "",
+   "notes": "M2; superseded for ranking by F03 freeze",
+   "updated": "2026-12-12T14:22:55+08:00"
+  },
+  {
+   "task_id": "S04",
+   "title": "(original mission) GEMM library comparison",
+   "execution_order": 99,
+   "dependency": [],
+   "candidate_ids": [],
+   "experiment_ids": [],
+   "status": "PARTIAL",
+   "evidence": [
+    "reports/S04_GEMM_LIBRARY.md"
+   ],
+   "failure_reason": "",
+   "final_decision": "",
+   "decision_detail": "",
+   "notes": "G0/G4 done in M2; G1/G2/G3/G5/G6/G7 closed by F04-F06",
+   "updated": "2026-12-12T14:22:55+08:00"
+  },
+  {
+   "task_id": "S05",
+   "title": "(original mission) Reference implementation research",
+   "execution_order": 99,
+   "dependency": [],
+   "candidate_ids": [],
+   "experiment_ids": [],
+   "status": "DONE",
+   "evidence": [
+    "reports/S06_EXACT_BF16_ATTENTION.md",
+    "reports/AQ05_RDNA3_RESOURCE_ANALYSIS.md"
+   ],
+   "failure_reason": "",
+   "final_decision": "",
+   "decision_detail": "",
+   "notes": "M2 (factorial kernel + ISA)",
+   "updated": "2026-12-12T14:22:55+08:00"
+  },
+  {
+   "task_id": "S06",
+   "title": "(original mission) Exact BF16 attention",
+   "execution_order": 99,
+   "dependency": [],
+   "candidate_ids": [],
+   "experiment_ids": [],
+   "status": "PARTIAL",
+   "evidence": [
+    "reports/AQ03_STATISTICAL_QUALIFICATION.md",
+    "reports/AQ06_NUMERICAL_QUALIFICATION.md"
+   ],
+   "failure_reason": "",
+   "final_decision": "",
+   "decision_detail": "",
+   "notes": "M2 complete vs own v1; closed vs R0-PUBLIC by F07/F12",
+   "updated": "2026-12-12T14:22:55+08:00"
+  },
+  {
+   "task_id": "S07",
+   "title": "(original mission) QKV fusion",
+   "execution_order": 99,
+   "dependency": [],
+   "candidate_ids": [],
+   "experiment_ids": [],
+   "status": "PARTIAL",
+   "evidence": [
+    "reports/XF01_QKV_FUSION.md"
+   ],
+   "failure_reason": "",
+   "final_decision": "",
+   "decision_detail": "",
+   "notes": "M2 source analysis; closed by F08",
+   "updated": "2026-12-12T14:22:55+08:00"
+  },
+  {
+   "task_id": "S08",
+   "title": "(original mission) FFN fusion",
+   "execution_order": 99,
+   "dependency": [],
+   "candidate_ids": [],
+   "experiment_ids": [],
+   "status": "PARTIAL",
+   "evidence": [
+    "reports/XF02_FFN_FUSION.md"
+   ],
+   "failure_reason": "",
+   "final_decision": "",
+   "decision_detail": "",
+   "notes": "M2 source analysis; closed by F10",
+   "updated": "2026-12-12T14:22:55+08:00"
+  },
+  {
+   "task_id": "S09",
+   "title": "(original mission) Block replay",
+   "execution_order": 99,
+   "dependency": [],
+   "candidate_ids": [],
+   "experiment_ids": [],
+   "status": "PARTIAL",
+   "evidence": [
+    "reports/XF03_BLOCK_REPLAY.md"
+   ],
+   "failure_reason": "",
+   "final_decision": "",
+   "decision_detail": "",
+   "notes": "M2 framework only; closed by F12",
+   "updated": "2026-12-12T14:22:55+08:00"
+  },
+  {
+   "task_id": "S10",
+   "title": "(original mission) Memory / VAE",
+   "execution_order": 99,
+   "dependency": [],
+   "candidate_ids": [],
+   "experiment_ids": [],
+   "status": "PARTIAL",
+   "evidence": [
+    "reports/XF05_MEMORY_RUNTIME_VAE.md"
+   ],
+   "failure_reason": "",
+   "final_decision": "",
+   "decision_detail": "",
+   "notes": "closed by F11",
+   "updated": "2026-12-12T14:22:55+08:00"
+  },
+  {
+   "task_id": "S11",
+   "title": "(original mission) Validation closure",
+   "execution_order": 99,
+   "dependency": [],
+   "candidate_ids": [],
+   "experiment_ids": [],
+   "status": "PARTIAL",
+   "evidence": [
+    "reports/AQ06_NUMERICAL_QUALIFICATION.md"
+   ],
+   "failure_reason": "",
+   "final_decision": "",
+   "decision_detail": "",
+   "notes": "M2 AQ line; block-level closed by F13",
+   "updated": "2026-12-12T14:22:55+08:00"
+  },
+  {
+   "task_id": "S12",
+   "title": "(original mission) Product handoff",
+   "execution_order": 99,
+   "dependency": [],
+   "candidate_ids": [],
+   "experiment_ids": [],
+   "status": "PARTIAL",
+   "evidence": [
+    "product/attention/a7_v2/",
+    "release/"
+   ],
+   "failure_reason": "",
+   "final_decision": "",
+   "decision_detail": "",
+   "notes": "M2 package; closed by F15",
+   "updated": "2026-12-12T14:22:55+08:00"
+  }
+ ]
+}

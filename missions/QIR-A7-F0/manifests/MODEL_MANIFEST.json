@@ -1,0 +1,16 @@
+{
+ "schema": "qir-a7-f0/model-manifest/1",
+ "generated": "2026-12-12T19:04:11+0800",
+ "model": "Qwen-Image 2.1 (DiT bf16)",
+ "weights_local": "C:/Users/Rocm/Desktop/image/weights/comfyui-split/ (DiT bf16 14.2GB, VAE 675MB, TE qwen3vl_8b)",
+ "block_replay_source": "real DiT block-0 weights, safe-sliced read (E0018 method, 512MiB/block)",
+ "model_facts": {
+  "blocks": 32,
+  "heads": 32,
+  "head_dim": 128,
+  "hidden": 4096,
+  "ffn": 24576
+ },
+ "dtype": "bf16 compute, fp32 attention stats inside kernels, single final narrowing",
+ "generation_config": "E2E configs (25/40 steps x 4 res) NOT run this host (death domain); frozen for Native Linux transfer"
+}

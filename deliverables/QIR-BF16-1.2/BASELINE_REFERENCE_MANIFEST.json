@@ -1,0 +1,12 @@
+{
+ "schema": "qir-bf16-1.2-final/baseline-manifest/1",
+ "frozen_at": "2026-12-12T15:20:51+08:00",
+ "R0-PUBLIC": {
+  "definition": "public ComfyUI 0.43.0 (b5a4321) Qwen-Image 2.1 BF16 math, executed faithfully in this environment",
+  "attention": "default backend chain on this host = attention_sub_quad (no --use-pytorch-cross-attention flag; flash/xformers unavailable); SDPA-MATH only where score fits 512MiB workspace bound (small workpoints)",
+  "block": "QwenImage21TransformerBlock.forward math replicated with plain torch ops (norm_q/apply_rope1/adaln/addcmul/SwiGLU per public source lines), same dtypes/rounding points"
+ },
+ "R0-ROCM102": "same as R0-PUBLIC executed on the ROCm 10.2 qualified stack (the only stack here; so R0-PUBLIC == R0-ROCM102 in practice, kept as separate labels for provenance)",
+ "R0-BEST": "per workpoint: best verified non-candidate implementation (e.g. rocBLAS default GEMM; sub_quad attention) - recorded per experiment",
+ "F0_HISTORICAL": "customer HIP-Event data - external reference only, never a denominator (AQ02: BLOCKED_BY_ASSET_ACCESS)"
+}

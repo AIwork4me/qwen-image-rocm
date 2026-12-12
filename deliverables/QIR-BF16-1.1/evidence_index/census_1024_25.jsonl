@@ -1,0 +1,102 @@
+{"op": "F.sdpa", "q": [1, 1, 8, 64], "k": [1, 1, 8, 64], "v": [1, 1, 8, 64], "dt": "torch.float16", "qs": [512, 512, 64, 1], "mask": []}
+{"op": "matmul", "shapes": [[22, 16, 256], [256, 256]], "dt": "torch.float32", "st": [[4096, 256, 1], 0, true]}
+{"op": "F.linear", "x": [1, 22, 4096], "w": [4096, 4096], "b": null, "dt": "torch.float32", "st": [[90112, 4096, 1], 0, true], "wd": "torch.float32"}
+{"op": "F.linear", "x": [1, 22, 4096], "w": [1024, 4096], "b": null, "dt": "torch.float32", "st": [[90112, 4096, 1], 0, true], "wd": "torch.float32"}
+{"op": "F.linear", "x": [1, 22, 4096], "w": [1024, 4096], "b": null, "dt": "torch.float32", "st": [[90112, 4096, 1], 0, true], "wd": "torch.float32"}
+{"op": "F.linear", "x": [1, 22, 4096], "w": [4096, 4096], "b": null, "dt": "torch.float32", "st": [[90112, 4096, 1], 0, true], "wd": "torch.float32"}
+{"op": "F.linear", "x": [1, 22, 4096], "w": [12288, 4096], "b": null, "dt": "torch.float32", "st": [[90112, 4096, 1], 0, true], "wd": "torch.float32"}
+{"op": "F.linear", "x": [1, 22, 4096], "w": [12288, 4096], "b": null, "dt": "torch.float32", "st": [[90112, 4096, 1], 0, true], "wd": "torch.float32"}
+{"op": "F.linear", "x": [1, 22, 12288], "w": [4096, 12288], "b": null, "dt": "torch.float32", "st": [[270336, 12288, 1], 0, true], "wd": "torch.float32"}
+{"op": "F.linear", "x": [1, 22, 4096], "w": [4096, 4096], "b": null, "dt": "torch.float32", "st": [[90112, 4096, 1], 0, true], "wd": "torch.float32"}
+{"op": "F.linear", "x": [1, 22, 4096], "w": [1024, 4096], "b": null, "dt": "torch.float32", "st": [[90112, 4096, 1], 0, true], "wd": "torch.float32"}
+{"op": "F.linear", "x": [1, 22, 4096], "w": [12288, 4096], "b": null, "dt": "torch.float32", "st": [[90112, 4096, 1], 0, true], "wd": "torch.float32"}
+{"op": "F.linear", "x": [1, 22, 12288], "w": [4096, 12288], "b": null, "dt": "torch.float32", "st": [[270336, 12288, 1], 0, true], "wd": "torch.float32"}
+{"op": "F.linear", "x": [1, 22, 12288], "w": [4096, 12288], "b": null, "dt": "torch.float32", "st": [[270336, 12288, 1], 0, true], "wd": "torch.float32"}
+{"op": "matmul", "shapes": [[28, 16, 256], [256, 256]], "dt": "torch.float32", "st": [[4096, 256, 1], 0, true]}
+{"op": "F.linear", "x": [1, 28, 4096], "w": [4096, 4096], "b": null, "dt": "torch.float32", "st": [[114688, 4096, 1], 0, true], "wd": "torch.float32"}
+{"op": "F.linear", "x": [1, 28, 4096], "w": [1024, 4096], "b": null, "dt": "torch.float32", "st": [[114688, 4096, 1], 0, true], "wd": "torch.float32"}
+{"op": "F.linear", "x": [1, 28, 4096], "w": [1024, 4096], "b": null, "dt": "torch.float32", "st": [[114688, 4096, 1], 0, true], "wd": "torch.float32"}
+{"op": "F.linear", "x": [1, 28, 4096], "w": [4096, 4096], "b": null, "dt": "torch.float32", "st": [[114688, 4096, 1], 0, true], "wd": "torch.float32"}
+{"op": "F.linear", "x": [1, 28, 4096], "w": [12288, 4096], "b": null, "dt": "torch.float32", "st": [[114688, 4096, 1], 0, true], "wd": "torch.float32"}
+{"op": "F.linear", "x": [1, 28, 4096], "w": [12288, 4096], "b": null, "dt": "torch.float32", "st": [[114688, 4096, 1], 0, true], "wd": "torch.float32"}
+{"op": "F.linear", "x": [1, 28, 12288], "w": [4096, 12288], "b": null, "dt": "torch.float32", "st": [[344064, 12288, 1], 0, true], "wd": "torch.float32"}
+{"op": "F.linear", "x": [1, 28, 4096], "w": [4096, 4096], "b": null, "dt": "torch.float32", "st": [[114688, 4096, 1], 0, true], "wd": "torch.float32"}
+{"op": "F.linear", "x": [1, 28, 4096], "w": [1024, 4096], "b": null, "dt": "torch.float32", "st": [[114688, 4096, 1], 0, true], "wd": "torch.float32"}
+{"op": "F.linear", "x": [1, 28, 4096], "w": [12288, 4096], "b": null, "dt": "torch.float32", "st": [[114688, 4096, 1], 0, true], "wd": "torch.float32"}
+{"op": "F.linear", "x": [1, 28, 12288], "w": [4096, 12288], "b": null, "dt": "torch.float32", "st": [[344064, 12288, 1], 0, true], "wd": "torch.float32"}
+{"op": "F.linear", "x": [1, 28, 12288], "w": [4096, 12288], "b": null, "dt": "torch.float32", "st": [[344064, 12288, 1], 0, true], "wd": "torch.float32"}
+{"op": "F.linear", "x": [1, 14, 4096], "w": [4096, 4096], "b": null, "dt": "torch.bfloat16", "st": [[57344, 4096, 1], 0, true], "wd": "torch.bfloat16"}
+{"op": "F.linear", "x": [1, 14, 4096], "w": [4096, 4096], "b": null, "dt": "torch.bfloat16", "st": [[57344, 4096, 1], 0, true], "wd": "torch.bfloat16"}
+{"op": "F.linear", "x": [1, 4096, 64], "w": [4096, 64], "b": null, "dt": "torch.bfloat16", "st": [[262144, 1, 4096], 0, false], "wd": "torch.bfloat16"}
+{"op": "F.linear", "x": [2, 256], "w": [4096, 256], "b": null, "dt": "torch.bfloat16", "st": [[256, 1], 0, true], "wd": "torch.bfloat16"}
+{"op": "F.linear", "x": [2, 4096], "w": [4096, 4096], "b": null, "dt": "torch.bfloat16", "st": [[4096, 1], 0, true], "wd": "torch.bfloat16"}
+{"op": "F.linear", "x": [2, 4096], "w": [16384, 4096], "b": null, "dt": "torch.bfloat16", "st": [[4096, 1], 0, true], "wd": "torch.bfloat16"}
+{"op": "F.linear", "x": [1, 14, 4096], "w": [4096, 4096], "b": null, "dt": "torch.bfloat16", "st": [[57344, 4096, 1], 0, true], "wd": "torch.bfloat16"}
+{"op": "baddbmm", "shapes": [[1, 1, 1], [32, 14, 128], [32, 128, 14]], "dt": "torch.bfloat16", "st": [[1, 1, 1], 0, true]}
+{"op": "bmm", "shapes": [[32, 14, 14], [32, 14, 128]], "dt": "torch.bfloat16", "st": [[196, 14, 1], 0, true]}
+{"op": "F.linear", "x": [1, 14, 4096], "w": [24576, 4096], "b": null, "dt": "torch.bfloat16", "st": [[57344, 4096, 1], 0, true], "wd": "torch.bfloat16"}
+{"op": "F.linear", "x": [1, 14, 12288], "w": [4096, 12288], "b": null, "dt": "torch.bfloat16", "st": [[172032, 12288, 1], 0, true], "wd": "torch.bfloat16"}
+{"op": "F.linear", "x": [1, 4096, 4096], "w": [4096, 4096], "b": null, "dt": "torch.bfloat16", "st": [[16777216, 4096, 1], 0, true], "wd": "torch.bfloat16"}
+{"op": "F.linear", "x": [1, 4096, 4096], "w": [4096, 4096], "b": null, "dt": "torch.bfloat16", "st": [[16777216, 4096, 1], 0, true], "wd": "torch.bfloat16"}
+{"op": "F.linear", "x": [1, 4096, 4096], "w": [4096, 4096], "b": null, "dt": "torch.bfloat16", "st": [[16777216, 4096, 1], 0, true], "wd": "torch.bfloat16"}
+{"op": "baddbmm", "shapes": [[1, 1, 1], [32, 4096, 128], [32, 128, 4110]], "dt": "torch.bfloat16", "st": [[1, 1, 1], 0, true]}
+{"op": "bmm", "shapes": [[32, 4096, 4110], [32, 4110, 128]], "dt": "torch.bfloat16", "st": [[16834560, 4110, 1], 0, true]}
+{"op": "F.linear", "x": [1, 4096, 4096], "w": [24576, 4096], "b": null, "dt": "torch.bfloat16", "st": [[16777216, 4096, 1], 0, true], "wd": "torch.bfloat16"}
+{"op": "F.linear", "x": [1, 4096, 12288], "w": [4096, 12288], "b": null, "dt": "torch.bfloat16", "st": [[50331648, 12288, 1], 0, true], "wd": "torch.bfloat16"}
+{"op": "baddbmm", "shapes": [[1, 1, 1], [32, 14, 128], [32, 128, 14]], "dt": "torch.bfloat16", "st": [[1, 1, 1], 0, true]}
+{"op": "bmm", "shapes": [[32, 14, 14], [32, 14, 128]], "dt": "torch.bfloat16", "st": [[196, 14, 1], 0, true]}
+{"op": "F.linear", "x": [1, 14, 4096], "w": [24576, 4096], "b": null, "dt": "torch.bfloat16", "st": [[57344, 4096, 1], 0, true], "wd": "torch.bfloat16"}
+{"op": "F.linear", "x": [1, 14, 12288], "w": [4096, 12288], "b": null, "dt": "torch.bfloat16", "st": [[172032, 12288, 1], 0, true], "wd": "torch.bfloat16"}
+{"op": "baddbmm", "shapes": [[1, 1, 1], [32, 4096, 128], [32, 128, 4110]], "dt": "torch.bfloat16", "st": [[1, 1, 1], 0, true]}
+{"op": "bmm", "shapes": [[32, 4096, 4110], [32, 4110, 128]], "dt": "torch.bfloat16", "st": [[16834560, 4110, 1], 0, true]}
+{"op": "F.linear", "x": [1, 4096, 4096], "w": [24576, 4096], "b": null, "dt": "torch.bfloat16", "st": [[16777216, 4096, 1], 0, true], "wd": "torch.bfloat16"}
+{"op": "F.linear", "x": [1, 4096, 12288], "w": [4096, 12288], "b": null, "dt": "torch.bfloat16", "st": [[50331648, 12288, 1], 0, true], "wd": "torch.bfloat16"}
+{"op": "baddbmm", "shapes": [[1, 1, 1], [32, 14, 128], [32, 128, 14]], "dt": "torch.bfloat16", "st": [[1, 1, 1], 0, true]}
+{"op": "bmm", "shapes": [[32, 14, 14], [32, 14, 128]], "dt": "torch.bfloat16", "st": [[196, 14, 1], 0, true]}
+{"op": "F.linear", "x": [1, 14, 4096], "w": [24576, 4096], "b": null, "dt": "torch.bfloat16", "st": [[57344, 4096, 1], 0, true], "wd": "torch.bfloat16"}
+{"op": "F.linear", "x": [1, 14, 12288], "w": [4096, 12288], "b": null, "dt": "torch.bfloat16", "st": [[172032, 12288, 1], 0, true], "wd": "torch.bfloat16"}
+{"op": "baddbmm", "shapes": [[1, 1, 1], [32, 4096, 128], [32, 128, 4110]], "dt": "torch.bfloat16", "st": [[1, 1, 1], 0, true]}
+{"op": "bmm", "shapes": [[32, 4096, 4110], [32, 4110, 128]], "dt": "torch.bfloat16", "st": [[16834560, 4110, 1], 0, true]}
+{"op": "F.linear", "x": [1, 4096, 4096], "w": [24576, 4096], "b": null, "dt": "torch.bfloat16", "st": [[16777216, 4096, 1], 0, true], "wd": "torch.bfloat16"}
+{"op": "F.linear", "x": [1, 4096, 12288], "w": [4096, 12288], "b": null, "dt": "torch.bfloat16", "st": [[50331648, 12288, 1], 0, true], "wd": "torch.bfloat16"}
+{"op": "baddbmm", "shapes": [[1, 1, 1], [32, 2048, 128], [32, 128, 4110]], "dt": "torch.bfloat16", "st": [[1, 1, 1], 0, true]}
+{"op": "bmm", "shapes": [[32, 2048, 4110], [32, 4110, 128]], "dt": "torch.bfloat16", "st": [[8417280, 4110, 1], 0, true]}
+{"op": "baddbmm", "shapes": [[1, 1, 1], [32, 2048, 128], [32, 128, 4110]], "dt": "torch.bfloat16", "st": [[1, 1, 1], 0, true]}
+{"op": "bmm", "shapes": [[32, 2048, 4110], [32, 4110, 128]], "dt": "torch.bfloat16", "st": [[8417280, 4110, 1], 0, true]}
+{"op": "baddbmm", "shapes": [[1, 1, 1], [32, 2048, 128], [32, 128, 4110]], "dt": "torch.bfloat16", "st": [[1, 1, 1], 0, true]}
+{"op": "bmm", "shapes": [[32, 2048, 4110], [32, 4110, 128]], "dt": "torch.bfloat16", "st": [[8417280, 4110, 1], 0, true]}
+{"op": "F.linear", "x": [1, 4096], "w": [4096, 4096], "b": null, "dt": "torch.bfloat16", "st": [[4096, 1], 0, true], "wd": "torch.bfloat16"}
+{"op": "F.linear", "x": [1, 4096, 4096], "w": [64, 4096], "b": null, "dt": "torch.bfloat16", "st": [[16777216, 4096, 1], 0, true], "wd": "torch.bfloat16"}
+{"op": "F.linear", "x": [1, 4096, 64], "w": [4096, 64], "b": null, "dt": "torch.bfloat16", "st": [[262144, 1, 4096], 0, false], "wd": "torch.bfloat16"}
+{"op": "F.linear", "x": [2, 256], "w": [4096, 256], "b": null, "dt": "torch.bfloat16", "st": [[256, 1], 0, true], "wd": "torch.bfloat16"}
+{"op": "F.linear", "x": [2, 4096], "w": [4096, 4096], "b": null, "dt": "torch.bfloat16", "st": [[4096, 1], 0, true], "wd": "torch.bfloat16"}
+{"op": "F.linear", "x": [2, 4096], "w": [16384, 4096], "b": null, "dt": "torch.bfloat16", "st": [[4096, 1], 0, true], "wd": "torch.bfloat16"}
+{"op": "F.linear", "x": [1, 4096], "w": [4096, 4096], "b": null, "dt": "torch.bfloat16", "st": [[4096, 1], 0, true], "wd": "torch.bfloat16"}
+{"op": "F.linear", "x": [1, 4096, 4096], "w": [64, 4096], "b": null, "dt": "torch.bfloat16", "st": [[16777216, 4096, 1], 0, true], "wd": "torch.bfloat16"}
+{"op": "F.linear", "x": [1, 4096, 64], "w": [4096, 64], "b": null, "dt": "torch.bfloat16", "st": [[262144, 1, 4096], 0, false], "wd": "torch.bfloat16"}
+{"op": "F.linear", "x": [2, 256], "w": [4096, 256], "b": null, "dt": "torch.bfloat16", "st": [[256, 1], 0, true], "wd": "torch.bfloat16"}
+{"op": "F.linear", "x": [2, 4096], "w": [4096, 4096], "b": null, "dt": "torch.bfloat16", "st": [[4096, 1], 0, true], "wd": "torch.bfloat16"}
+{"op": "F.linear", "x": [2, 4096], "w": [16384, 4096], "b": null, "dt": "torch.bfloat16", "st": [[4096, 1], 0, true], "wd": "torch.bfloat16"}
+{"op": "F.linear", "x": [1, 4096], "w": [4096, 4096], "b": null, "dt": "torch.bfloat16", "st": [[4096, 1], 0, true], "wd": "torch.bfloat16"}
+{"op": "F.linear", "x": [1, 4096, 4096], "w": [64, 4096], "b": null, "dt": "torch.bfloat16", "st": [[16777216, 4096, 1], 0, true], "wd": "torch.bfloat16"}
+{"op": "F.conv2d", "x": [1, 1152, 64, 64], "w": [3456, 1152, 1, 1], "dt": "torch.bfloat16"}
+{"op": "bmm", "shapes": [[1, 4096, 1152], [1, 1152, 4096]], "dt": "torch.bfloat16", "st": [[4718592, 1, 4096], 0, false]}
+{"op": "bmm", "shapes": [[1, 1152, 4096], [1, 4096, 4096]], "dt": "torch.bfloat16", "st": [[4718592, 4096, 1], 9437184, true]}
+{"op": "F.conv2d", "x": [1, 1152, 64, 64], "w": [1152, 1152, 1, 1], "dt": "torch.bfloat16"}
+{"op": "F.conv2d", "x": [1, 1152, 66, 128], "w": [1152, 1152, 3, 3], "dt": "torch.bfloat16"}
+{"op": "F.conv2d", "x": [1, 1152, 66, 128], "w": [1152, 1152, 3, 3], "dt": "torch.bfloat16"}
+{"op": "F.conv2d", "x": [1, 1152, 54, 256], "w": [1152, 1152, 3, 3], "dt": "torch.bfloat16"}
+{"op": "F.conv2d", "x": [1, 1152, 56, 256], "w": [1152, 1152, 3, 3], "dt": "torch.bfloat16"}
+{"op": "F.conv2d", "x": [1, 1152, 56, 256], "w": [1152, 1152, 3, 3], "dt": "torch.bfloat16"}
+{"op": "F.conv2d", "x": [1, 1152, 56, 256], "w": [1152, 1152, 3, 3], "dt": "torch.bfloat16"}
+{"op": "F.conv2d", "x": [1, 1152, 50, 256], "w": [1152, 1152, 3, 3], "dt": "torch.bfloat16"}
+{"op": "F.conv2d", "x": [1, 576, 60, 512], "w": [576, 576, 3, 3], "dt": "torch.bfloat16"}
+{"op": "F.conv2d", "x": [1, 576, 62, 512], "w": [576, 576, 3, 3], "dt": "torch.bfloat16"}
+{"op": "F.conv2d", "x": [1, 576, 62, 512], "w": [576, 576, 3, 3], "dt": "torch.bfloat16"}
+{"op": "F.conv2d", "x": [1, 576, 62, 512], "w": [576, 576, 3, 3], "dt": "torch.bfloat16"}
+{"op": "F.conv2d", "x": [1, 576, 50, 512], "w": [576, 576, 3, 3], "dt": "torch.bfloat16"}
+{"op": "F.conv2d", "x": [1, 288, 60, 1024], "w": [288, 288, 3, 3], "dt": "torch.bfloat16"}
+{"op": "F.conv2d", "x": [1, 288, 62, 1024], "w": [288, 288, 3, 3], "dt": "torch.bfloat16"}
+{"op": "F.conv2d", "x": [1, 288, 62, 1024], "w": [288, 288, 3, 3], "dt": "torch.bfloat16"}
+{"op": "F.conv2d", "x": [1, 288, 62, 1024], "w": [288, 288, 3, 3], "dt": "torch.bfloat16"}
+{"op": "F.conv2d", "x": [1, 288, 40, 1024], "w": [288, 288, 3, 3], "dt": "torch.bfloat16"}

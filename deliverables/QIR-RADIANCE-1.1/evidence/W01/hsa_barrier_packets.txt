@@ -1,0 +1,7 @@
+queue min=64 max=131072 sizeof(dispatch)=64 sizeof(barrier)=64
+queue(64) -> HSA_STATUS_SUCCESS: The function has been executed successfully. size=64 base=0x7d23a8450000
+  barrier-only wait -> 0 PASS
+queue(1024) -> HSA_STATUS_SUCCESS: The function has been executed successfully. size=1024 base=0x7d23a8450000
+  barrier-only wait -> 0 PASS
+queue(64) -> HSA_STATUS_SUCCESS: The function has been executed successfully. size=64 base=0x7d23a8450000
+  barrier-only wait -> 0 PASS

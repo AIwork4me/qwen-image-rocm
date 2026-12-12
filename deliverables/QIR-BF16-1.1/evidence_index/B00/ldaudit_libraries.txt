@@ -1,0 +1,34 @@
+      8161:	calling init: /home/rocm/qir/bf16/rocm102/lib/libamdhip64.so.7
+      8161:	calling init: /home/rocm/qir/bf16/rocm102/lib/libhipblaslt.so.1
+      8161:	calling init: /home/rocm/qir/bf16/rocm102/lib/libhsa-runtime64.so.1
+      8161:	calling init: /home/rocm/qir/bf16/rocm102/lib/librocblas.so.5
+      8161:	calling init: /home/rocm/qir/bf16/rocm102/lib/librocdxg.so.1
+      8161:	calling init: /home/rocm/qir/bf16/rocm102/lib/librocm_kpack.so.0
+      8161:	calling init: /home/rocm/qir/bf16/rocm102/lib/librocprofiler-register.so.0
+      8161:	calling init: /home/rocm/qir/bf16/rocm102/lib/librocroller.so.1
+      8161:	calling init: /home/rocm/qir/bf16/rocm102/lib/libroctx64.so.4
+      8161:	calling init: /home/rocm/qir/bf16/rocm102/lib/rocm_sysdeps/lib/librocm_sysdeps_bz2.so
+      8161:	calling init: /home/rocm/qir/bf16/rocm102/lib/rocm_sysdeps/lib/librocm_sysdeps_drm.so.2
+      8161:	calling init: /home/rocm/qir/bf16/rocm102/lib/rocm_sysdeps/lib/librocm_sysdeps_drm_amdgpu.so.1
+      8161:	calling init: /home/rocm/qir/bf16/rocm102/lib/rocm_sysdeps/lib/librocm_sysdeps_elf.so.1
+      8161:	calling init: /home/rocm/qir/bf16/rocm102/lib/rocm_sysdeps/lib/librocm_sysdeps_liblzma.so.5
+      8161:	calling init: /home/rocm/qir/bf16/rocm102/lib/rocm_sysdeps/lib/librocm_sysdeps_numa.so.1
+      8161:	calling init: /home/rocm/qir/bf16/rocm102/lib/rocm_sysdeps/lib/librocm_sysdeps_z.so.1
+      8161:	calling init: /home/rocm/qir/bf16/rocm102/lib/rocm_sysdeps/lib/librocm_sysdeps_zstd.so.1
+      8161:	find library=libamdhip64.so.7 [0]; searching
+      8161:	find library=libhipblaslt.so.1 [0]; searching
+      8161:	find library=libhsa-runtime64.so.1 [0]; searching
+      8161:	find library=librocblas.so.5 [0]; searching
+      8161:	find library=librocdxg.so.1 [0]; searching
+      8161:	find library=librocm_kpack.so.0 [0]; searching
+      8161:	find library=librocm_sysdeps_bz2.so [0]; searching
+      8161:	find library=librocm_sysdeps_drm.so.2 [0]; searching
+      8161:	find library=librocm_sysdeps_drm_amdgpu.so.1 [0]; searching
+      8161:	find library=librocm_sysdeps_elf.so.1 [0]; searching
+      8161:	find library=librocm_sysdeps_liblzma.so.5 [0]; searching
+      8161:	find library=librocm_sysdeps_numa.so.1 [0]; searching
+      8161:	find library=librocm_sysdeps_z.so.1 [0]; searching
+      8161:	find library=librocm_sysdeps_zstd.so.1 [0]; searching
+      8161:	find library=librocprofiler-register.so.0 [0]; searching
+      8161:	find library=librocroller.so.1 [0]; searching
+      8161:	find library=libroctx64.so.4 [0]; searching

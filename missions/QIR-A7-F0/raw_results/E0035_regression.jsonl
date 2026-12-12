@@ -1,0 +1,14 @@
+{"rec": "short_seq", "Q": 256, "KV": 500, "r0": {"p50": 0.3316, "mean": 0.3283}, "strict": {"p50": 0.2075, "mean": 0.2347}, "speedup_vs_r0_strict": 1.5981, "perf": {"p50": 0.1963, "mean": 0.2099}, "speedup_vs_r0_perf": 1.6893, "ts": "2026-12-12T19:10:26+0800"}
+{"rec": "short_seq", "Q": 512, "KV": 756, "r0": {"p50": 0.4826, "mean": 0.4708}, "strict": {"p50": 0.294, "mean": 0.3181}, "speedup_vs_r0_strict": 1.6415, "perf": {"p50": 0.2496, "mean": 0.2529}, "speedup_vs_r0_perf": 1.9335, "ts": "2026-12-12T19:10:26+0800"}
+{"rec": "short_seq", "Q": 1024, "KV": 1268, "r0": {"p50": 0.8845, "mean": 0.8945}, "strict": {"p50": 0.4748, "mean": 0.476}, "speedup_vs_r0_strict": 1.8629, "perf": {"p50": 0.4473, "mean": 0.4532}, "speedup_vs_r0_perf": 1.9774, "ts": "2026-12-12T19:10:26+0800"}
+{"rec": "short_seq", "Q": 2048, "KV": 2292, "r0": {"p50": 3.4041, "mean": 3.4074}, "strict": {"p50": 1.3897, "mean": 1.3893}, "speedup_vs_r0_strict": 2.4495, "perf": {"p50": 1.29, "mean": 1.2876}, "speedup_vs_r0_perf": 2.6388, "ts": "2026-12-12T19:10:27+0800"}
+{"rec": "noncontig_guard", "rejected": true, "ts": "2026-12-12T19:10:27+0800"}
+{"rec": "extreme_numeric", "cell": "T4", "rel_l2": 0.000941949023399502, "max_abs": 0.01495504379272461, "mean_abs": 0.0002283933135913685, "rmse": 0.0006478221039287746, "cosine": 0.9999995231628418, "nan_inf": 0, "mismatch_count": 435141, "mismatch_ratio": 0.20749139785766602, "mismatch_gt1ulp_count": 0, "mismatch_gt1ulp_ratio": 0.0, "signed_zero_diff": 0, "ok": true, "ts": "2026-12-12T19:10:27+0800"}
+{"rec": "extreme_numeric", "cell": "T7", "rel_l2": 0.0009419319685548544, "max_abs": 0.01495504379272461, "mean_abs": 0.00022839312441647053, "rmse": 0.000647810404188931, "cosine": 0.9999995231628418, "nan_inf": 0, "mismatch_count": 435224, "mismatch_ratio": 0.20753097534179688, "mismatch_gt1ulp_count": 0, "mismatch_gt1ulp_ratio": 0.0, "signed_zero_diff": 0, "ok": true, "ts": "2026-12-12T19:10:27+0800"}
+{"rec": "tail_numeric", "kv_mod": 0, "KV": 1024, "cell": "T4", "rel_l2": 0.0022155886981636286, "nan_inf": 0, "ok": true, "ts": "2026-12-12T19:10:29+0800"}
+{"rec": "tail_numeric", "kv_mod": 0, "KV": 1024, "cell": "T7", "rel_l2": 0.0022155758924782276, "nan_inf": 0, "ok": true, "ts": "2026-12-12T19:10:34+0800"}
+{"rec": "tail_numeric", "kv_mod": 1, "KV": 1025, "cell": "T4", "rel_l2": 0.002226637676358223, "nan_inf": 0, "ok": true, "ts": "2026-12-12T19:10:34+0800"}
+{"rec": "tail_numeric", "kv_mod": 1, "KV": 1025, "cell": "T7", "rel_l2": 0.002226669806987047, "nan_inf": 0, "ok": true, "ts": "2026-12-12T19:10:34+0800"}
+{"rec": "tail_numeric", "kv_mod": 63, "KV": 1087, "cell": "T4", "rel_l2": 0.0022248399909585714, "nan_inf": 0, "ok": true, "ts": "2026-12-12T19:10:34+0800"}
+{"rec": "tail_numeric", "kv_mod": 63, "KV": 1087, "cell": "T7", "rel_l2": 0.0022248898167163134, "nan_inf": 0, "ok": true, "ts": "2026-12-12T19:10:34+0800"}
+{"rec": "regression_summary", "fails": 0, "ts": "2026-12-12T19:10:34+0800"}

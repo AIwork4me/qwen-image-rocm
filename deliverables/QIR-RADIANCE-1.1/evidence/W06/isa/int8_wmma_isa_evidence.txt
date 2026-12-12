@@ -1,0 +1,21 @@
+# gfx1100 code object carrying libr3d's INT8 GEMM (extracted from libr3d.so)
+# disassembly: /opt/rocm/llvm/bin/llvm-objdump -d --mcpu=gfx1100
+# instruction counts in this code object:
+v_wmma_i32_16x16x16_iu8  1200
+v_dot (bf16/f16 forms)   2304
+# kernel symbols defined in this object (readelf -sW):
+_Z27r3dh_gemm_i8a8_tiled_kernelILi2ELi1ELb0ELi128EEvPKhPKfS1_PKtP14__hip_bfloat16iiiiii
+_Z27r3dh_gemm_i8a8_tiled_kernelILi2ELi1ELb0ELi256EEvPKhPKfS1_PKtP14__hip_bfloat16iiiiii
+_Z27r3dh_gemm_i8a8_tiled_kernelILi2ELi1ELb1ELi128EEvPKhPKfS1_PKtP14__hip_bfloat16iiiiii
+_Z27r3dh_gemm_i8a8_tiled_kernelILi2ELi1ELb1ELi256EEvPKhPKfS1_PKtP14__hip_bfloat16iiiiii
+_Z27r3dh_gemm_i8a8_tiled_kernelILi4ELi2ELb0ELi128EEvPKhPKfS1_PKtP14__hip_bfloat16iiiiii
+_Z27r3dh_gemm_i8a8_tiled_kernelILi4ELi2ELb0ELi256EEvPKhPKfS1_PKtP14__hip_bfloat16iiiiii
+_Z27r3dh_gemm_i8a8_tiled_kernelILi4ELi2ELb1ELi128EEvPKhPKfS1_PKtP14__hip_bfloat16iiiiii
+_Z27r3dh_gemm_i8a8_tiled_kernelILi4ELi2ELb1ELi256EEvPKhPKfS1_PKtP14__hip_bfloat16iiiiii
+# sample INT8 WMMA instructions:
+	v_wmma_i32_16x16x16_iu8 v[0:7], v[68:71], v[135:138], v[0:7] neg_lo:[1,1,0]// 00000004576C: CC444000 7C030F44
+	v_wmma_i32_16x16x16_iu8 v[0:7], v[64:67], v[139:142], v[0:7] neg_lo:[1,1,0]// 0000000457A4: CC444000 7C031740
+	v_wmma_i32_16x16x16_iu8 v[0:7], v[167:170], v[143:146], v[0:7] neg_lo:[1,1,0]// 0000000457F8: CC444000 7C031FA7
+	v_wmma_i32_16x16x16_iu8 v[0:7], v[171:174], v[147:150], v[0:7] neg_lo:[1,1,0]// 00000004583C: CC444000 7C0327AB
+	v_wmma_i32_16x16x16_iu8 v[0:7], v[52:55], v[151:154], v[0:7] neg_lo:[1,1,0]// 00000004591C: CC444000 7C032F34
+	v_wmma_i32_16x16x16_iu8 v[0:7], v[175:178], v[155:158], v[0:7] neg_lo:[1,1,0]// 00000004598C: CC444000 7C0337AF

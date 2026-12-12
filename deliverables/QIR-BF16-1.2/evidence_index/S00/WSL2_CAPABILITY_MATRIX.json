@@ -1,0 +1,100 @@
+{
+ "schema": "qir-bf16-b00-capability/1",
+ "matrix": [
+  {
+   "capability": "/dev/dxg",
+   "status": "PRESENT",
+   "note": "crw-rw-rw- 10,258"
+  },
+  {
+   "capability": "/dev/kfd",
+   "status": "ABSENT",
+   "note": "expected on WSL2; ROCr uses librocdxg"
+  },
+  {
+   "capability": "GPU discovery (rocminfo)",
+   "status": "PASS",
+   "note": "'WSL environment detected', gfx1100 agent"
+  },
+  {
+   "capability": "HIP device enumeration",
+   "status": "PASS"
+  },
+  {
+   "capability": "GPU memory allocation",
+   "status": "PASS",
+   "note": "23830 MiB free of 24536"
+  },
+  {
+   "capability": "GPU code object load + dispatch",
+   "status": "PASS"
+  },
+  {
+   "capability": "BF16 WMMA path (naive kernel)",
+   "status": "PASS",
+   "note": "max_abs=0 vs CPU"
+  },
+  {
+   "capability": "HIP event timing",
+   "status": "PASS"
+  },
+  {
+   "capability": "rocBLAS BF16",
+   "status": "PASS",
+   "note": "94.60 TFLOPS 4096^3"
+  },
+  {
+   "capability": "hipBLASLt",
+   "status": "PASS",
+   "note": "version 100500 loaded"
+  },
+  {
+   "capability": "torch SDPA MATH",
+   "status": "PASS"
+  },
+  {
+   "capability": "torch SDPA FLASH/EFFICIENT",
+   "status": "FAIL",
+   "note": "hipErrorInvalidImage - aotriton.images missing in 10.2 wheel (same gap as Windows); root cause SOURCE_CONFIRMED_PACKAGING_GAP"
+  },
+  {
+   "capability": "triton 3.9 compile+run",
+   "status": "PASS",
+   "note": "axpy max_abs 9.5e-7"
+  },
+  {
+   "capability": "ComfyUI end-to-end",
+   "status": "PASS"
+  },
+  {
+   "capability": "Radiance engine (7.2 stack preserved)",
+   "status": "PASS"
+  },
+  {
+   "capability": "rocprofv3 execution",
+   "status": "PASS_WITH_GAP",
+   "note": "--kernel-trace --stats rc=0; output file capture PENDING (empty .rocprofv3 dir)"
+  },
+  {
+   "capability": "rocprof-sys (amdsmi metrics)",
+   "status": "INITIALIZES",
+   "note": "busy,temp,power,mem_usage advertised; dxg topology warning only"
+  },
+  {
+   "capability": "rocm-smi",
+   "status": "UNAVAILABLE",
+   "note": "no amdgpu kernel module (WSL expected)"
+  },
+  {
+   "capability": "hardware perf counters (PMC)",
+   "status": "NOT_TESTED",
+   "note": "deferred to B01 profiling cross-check"
+  },
+  {
+   "capability": "GPU timestamps via profiler",
+   "status": "PENDING",
+   "note": "await output capture fix; HIP events are the primary timing source"
+  }
+ ],
+ "timing_policy": "primary=HIP events; cross-checks: wall clock, rocprofv3 (pending capture), AQL census (Radiance)"
+}

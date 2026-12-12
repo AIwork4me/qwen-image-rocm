@@ -1,0 +1,47 @@
+tech_id,radiance_source,technology,quantization_dependent,bf16_applicable,ruling,physical_verification,s04_s09_entry
+K01,libr3d/r3d_vocab_bf16_wmma.hip,Native BF16 WMMA (v_wmma_f32_16x16x16_bf16_w32),no,yes,T2,NOT_RUN,S05
+K02,kernelcommon/rad_gpu_wmma_gfx11.h,Wave32 fragment mapping (_w32 builtins),no,yes,T2,NOT_RUN,S05
+K03,libr3d/r3d_vocab_bf16_wmma.hip,Macro tile 128x128 block,no,yes,T2,NOT_RUN,S05
+K04,libr3d/r3d_vocab_bf16_wmma.hip,Wave tile: 8 waves column-split 16x128,no,yes,T2,NOT_RUN,S05
+K05,libr3d/r3d_vocab_bf16_wmma.hip,LDS staging bf16 operands,no,yes,T2,NOT_RUN,S05
+K06,libr3d/r3d_vocab_bf16_wmma.hip,LDS pitch+1 bank-free swizzle,no,yes,T2,NOT_RUN,S05
+K07,libr3d/r3d_vocab_bf16_wmma.hip,Bank conflict reduction (pitch scheme),no,yes,T2,NOT_RUN,S05
+K08,libr3d/r3d_gemm_bf16_nt_m64_wmma.hip,Software pipelining (prefetch next fragment during WMMA),no,yes,T2,NOT_RUN,S05
+K09,libr3d/r3d_gemm_bf16_nt_m64_wmma.hip,Register prefetch of B-fragment reuse across MT row tiles,no,yes,T2,NOT_RUN,S05
+K10,libr3d,N/A persistent grid (not found in bf16 arms; split-K instead),no,na,T4_NOT_PRESENT,NA,S05
+K11,libr3d generic,Vectorized load/store (dword-packed bf16),no,yes,T2,NOT_RUN,S05
+K12,libr3d/r3d_gemm_wa16_nt_m64.hip,VGPR pressure management (128-VGPR ceiling refusal),no,yes,T2,NOT_RUN,S05
+K13,libr3d,Occupancy-aware launch bounds (__launch_bounds__ 256),no,yes,T2,NOT_RUN,S05
+K14,libr3d/r3d_gemm_bf16_nt_m64_wmma.hip,Workgroup mapping MT row tiles x N column tiles,no,yes,T2,NOT_RUN,S05
+K15,libr3d,Cache locality (K-chunk 32 walk),no,yes,T3,NOT_RUN,S05
+K16,libr3d/r3dh_iqr_layout.cpp,Lossless weight prepacking,IQ8R-specific layout only,layout-only-idea,T3,NOT_RUN,S04
+K17,libr3d r3d_args/RadArgs,Shape-specific dispatch (M-band arm table),no,yes,T2,NOT_RUN,S04
+K18,arch/qwenimage21,GEMM epilogue (single narrowing at store; wadd gains),no,yes,T2,NOT_RUN,S08
+K19,libr3d/r3d_gemm_bf16_nt_m64_wmma.hip,Split-K f32 partial + reduce kernel,no,yes,T2,NOT_RUN,S05
+K20,libr3d,Workspace reuse (red-zone guarded rad-kbench methodology),no,yes,T3,NOT_RUN,S04
+A01,libr3d/r3d_attn_prefill_h256.hip,Exact prefix-self tiled attention (bf16 q/kv path),no,yes,T2,NOT_RUN,S06
+A02,libr3d/r3d_attn_prefill_h256.hip,Online softmax rescaling (stats precision TBD),no,yes(if f32 stats),T3_PENDING_NUMERIC_PROOF,NOT_RUN,S06
+A03,libr3d/r3d_attn_prefill_h256.hip,PV WMMA f32 accumulation (line 817),no,yes,T2,NOT_RUN,S06
+A04,libr3d/r3d_attn_prefill_h256.hip,GPREV V-prefetch overlap (96 WMMAs),no,yes,T2,NOT_RUN,S06
+A05,libr3d/r3d_attn_prefill_h256.hip,KLATE deferred K fetch (register pressure control),no,yes,T2,NOT_RUN,S06
+A06,libr3d/r3d_attn_prefill_h256.hip,BTS SGPR block-table staging,no,yes,T2,NOT_RUN,S06
+A07,libr3d/r3d_attn_prefill_h256.hip,Fence minimization (vector cache invalidation),no,yes,T2,NOT_RUN,S06
+A08,libr3d/r3d_attn_prefill_h256.hip,fp8/i8 KV tile staging,yes,no,T4_EXCLUDED_RED_LINE,NA,none
+F01,arch/qwenimage21,Packed QKV projection (b_qkv {T,3qd}),no,yes,T2,NOT_RUN,S07
+F02,arch/qwenimage21,Shared modulation linear (4 rows D-wide),no,yes,T2,NOT_RUN,S07
+F03,libr3d,GEMM epilogue layout propagation,no,yes,T3,NOT_RUN,S07
+F04,arch/qwenimage21,QK per-head norm + RoPE composition,no,yes,T3,NOT_RUN,S07
+F05,arch/qwenimage21,RoPE + KV store,no,yes,T3,NOT_RUN,S07
+F06,arch/qwenimage21,QKV layout (packed buffer declared),no,yes,T2,NOT_RUN,S07
+F07,core/mem,Safe tensor views (rad_buf handles),no,yes,T3,NOT_RUN,S07
+F08,arch/qwenimage21,Attention output projection + gated residual (tanh gate),no,yes,T2,NOT_RUN,S08
+F09,arch/qwenimage21,FFN gate_up + SwiGLU + down,no,yes,T2,NOT_RUN,S08
+F10,arch/qwenimage21,Redundant materialization elimination (shared buffers b_h/b_qkv/b_ao/b_gu),no,yes,T2,NOT_RUN,S10
+F11,arch/qwenimage21,ln_mod_had_quant_i8g (norm+mod+quant fusion),yes(no,T4_QUANT_ONLY,NA,none
+N01,arch/qwenimage21,ZeroCenterRMSNorm with f32 wadd (1+w gain),no,yes,T2,NOT_RUN,S08
+N02,arch/qwenimage21,Timestep MLP + norm_out modulation chain,no,yes,T3,NOT_RUN,S08
+V01,arch/qwenimage21,Wan2.2 residual VAE bf16 path,no,yes,T3,NOT_RUN,S10
+V02,libr3d conv paths (S10 census pending),VAE NHWC/implicit GEMM,no,unknown,T3,NOT_RUN,S10
+R01,core/runtime,AQL runtime scheduling (source-study object only),no,yes(reference),T3,NOT_RUN,S10
+R02,docs/KERNELS.md rad-kbench,Red-zone memory safety verification methodology,no,yes,T2,NOT_RUN,S04
+M01,libr3d/r3dh_hc_bf16.hip,Hyper-connections gated residual (Qwen4-Exp),no,no(structure mismatch),T4,NA,none
