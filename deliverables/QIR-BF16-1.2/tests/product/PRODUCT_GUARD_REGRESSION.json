@@ -1,6 +1,6 @@
 {
  "schema": "qir-bf16-1.2-final/product-guard-regression/1",
- "generated": "2026-12-12T15:27:32+0800",
+ "generated": "2026-12-12T18:46:27+0800",
  "env": {
   "CUDA_VISIBLE_DEVICES": "",
   "HIP_VISIBLE_DEVICES": "",

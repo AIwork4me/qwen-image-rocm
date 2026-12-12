@@ -1,0 +1,10 @@
+{
+ "schema": "qir-a7-f0/git-state/1",
+ "generated": "2026-12-12T19:04:11+0800",
+ "branch": "mission/qir-bf16-1.2-memory-bounded",
+ "head": "f283b06b6ad481f56b01a2d1bdb3f3c20156616e",
+ "remote_head": "UNAVAILABLE",
+ "uncommitted_count": 17,
+ "uncommitted_note": "untracked files from prior missions (campaign images, bench tools, tunableop csv) preserved untouched",
+ "mission_work_branch": "mission/qir-bf16-1.2-memory-bounded (continued; QIR-A7-F0 rides research branch per prior mission convention)"
+}

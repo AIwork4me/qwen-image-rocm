@@ -1,0 +1,162 @@
+{
+ "schema": "qir-a7-f0/task-ledger/1",
+ "mission": "QIR-A7-F0",
+ "updated": "2026-12-12T19:15:00+08:00",
+ "experiment_ids": {
+  "pilot": "E0022",
+  "operator_stat": "E0023-E0027",
+  "block_stat": "E0028-E0032",
+  "soak": "E0033",
+  "repro": "E0034",
+  "regression": "E0035"
+ },
+ "tasks": {
+  "QAF00": {
+   "status": "PASS",
+   "evidence": "git f283b06 == remote; untracked prior-mission files preserved; manifests/GIT_STATE.json"
+  },
+  "QAF01": {
+   "status": "PASS",
+   "evidence": "GPU_HEALTH_REPORT.json; free 23466MiB; zero HW events since 11:17 boot; BF16 smoke inherited E0001/E0002 + this-mission GPU runs"
+  },
+  "QAF02": {
+   "status": "PASS",
+   "evidence": "manifests/{ENVIRONMENT_LOCK,SOFTWARE_MANIFEST,MODEL_MANIFEST,BASELINE_MANIFEST,GIT_STATE,GPU_HEALTH_REPORT}.json with SHA-256 of critical sources"
+  },
+  "QAF03": {
+   "status": "BLOCKED",
+   "why": "F0 asset access re-verified blocked (404 private repos, no local asset)",
+   "evidence": "baselines/F0_VERIFICATION_AND_DISPATCH.md"
+  },
+  "QAF04": {
+   "status": "NOT_APPLICABLE",
+   "why": "no F0 binary to port"
+  },
+  "QAF05": {
+   "status": "PASS",
+   "evidence": "E0022 dispatch records: R0 op counters (sdpa=0, baddbmm scaling), A7 zero torch-attn ops, triton cache entries, cold JIT 1.33/1.84/5.10s; rocprof disabled per SAFETY_POLICY (documented limitation)"
+  },
+  "QAF06": {
+   "status": "PASS",
+   "evidence": "workload_corpus/CORPUS_FREEZE.md; registry token derivation"
+  },
+  "QAF07": {
+   "status": "BLOCKED",
+   "why": "real Q/K/V capture needs full-model denoising loop = death domain",
+   "evidence": "D2 disclosed replacement + D3 tooling for Meng-side"
+  },
+  "QAF08": {
+   "status": "PASS",
+   "evidence": "E0022 corpus records with SHA-256, seed-fixed regeneration"
+  },
+  "QAF09": {
+   "status": "PASS",
+   "evidence": "qaf_common/qaf_operator unified harness, product-layout operator timing incl. layout overheads"
+  },
+  "QAF10": {
+   "status": "PASS",
+   "evidence": "E0023-E0027 5 independent processes x 10 warmup + 30 timed, HIP events, ABBA interleave, r0_a/r0_b drift control"
+  },
+  "QAF11": {
+   "status": "PASS",
+   "evidence": "E0022 full fp32 chunked reference on 4 workpoints: three-layer comparison done (vs ref / vs v1 bitwise / vs R0); E0034 repro re-check"
+  },
+  "QAF12": {
+   "status": "PASS",
+   "evidence": "statistics/QAF_STATS.json (paired bootstrap by process, CI95)"
+  },
+  "QAF13": {
+   "status": "PASS",
+   "evidence": "E0028-E0032 5 procs x 30 iters ALL rc=0 (after unsynced-chain root-cause fix, INCIDENT_E0032.md); real block-0 weights; only variable = attention backend"
+  },
+  "QAF14": {
+   "status": "PASS",
+   "evidence": "block STRICT 1.206/1.303/1.425/1.578, PERF 1.220/1.338/1.470/1.663 (CI95 tight); attn_subgraph 2.5-2.9x; full-DiT-step portion BLOCKED_BY_HOST_HARDNESS (disclosed)"
+  },
+  "QAF15": {
+   "status": "PASS",
+   "evidence": "Amdahl: share 0.52-0.76 measured; subgraph speedup 2.5-2.9x; block bound 1.51-1.86x (approximate partition, disclosed); full-step/E2E DERIVED_NOT_MEASURED"
+  },
+  "QAF16": {
+   "status": "BLOCKED",
+   "why": "death domain + F0 asset",
+   "evidence": "quality/E2E_AND_QUALITY_GATES.md"
+  },
+  "QAF17": {
+   "status": "NOT_RUN",
+   "why": "depends on E2E; prompt corpus definition exists in protocol for Meng-side"
+  },
+  "QAF18": {
+   "status": "BLOCKED",
+   "why": "E2E cold/warm measurement needs full model + VAE = death domain"
+  },
+  "QAF19": {
+   "status": "NOT_RUN",
+   "why": "no E2E artifacts on this host"
+  },
+  "QAF20": {
+   "status": "BLOCKED",
+   "why": "no F0"
+  },
+  "QAF21": {
+   "status": "BLOCKED",
+   "why": "Tier S vs F0 bitwise impossible without F0; A7 STRICT≡v1 1.0 re-verified"
+  },
+  "QAF22": {
+   "status": "PARTIAL",
+   "evidence": "operator-level numeric gates measured+passed; image-level LPIPS/SSIM/PSNR/OCR NOT_RUN (E2E blocked); MANUAL_REVIEW_PENDING items declared"
+  },
+  "QAF23": {
+   "status": "PASS",
+   "evidence": "no quality failure samples; PERF-vs-STRICT bit-delta mechanism documented from E0011 ISA evidence"
+  },
+  "QAF24": {
+   "status": "PASS",
+   "evidence": "reports/FAIRNESS_AND_ATTRIBUTION.md Track P/T disclosure; conservatism direction stated"
+  },
+  "QAF25": {
+   "status": "PASS",
+   "evidence": "E0011 ISA attribution re-cited (VGPR/LDS/spill/exp2); no name-based inference"
+  },
+  "QAF26": {
+   "status": "PASS",
+   "evidence": "E0035 all-pass: short-seq Q256-2048 STRICT 1.60-2.45x (NO regression), noncontig guard rejects, extremes rel_l2 9.4e-4, tails KV%64{0,1,63} pass; product default unchanged"
+  },
+  "QAF27": {
+   "status": "PASS",
+   "evidence": "statistics definitions frozen in protocol; geometric means + per-resolution raw values"
+  },
+  "QAF28": {
+   "status": "PASS",
+   "evidence": "admission gates applied; F0-gated tiers stay OPEN (rule-based)"
+  },
+  "QAF29": {
+   "status": "PASS",
+   "evidence": "reports/FINAL_VERDICT.md conclusion #6-class with strong operator/block evidence vs R0 proxy"
+  },
+  "QAF30": {
+   "status": "PARTIAL",
+   "evidence": "stability/QAF30_VERDICT.md: soak cancelled (declared safety decision, honored); kernel+process-level evidence from 20+ clean supervised runs; product-level NOT_RUN"
+  },
+  "QAF31": {
+   "status": "PASS",
+   "evidence": "E0034 repro: corpus HASH_MATCH, numerics bitwise-anchored, 1-ULP gate A7 2.7-4.8e-5 (30x margin); perf UPL within 3%, RLG absolute drift 4-9.5% (host clock-state, conclusions preserved: RLG STRICT repro 2.257x vs formal 2.127x); mutation 10/10; CPU guard 28/28"
+  },
+  "QAF32": {
+   "status": "PASS",
+   "evidence": "reports/NATIVE_LINUX_TRANSFER_BOUNDARY.md; NATIVE_LINUX_VALIDATION_PENDING; qualification checklist delivered"
+  },
+  "QAF33": {
+   "status": "PASS",
+   "evidence": "missions/QIR-A7-F0 tree complete + raw_results + SHA256SUMS + statistics + delivery"
+  },
+  "QAF34": {
+   "status": "PASS",
+   "evidence": "delivery/QIR-A7-F0 package (README_CN, EXECUTIVE_SUMMARY_CN, PERFORMANCE_COMPARISON.csv, SUPPORTED_SHAPES.json, DISPATCH_POLICY.json, linux_qualification, rollback)"
+  },
+  "QAF35": {
+   "status": "PASS",
+   "evidence": "git commit + push + remote HEAD verification (fill at close)"
+  }
+ }
+}

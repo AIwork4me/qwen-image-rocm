@@ -1,0 +1,10 @@
+{
+ "exp": "E0036",
+ "action": "completed",
+ "rc": 0,
+ "wall_s": 5.8,
+ "vram_free_before_mib": 24259,
+ "vram_recovered": true,
+ "stdout_tail": "[18:54:39] load weights\n[18:54:40] weights ok 436208128B\n[18:54:40] mod ok\n[18:54:40] x0 ok\n[18:54:40] modnorm ok\n[18:54:40] to_q ok\n[18:54:40] to_k ok\n[18:54:40] to_v ok\n[18:54:40] rms_q ok\n[18:54:40] rms_k ok\n[18:54:40] enter r0 core\n[18:54:41] r0 core ok {'query_chunk_size': 1932, 'kv_chunk_size': 4340}\n[18:54:41] to_out ok\n[18:54:41] residual1 ok\n[18:54:41] modnorm2 ok\n[18:54:41] gate_up ok\n[18:54:41] mlp ok\n[18:54:41] residual2 ok\n[18:54:41] === r0 FULL BLOCK OK, now strict kernel inside block ===\n[18:54:41] strict full block ok nan=0\n[18:54:42] perf full block ok nan=0\n[18:54:42] perf r0 ok samples=[34.684097, 34.470673, 34.393517]\n[18:54:42] perf strict ok samples=[33.455612, 29.492041, 29.843147]\n[18:54:42] perf perf ok samples=[32.697304, 28.952814, 32.593895]\n[18:54:42] DIAG_ALL_OK\nDIAG_ALL_OK\n",
+ "stderr_tail": "/home/rocm/qir/bf16/venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.\n  warn_once(FP_FUSION_DEFAULT_WARNING)\n"
+}

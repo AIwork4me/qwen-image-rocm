@@ -1,0 +1,40 @@
+{
+ "schema": "qir-a7-f0/baseline-manifest/1",
+ "generated": "2026-12-12T19:04:11+0800",
+ "F0": {
+  "status": "BLOCKED_BY_ASSET_ACCESS (re-verification in QAF03)",
+  "identity": "Meng product FlashAttention baseline; source never physically obtained (M2 AQ02)",
+  "candidate_sources_checked": [
+   "9zzg/moduoduo-Runtime-image (private)",
+   "Hardwear-Station-AMDTest (private)",
+   "AIwork4me org (no authorization)"
+  ],
+  "historical_reference": "Native-Linux F0 latency points exist in prior ledgers - CROSS-PLATFORM REFERENCE ONLY, never reported as measured head-to-head"
+ },
+ "F0_PROXY_PUBLIC_SUBQUAD_R0": {
+  "implementation": "ComfyUI 0.43.0 (b5a4321) sub_quad faithful port",
+  "file": "deliverables/QIR-BF16-1.2/research/final_campaign/public_attn_port.py",
+  "sha256": "c87195a6a2eb71c375f9eb86a82f08538f3cd0fbf5372682042d943fb2d5bf49",
+  "params": {
+   "product_free_mib": 5120.0,
+   "safe_chunk_score_mib": 512.0
+  },
+  "conservatism_note": "safe chunk bound makes R0 slightly SLOWER than product sub_quad would be -> speedups vs R0 are conservative"
+ },
+ "A7_STRICT": {
+  "cell": "T4",
+  "factors": "E=0,M=0,stages=3",
+  "tile": "BM128/BN64/w8",
+  "bitwise_vs_v1": "1.0 (E0012 anchor, re-verified QAF11)"
+ },
+ "A7_PERF": {
+  "cell": "T7",
+  "factors": "E=1,M=1,stages=3",
+  "tile": "BM128/BN64/w8",
+  "bitwise_vs_v1": "~0.9987 expected (E0012), re-measured"
+ },
+ "A7_V1_ANCHOR": {
+  "cell": "T0",
+  "factors": "E=0,M=0,stages=2"
+ }
+}

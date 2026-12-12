@@ -1,0 +1,14 @@
+{
+ "schema": "qir-a7-f0/environment-lock/1",
+ "generated": "2026-12-12T19:04:11+0800",
+ "platform": "WSL2 Ubuntu-24.04 on Windows 11 26300 (host last boot 2026-12-12 11:17:50 after 3rd hard-hang; zero new HW events since boot)",
+ "kernel": "6.18.58.1-microsoft-standard-WSL2",
+ "gpu": "AMD Radeon RX 7900 XTX, gfx1100 (capability (11,0)), 24536 MiB dedicated",
+ "vram_free_at_freeze_mib": 23466,
+ "gpu_processes_at_freeze": 0,
+ "env_recipe": {
+  "HSA_ENABLE_DXG_DETECTION": "1",
+  "ROCPROFILER_REGISTER_ENABLED": "0"
+ },
+ "safety_policy": "deliverables/QIR-BF16-1.2/research/memory_supervisor/SAFETY_POLICY.yaml v2 (death-domain ban: full-residency DiT + VAE)"
+}

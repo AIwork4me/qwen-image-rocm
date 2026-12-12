@@ -1,0 +1,6 @@
+{"rec": "diag_full_r0_block", "ok": true, "nan": 0, "ts": "2026-12-12T18:54:41+0800"}
+{"rec": "diag_block", "backend": "strict", "ok": true, "ts": "2026-12-12T18:54:41+0800"}
+{"rec": "diag_block", "backend": "perf", "ok": true, "ts": "2026-12-12T18:54:42+0800"}
+{"rec": "diag_perf", "backend": "r0", "samples": [34.684097, 34.470673, 34.393517], "ts": "2026-12-12T18:54:42+0800"}
+{"rec": "diag_perf", "backend": "strict", "samples": [33.455612, 29.492041, 29.843147], "ts": "2026-12-12T18:54:42+0800"}
+{"rec": "diag_perf", "backend": "perf", "samples": [32.697304, 28.952814, 32.593895], "ts": "2026-12-12T18:54:42+0800"}
