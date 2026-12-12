@@ -1,0 +1,38 @@
+{
+  "schema": "qir-bf16-1.2/s00-live-recheck/1",
+  "date": "2026-12-12T11:40+08:00",
+  "context": "Re-qualification after THREE host hard-hangs (H1 09:24-09:39, H2 ~09:51-10:55, H3 11:15-11:17) and reboots at 10:55:54 and 11:17:51. Inherited B00 manifest (same session morning) cross-checked live.",
+  "gpu": {
+    "name": "AMD Radeon RX 7900 XTX",
+    "arch": "gfx1100",
+    "total_mib": 24536,
+    "free_mib_at_check": 23552,
+    "lingering_gpu_processes": []
+  },
+  "stack": {
+    "sdk": "ROCm Core SDK 10.2.0 (TheRock gfx110X tarball, via venv wheels _rocm_sdk_core/_rocm_sdk_libraries)",
+    "hip": "7.17.26434",
+    "torch": "2.14.0+rocm10.2.0 (cp312)",
+    "triton": "3.9.0+git0a6e13e6.rocm10.2.0",
+    "hipcc_location": "~/qir/bf16/venv/bin/hipcc (10.2 SDK; /opt/rocm* = 7.2.4 legacy kept only for baselines)"
+  },
+  "critical_env_recipe": {
+    "HSA_ENABLE_DXG_DETECTION": "1",
+    "ROCPROFILER_REGISTER_ENABLED": "0",
+    "note": "MANDATORY for every GPU worker. Without ROCPROFILER_REGISTER_ENABLED=0 the rocprofiler registration path loads /opt/rocm/lib/librocdxg.so (7.2.4) -> undefined symbol hsaKmtSetPersistingCacheSize -> SEGFAULT at torch.cuda init. Verified live both ways today."
+  },
+  "known_gaps_inherited": [
+    "SDPA FLASH/EFFICIENT backends fail (hipErrorInvalidImage): 10.2 wheels miss aotriton.images - same packaging gap as Windows 10.2 env. F0-equivalent path uses Triton FA, unaffected.",
+    "SDPA CUDNN attention not compiled (expected)."
+  ],
+  "post_reboot_gpu_health_evidence": {
+    "source": "~/qir/bf16/evidence/B01/rocprof_try2/run.log (mtime 11:09:40)",
+    "result": "r00 core battery PASS after H2 reboot: device enum, gfx1100 dispatch, vector_add max_abs=0, memcpy 12.88/13.79 GB/s, bf16/f16 gemm numeric PASS"
+  },
+  "host": { "mem_total_gib": 23, "mem_available_gib": 22 },
+  "persistence": {
+    "ledger_ext4": "~/qir/bf16_12/ledger (WSL ext4, survives WSL restart)",
+    "win_mirror": "C:/Users/Rocm/Desktop/Meng/repo/deliverables/QIR-BF16-1.2/evidence_index (NTFS)"
+  },
+  "verdict": "ROCM_10_2_GATE = PASS (re-verified live)"
+}
